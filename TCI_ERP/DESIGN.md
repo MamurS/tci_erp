@@ -1073,3 +1073,21 @@ sister app's welcome tour — no library.
   the column the tour shows once per browser session. The e2e stub records
   every tour as completed by default, so no other spec sees it.
 
+## Phone (below `sm`, audit 2026-12)
+
+`phone:` is the variant below 40rem of the ROOT font size (index.css), for
+what is laid out differently on a phone, not smaller.
+
+* **The page never scrolls sideways.** `e2e/layout/phone.spec.ts` opens every
+  recorded screen at 390 px in Russian and names what sticks out. Wide content
+  scrolls in its own box; a one-column grid is written `grid-cols-1` (an
+  implicit column grows with its content), and a button group may wrap.
+* **A register's row is a card.** `Table` names each cell after its column
+  (`data-label`) and `.table-stack` prints «column … value» under the first
+  cell as the title. The portal stacks every table; staff screens stack the
+  registers and keep the dense financial sheets as tables
+  (`TablePrefsContext.stackOnPhone`).
+* **Nothing depends on hover.** Row actions that fade in on a desktop are
+  always visible on a phone.
+* **The portal's header is one row**: the sections, the company, the language
+  and sign-out are behind the menu button.

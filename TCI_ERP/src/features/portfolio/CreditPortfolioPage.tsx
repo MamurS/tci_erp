@@ -82,7 +82,7 @@ export function CreditPortfolioPage() {
           <EmptyState title={t('portfolio.credit.empty')} hint={t('portfolio.credit.emptyHint')} />
         </Card>
       ) : (
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           {/* The book's key figures are on the section's band (BookFigures). */}
 
           <AttentionPanel rows={rows} />
@@ -279,7 +279,7 @@ function AttentionPanel({ rows }: { rows: readonly CreditPortfolioRow[] }) {
 
   return (
     <Panel title={t('portfolio.credit.attention')} hint={t('portfolio.credit.attentionHint')}>
-      <ul className="grid gap-x-6 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item.key}>
             <Link

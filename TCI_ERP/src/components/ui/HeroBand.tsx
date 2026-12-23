@@ -148,7 +148,7 @@ export function HeroBand({
         {!line && children && (
           // As many tiles to a row as fit at their least width, which grows
           // with the person's text size (uiScale.ts): a figure never cut.
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(10rem*var(--ui-text,1))),1fr))] gap-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(10rem*var(--ui-text,1))),1fr))] gap-4 phone:grid-cols-2 phone:gap-3">
             {children}
           </div>
         )}

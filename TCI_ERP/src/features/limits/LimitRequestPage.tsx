@@ -355,7 +355,7 @@ export function LimitRequestPage() {
       {/* One decision column (Prompt 30): the work — the decision, or the
           validation step, or what is still missing — comes first and alone;
           the facts it rests on sit beside it as context. */}
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-5">
           {/* Waiting for the buyer's data, not for a decision (0067). */}
           {request.status === 'information_gathering' && (

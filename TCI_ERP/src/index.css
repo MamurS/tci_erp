@@ -19,6 +19,8 @@
  * with the chosen size exactly as the browser's own zoom would. The
  * container is <body>, which every portal and modal sits inside.
  */
+/* Below `sm`: a phone. For what is laid out differently there, not smaller. */
+@custom-variant phone (@container app (width < 40rem));
 @custom-variant sm (@container app (width >= 40rem));
 @custom-variant md (@container app (width >= 48rem));
 @custom-variant lg (@container app (width >= 64rem));
@@ -157,6 +159,75 @@
 @utility scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: rgb(148 163 184 / 0.6) transparent;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
+
+/*
+ * A table on a phone (Table, `stackOnPhone`): each row is a card — the first
+ * cell its title, every other cell «column name … value». Below `sm`, so it
+ * follows the interface size like every breakpoint.
+ */
+@container app (width < 40rem) {
+  .table-stack {
+    max-height: none;
+  }
+  .table-stack > table,
+  .table-stack > table > tbody,
+  .table-stack > table > tfoot {
+    display: block;
+    min-width: 0 !important;
+  }
+  .table-stack > table > colgroup,
+  .table-stack > table > thead {
+    display: none;
+  }
+  .table-stack > table > :is(tbody, tfoot) > tr {
+    display: block;
+    padding: 0.75rem 1rem;
+  }
+  /* Inside a card the rows start where the card's own text does. */
+  .table-stack-flush > table > :is(tbody, tfoot) > tr {
+    padding-inline: 0;
+  }
+  .table-stack > table > :is(tbody, tfoot) > tr + tr {
+    border-top: 1px solid var(--color-slate-200);
+  }
+  .table-stack > table > :is(tbody, tfoot) > tr > td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    width: auto;
+    height: auto;
+    max-width: none;
+    padding: 0.25rem 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+  }
+  .table-stack > table > :is(tbody, tfoot) > tr > td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    margin-right: auto;
+    text-align: left;
+    color: var(--color-slate-500);
+    font-size: var(--text-small);
+  }
+  /* The title, and a cell without a column name (actions, a note). */
+  .table-stack > table > :is(tbody, tfoot) > tr > td:first-child,
+  .table-stack > table > :is(tbody, tfoot) > tr > td:not([data-label]) {
+    display: block;
+    text-align: left;
+  }
+  .table-stack > table > :is(tbody, tfoot) > tr > td:first-child {
+    font-weight: 600;
+  }
+  .table-stack > table > :is(tbody, tfoot) > tr > td:empty {
+    display: none;
+  }
 }
 
 @keyframes fade-in {

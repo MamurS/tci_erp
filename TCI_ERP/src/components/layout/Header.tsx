@@ -93,7 +93,10 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
       <div className="flex-1" />
       {/* The user guide for this page (F1 does the same). */}
       <HelpButton />
-      <LanguageSwitcher />
+      {/* A phone has no room for it here: it is in the user menu below. */}
+      <div className="hidden shrink-0 sm:block">
+        <LanguageSwitcher />
+      </div>
 
       <div className="relative" ref={menuRef} data-tour="user-menu">
         <button
@@ -143,6 +146,9 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
                     {t('roles.held', { roles: heldRoles.map((r) => t(`roles.${r}`)).join(', ') })}
                   </div>
                 )}
+              </div>
+              <div className="border-b border-slate-100 px-4 py-3 sm:hidden">
+                <LanguageSwitcher />
               </div>
               {/* Text size (0081) and zoom (0076), one click away. */}
               <div className="border-b border-slate-100 px-4 py-3">

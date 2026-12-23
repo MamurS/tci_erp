@@ -22,7 +22,7 @@ import { HeroBand } from './HeroBand'
 import { PageHelpContext } from './pageHelp'
 import { Pictogram } from './pictograms'
 import type { PictogramName } from './pictogramNames'
-import { DENSITY_CELL, hiddenColumnsCss, useDensity, useHiddenColumns } from './tablePrefs'
+import { DENSITY_CELL, TablePrefsContext, hiddenColumnsCss, useDensity, useHiddenColumns } from './tablePrefs'
 import { Portal } from './Overlay'
 import { useFocusTrap, useLayerZ } from './overlayHooks'
 import type { ColumnWidth } from './columns'
@@ -32,6 +32,7 @@ import type {
   HTMLAttributes,
   MouseEvent,
   ReactNode,
+  RefObject,
   SelectHTMLAttributes,
   TextareaHTMLAttributes,
 } from 'react'
@@ -225,7 +226,7 @@ export function SectionTitle({ children, actions, hint, rule = false, className 
       } ${className}`}
     >
       <h2 className="flex items-center gap-2 text-lead leading-tight font-semibold text-slate-900">{children}</h2>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
@@ -263,7 +264,7 @@ interface PanelGridProps {
  */
 export function PanelGrid({ cols = 'lg:grid-cols-2', gap = 'gap-5', className = '', children }: PanelGridProps) {
   return (
-    <div data-card-row className={`grid *:row-span-2 ${gap} ${cols} ${className}`}>
+    <div data-card-row className={`grid grid-cols-1 *:row-span-2 ${gap} ${cols} ${className}`}>
       {children}
     </div>
   )
@@ -422,7 +423,8 @@ export function Segmented({ value, options, onChange, ariaLabel, tone = 'default
   }
   return (
     <div
-      className="inline-flex rounded-md border border-slate-200 bg-slate-100/70 p-0.5"
+      // Wider than a phone: it scrolls inside its own box, never the page.
+      className="scrollbar-none inline-flex max-w-full overflow-x-auto rounded-md border border-slate-200 bg-slate-100/70 p-0.5"
       role="group"
       aria-label={ariaLabel}
     >
@@ -433,7 +435,7 @@ export function Segmented({ value, options, onChange, ariaLabel, tone = 'default
           disabled={option.disabled}
           aria-pressed={option.key === value}
           onClick={() => onChange(option.key)}
-          className={`rounded-[5px] px-3 py-1 text-caption font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
+          className={`shrink-0 rounded-[5px] px-3 py-1 text-caption whitespace-nowrap font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
             option.key === value
               ? 'bg-white text-accent-600 shadow-sm ring-1 ring-slate-200'
               : 'text-slate-600 hover:text-slate-900'
@@ -574,8 +576,8 @@ export function ViewBar({ hint, actions }: ViewBarProps) {
   if (!hint && !actions) return null
   return (
     <div className="mb-5 flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      {hint ? <p className="max-w-3xl min-w-0 flex-1 text-small leading-relaxed text-slate-500">{hint}</p> : <span />}
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+      {hint ? <p className="max-w-3xl min-w-0 flex-1 phone:basis-full text-small leading-relaxed text-slate-500">{hint}</p> : <span />}
+      {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
@@ -884,6 +886,34 @@ function textSizedWidth(width: string): string {
   return `calc(${width} * var(--ui-text, 1))`
 }
 
+/**
+ * Names every body cell after its column (`data-label`), which is what
+ * `.table-stack` prints beside the value on a phone, where the head is gone.
+ * A cell that spans columns, or whose column has no name, stays unnamed.
+ */
+function useStackLabels(ref: RefObject<HTMLTableElement | null>, on: boolean) {
+  useEffect(() => {
+    const table = ref.current
+    if (!on || !table) return
+    const label = () => {
+      const heads = [...(table.tHead?.rows[0]?.cells ?? [])].map((th) => (th.textContent ?? '').trim())
+      for (const body of [...table.tBodies, ...(table.tFoot ? [table.tFoot] : [])])
+        for (const row of body.rows) {
+          const whole = row.cells.length === heads.length
+          ;[...row.cells].forEach((cell, i) => {
+            const name = whole && !cell.hasAttribute('data-actions') ? heads[i] : ''
+            if (name) cell.dataset.label = name
+            else delete cell.dataset.label
+          })
+        }
+    }
+    label()
+    const observer = new MutationObserver(label)
+    observer.observe(table, { childList: true, subtree: true, characterData: true })
+    return () => observer.disconnect()
+  }, [ref, on])
+}
+
 /** Scrollable table container. `dense` is the financial variant: tighter
  * rows and a sentence-case head. */
 export function Table({ children, dense = false, className = '', columns, fillMin, id, stickyHead = false, freezeFirst = false }: TableProps) {
@@ -895,6 +925,10 @@ export function Table({ children, dense = false, className = '', columns, fillMi
   // On the page a table is its own card; inside a card it sits flush, its
   // rows on the card's own surface — never a box in a box.
   const framed = useContext(FramedContext)
+  const prefs = useContext(TablePrefsContext)
+  const stackOnPhone = prefs.stackOnPhone === 'all' || (prefs.stackOnPhone === 'registers' && !dense)
+  const tableRef = useRef<HTMLTableElement>(null)
+  useStackLabels(tableRef, stackOnPhone)
   const fixed = columns !== undefined
   // Fixed layout: one line per cell, cut with an ellipsis (`:where` keeps it
   // overridable by a cell's own class, e.g. `whitespace-normal`).
@@ -915,10 +949,11 @@ export function Table({ children, dense = false, className = '', columns, fillMi
       data-table={id}
       className={`scrollbar-thin overflow-x-auto ${stickyHead ? 'max-h-[calc(100dvh-10rem)] overflow-y-auto [scrollbar-gutter:stable]' : ''} ${
         framed ? 'rounded-md' : 'rounded-lg border border-slate-200/90 bg-white shadow-card'
-      } ${className}`}
+      } ${stackOnPhone ? `table-stack ${framed ? 'table-stack-flush' : ''}` : ''} ${className}`}
     >
       {id && hidden.length > 0 && <style>{hiddenColumnsCss(id, hidden)}</style>}
       <table
+        ref={tableRef}
         style={fixed ? { minWidth: textSizedWidth(tableMinWidth(visibleColumns ?? columns, fillMin)) } : undefined}
         onMouseOver={fixed ? titleIfCut : undefined}
         className={`w-full border-collapse ${fixedCells} ${dense ? 'text-small' : 'text-body'} [&_th]:border-b [&_td.num]:whitespace-nowrap [:where(&_th)]:text-left [&_td]:border-b [&_td]:border-slate-100 [:where(&_tbody_tr)]:transition-colors [:where(&_tbody_tr:hover)]:bg-accent-50 [&_tbody_tr:last-child_td]:border-b-0 ${head} ${
@@ -951,11 +986,11 @@ export function Table({ children, dense = false, className = '', columns, fillMi
  */
 export function RowActions({ children, reveal = false }: { children: ReactNode; reveal?: boolean }) {
   return (
-    <td className="!overflow-visible">
+    <td data-actions className="!overflow-visible">
       <div
         className={`flex items-center justify-end gap-2 ${
           reveal
-            ? 'opacity-0 transition-opacity focus-within:opacity-100 [tr:focus-within>td>&]:opacity-100 [tr:hover>td>&]:opacity-100'
+            ? 'opacity-0 transition-opacity focus-within:opacity-100 phone:opacity-100 [tr:focus-within>td>&]:opacity-100 [tr:hover>td>&]:opacity-100'
             : ''
         }`}
         // A click on an action must not also open the row.

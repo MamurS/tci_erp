@@ -231,7 +231,7 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
           </Button>
         </div>
         <div className="flex flex-wrap items-end gap-x-4 gap-y-2 shadow-[inset_0_-1px_0_var(--color-slate-200)]">
-          <div className="flex-[1_0_auto]">
+          <div className="max-w-full flex-[1_0_auto]">
             <Tabs
               size="sm"
               tabs={[
@@ -245,7 +245,7 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
               onChange={(key) => setSubTab(key as SubTab)}
             />
           </div>
-          <div className="ml-auto flex items-center gap-4 pb-1">
+          <div className="ml-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 pb-1">
             {/* Only the balance sheet and the P&L have lines to hide; on the
                 other sheets the switch keeps its place, unseen, so the buttons
                 beside it never move. */}
