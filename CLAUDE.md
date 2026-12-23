@@ -285,6 +285,13 @@ Department role names (uz, confirmed): `admin` — Administrator, `sales` — **
   NEVER deploy TCI migrations or write TCI data to any other Supabase project,
   regardless of what MCP lists. The company ERP project `mosaic-erp-production`
   (org Mosaic APP) is out of bounds for TCI.
+- **Demo Supabase project: `Demo_tci_erp`, ref `irujfhgyuhtvililuonf`, same org**
+  (owner, 2026-12-23) — the ONE exception to the rule above: demonstrations
+  only, never real data. Same repository and `main`; its schema follows `main`
+  through `.github/workflows/demo-db.yml` (`tools/db/apply.sh`, which refuses
+  the canonical project). A migration still goes to canonical by hand. The two
+  share no key, password or account. The build puts its own `VITE_SUPABASE_URL`
+  host into the CSP (`cspHost` in `vite.config.ts`). See `docs/DEMO-ENVIRONMENT.md`.
 
 ### The service-role key (user provisioning)
 
