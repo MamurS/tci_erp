@@ -8,13 +8,16 @@
 
 import type { TaskType } from './types'
 
-export const FAMILIES = ['premium', 'limits', 'claims', 'declarations', 'groups', 'submissions', 'contracts', 'data'] as const
+export const FAMILIES = ['premium', 'limits', 'claims', 'declarations', 'groups', 'submissions', 'policies', 'contracts', 'data'] as const
 export type Family = (typeof FAMILIES)[number]
 
 export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
   instalment_due: 'premium',
   instalment_overdue: 'premium',
   premium_payment_unmatched: 'premium',
+
+  endorsement_answered: 'policies',
+  policy_renewal_due: 'policies',
 
   limit_needs_decision: 'limits',
   limit_escalated: 'limits',
@@ -85,6 +88,7 @@ export const TAGS = [
   'declaration',
   'group',
   'submission',
+  'policy',
   'contract',
   'data',
   'sector',
@@ -142,6 +146,8 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
   country_downgrade_review: 'country',
   sanctions_match_review: 'sanctions',
   sanctions_list_due: 'sanctions',
+  endorsement_answered: 'policy',
+  policy_renewal_due: 'policy',
   contract_review: 'contract',
   offer_viewed: 'submission',
   offer_expiring: 'submission',
@@ -163,6 +169,7 @@ export const TAG_TONE: Readonly<Record<Tag, 'neutral' | 'warn' | 'neg'>> = {
   declaration: 'neutral',
   group: 'neutral',
   submission: 'neutral',
+  policy: 'neutral',
   contract: 'neutral',
   data: 'neutral',
   sector: 'neutral',

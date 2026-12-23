@@ -17,6 +17,9 @@ export const NOTICE_KINDS = [
   'limit_revoked',
   'limit_expiring',
   'policy_expiring',
+  'policy_renewed',
+  'endorsement_proposed',
+  'endorsement_agreed',
   'declaration_accepted',
   'declaration_disputed',
   'claim_info_requested',
@@ -46,6 +49,7 @@ export interface NoticeParams {
   invoice?: string | null
   offer?: string | null
   contract?: string | null
+  number?: number | null
 }
 
 export interface ClientNotice {
@@ -101,6 +105,7 @@ export function noticeText(notice: ClientNotice, locale: string): Record<string,
     invoice: p.invoice ?? '',
     offer: p.offer ?? '',
     contract: p.contract ?? '',
+    number: p.number === null || p.number === undefined ? '' : String(p.number),
     policy: notice.policy_number ?? '',
     date: formatDate(notice.at, locale),
   }

@@ -27,7 +27,9 @@ import { EM_DASH, formatAmount, formatDate, formatPercent, formatRate } from '..
 import { useMyClaims, useMyEntity, useMyLimitRequests, useMyLimits, useMyPolicies, useMySubmissions } from './api'
 import { TIMELINE_STEPS, timelineStep, waitsOnYou } from './timelines'
 import type { TimelineKind } from './timelines'
+import type { DeclarationFrequency } from '../policies/types'
 import type { ClientPolicy } from './types'
+import { PortalEndorsements } from './PortalEndorsements'
 
 /** Where a client goes from home, in the order the work arises. Each path is
  * one of PORTAL_NAV_ITEMS; nothing here is a figure, so nothing can be stale. */
@@ -132,6 +134,7 @@ function PolicyOverview({ policy }: { policy: ClientPolicy }) {
           })
         : EM_DASH
 
+  const endorsements = { policyId: policy.id, frequency: policy.declaration_frequency as DeclarationFrequency | null }
   const term = (key: string, value: string): Fact => ({ label: t(`requests.terms.${key}`), value })
 
   const terms: Fact[] = [
@@ -202,6 +205,7 @@ function PolicyOverview({ policy }: { policy: ClientPolicy }) {
           { label: t('requests.terms.max_liability_amount'), value: maxLiability },
         ]}
       />
+      <PortalEndorsements {...endorsements} waiting className="mb-4" />
       <Card className="p-5">
         <SectionTitle className="mb-3">{t('portal.policies.terms')}</SectionTitle>
         {/* Two lists rather than columns={2}: each column then starts on the
@@ -214,6 +218,7 @@ function PolicyOverview({ policy }: { policy: ClientPolicy }) {
           </div>
         </div>
       </Card>
+      <PortalEndorsements {...endorsements} waiting={false} className="mt-4" />
     </section>
   )
 }

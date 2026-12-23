@@ -19,7 +19,7 @@ export function ChoiceField({ label, children, className = '' }: { label: string
   const id = useId()
   return (
     <div role="group" aria-labelledby={id} className={`flex flex-col gap-2 ${className}`}>
-      <span id={id} className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+      <span id={id} className="text-small font-medium text-slate-700">
         {label}
       </span>
       {/* The height of an input, so a switch lines up with the fields beside it. */}
@@ -54,7 +54,7 @@ export function MaxLiabilityField({
   const id = useId()
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col gap-2">
-      <span id={id} className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+      <span id={id} className="text-small font-medium text-slate-700">
         {label ?? t('policies.terms.maxLiability')}
       </span>
       {/* The basis beside the figure, on the input's line: the caption stays

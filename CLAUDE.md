@@ -246,6 +246,8 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | rating scorecard (0079) | — | **Reyting baholash kartasi** — owner-approved 2026-11-02 |
 | credit analysis mode combined / separate (0069) | — | **birgalikdagi** / **alohida** — owner-approved 2026-11-02 |
 | authority routing direct / sequential (0071) | — | **to‘g‘ridan-to‘g‘ri** / **ketma-ket** — owner-approved 2026-11-02 |
+| policy endorsement (0102) | **Аддендум** — proposed by Claude, awaiting the owner | Qo‘shimcha kelishuv — proposed, awaiting the owner |
+| policy renewal (0103) | **Продление полиса** — proposed, awaiting the owner | Polisni uzaytirish — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1284,7 +1286,18 @@ is fine for internal test accounts and not fine for customers.
   declined, information requested) above every page until answered; staff see
   on the limit request when a decision became visible and who read it. See
   **Client notice rules** below. E-mail delivery waits for the owner's sender
-  domain and the hosted service
+  domain and the hosted service. **Canonical: 0100 applied 2026-12-23** before
+  merge (additive): the eight functions it relies on verified identical to a
+  local replay first, every object identical afterwards,
+  `tests/db/client_notices.sql` run with role impersonation (forced rollback,
+  counts unchanged)
+- [x] Upgrade stage 3c — endorsements and renewal (migrations 0101–0104): the
+  terms of a policy past the draft change only by a numbered endorsement the
+  policyholder agrees to (portal, or paper recorded by a second person), and
+  money and cover are judged on the terms of their own date; a renewal is a
+  linked draft that takes the credit limits over when it is activated, with an
+  Agenda reminder 60 days before the end. See **Policy endorsement and renewal
+  rules** below
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3368,6 +3381,55 @@ distinction needed is not staff-versus-client but "nobody, by hand".
 **`client_review → sales_confirmation`** is new in 0025: "request changes"
 means the cover is wanted and the terms are not. It re-opens sales' existing
 Agenda task, now carrying the client's comment.
+
+### Policy endorsement and renewal rules (migrations 0101–0104)
+
+**The row is today, `policy_terms_at` is any day.** `tci.policy_terms_at(policy,
+date)` rewinds every agreed endorsement and replays those in force on the
+date. Whatever moves money or decides cover asks IT, never the row: a
+declaration on the first day of its period (rate, DL), an overdue notification
+on the first due date, a claim invoice on its shipment date (DL, payment terms,
+period, insured percentage — a claim across a change adds up line by line,
+`claim_insured_share`), the claim's NQL, deductibles, maximum liability and
+waiting period on the latest claimed shipment (`claim_terms_date`). A new
+reader of a policy term in SQL must choose its date the same way. The row
+itself is written by `apply_due_endorsements`, lazily (`refresh_agenda`) and on
+agreement; the portal's view asks for today.
+
+**Nobody edits a policy in force.** `guard_policy_terms` refuses an API role any
+change but the note once the policy is not a draft
+(`policy_terms_need_endorsement`); the edit form redirects. Endorsable are
+`tci.endorsable_terms()` (mirrored by `endorsements/model.ts`): not the
+policyholder, currency, inception, structure or declaration frequency — those
+are a new policy.
+
+**Two people, never backwards.** Commercial underwriting proposes; the
+policyholder answers in the portal, or sales / another commercial underwriter
+records the paper answer with its document (`endorsement_four_eyes`: never the
+author). It holds from the later of the proposed day and the consent, never
+before today when proposed, never before the previous endorsement; one waits
+at a time. A decided row never changes. A higher minimum premium adds an
+instalment, a lower one shrinks the last UNBILLED ones and is refused beyond
+them (`endorsement_premium_billed`).
+
+**A renewal is a new policy** (`policies.renewed_from_id`, one per policy),
+prepared by `renew_policy` as a draft on the terms the old one ends on,
+starting after its last day; annual figures (AFL, maximum liability) start
+again. On activation `carry_limits_to_renewal` repeats every decision in force
+— refusals and revocations too, or a refused buyer would fall back under the
+DL — system-made (`limits.auto.renewal`), valid from the first day and as long
+as it was given; a buyer without cover or with a pending sanctions match is
+left out and named in `policy.limits_carried`. `limit_counts_once` keeps a
+buyer's exposure from doubling while both policies carry the limit. The
+reminder closes with a renewal or with `decline_policy_renewal` (a reason).
+A draft's instalment schedule now follows the draft.
+
+**Paper.** `/policies/:id/endorsements/:id/print` states the change on one A4
+page in ru / uz / en with two signature lines; it is not contract wording.
+
+**0104 alone names a deletion** (the demo unload), so on canonical it is the
+owner's to run in the SQL Editor; until then the unload refuses, as a whole,
+while a demo policy has an endorsement.
 
 ### Client notice rules (migration 0100)
 

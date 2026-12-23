@@ -186,6 +186,15 @@
    ]
   }
  ],
+ "/policies/:id/endorsements/:endorsementId/print": [
+  {
+   "id": "commercial-endorsements",
+   "roles": [
+    "commercial_underwriter",
+    "sales"
+   ]
+  }
+ ],
  "/entities/:id/statements/new": [
   {
    "id": "analysis-statements",

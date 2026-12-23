@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -221,6 +221,9 @@ export function PolicyFormPage() {
   }
 
   if (isEdit && isLoading) return <Spinner label={t('common.loading')} />
+  // Past the draft the terms change by an endorsement (0102): the database
+  // refuses this form, so it is not offered.
+  if (isEdit && existing && existing.status !== 'draft') return <Navigate to={`/policies/${id}?tab=endorsements`} replace />
 
   const ccy = form.currency_code
   const saving = createPolicy.isPending || updatePolicy.isPending

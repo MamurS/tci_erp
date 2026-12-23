@@ -116,6 +116,10 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   // company is pending; the reminder when every required list is fresh.
   sanctions_match_review: 'auto',
   sanctions_list_due: 'auto',
+  // The policyholder's answer is read by the author, the eleventh manual type
+  // (0102); a renewal or the decision not to renew closes the reminder (0103).
+  endorsement_answered: 'manual',
+  policy_renewal_due: 'auto',
 }
 
 /** Mirrors tci.complete_task's guard (as 0060 restates it): it refuses
@@ -212,6 +216,10 @@ export function taskLink(
       // A proposal step has no page; the buyer's rating tab does.
       const entityId = task.params?.entity_id
       return typeof entityId === 'string' ? `/entities/${entityId}?tab=rating&focus=rating-proposal` : null
+    }
+    case 'policy_endorsement': {
+      const policyId = task.params?.policy_id
+      return typeof policyId === 'string' ? `/policies/${policyId}?tab=endorsements` : null
     }
     case 'sector':
       return `/sectors/${task.object_id}`
@@ -355,6 +363,7 @@ export const OBJECT_FILTERS = [
   'commercial_offer',
   'limit_validation',
   'rating_proposal_step',
+  'policy_endorsement',
   'sector',
   'country_risk_override',
   'country_risk_list',

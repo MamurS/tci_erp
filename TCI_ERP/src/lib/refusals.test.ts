@@ -28,9 +28,11 @@ import M91 from '../../supabase/migrations/0091_sanctions_screening.sql?raw'
 import M92 from '../../supabase/migrations/0092_task_transfers.sql?raw'
 import M94 from '../../supabase/migrations/0094_policyholder_tiers.sql?raw'
 import M96 from '../../supabase/migrations/0096_demo_worlds.sql?raw'
+import M102 from '../../supabase/migrations/0102_policy_endorsements.sql?raw'
+import M103 from '../../supabase/migrations/0103_policy_renewal.sql?raw'
 import { OPERATIONS_REFUSALS, refusalKey } from './refusals'
 
-const ALL = [M13, M26, M27, M28, M29, M54, M55, M56, M58, M60, M61, M62, M63, M65, M67, M69, M71, M73, M74, M75, M78, M79, M85, M88, M91, M92, M94, M96].join('\n')
+const ALL = [M13, M26, M27, M28, M29, M54, M55, M56, M58, M60, M61, M62, M63, M65, M67, M69, M71, M73, M74, M75, M78, M79, M85, M88, M91, M92, M94, M96, M102, M103].join('\n')
 
 describe('operations refusal mapping — contract with 0026-0029', () => {
   it('maps only refusals the database actually raises', () => {

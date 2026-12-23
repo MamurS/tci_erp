@@ -55,7 +55,18 @@ export function usePolicyStatusHistory(policyId: string) {
 }
 
 /** Insert/update payload: everything except server-managed columns. */
-export type PolicyInput = Omit<Policy, 'id' | 'status' | 'created_by' | 'created_at' | 'updated_at'>
+export type PolicyInput = Omit<
+  Policy,
+  | 'id'
+  | 'status'
+  | 'created_by'
+  | 'created_at'
+  | 'updated_at'
+  | 'noa_window_days'
+  | 'renewed_from_id'
+  | 'renewal_declined_at'
+  | 'renewal_decline_reason'
+>
 
 export function useCreatePolicy() {
   const queryClient = useQueryClient()

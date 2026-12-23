@@ -58,6 +58,7 @@ export const ORIGIN_SOURCES: Readonly<Partial<Record<TaskType, readonly OriginSo
   limit_validation_fyi: [{ kind: 'validationComment' }],
   // 0073: the proposal's reason and the answer ride on the task
   rating_proposal: [{ kind: 'param', param: 'reason', author: 'validationAuthor' }],
+  endorsement_answered: [{ kind: 'param', param: 'note', author: 'policyholder' }],
   rating_proposal_result: [{ kind: 'param', param: 'comment', author: 'validator' }],
   // 0057: the policyholder's latest portal comment and the note the draft
   // was sent for review with, both carried on the task by the mapping
@@ -133,6 +134,8 @@ export function systemNote(task: Pick<Task, 'task_type' | 'params' | 'source_eve
         : { key: 'agenda.note.oecd_review_due_none', values: {} }
     case 'sanctions_match_review':
       return { key: 'agenda.note.sanctions_match_review', values: { count: num(p.matches) ?? 1 } }
+    case 'policy_renewal_due':
+      return { key: 'agenda.note.policy_renewal_due', values: {} }
     case 'sanctions_list_due':
       return { key: 'agenda.note.sanctions_list_due', values: { days: num(p.days) ?? 30 } }
     case 'buyer_needs_rating':

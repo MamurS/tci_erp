@@ -27,6 +27,7 @@ import {
   ActionsMenu,
 } from '../../components/ui'
 import { refusalOr } from '../../lib/optimistic'
+import { offerToday as tashkentToday } from '../offers/machine'
 import type { MenuAction } from '../../components/ui'
 import type { TabDef } from '../../components/ui'
 import { ClaimsSection } from '../claims'
@@ -34,10 +35,14 @@ import { EM_DASH, formatAmount, formatMoment, formatPercent, formatRate, formatD
 import { PolicyLimitsSection } from '../limits/PolicyLimitsSection'
 import { usePolicyOriginRequest } from '../requests/api'
 import { DraftContractSection } from '../wording'
+import { EndorsementForm } from './endorsements/EndorsementForm'
+import { EndorsementsTab } from './endorsements/EndorsementsTab'
+import { mayEndorse } from './endorsements/model'
+import { RenewalPanel } from './renewal/RenewalPanel'
 import { PolicyPremiumTab } from './PolicyPremiumTab'
 import { ConcentrationPanel } from '../risk/integrationConcentration'
 import { useAuth } from '../../auth/AuthContext'
-import { useChangePolicyStatus, usePolicy, usePolicyStatusHistory } from './api'
+import { useChangePolicyStatus, usePolicy, usePolicyStatusHistory, useUpdatePolicy } from './api'
 import {
   allowedTargets,
   mayWritePolicies,
@@ -55,6 +60,8 @@ export function PolicyDetailPage() {
   const { roles } = useAuth()
 
   const { data: policy, isLoading } = usePolicy(id)
+  const [endorsing, setEndorsing] = useState(false)
+  const today = tashkentToday()
 
   if (isLoading) return <Spinner label={t('common.loading')} />
   if (!policy) {
@@ -87,14 +94,20 @@ export function PolicyDetailPage() {
         ]}
         actions={
           mayWritePolicies(roles) ? (
-            <StatusActions policy={policy} onEdit={() => void navigate(`/policies/${id}/edit`)} />
+            <StatusActions
+              policy={policy}
+              onEdit={() => void navigate(`/policies/${id}/edit`)}
+              onEndorse={() => setEndorsing(true)}
+            />
           ) : undefined
         }
       />
 
       <PolicyOrigin policyId={id} />
 
-      {isExpiryDue(policy, new Date().toISOString().slice(0, 10)) && (
+      <RenewalPanel policy={policy} today={today} mayWrite={mayWritePolicies(roles)} />
+
+      {isExpiryDue(policy, today) && (
         <Callout
           tone="warn"
           className="mb-5"
@@ -102,7 +115,8 @@ export function PolicyDetailPage() {
         />
       )}
 
-      <PolicyBody policy={policy} policyId={id} />
+      <PolicyBody policy={policy} policyId={id} today={today} onEndorse={() => setEndorsing(true)} />
+      {endorsing && <EndorsementForm policy={policy} today={today} onClose={() => setEndorsing(false)} />}
     </div>
   )
 }
@@ -113,15 +127,27 @@ export function PolicyDetailPage() {
 // straight to it (?tab=premium) because an instalment has no page of its own.
 // ---------------------------------------------------------------------------
 
-function PolicyBody({ policy, policyId }: { policy: PolicyWithRefs; policyId: string }) {
+const TAB_KEYS = ['endorsements', 'premium', 'claims', 'contract'] as const
+
+function PolicyBody({
+  policy,
+  policyId,
+  today,
+  onEndorse,
+}: {
+  policy: PolicyWithRefs
+  policyId: string
+  today: string
+  onEndorse: () => void
+}) {
   const { t } = useTranslation()
   const [params, setParams] = useSearchParams()
   const requested = params.get('tab')
-  const active =
-    requested === 'premium' || requested === 'claims' || requested === 'contract' ? requested : 'terms'
+  const active = TAB_KEYS.find((key) => key === requested) ?? 'terms'
 
   const tabs: TabDef[] = [
     { key: 'terms', label: t('policies.tabs.terms') },
+    { key: 'endorsements', label: t('policies.tabs.endorsements') },
     { key: 'premium', label: t('policies.tabs.premium') },
     { key: 'claims', label: t('policies.tabs.claims') },
     { key: 'contract', label: t('policies.tabs.contract') },
@@ -135,14 +161,16 @@ function PolicyBody({ policy, policyId }: { policy: PolicyWithRefs; policyId: st
           active={active}
           onChange={(id) => {
             const next = new URLSearchParams(params)
-            if (id === 'premium' || id === 'claims' || id === 'contract') next.set('tab', id)
+            if (id !== 'terms') next.set('tab', id)
             else next.delete('tab')
             setParams(next, { replace: true })
           }}
         />
       </div>
 
-      {active === 'contract' ? (
+      {active === 'endorsements' ? (
+        <EndorsementsTab policy={policy} today={today} onNew={onEndorse} />
+      ) : active === 'contract' ? (
         <DraftContractSection
           target={{ policyId }}
           reference={policy.policy_number}
@@ -195,12 +223,21 @@ function PolicyOrigin({ policyId }: { policyId: string }) {
 // Status transition actions + confirmation modal
 // ---------------------------------------------------------------------------
 
-function StatusActions({ policy, onEdit }: { policy: PolicyWithRefs; onEdit: () => void }) {
+function StatusActions({
+  policy,
+  onEdit,
+  onEndorse,
+}: {
+  policy: PolicyWithRefs
+  onEdit: () => void
+  onEndorse: () => void
+}) {
   const { t } = useTranslation()
   const changeStatus = useChangePolicyStatus(policy.id)
   const [pending, setPending] = useState<PolicyStatus | null>(null)
   const [comment, setComment] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [noting, setNoting] = useState(false)
 
   const targets = allowedTargets(policy.status)
 
@@ -230,7 +267,7 @@ function StatusActions({ policy, onEdit }: { policy: PolicyWithRefs; onEdit: () 
   // passed. Every other move is in «Действия ▾», the destructive ones
   // (cancel, annul) in its red section, each confirmed in a modal.
   const destructive = (to: PolicyStatus) => to === 'cancelled' || to === 'annulled'
-  const today = new Date().toISOString().slice(0, 10)
+  const today = tashkentToday()
   const next: PolicyStatus | null = targets.includes('active')
     ? 'active'
     : targets.includes('expired') && isExpiryDue(policy, today)
@@ -245,6 +282,8 @@ function StatusActions({ policy, onEdit }: { policy: PolicyWithRefs; onEdit: () 
       danger: destructive(to),
       onSelect: () => start(to),
     }))
+  // Past the draft the terms change by an endorsement; the note stays free.
+  if (policy.status !== 'draft') menu.unshift({ key: 'note', label: t('policies.note.edit'), onSelect: () => setNoting(true) })
 
   return (
     <>
@@ -253,9 +292,18 @@ function StatusActions({ policy, onEdit }: { policy: PolicyWithRefs; onEdit: () 
           {t(`policies.transitions.${next}`)}
         </Button>
       )}
-      <Button variant="secondary" onClick={onEdit}>
-        {t('common.edit')}
-      </Button>
+      {policy.status === 'draft' ? (
+        <Button variant="secondary" onClick={onEdit}>
+          {t('common.edit')}
+        </Button>
+      ) : (
+        mayEndorse(policy.status) && (
+          <Button variant="secondary" onClick={onEndorse}>
+            {t('policies.endorsements.change')}
+          </Button>
+        )
+      )}
+      {noting && <NoteModal policy={policy} onClose={() => setNoting(false)} />}
       <ActionsMenu actions={menu} disabled={changeStatus.isPending} />
       {error && !pending && (
         <span className="text-small text-neg-500" role="alert">
@@ -304,6 +352,48 @@ function StatusActions({ policy, onEdit }: { policy: PolicyWithRefs; onEdit: () 
         </Modal>
       )}
     </>
+  )
+}
+
+function NoteModal({ policy, onClose }: { policy: PolicyWithRefs; onClose: () => void }) {
+  const { t } = useTranslation()
+  const update = useUpdatePolicy(policy.id)
+  const [note, setNote] = useState(policy.notes ?? '')
+  const [error, setError] = useState<string | null>(null)
+  const submit = async () => {
+    setError(null)
+    try {
+      await update.mutateAsync({ notes: note.trim() || null })
+      onClose()
+    } catch (failure) {
+      setError(refusalOr(failure, 'common.saveFailed'))
+    }
+  }
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={t('policies.note.edit')}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            {t('common.cancel')}
+          </Button>
+          <Button onClick={() => void submit()} loading={update.isPending}>
+            {t('common.save')}
+          </Button>
+        </>
+      }
+    >
+      <Field label={t('policies.fields.notes')} hint={t('policies.note.hint')}>
+        <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4} />
+      </Field>
+      {error && (
+        <p className="text-small text-neg-500" role="alert">
+          {t(error)}
+        </p>
+      )}
+    </Modal>
   )
 }
 

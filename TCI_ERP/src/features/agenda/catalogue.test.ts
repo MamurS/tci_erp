@@ -9,6 +9,9 @@
 
 import { describe, expect, it } from 'vitest'
 
+import RENEWAL_ENUMS from '../../../supabase/migrations/0101_endorsement_renewal_enums.sql?raw'
+import ENDORSEMENTS from '../../../supabase/migrations/0102_policy_endorsements.sql?raw'
+import RENEWAL from '../../../supabase/migrations/0103_policy_renewal.sql?raw'
 import { formatAmount } from '../../lib/format'
 import en from '../../i18n/locales/en.json'
 import MIGRATION from '../../../supabase/migrations/0024_agenda_tasks.sql?raw'
@@ -111,6 +114,7 @@ describe('task type enum', () => {
       ...RISK_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
       ...UPKEEP_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
       ...SANCTIONS_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
+      ...RENEWAL_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
     ].map((m) => m[1])
     expect([...created, ...appended]).toEqual([...TASK_TYPES])
   })
@@ -172,7 +176,10 @@ describe('task type enum', () => {
     // 0090 adds the sanctions match review and the list reminder (0091 uses them).
     const addedSanctions = SANCTIONS_ENUMS.split('\n').filter((l) => l.startsWith('alter type tci.task_type add value '))
     expect(addedSanctions).toHaveLength(2)
-    expect(TASK_TYPES).toHaveLength(52)
+    // 0101 adds the endorsement answer and the renewal reminder (0102, 0103).
+    const addedRenewal = RENEWAL_ENUMS.split('\n').filter((l) => l.startsWith('alter type tci.task_type add value '))
+    expect(addedRenewal).toHaveLength(2)
+    expect(TASK_TYPES).toHaveLength(54)
   })
 
   it('lists exactly the values of tci.task_priority', () => {
@@ -188,11 +195,12 @@ describe('completion rules', () => {
     expect(Object.keys(COMPLETION_RULES).sort()).toEqual([...TASK_TYPES].sort())
   })
 
-  it('marks exactly the ten types the migrations call manual', () => {
+  it('marks exactly the eleven types the migrations call manual', () => {
     const manual = TASK_TYPES.filter((type) => COMPLETION_RULES[type] === 'manual')
     expect([...manual].sort()).toEqual([
       'claim_declined_review',
       'country_downgrade_review',
+      'endorsement_answered',
       'entity_request_resolved',
       'limit_validation_fyi',
       'limit_validation_result',
@@ -202,6 +210,7 @@ describe('completion rules', () => {
       'submission_declined',
       'uncovered_excess_review',
     ])
+    expect(ENDORSEMENTS).toContain('-- complete_task: endorsement_answered is the eleventh manual type.')
     expect(UPKEEP).toContain('complete_task: country_downgrade_review is the tenth manual type.')
     expect(RISK).toContain('-- complete_task: sector_downgrade_review and sanctions_limit_review are the\n-- eighth and ninth manual types.')
     expect(PROPOSALS).toContain('-- complete_task: rating_proposal_result is the seventh manual type.')
@@ -213,7 +222,7 @@ describe('completion rules', () => {
     expect(PHASE5).toContain('claim_declined_review is MANUAL for the same reason as submission_declined')
   })
 
-  it('mirrors the guard in tci.complete_task as 0087 restated it', () => {
+  it('mirrors the guard in tci.complete_task as 0087 restated it and 0102 extended it', () => {
     expect(UPKEEP).toContain(
       "      'sector_downgrade_review', 'sanctions_limit_review',\n      -- 0087: a person decides when the buyers in countries a new OECD\n      -- list made worse have been looked at.\n      'country_downgrade_review') then",
     )
@@ -231,6 +240,7 @@ describe('completion rules', () => {
       'sector_downgrade_review',
       'sanctions_limit_review',
       'country_downgrade_review',
+      'endorsement_answered',
     ]
     for (const type of TASK_TYPES) {
       expect(canCompleteByHand(type)).toBe(MANUAL.includes(type))
@@ -241,7 +251,7 @@ describe('completion rules', () => {
     // Each header row is "<type>  <target>  AUTO ..." or "... MANUAL - ...".
     // A row may continue on the next comment lines (0060 wraps
     // limit_validation's), so the rule is read up to the next type's row.
-    const headers = `${MIGRATION}\n${PHASE4}\n${PHASE5}\n${PHASE6}\n${DATA}\n${AGENDA}\n${PAYMENTS}\n${CONTRACTS}\n${OFFERS}\n${VALIDATION}\n${INFO}\n${LEVELS}\n${PROPOSALS}\n${RISK}\n${UPKEEP}\n${SANCTIONS}`.split('\n')
+    const headers = `${MIGRATION}\n${PHASE4}\n${PHASE5}\n${PHASE6}\n${DATA}\n${AGENDA}\n${PAYMENTS}\n${CONTRACTS}\n${OFFERS}\n${VALIDATION}\n${INFO}\n${LEVELS}\n${PROPOSALS}\n${RISK}\n${UPKEEP}\n${SANCTIONS}\n${ENDORSEMENTS}\n${RENEWAL}`.split('\n')
     // 0061 has no catalogue table in its header: adt_review's rule is read
     // from its mapping instead (the next test).
     for (const type of TASK_TYPES.filter((t) => t !== 'adt_review')) {

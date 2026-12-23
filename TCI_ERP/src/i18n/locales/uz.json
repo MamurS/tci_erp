@@ -1604,7 +1604,8 @@
         "label": "Javobgarlikning maksimal limiti asosi",
         "amount": "Summa",
         "multiple": "× mukofot"
-      }
+      },
+      "noaWindow": "To‘lov kechikishi haqida xabarnoma berish muddati"
     },
     "frequencies": {
       "monthly": "Oylik",
@@ -1626,7 +1627,8 @@
       "premium": "Sug‘urta mukofoti",
       "terms": "Shartlar",
       "claims": "Da’volar",
-      "contract": "Shartnoma"
+      "contract": "Shartnoma",
+      "endorsements": "Qo‘shimcha kelishuvlar"
     },
     "views": {
       "registry": "Polislar reyestri",
@@ -1650,6 +1652,117 @@
     },
     "quickView": {
       "openPolicy": "Polisni ochish"
+    },
+    "note": {
+      "edit": "Izohni tahrirlash",
+      "hint": "Ichki izoh: sug‘urtalanuvchi uni ko‘rmaydi."
+    },
+    "endorsements": {
+      "change": "Shartlarni o‘zgartirish",
+      "new": "Yangi qo‘shimcha kelishuv",
+      "newTitle": "{{number}} polisiga qo‘shimcha kelishuv",
+      "newHint": "Kerakli shartlarni o‘zgartiring. Qo‘shimcha kelishuv sug‘urtalanuvchi portalda yoki qog‘ozda rozilik berganda kuchga kiradi.",
+      "title": "{{number}}-son qo‘shimcha kelishuv",
+      "documentTitle": "{{policy}} polisiga {{number}}-son qo‘shimcha kelishuv",
+      "intro": "Amaldagi polis shartlari faqat qo‘shimcha kelishuv bilan o‘zgaradi. Avvalgi jo‘natmalar va deklaratsiyalar o‘sha paytda amal qilgan shartlarni saqlab qoladi.",
+      "empty": "Qo‘shimcha kelishuvlar yo‘q",
+      "emptyHint": "Polis dastlabki shartlarda amal qilmoqda.",
+      "failed": "Qo‘shimcha kelishuvlarni yuklab bo‘lmadi",
+      "notFound": "Qo‘shimcha kelishuv topilmadi",
+      "whatChanges": "Nima o‘zgaradi",
+      "nothingChanged": "Hozircha birorta shart o‘zgartirilmagan",
+      "was": "avval",
+      "becomes": "endi",
+      "effectiveDate": "Amal qilish boshlanishi",
+      "effectiveHint": "Bugun yoki keyinroq. Rozilik bu sanadan keyin berilsa — rozilik kunidan.",
+      "reason": "Asos",
+      "reasonHint": "Bu matnni sug‘urtalanuvchi ko‘radi.",
+      "periodHint": "Deklaratsiyalarda mukofot stavkasi va diskretsion limit davrning birinchi kunidagi shartlar bo‘yicha hisoblanadi, shuning uchun o‘zgarish {{date}} dan boshlanadigan deklaratsiyalarga taalluqli.",
+      "propose": "Sug‘urtalanuvchiga yuborish",
+      "proposedFor": "Taklif etilgan boshlanish sanasi: {{date}}",
+      "proposedAt": "Tuzilgan sana: {{date}}",
+      "holds": "{{date}} dan amal qiladi",
+      "willHold": "{{date}} da kuchga kiradi",
+      "statuses": {
+        "proposed": "Sug‘urtalanuvchi javobi kutilmoqda",
+        "agreed": "Kelishilgan",
+        "declined": "Rad etilgan",
+        "withdrawn": "Qaytarib olingan"
+      },
+      "answers": {
+        "agreed_portal": "Sug‘urtalanuvchi {{date}} kuni portalda rozilik berdi.",
+        "agreed_staff": "Sug‘urtalanuvchi roziligi {{date}} kuni kiritildi.",
+        "declined_portal": "Sug‘urtalanuvchi {{date}} kuni portalda rad etdi.",
+        "declined_staff": "Sug‘urtalanuvchi rad javobi {{date}} kuni kiritildi.",
+        "withdrawn_staff": "{{date}} kuni qaytarib olindi."
+      },
+      "recordAnswer": "Sug‘urtalanuvchi javobini kiritish",
+      "recordTitle": "{{number}}-son qo‘shimcha kelishuvga sug‘urtalanuvchi javobi",
+      "recordHint": "Javob portal orqali kelmagan bo‘lsa: imzolangan nusxa, xat. Kelishuv muallifi emas, boshqa xodim kiritadi.",
+      "agrees": "Rozi",
+      "declines": "Rad etdi",
+      "consentDate": "Rozilik sanasi",
+      "document": "Hujjat",
+      "documentHint": "Masalan: imzolangan nusxa, 15-son xat.",
+      "recordAgreed": "Rozilikni kiritish",
+      "recordDeclined": "Rad javobini kiritish",
+      "withdraw": "Kelishuvni qaytarib olish",
+      "withdrawTitle": "{{number}}-son qo‘shimcha kelishuvni qaytarib olish",
+      "withdrawReason": "Sabab",
+      "print": "Bosma shakl",
+      "printNow": "Chop etish / PDF",
+      "documentLanguage": "Hujjat tili",
+      "insurer": "Sug‘urtalovchi",
+      "restUnchanged": "Polisning qolgan shartlari o‘zgarishsiz qoladi.",
+      "signature": "Imzo, sana",
+      "errors": {
+        "needed": "Amaldagi polis shartlari faqat qo‘shimcha kelishuv bilan o‘zgaradi.",
+        "policyNotActive": "Qo‘shimcha kelishuv faqat amaldagi yoki to‘xtatib turilgan polisga tuziladi.",
+        "reasonRequired": "O‘zgarish asosini ko‘rsating.",
+        "open": "Bu polis bo‘yicha javob kutayotgan qo‘shimcha kelishuv bor.",
+        "inThePast": "Qo‘shimcha kelishuv o‘tgan sanadan amal qila olmaydi: bugungi yoki keyingi sanani tanlang.",
+        "beforePrevious": "Qo‘shimcha kelishuv avvalgisidan oldin kuchga kira olmaydi.",
+        "afterExpiry": "Bu sanaga qadar polis tugaydi.",
+        "expiryBeforeEffect": "Yangi tugash sanasi o‘zgarish kuchga kirishidan oldin.",
+        "premiumBilled": "Minimal mukofotni bunchalik kamaytirib bo‘lmaydi: uning bir qismiga hisob yuborilgan yoki to‘langan.",
+        "termInvalid": "Qiymatlardan biri noto‘g‘ri. Shartlarni tekshiring.",
+        "answered": "Bu qo‘shimcha kelishuvga javob berilgan.",
+        "commentRequired": "Izoh yoki hujjat raqami kerak.",
+        "consentDate": "Rozilik sanasi kelishuv tuzilgan kundan oldin va bugundan keyin bo‘lmasligi kerak.",
+        "fourEyes": "Sug‘urtalanuvchi javobini kelishuv muallifi emas, boshqa xodim kiritadi."
+      }
+    },
+    "renewal": {
+      "renew": "Polisni uzaytirish",
+      "decline": "Uzaytirmaslik",
+      "renewAnyway": "Baribir uzaytirish",
+      "prepare": "Uzaytirishni tayyorlash",
+      "title": "{{number}} polisini uzaytirish",
+      "hint": "Amaldagi shartlar bilan yangi polis qoralamasi yaratiladi: faollashtirishdan oldin ularni o‘zgartirish mumkin. Faollashtirilganda kredit limitlari unga o‘tadi.",
+      "gap": "Polislar orasida uzilish bo‘ladi: bu kunlardagi jo‘natmalar qoplanmaydi.",
+      "dueIn_one": "Polis {{count}} kundan keyin, {{date}} da tugaydi",
+      "dueIn_other": "Polis {{count}} kundan keyin, {{date}} da tugaydi",
+      "ended": "Polis {{date}} da tugagan va uzaytirilmagan",
+      "continues": "Davom ettirayotgan polis:",
+      "preparedAs": "Uzaytirish tayyorlangan:",
+      "continuedBy": "Uzaytirgan polis:",
+      "declined": "Uzaytirmaslikka qaror qilingan, {{date}}",
+      "declineTitle": "{{number}} polisini uzaytirmaslik",
+      "declineHint": "Polis tugash sanasigacha amal qiladi. Qarorni qayta ko‘rib, polisni keyinroq uzaytirish mumkin.",
+      "declineReason": "Sabab",
+      "premiumBase": "Davr uchun mukofot",
+      "incurred": "Undirilganidan tashqari zararlar",
+      "lossRatio": "Zararlilik koeffitsiyenti",
+      "limits": "Amaldagi limitlar",
+      "errors": {
+        "status": "Bu statusdagi polis uzaytirilmaydi.",
+        "exists": "Bu polisni uzaytirish allaqachon tayyorlangan.",
+        "numberRequired": "Polis raqamini kiriting.",
+        "numberTaken": "Bunday raqamli polis bor.",
+        "overlaps": "Yangi polis avvalgisi tugaganidan keyin boshlanadi.",
+        "period": "Tugash sanasi boshlanish sanasidan keyin bo‘lishi kerak.",
+        "reasonRequired": "Sababni ko‘rsating."
+      }
     }
   },
   "limits": {
@@ -3410,7 +3523,8 @@
       "sector": "Sektor",
       "country_risk_override": "Mamlakatning ichki toifasi",
       "country_risk_list": "IHTT mamlakatlar ro‘yxati",
-      "country_risk_import": "IHTT ro‘yxati importi"
+      "country_risk_import": "IHTT ro‘yxati importi",
+      "policy_endorsement": "Qo‘shimcha kelishuv"
     },
     "taskTypes": {
       "buyer_needs_entity": "Bayerni aniqlash",
@@ -3464,7 +3578,9 @@
       "oecd_review_due": "IHTT ro‘yxatini tekshirish",
       "country_downgrade_review": "Mamlakat yomonlashdi: bayerlarni qayta ko‘rib chiqish",
       "sanctions_match_review": "Ehtimoliy sanksiyaviy moslik",
-      "sanctions_list_due": "Import qilinadigan sanksiya ro‘yxatlari"
+      "sanctions_list_due": "Import qilinadigan sanksiya ro‘yxatlari",
+      "endorsement_answered": "Qo‘shimcha kelishuvga javob",
+      "policy_renewal_due": "Polisni uzaytirish"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -3538,7 +3654,10 @@
       "country_downgrade_review": "{{effective_date}} dagi IHTT ro‘yxati: yomonlashgan mamlakatlar — {{countries_count}}; limitli bayerlarni qayta ko‘rib chiqish ({{buyers}})",
       "sanctions_match_review": "Ehtimoliy sanksiyaviy moslik: {{subject}}ni tekshiring",
       "sanctions_list_due": "Amaldagi sanksiya ro‘yxatlarini import qiling",
-      "adt_review_sanctions_match": "{{entity_name}} bayerining ADT to‘xtatildi: ehtimoliy sanksiyaviy moslik tekshiruvni kutmoqda"
+      "adt_review_sanctions_match": "{{entity_name}} bayerining ADT to‘xtatildi: ehtimoliy sanksiyaviy moslik tekshiruvni kutmoqda",
+      "endorsement_answered_agreed": "Sug‘urtalanuvchi {{policy_number}} polisiga {{number}}-son qo‘shimcha kelishuvga rozi bo‘ldi",
+      "endorsement_answered_declined": "Sug‘urtalanuvchi {{policy_number}} polisiga {{number}}-son qo‘shimcha kelishuvni rad etdi",
+      "policy_renewal_due": "{{policy_number}} polisini uzaytiring: u {{expiry_date}} da tugaydi"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -3608,7 +3727,8 @@
       "groups": "Guruhlar",
       "submissions": "Arizalar",
       "data": "Ma’lumotlar",
-      "contracts": "Shartnomalar"
+      "contracts": "Shartnomalar",
+      "policies": "Polislar"
     },
     "buckets": {
       "overdue": "Muddati o‘tgan",
@@ -3646,7 +3766,8 @@
       "adt": "ADT",
       "sector": "Sektor",
       "country": "Mamlakat",
-      "sanctions": "Sanksiyalar"
+      "sanctions": "Sanksiyalar",
+      "policy": "Polis"
     },
     "due": {
       "days_one": "{{count}} kun",
@@ -3769,7 +3890,11 @@
       "sector_review_approval": "Tasdiqlanadigan sektor sharhi · {{industry}}",
       "sector_downgrade_review": "Sektor reytingi {{to}} gacha pasaytirildi · {{industry}}",
       "sanctions_limit_review": "Sanksiyalar: limitni qayta ko‘rib chiqish",
-      "country_override_approval": "Mamlakatning ichki toifasi · {{country}}"
+      "country_override_approval": "Mamlakatning ichki toifasi · {{country}}",
+      "endorsement_answered": "Qo‘shimcha kelishuvga javob",
+      "endorsement_answered_agreed": "Sug‘urtalanuvchi {{number}}-son qo‘shimcha kelishuvga rozi bo‘ldi",
+      "endorsement_answered_declined": "Sug‘urtalanuvchi {{number}}-son qo‘shimcha kelishuvni rad etdi",
+      "policy_renewal_due": "Polisni uzaytirish"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -3798,7 +3923,9 @@
       "moreCountries": "yana {{count}} ta",
       "buyersAffected_one": "limitli {{count}} ta bayer",
       "buyersAffected_other": "limitli {{count}} ta bayer",
-      "sanctionsMatches": "Ehtimoliy mosliklar: {{count}}"
+      "sanctionsMatches": "Ehtimoliy mosliklar: {{count}}",
+      "holdsFrom": "{{date}} dan amal qiladi",
+      "endsOn": "{{date}} da tugaydi"
     },
     "sub": {
       "instalment": "{{sequence}}-to‘lov"
@@ -3874,7 +4001,8 @@
       "oecd_review_due": "IHTT mamlakat riski ro‘yxatini yiliga taxminan uch marta (har bir ishtirokchilar yig‘ilishidan keyin) qayta ko‘rib chiqadi, amaldagi ro‘yxat esa {{months}} oydan eski. oecd.org dan joriy PDF faylini yuklab oling va Administratsiya › Risklar bo‘limida import qiling.",
       "oecd_review_due_none": "IHTT mamlakat riski ro‘yxati hali import qilinmagan, shuning uchun mamlakat riski qarorlarda hozircha hisobga olinmaydi. oecd.org dan joriy PDF faylini yuklab oling va Administratsiya › Risklar bo‘limida import qiling.",
       "sanctions_match_review": "Skrining rasmiy sanksiya ro‘yxatlaridagi shaxslar bilan ehtimoliy mosliklarni topdi: {{count}} — tashkilotning o‘zi, egasi bo‘lgan tashkilot yoki uning ortidagi shaxs. Ma’lumotlarni (ro‘yxatdan o‘tish raqami, manzil, tug‘ilgan sana) solishtiring va har bir moslikni izoh bilan tasdiqlang yoki yolg‘on deb belgilang. Shu paytgacha bu bayerga limit ma’qullanmaydi va avtoqaror qabul qilinmaydi.",
-      "sanctions_list_due": "Majburiy sanksiya ro‘yxati yo‘q yoki u {{days}} kundan oldin e’lon qilingan. Amaldagi faylni nashr etuvchidan yuklab oling va Sanksiyalar › Ro‘yxatlar bo‘limida import qiling — nazoratdagi barcha tashkilotlar u bo‘yicha tekshiriladi."
+      "sanctions_list_due": "Majburiy sanksiya ro‘yxati yo‘q yoki u {{days}} kundan oldin e’lon qilingan. Amaldagi faylni nashr etuvchidan yuklab oling va Sanksiyalar › Ro‘yxatlar bo‘limida import qiling — nazoratdagi barcha tashkilotlar u bo‘yicha tekshiriladi.",
+      "policy_renewal_due": "Polis tez orada tugaydi, uzaytirish esa yo‘q. Uzaytirishni tayyorlang yoki polis uzaytirilmasligini belgilang."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -3906,7 +4034,9 @@
         "countries": "Mamlakatlar",
         "oecd": "IHTT importi",
         "sanctions": "Sanksiyalar",
-        "sanctionsLists": "Sanksiya ro‘yxatlari"
+        "sanctionsLists": "Sanksiya ro‘yxatlari",
+        "endorsements": "Qo‘shimcha kelishuvlar",
+        "renewal": "Uzaytirish"
       },
       "with": {
         "task": "shu vazifa konteksti bilan",
@@ -4644,8 +4774,36 @@
         "contract_shared": {
           "title": "{{contract}} shartnoma loyihasi tanishish uchun tayyor",
           "detail": "Uni o‘qib, izoh qoldirishingiz mumkin."
+        },
+        "policy_renewed": {
+          "title": "{{policy}} polisi {{from}} dan amal qiladi",
+          "detail": "Sug‘urta {{until}} gacha uzaytirildi. Kredit limitlari ham o‘tkazildi: ularni «Kredit limitlari» bo‘limida tekshiring."
+        },
+        "endorsement_proposed": {
+          "title": "Polis shartlarining o‘zgarishi: {{number}}-son qo‘shimcha kelishuv",
+          "detail": "Sug‘urtalovchi {{from}} dan yangi shartlarni taklif qilmoqda. Polisni oching va rozi yoki rozi emasligingizni bildiring."
+        },
+        "endorsement_agreed": {
+          "title": "{{number}}-son qo‘shimcha kelishuv kelishildi",
+          "detail": "Yangi shartlar {{from}} dan amal qiladi."
         }
       }
+    },
+    "endorsements": {
+      "statuses": {
+        "proposed": "Javobingiz kutilmoqda",
+        "agreed": "Kelishilgan",
+        "declined": "Rad etilgan"
+      },
+      "waiting": "Sug‘urtalovchi polis shartlarini {{date}} dan o‘zgartirishni taklif qilmoqda.",
+      "holds": "{{date}} dan amal qiladi.",
+      "declined": "Siz bu o‘zgarishni rad etdingiz. Polis shartlari avvalgidek.",
+      "accept": "Rozi bo‘lish",
+      "decline": "Rad etish",
+      "acceptTitle": "{{number}}-son qo‘shimcha kelishuvga rozi bo‘lish",
+      "declineTitle": "{{number}}-son qo‘shimcha kelishuvni rad etish",
+      "acceptHint": "Shartlar {{date}} dan o‘zgaradi. Bu sanagacha bo‘lgan jo‘natmalarga ta’sir qilmaydi.",
+      "declineReason": "Sizga nima to‘g‘ri kelmaydi"
     }
   },
   "declarations": {
@@ -5361,7 +5519,8 @@
       "nqlNotMet": "{{threshold}} dan kam — tovon to‘lanmaydi",
       "nqlShortfall": "{{amount}} yetishmaydi",
       "belowNql": "Tasdiqlangan qoplangan zarar {{covered}} qoplanmaydigan zarar chegarasi {{threshold}} dan kam, shuning uchun da’vo bo‘yicha tovon to‘lanmaydi. NQL — bu chegirma emas, zararning eng kam hajmi: hech narsa to‘lanmaydi.",
-      "payableEstimate": "Hisoblangan tovon (hali tan olinmagan)"
+      "payableEstimate": "Hisoblangan tovon (hali tan olinmagan)",
+      "percentagesByShipment": "× {{list}} — jo‘natma sanasi bo‘yicha"
     },
     "money": {
       "approved": "Tan olingan",

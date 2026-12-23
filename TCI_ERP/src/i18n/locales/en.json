@@ -1604,7 +1604,8 @@
         "label": "Basis of the maximum liability",
         "amount": "Amount",
         "multiple": "× premium"
-      }
+      },
+      "noaWindow": "Time to report an overdue account"
     },
     "frequencies": {
       "monthly": "Monthly",
@@ -1626,7 +1627,8 @@
       "premium": "Premium",
       "terms": "Terms",
       "claims": "Claims",
-      "contract": "Contract"
+      "contract": "Contract",
+      "endorsements": "Endorsements"
     },
     "views": {
       "registry": "Policy register",
@@ -1650,6 +1652,117 @@
     },
     "quickView": {
       "openPolicy": "Open policy"
+    },
+    "note": {
+      "edit": "Edit the note",
+      "hint": "An internal note: the policyholder does not see it."
+    },
+    "endorsements": {
+      "change": "Change terms",
+      "new": "New endorsement",
+      "newTitle": "Endorsement to policy {{number}}",
+      "newHint": "Change the terms you need. The endorsement takes effect once the policyholder agrees, in the portal or on paper.",
+      "title": "Endorsement No. {{number}}",
+      "documentTitle": "Endorsement No. {{number}} to policy {{policy}}",
+      "intro": "The terms of a policy in force change only by an endorsement. Earlier shipments and declarations keep the terms that applied then.",
+      "empty": "No endorsements",
+      "emptyHint": "The policy stands on its original terms.",
+      "failed": "The endorsements could not be loaded",
+      "notFound": "Endorsement not found",
+      "whatChanges": "What changes",
+      "nothingChanged": "No term has changed yet",
+      "was": "was",
+      "becomes": "becomes",
+      "effectiveDate": "In force from",
+      "effectiveHint": "Today or later. If the policyholder agrees after this date, from the day they agree.",
+      "reason": "Reason",
+      "reasonHint": "The policyholder will read this text.",
+      "periodHint": "Declarations use the premium rate and discretionary limit of the first day of their period, so this change counts from the declaration starting {{date}}.",
+      "propose": "Send to the policyholder",
+      "proposedFor": "Proposed to start on {{date}}",
+      "proposedAt": "Drawn up on {{date}}",
+      "holds": "In force from {{date}}",
+      "willHold": "Takes effect on {{date}}",
+      "statuses": {
+        "proposed": "Waiting for the policyholder",
+        "agreed": "Agreed",
+        "declined": "Declined",
+        "withdrawn": "Withdrawn"
+      },
+      "answers": {
+        "agreed_portal": "The policyholder agreed in the portal on {{date}}.",
+        "agreed_staff": "The policyholder’s consent was recorded on {{date}}.",
+        "declined_portal": "The policyholder declined in the portal on {{date}}.",
+        "declined_staff": "The policyholder’s refusal was recorded on {{date}}.",
+        "withdrawn_staff": "Withdrawn on {{date}}."
+      },
+      "recordAnswer": "Record the policyholder’s answer",
+      "recordTitle": "The policyholder’s answer to endorsement No. {{number}}",
+      "recordHint": "For an answer that did not come through the portal: a signed copy, a letter. Recorded by somebody other than the author.",
+      "agrees": "Agrees",
+      "declines": "Declines",
+      "consentDate": "Date of consent",
+      "document": "Document",
+      "documentHint": "For example: signed copy, letter No. 15.",
+      "recordAgreed": "Record consent",
+      "recordDeclined": "Record refusal",
+      "withdraw": "Withdraw endorsement",
+      "withdrawTitle": "Withdraw endorsement No. {{number}}",
+      "withdrawReason": "Reason",
+      "print": "Print version",
+      "printNow": "Print / PDF",
+      "documentLanguage": "Document language",
+      "insurer": "Insurer",
+      "restUnchanged": "All other terms of the policy remain unchanged.",
+      "signature": "Signature, date",
+      "errors": {
+        "needed": "The terms of a policy in force change only by an endorsement.",
+        "policyNotActive": "Only an active or suspended policy can be endorsed.",
+        "reasonRequired": "Give the reason for the change.",
+        "open": "This policy already has an endorsement waiting for an answer.",
+        "inThePast": "An endorsement cannot be backdated: choose today or a later date.",
+        "beforePrevious": "An endorsement cannot take effect before the previous one.",
+        "afterExpiry": "The policy will have ended by that date.",
+        "expiryBeforeEffect": "The new expiry date is before the change takes effect.",
+        "premiumBilled": "The minimum premium cannot be lowered that far: part of it is already invoiced or paid.",
+        "termInvalid": "One of the values is not allowed. Check the terms.",
+        "answered": "This endorsement has already been answered.",
+        "commentRequired": "A comment or a document number is needed.",
+        "consentDate": "The consent is dated between the day the endorsement was drawn up and today.",
+        "fourEyes": "The policyholder’s answer is recorded by somebody other than the author of the endorsement."
+      }
+    },
+    "renewal": {
+      "renew": "Renew policy",
+      "decline": "Do not renew",
+      "renewAnyway": "Renew after all",
+      "prepare": "Prepare the renewal",
+      "title": "Renew policy {{number}}",
+      "hint": "A draft of the new policy is created on the current terms; change them before you activate it. On activation the credit limits move to it.",
+      "gap": "There will be a gap between the policies: shipments on those days are not covered.",
+      "dueIn_one": "The policy ends in {{count}} day, on {{date}}",
+      "dueIn_other": "The policy ends in {{count}} days, on {{date}}",
+      "ended": "The policy ended on {{date}} and is not renewed",
+      "continues": "Continues policy",
+      "preparedAs": "Renewal prepared:",
+      "continuedBy": "Renewed by policy",
+      "declined": "Not to be renewed, decided on {{date}}",
+      "declineTitle": "Do not renew policy {{number}}",
+      "declineHint": "The policy runs to its expiry date. You can reconsider and renew it later.",
+      "declineReason": "Reason",
+      "premiumBase": "Premium for the period",
+      "incurred": "Losses net of recoveries",
+      "lossRatio": "Loss ratio",
+      "limits": "Limits in force",
+      "errors": {
+        "status": "A policy with this status is not renewed.",
+        "exists": "A renewal of this policy already exists.",
+        "numberRequired": "Enter the policy number.",
+        "numberTaken": "Another policy already has this number.",
+        "overlaps": "The new policy starts after the old one has ended.",
+        "period": "The expiry date must be after the inception date.",
+        "reasonRequired": "Give the reason."
+      }
     }
   },
   "limits": {
@@ -3410,7 +3523,8 @@
       "sector": "Sector",
       "country_risk_override": "Internal country category",
       "country_risk_list": "OECD country list",
-      "country_risk_import": "OECD list import"
+      "country_risk_import": "OECD list import",
+      "policy_endorsement": "Endorsement"
     },
     "taskTypes": {
       "buyer_needs_entity": "Identify buyer",
@@ -3464,7 +3578,9 @@
       "oecd_review_due": "OECD list to check",
       "country_downgrade_review": "Country downgrade: buyers to review",
       "sanctions_match_review": "Possible sanctions match",
-      "sanctions_list_due": "Sanctions lists to import"
+      "sanctions_list_due": "Sanctions lists to import",
+      "endorsement_answered": "Answer to an endorsement",
+      "policy_renewal_due": "Policy renewal"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -3538,7 +3654,10 @@
       "country_downgrade_review": "OECD list of {{effective_date}}: {{countries_count}} countries worse — review {{buyers}} buyers with limits",
       "sanctions_match_review": "Possible sanctions match: review {{subject}}",
       "sanctions_list_due": "Import the current sanctions lists",
-      "adt_review_sanctions_match": "{{entity_name}}'s ADT is suspended: a possible sanctions match waits for review"
+      "adt_review_sanctions_match": "{{entity_name}}'s ADT is suspended: a possible sanctions match waits for review",
+      "endorsement_answered_agreed": "The policyholder agreed to endorsement No. {{number}} of policy {{policy_number}}",
+      "endorsement_answered_declined": "The policyholder declined endorsement No. {{number}} of policy {{policy_number}}",
+      "policy_renewal_due": "Renew policy {{policy_number}}: it ends on {{expiry_date}}"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -3608,7 +3727,8 @@
       "groups": "Groups",
       "submissions": "Submissions",
       "data": "Data",
-      "contracts": "Contracts"
+      "contracts": "Contracts",
+      "policies": "Policies"
     },
     "buckets": {
       "overdue": "Overdue",
@@ -3646,7 +3766,8 @@
       "adt": "ADT",
       "sector": "Sector",
       "country": "Country",
-      "sanctions": "Sanctions"
+      "sanctions": "Sanctions",
+      "policy": "Policy"
     },
     "due": {
       "days_one": "{{count}} day",
@@ -3769,7 +3890,11 @@
       "sector_review_approval": "Sector review to approve · {{industry}}",
       "sector_downgrade_review": "Sector downgraded to {{to}} · {{industry}}",
       "sanctions_limit_review": "Sanctions: review the limit",
-      "country_override_approval": "Internal country category · {{country}}"
+      "country_override_approval": "Internal country category · {{country}}",
+      "endorsement_answered": "Answer to an endorsement",
+      "endorsement_answered_agreed": "Endorsement No. {{number}} agreed by the policyholder",
+      "endorsement_answered_declined": "Endorsement No. {{number}} declined by the policyholder",
+      "policy_renewal_due": "Policy renewal"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -3798,7 +3923,9 @@
       "moreCountries": "+{{count}} more",
       "buyersAffected_one": "{{count}} buyer with limits",
       "buyersAffected_other": "{{count}} buyers with limits",
-      "sanctionsMatches": "Possible matches: {{count}}"
+      "sanctionsMatches": "Possible matches: {{count}}",
+      "holdsFrom": "in force from {{date}}",
+      "endsOn": "ends {{date}}"
     },
     "sub": {
       "instalment": "Instalment {{sequence}}"
@@ -3874,7 +4001,8 @@
       "oecd_review_due": "The OECD revises its country risk list about three times a year (after each Participants' meeting), and the list in use is more than {{months}} months old. Download the current PDF from oecd.org and import it in Admin › Risk.",
       "oecd_review_due_none": "No OECD country risk list has been imported, so country risk does not apply to decisions yet. Download the current PDF from oecd.org and import it in Admin › Risk.",
       "sanctions_match_review": "Screening found {{count}} possible match(es) with a party on an official sanctions list — the company itself, a company above it or a person behind it. Compare the details (registration, address, date of birth) and confirm or clear each one with a note. Until then no limit on this buyer is approved and no auto decision is made.",
-      "sanctions_list_due": "A required sanctions list is missing or was published more than {{days}} days ago. Download the current file from the publisher and import it in Sanctions › Lists; every company kept screened is then screened against it."
+      "sanctions_list_due": "A required sanctions list is missing or was published more than {{days}} days ago. Download the current file from the publisher and import it in Sanctions › Lists; every company kept screened is then screened against it.",
+      "policy_renewal_due": "The policy ends soon and has no renewal. Prepare one, or record that it is not renewed."
     },
     "dest": {
       "opens": "Opens",
@@ -3906,7 +4034,9 @@
         "countries": "Countries",
         "oecd": "OECD import",
         "sanctions": "Sanctions",
-        "sanctionsLists": "Sanctions lists"
+        "sanctionsLists": "Sanctions lists",
+        "endorsements": "Endorsements",
+        "renewal": "Renewal"
       },
       "with": {
         "task": "with this task’s context",
@@ -4644,8 +4774,36 @@
         "contract_shared": {
           "title": "Draft contract {{contract}} is ready to read",
           "detail": "You can read it and leave comments."
+        },
+        "policy_renewed": {
+          "title": "Policy {{policy}} is in force from {{from}}",
+          "detail": "Your cover is renewed until {{until}}. Your credit limits have moved with it: check them under “Credit limits”."
+        },
+        "endorsement_proposed": {
+          "title": "Change of policy terms: endorsement No. {{number}}",
+          "detail": "The insurer proposes new terms from {{from}}. Open the policy and answer whether you agree."
+        },
+        "endorsement_agreed": {
+          "title": "Endorsement No. {{number}} agreed",
+          "detail": "The new terms are in force from {{from}}."
         }
       }
+    },
+    "endorsements": {
+      "statuses": {
+        "proposed": "Waiting for your answer",
+        "agreed": "Agreed",
+        "declined": "Declined"
+      },
+      "waiting": "The insurer proposes to change the policy terms from {{date}}.",
+      "holds": "In force from {{date}}.",
+      "declined": "You declined this change. The policy terms stay as they were.",
+      "accept": "Agree",
+      "decline": "Decline",
+      "acceptTitle": "Agree to endorsement No. {{number}}",
+      "declineTitle": "Decline endorsement No. {{number}}",
+      "acceptHint": "The terms change from {{date}}. Shipments before that date are not affected.",
+      "declineReason": "What does not suit you"
     }
   },
   "declarations": {
@@ -5361,7 +5519,8 @@
       "nqlNotMet": "Below {{threshold}} — nothing is payable",
       "nqlShortfall": "short by {{amount}}",
       "belowNql": "The confirmed covered loss of {{covered}} is below the non-qualifying loss threshold of {{threshold}}, so this claim is not indemnifiable. The non-qualifying loss is a minimum size, not a deduction: nothing is payable at all.",
-      "payableEstimate": "Estimated indemnity (not yet approved)"
+      "payableEstimate": "Estimated indemnity (not yet approved)",
+      "percentagesByShipment": "× {{list}} — by shipment date"
     },
     "money": {
       "approved": "Approved",

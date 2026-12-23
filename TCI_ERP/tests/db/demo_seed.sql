@@ -160,6 +160,12 @@ begin
   end if;
 
   -- 3. Unload ----------------------------------------------------------------
+  -- an endorsed policy goes with the rest (0104)
+  perform pg_temp.owner();
+  insert into tci.policy_endorsements (policy_id, endorsement_number, changes, reason, effective_date, is_demo)
+  select p.id, 1, '{"nql_amount": {"from": 0, "to": 100}}', 'demo', current_date, true
+    from tci.policies p where p.is_demo and p.status = 'active' limit 1;
+  perform pg_temp.act(c_admin, 'aal2');
   v := tci.delete_demo_data();
   if (v -> 'after' ->> 'demo_users')::int <> 0 or (v -> 'after' ->> 'loaded')::boolean then
     raise exception 'demo_seed: unload left %', v -> 'after';

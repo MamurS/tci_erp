@@ -13,3 +13,7 @@ order: 2
 {{ui:portal.nav.limits}}: bayerlaringizga limitlar — summa, to‘lov muddati, shartlar, amal qilish muddati, shuningdek oldingi limitlar tarixi. Yangi qaror sug‘urtalovchi uni ko‘rib chiqishni tugatgandan keyin shu yerda paydo bo‘ladi; limitni kamaytirish va limitni bekor qilish — darhol.
 
 Limit yo‘q ekan, bu bayerga sotuvlar faqat polisning diskretsion limiti doirasida qoplanadi.
+
+## Shartlarning o‘zgarishi
+
+Sug‘urtalovchi polis shartlarini o‘zgartirishni taklif qilsa, polis ostida qo‘shimcha kelishuv paydo bo‘ladi: avval qanday edi, endi qanday bo‘ladi va qaysi sanadan. {{ui:portal.endorsements.accept}} yoki {{ui:portal.endorsements.decline}} tugmasini bosing. Bu sanagacha bo‘lgan jo‘natmalarga o‘zgarish ta’sir qilmaydi.
