@@ -1267,6 +1267,13 @@ is fine for internal test accounts and not fine for customers.
   accounts, claims, three years, past decisions — an aid no database function
   reads); the dashboard's figures per acting role (`pages/RoleKpis.tsx`);
   «Максимальный лимит ответственности» everywhere
+- [x] Upgrade stage 2 — credit report 2.0 (2026-12, NO migration): the first
+  page answers the decision (`ReportSummary`), our own payment record, the
+  basis of the report, DPO / CCC read as a credit insurer, margins in
+  percentage points; the card's Overview opens with the summary. A version
+  for the policyholder waits for the owner's decision on what it may contain
+  (grades and financials are never shown to a client today). See **Risk
+  report rules**
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3253,7 +3260,22 @@ and `?ccy=`. A report in a language other than the UI's must wait for
 **Headless check.** Render `/entities/:id/report` with Supabase stubbed in
 the browser (Playwright `context.route` on `/rest/v1/**` + a fake session in
 localStorage) and `page.pdf({ format: 'A4', preferCSSPageSize: true })`; the
-reference Internet Resheniya figures produce 6 pages in en and uz, 7 in ru.
+reference Internet Resheniya figures produced 6 pages in en and uz, 7 in ru
+before 2.0; a company without a group prints 4.
+
+**The first page is the answer (2.0, 2026-12).** `ReportSummary.tsx` puts
+the grade, the limits, the arguments of `limits/dossier.ts`, our own payment
+record (`limits/useBuyerRecord.ts`, shared with the decision page), country,
+sector, sanctions and the statement basis before any table. It is INTERNAL:
+it names our policies and other policyholders' experience, so no part of it
+may be shown to a client. On the company card the financial sections open on
+request.
+
+**Read as a credit insurer.** DPO is `up_bad` (a buyer paying suppliers later
+pays our policyholders later) and the cycle it shortens is `neutral` — no
+colour — on the report, the ratio tables, the commentary and the risk table.
+A margin's change is in percentage points, a turnover period's in days, never
+per cent of itself.
 
 ### Replaying the migration chain locally
 

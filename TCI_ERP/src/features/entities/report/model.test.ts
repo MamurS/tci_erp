@@ -258,6 +258,8 @@ describe('ratioTables', () => {
     expect(tables.map((t) => t.key)).toEqual(['profitability', 'liquidity', 'turnover'])
     const gross = tables[0].rows.find((r) => r.key === 'grossMargin')!
     expect(gross.tones[1]).toBe('pos')
+    expect(tables.map((t) => t.change)).toEqual(['pp', 'pct', 'days'])
+    expect(gross.changes[1]).toBeCloseTo(0.1) // 30% → 40%: ten points
     const nwc = tables[1].rows.find((r) => r.key === 'nwc')!
     expect(nwc.values).toEqual([40, 20])
     expect(nwc.changes[1]).toBeCloseTo(-0.5)
@@ -270,6 +272,7 @@ describe('toneFor', () => {
     expect(toneFor('up', 'up_good')).toBe('pos')
     expect(toneFor('up', 'up_bad')).toBe('neg')
     expect(toneFor(null, 'up_bad')).toBeNull()
+    expect(toneFor('down', 'neutral')).toBeNull()
   })
 })
 

@@ -7,9 +7,9 @@
 
 import type { TFunction } from 'i18next'
 
-import { EM_DASH, formatAmount, formatSignedPercent, isZeroChange } from '../../../lib/format'
+import { EM_DASH, formatAmount, formatSignedPercent } from '../../../lib/format'
 import type { StatementBundle } from '../types'
-import type { MemberFigures, MemberMetric, RatioTable, StatementRow, Tone, Trend } from './model'
+import type { MemberFigures, MemberMetric, RatioChange, RatioTable, StatementRow, Tone, Trend } from './model'
 import { shareOf, topMembers } from './model'
 
 const toneClass = (tone: Tone) => (tone === 'pos' ? 'is-pos' : tone === 'neg' ? 'is-neg' : '')
@@ -143,7 +143,7 @@ export function RatioReportTable({
           <tr>
             <th style={{ width: '20%' }}>{t('report.tables.ratios')}</th>
             {columns.map((c, i) => (
-              <RatioHead key={c.id} first={i === 0} label={`${c.fiscal_year} (${unit})`} t={t} />
+              <RatioHead key={c.id} first={i === 0} label={`${c.fiscal_year} (${unit})`} change={table.change} t={t} />
             ))}
           </tr>
         </thead>
@@ -158,6 +158,7 @@ export function RatioReportTable({
                   value={ratioValue(table, value, locale)}
                   negative={value !== null && value < 0}
                   change={row.changes[i]}
+                  kind={table.change}
                   tone={row.tones[i]}
                   locale={locale}
                   t={t}
@@ -171,11 +172,32 @@ export function RatioReportTable({
   )
 }
 
-function RatioHead({ first, label, t }: { first: boolean; label: string; t: TFunction }) {
+/** 1 at the last digit shown: 0.1%, 0.1 pp, one day. */
+const CHANGE_SCALE: Record<RatioChange, number> = { pct: 1000, pp: 1000, days: 1 }
+
+/** «−4,0» (percentage points or days; the column head names the unit). */
+function changeText(change: number, kind: RatioChange, locale: string): string {
+  if (kind === 'pct') return formatSignedPercent(change, locale)
+  const shown = kind === 'pp' ? change * 100 : change
+  const text = formatAmount(Math.abs(shown), locale, kind === 'pp' ? 1 : 0)
+  return Math.round(Math.abs(change) * CHANGE_SCALE[kind]) === 0 ? text : `${change > 0 ? '+' : '−'}${text}`
+}
+
+function RatioHead({
+  first,
+  label,
+  change,
+  t,
+}: {
+  first: boolean
+  label: string
+  change: RatioChange
+  t: TFunction
+}) {
   return (
     <>
       <th>{label}</th>
-      {!first && <th style={{ width: '11%' }}>{t('report.tables.pctChange')}</th>}
+      {!first && <th style={{ width: '11%' }}>{t(`report.tables.change.${change}`)}</th>}
     </>
   )
 }
@@ -185,6 +207,7 @@ function RatioCells({
   value,
   negative,
   change,
+  kind,
   tone,
   locale,
   t,
@@ -193,16 +216,18 @@ function RatioCells({
   value: string
   negative: boolean
   change: number | null
+  kind: RatioChange
   tone: Tone
   locale: string
   t: TFunction
 }) {
+  const changeShown = change === null ? null : Math.round(Math.abs(change) * CHANGE_SCALE[kind])
   return (
     <>
       <td className={`rpt-num ${negative ? 'is-neg' : ''}`}>{value}</td>
       {!first && (
-        <td className={`rpt-num ${change === null ? 'rpt-muted' : isZeroChange(change) ? '' : toneClass(tone)}`}>
-          {change === null ? t('report.nm') : formatSignedPercent(change, locale)}
+        <td className={`rpt-num ${change === null ? 'rpt-muted' : changeShown === 0 ? '' : toneClass(tone)}`}>
+          {change === null ? t('report.nm') : changeText(change, kind, locale)}
         </td>
       )}
     </>

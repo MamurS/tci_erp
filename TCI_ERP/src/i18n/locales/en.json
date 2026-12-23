@@ -668,6 +668,8 @@
       "elevated": "elevated",
       "extreme": "extreme",
       "negative_or_zero": "minimal",
+      "operating_loss": "operating loss",
+      "negative_equity": "negative equity",
       "minimal": "minimal",
       "very_short": "very short",
       "short": "short",
@@ -1121,7 +1123,8 @@
       "z_grey": "The Altman Z''-score places the company in the grey zone.",
       "z_distress": "The Altman Z''-score places the company in the distress zone.",
       "norm_breaches": "{{count}} indicator(s) breach their norms: {{rows}}.",
-      "gross_margin_flat": "Gross margin was unchanged at {{to}}%."
+      "gross_margin_flat": "Gross margin was unchanged at {{to}}%.",
+      "dpo_up": "Payments to suppliers slowed: DPO rose from {{from}} to {{to}} days."
     },
     "approvedAggregateLimit": "Approved aggregate limit",
     "rows": {
@@ -1400,12 +1403,17 @@
       "pctTotalAssets": "% of total assets",
       "pctRevenue": "% of revenue",
       "ratios": "Ratios",
-      "pctChange": "% change",
       "days": "days",
       "profitability": "Profitability ratios ({{subject}}):",
       "liquidity": "Liquidity ratios ({{subject}}):",
       "turnover": "Turnover ratios ({{subject}}):",
-      "combined": "COMBINED"
+      "combined": "COMBINED",
+      "daysShort": "days",
+      "change": {
+        "pct": "% change",
+        "pp": "Change, pp",
+        "days": "Change, days"
+      }
     },
     "group": {
       "combinedNote": "Combined figures are the sum of the members’ own statements in {{currency}}, without intra-group eliminations: intra-group revenue and balances are counted twice.",
@@ -1434,7 +1442,53 @@
       "note": "Company figures, annual statements."
     },
     "unchanged": "unchanged",
-    "manualRating": "Rating {{grade}} set by hand and confirmed by a second person; there is no recommended limit."
+    "manualRating": "Rating {{grade}} set by hand and confirmed by a second person; there is no recommended limit.",
+    "summary": {
+      "title": "What matters for the decision",
+      "score": "score {{score}} of 100",
+      "confirmed": "confirmed {{date}}",
+      "calculated": "calculated {{date}}, not confirmed",
+      "noLimit": "not calculated",
+      "none": "none",
+      "payments": "How it pays us",
+      "paymentLine": "Open overdue accounts: {{overdues}} ({{overduesAll}} in all) · claims in progress: {{claims}} ({{claimsAll}} in all)",
+      "unclassified": "not classified by the OECD",
+      "category": {
+        "oecd": "OECD category {{category}} of 7",
+        "internal": "internal category {{category}} of 7"
+      },
+      "sectorGrade": "sector grade {{grade}}",
+      "screened": "screened {{date}}",
+      "audited": "audited",
+      "notAudited": "not audited",
+      "source": "source: {{source}}",
+      "usdNote": "USD equivalents at the latest rate on record, as of {{date}}."
+    },
+    "payments": {
+      "title": "Payment record on our policies",
+      "empty": "No overdue accounts or claims on record for this buyer.",
+      "what": "Event",
+      "date": "Date",
+      "policy": "Policy",
+      "amount": "Amount",
+      "state": "State",
+      "overdue": "Overdue account",
+      "claim": "Claim {{number}}",
+      "openDays": "open, {{days}} days",
+      "more": "Further records: {{count}}.",
+      "note": "Overdue accounts by the due date the policyholder reported; claims by the date filed."
+    },
+    "provenance": {
+      "title": "Basis of the report",
+      "calculated": "Rating calculated",
+      "proposed": "Rating proposed",
+      "confirmed": "Rating confirmed",
+      "notConfirmed": "not confirmed",
+      "engine": "engine {{version}}",
+      "statement": "Statements {{year}}"
+    },
+    "expand": "Show the full report",
+    "collapse": "Hide the detail"
   },
   "policyholders": {
     "subtitle": "Insured clients (sellers) holding TCI policies",

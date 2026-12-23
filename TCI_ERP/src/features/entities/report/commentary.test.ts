@@ -98,6 +98,31 @@ describe('buildCommentary', () => {
   })
 })
 
+describe('what a change is measured in', () => {
+  it('a margin moves by points, not by per cent of itself', () => {
+    const pnl = buildCommentary('pnl', {
+      company: [
+        stmt(2023, { revenue: 100, gross_profit: 10 }),
+        stmt(2024, { revenue: 100, gross_profit: 6 }),
+      ],
+    })
+    const c = pnl.find((p) => p.metric === 'grossMargin')!.sentences[0].commentary
+    expect(c).toMatchObject({ kind: 'change', move: 'down', unit: 'pp', strength: 'moderate' })
+    expect(c.kind === 'change' && c.by).toBeCloseTo(0.04)
+  })
+
+  it('a period moves by whole days, also across zero', () => {
+    expect(describeMove(93.9, 93.4, false, 'days')).toMatchObject({ kind: 'change', by: 1 })
+    expect(describeMove(5, -5, false, 'days')).toMatchObject({ kind: 'change', move: 'down', by: 10 })
+  })
+
+  it('reads payables as a credit insurer: later is worse, the cycle is neutral', () => {
+    const direction = (m: string) => COMMENTARY_METRICS.ratios.find((d) => d.metric === m)!.direction
+    expect(direction('dpo')).toBe('up_bad')
+    expect(direction('ccc')).toBe('neutral')
+  })
+})
+
 describe('a move that does not show is no move', () => {
   it('compares percentages, ratios and days at the precision they print at', () => {
     expect(sameAsShown('percent', 0.56001, 0.55998)).toBe(true) // 56.00% both

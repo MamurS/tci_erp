@@ -52,8 +52,9 @@ function RiskDelta({ row, delta, locale }: { row: RiskRowDef; delta: number; loc
   const direction = RISK_ROW_DIRECTIONS[row.key] ?? 'up_good'
   const up = delta > 0
   const improvement = direction === 'up_good' ? up : !up
+  const ink = direction === 'neutral' ? 'text-slate-500' : improvement ? 'text-pos-500' : 'text-neg-500'
   return (
-    <span className={`num block ${improvement ? 'text-pos-500' : 'text-neg-500'}`}>
+    <span className={`num block ${ink}`}>
       <span aria-hidden="true" className="mr-0.5 align-[1px] text-caption">
         {up ? '▲' : '▼'}
       </span>

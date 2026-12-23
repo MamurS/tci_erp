@@ -52,8 +52,12 @@ export type Strength = 'slight' | 'moderate' | 'strong' | 'sharp'
  */
 export type MoveKind = 'up' | 'down' | 'lossNarrowed' | 'lossWidened'
 
+/** A margin moves by percentage points, a period by days, the rest by per cent. */
+export type MoveUnit = 'pct' | 'pp' | 'days'
+
 export type Commentary =
-  | { kind: 'change'; move: MoveKind; strength: Strength; pct: number }
+  /** `by` is a fraction for pct and pp (0.04 = 4%, 4 pp), days for days. */
+  | { kind: 'change'; move: MoveKind; strength: Strength; unit: MoveUnit; by: number }
   | { kind: 'changeNm' }
   | { kind: 'flat' }
   | { kind: 'level' }
@@ -178,10 +182,10 @@ export const COMMENTARY_METRICS: Record<CommentarySection, MetricDef[]> = {
     { metric: 'netMargin', format: 'percent', direction: 'up_good', value: ratio('net_margin') },
   ],
   ratios: [
-    { metric: 'ccc', format: 'days', direction: 'up_bad', value: ratio('working_capital_cycle') },
+    { metric: 'ccc', format: 'days', direction: 'neutral', value: ratio('working_capital_cycle') },
     { metric: 'dso', format: 'days', direction: 'up_bad', value: ratio('receivables_days') },
     { metric: 'dio', format: 'days', direction: 'up_bad', value: ratio('inventory_days') },
-    { metric: 'dpo', format: 'days', direction: 'up_good', value: ratio('payables_days') },
+    { metric: 'dpo', format: 'days', direction: 'up_bad', value: ratio('payables_days') },
   ],
 }
 
@@ -203,6 +207,15 @@ export function strengthOf(pct: number): Strength {
   return 'sharp'
 }
 
+/** The same four words for a move in percentage points. */
+function strengthOfPoints(points: number): Strength {
+  const m = Math.abs(points)
+  if (m < 0.01) return 'slight'
+  if (m < 0.05) return 'moderate'
+  if (m < 0.1) return 'strong'
+  return 'sharp'
+}
+
 /** Below this relative move a figure is reported as unchanged. */
 const FLAT = 0.0005
 
@@ -211,12 +224,17 @@ const FLAT = 0.0005
  * loss that narrowed or deepened. For anything else — a negative cash
  * conversion cycle, negative equity — plain up / down is the right reading.
  */
-export function describeMove(from: number | null, to: number, lossAware = true): Commentary {
+export function describeMove(
+  from: number | null,
+  to: number,
+  lossAware = true,
+  unit: MoveUnit = 'pct',
+): Commentary {
   if (from === null) return { kind: 'level' }
   if (to === from) return { kind: 'flat' }
   const pct = relativeMove(to, from)
-  if (pct === null) return { kind: 'changeNm' }
-  if (Math.abs(pct) < FLAT) return { kind: 'flat' }
+  if (unit === 'pct' && pct === null) return { kind: 'changeNm' }
+  if (unit === 'pct' && pct !== null && Math.abs(pct) < FLAT) return { kind: 'flat' }
   const bothNegative = lossAware && from < 0 && to < 0
   const move: MoveKind = bothNegative
     ? to > from
@@ -225,16 +243,21 @@ export function describeMove(from: number | null, to: number, lossAware = true):
     : to > from
       ? 'up'
       : 'down'
-  return { kind: 'change', move, strength: strengthOf(pct), pct: Math.abs(pct) }
+  const strength = unit === 'pp' ? strengthOfPoints(to - from) : strengthOf(pct ?? 1)
+  // Days print whole: 94 → 93 is one day, never «0».
+  const by = Math.abs(
+    unit === 'pct' ? (pct ?? 0) : unit === 'days' ? Math.round(to) - Math.round(from) : to - from,
+  )
+  return { kind: 'change', move, strength, unit, by }
 }
 
 /**
  * Decimals each format is printed with in the commentary (RiskReportDocument
- * `formatValue`): a percentage as a fraction at two places of %, a ratio and
- * a day count at two places. Amounts are printed compact, so their "no move"
+ * `formatValue`): a percentage as a fraction at two places of %, a ratio at two
+ * places, a day count whole. Amounts are printed compact, so their "no move"
  * is the relative FLAT threshold of describeMove instead.
  */
-const SHOWN_PLACES: Partial<Record<ValueFormat, number>> = { percent: 4, ratio: 2, days: 2 }
+const SHOWN_PLACES: Partial<Record<ValueFormat, number>> = { percent: 4, ratio: 2, days: 0 }
 
 /** True when two values print identically in the commentary. */
 export function sameAsShown(format: ValueFormat, a: number, b: number): boolean {
@@ -270,7 +293,12 @@ function sentenceFor(
     format: def.format,
     from: shownFrom,
     to: shownTo ?? to,
-    commentary: describeMove(from, to, LOSS_AWARE.has(def.metric)),
+    commentary: describeMove(
+      from,
+      to,
+      LOSS_AWARE.has(def.metric),
+      def.format === 'percent' ? 'pp' : def.format === 'days' ? 'days' : 'pct',
+    ),
     tone: toneFor(trendOf(to, from), def.direction),
   }
 }

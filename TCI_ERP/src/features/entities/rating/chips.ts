@@ -61,12 +61,33 @@ export function isUnchangedDynamic(factor: string, value: number): boolean {
   return FACTOR_FORMATS[factor] === 'change' && isZeroChange(value)
 }
 
+/**
+ * A debt ratio below zero is not a small debt: the denominator is negative —
+ * an operating loss, or negative equity. The engine's band says «minimal» for
+ * it, so the screens name what it is and count it as a weakness.
+ */
+const NEGATIVE_DENOMINATOR: Record<string, string> = {
+  debt_to_ebit: 'operating_loss',
+  debt_to_equity: 'negative_equity',
+}
+
+function negativeDenominator(c: Pick<RatingComponent, 'factor' | 'value'>): string | null {
+  return c.value !== null && c.value < 0 ? (NEGATIVE_DENOMINATOR[c.factor] ?? null) : null
+}
+
+/** The band to print for a factor (`rating.bands.*`); null without one. */
+export function displayBand(c: Pick<RatingComponent, 'factor' | 'value' | 'band'>): string | null {
+  if (c.value !== null && isUnchangedDynamic(c.factor, c.value)) return 'unchanged'
+  return negativeDenominator(c) ?? c.band ?? null
+}
+
 function factorText(c: RatingComponent & { value: number }, t: TFunction, locale: string): string {
   const name = t(`rating.factors.${c.factor}`)
   if (isUnchangedDynamic(c.factor, c.value)) return `${name}: ${t('rating.bands.unchanged')}`
   // "Factor: band (value)" rather than "band Factor": an adjective in front
   // of the factor would need gender agreement in ru and uz.
-  const band = c.band ? t(`rating.bands.${c.band}`, { defaultValue: c.band }) : ''
+  const key = displayBand(c)
+  const band = key ? t(`rating.bands.${key}`, { defaultValue: key }) : ''
   return `${name}: ${band} (${formatFactorValue(c.factor, c.value, t, locale)})`
 }
 
@@ -80,6 +101,7 @@ function scoredOnly(components: RatingComponent[]): Scored[] {
 
 function toneOf(c: Scored): 'strength' | 'neutral' | 'weakness' {
   if (isUnchangedDynamic(c.factor, c.value)) return 'neutral'
+  if (negativeDenominator(c)) return 'weakness'
   return c.score <= STRENGTH_MAX ? 'strength' : c.score >= WEAKNESS_MIN ? 'weakness' : 'neutral'
 }
 
@@ -130,8 +152,9 @@ export function buildFactorBullets(
   t: TFunction,
   locale: string,
 ): FactorBullet[] {
+  const rank = { strength: 0, neutral: 1, weakness: 2 }
   return scoredOnly(components)
-    .sort((a, b) => a.score - b.score)
+    .sort((a, b) => rank[toneOf(a)] - rank[toneOf(b)] || a.score - b.score)
     .map((c) => ({
       factor: c.factor,
       score: c.score,

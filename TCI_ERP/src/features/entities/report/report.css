@@ -435,6 +435,57 @@
   gap: 0 1.4173rem;
 }
 
+/* ---------- Summary (the first section) ---------- */
+
+.rpt-sum {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9449rem;
+}
+.rpt-sum > div {
+  padding: 0.4375rem 0.6875rem 0.5rem;
+  background: var(--rpt-hl);
+  border-top: 3px solid var(--rpt-navy);
+}
+.rpt-sum .rpt-kf-value {
+  font-size: calc(1.5rem * var(--rpt-text, 1));
+}
+.rpt-sum .rpt-kf-value small {
+  font-size: calc(0.75rem * var(--rpt-text, 1));
+  font-weight: 400;
+}
+.rpt-sum-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.9449rem;
+  margin-bottom: 0.5rem;
+}
+.rpt-sum-points .rpt-caption {
+  font-weight: 700;
+  color: var(--rpt-navy);
+}
+.rpt-sum-points .rpt-bullets > li {
+  color: var(--rpt-ink);
+}
+.rpt-kv.rpt-sum-facts td:first-child {
+  width: 26%;
+}
+.rpt-more {
+  margin: 1.25rem 0 0;
+}
+.rpt-embedded .rpt-sum {
+  gap: 1rem;
+}
+.rpt-embedded .rpt-sum > div {
+  padding: 0.75rem 1rem 0.875rem;
+}
+.rpt-embedded .rpt-sum .rpt-kf-value {
+  font-size: calc(2rem * var(--rpt-text, 1));
+}
+.rpt-embedded .rpt-sum .rpt-kf-value small {
+  font-size: calc(0.9375rem * var(--rpt-text, 1));
+}
+
 /* ---------- Glossary ---------- */
 
 .rpt-glossary {
@@ -450,8 +501,9 @@
 .rpt-glossary dt,
 .rpt-glossary dd {
   margin: 0;
-  padding: 0.1875rem 0.25rem;
+  padding: 0.0938rem 0.25rem;
   border-bottom: 1px solid var(--rpt-line);
+  font-size: calc(0.5938rem * var(--rpt-text, 1));
 }
 .rpt-glossary dt {
   font-family: var(--font-display);
@@ -530,14 +582,12 @@
   .rpt-layout > thead {
     display: table-header-group;
   }
-  .rpt-page-break {
-    break-before: page;
-  }
   .rpt-h2,
   .rpt-caption {
     break-after: avoid-page;
   }
   .rpt-keep,
+  .rpt-scroll,
   .rpt-kf,
   .rpt-overall,
   .rpt-freshness,
@@ -667,6 +717,7 @@
 .rpt-embedded .rpt-glossary dt,
 .rpt-embedded .rpt-glossary dd {
   padding: 0.3125rem 0.375rem;
+  font-size: calc(0.8125rem * var(--rpt-text, 1));
 }
 .rpt-embedded .rpt-disclaimer {
   font-size: calc(0.75rem * var(--rpt-text, 1));
@@ -682,6 +733,15 @@
   all: unset;
   cursor: pointer;
   text-underline-offset: 0.125rem;
+}
+/* A one-line factor is a target of at least 24 px (WCAG 2.5.8). */
+.rpt-embedded .is-small .rpt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+.rpt-embedded .rpt-bullets.is-small > li:has(> .rpt-link)::before {
+  top: 0.5938rem;
 }
 .rpt-link:hover,
 .rpt-link:focus-visible {
@@ -706,6 +766,8 @@
     padding: 1.125rem 0.875rem 1.25rem;
   }
   .rpt-embedded .rpt-kf,
+  .rpt-embedded .rpt-sum,
+  .rpt-embedded .rpt-sum-points,
   .rpt-embedded .rpt-grid-2,
   .rpt-embedded .rpt-glossary {
     grid-template-columns: repeat(1, minmax(0, 1fr));

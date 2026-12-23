@@ -668,6 +668,8 @@
       "elevated": "ko‘tarilgan",
       "extreme": "ekstremal",
       "negative_or_zero": "minimal",
+      "operating_loss": "operatsion zarar",
+      "negative_equity": "manfiy kapital",
       "minimal": "minimal",
       "very_short": "juda qisqa",
       "short": "qisqa",
@@ -1121,7 +1123,8 @@
       "z_grey": "Altman Z''-hisobi kompaniyani kulrang zonaga kiritadi.",
       "z_distress": "Altman Z''-hisobi kompaniyani yuqori qaltislik zonasiga kiritadi.",
       "norm_breaches": "{{count}} ko‘rsatkich bo‘yicha normalar buzilgan: {{rows}}.",
-      "gross_margin_flat": "Yalpi rentabellik o‘zgarmadi: {{to}}%."
+      "gross_margin_flat": "Yalpi rentabellik o‘zgarmadi: {{to}}%.",
+      "dpo_up": "Yetkazib beruvchilarga to‘lov sekinlashdi: DPO {{from}} kundan {{to}} kunga oshdi."
     },
     "approvedAggregateLimit": "Tasdiqlangan jami limit",
     "rows": {
@@ -1400,12 +1403,17 @@
       "pctTotalAssets": "Aktivlardan %",
       "pctRevenue": "Tushumdan %",
       "ratios": "Koeffitsientlar",
-      "pctChange": "O‘zg., %",
       "days": "kun",
       "profitability": "Rentabellik koeffitsientlari ({{subject}}):",
       "liquidity": "Likvidlik ko‘rsatkichlari ({{subject}}):",
       "turnover": "Aylanma ko‘rsatkichlari ({{subject}}):",
-      "combined": "JAMLANGAN"
+      "combined": "JAMLANGAN",
+      "daysShort": "kun",
+      "change": {
+        "pct": "O‘zg., %",
+        "pp": "O‘zg., f.p.",
+        "days": "O‘zg., kun"
+      }
     },
     "group": {
       "combinedNote": "Jamlangan ko‘rsatkichlar — ishtirokchilarning {{currency}} valyutasidagi o‘z hisobotlari yig‘indisi, guruh ichidagi chiqarib tashlashlarsiz: guruh ichidagi tushum va qoldiqlar ikki marta hisobga olingan.",
@@ -1434,7 +1442,53 @@
       "note": "Tashkilot ko‘rsatkichlari, yillik hisobot."
     },
     "unchanged": "o‘zgarishsiz",
-    "manualRating": "{{grade}} reytingi qo‘lda belgilangan va ikkinchi shaxs tomonidan tasdiqlangan; tavsiya etilgan limit yo‘q."
+    "manualRating": "{{grade}} reytingi qo‘lda belgilangan va ikkinchi shaxs tomonidan tasdiqlangan; tavsiya etilgan limit yo‘q.",
+    "summary": {
+      "title": "Qaror uchun asosiysi",
+      "score": "ball {{score}} / 100",
+      "confirmed": "{{date}} da tasdiqlangan",
+      "calculated": "{{date}} da hisoblangan, tasdiqlanmagan",
+      "noLimit": "hisoblanmagan",
+      "none": "yo‘q",
+      "payments": "Bizga qanday to‘laydi",
+      "paymentLine": "Ochiq muddati o‘tgan qarzlar: {{overdues}} (jami {{overduesAll}}) · ishdagi da’volar: {{claims}} (jami {{claimsAll}})",
+      "unclassified": "OECD tasniflamagan",
+      "category": {
+        "oecd": "OECD toifasi {{category}} / 7",
+        "internal": "ichki toifa {{category}} / 7"
+      },
+      "sectorGrade": "sektor reytingi {{grade}}",
+      "screened": "{{date}} da tekshirilgan",
+      "audited": "auditdan o‘tgan",
+      "notAudited": "auditdan o‘tmagan",
+      "source": "manba: {{source}}",
+      "usdNote": "USD ekvivalenti — mavjud so‘nggi kurs bo‘yicha, {{date}} holatiga."
+    },
+    "payments": {
+      "title": "Polislarimiz bo‘yicha to‘lov intizomi",
+      "empty": "Bu bayer bo‘yicha muddati o‘tgan qarz va da’volar qayd etilmagan.",
+      "what": "Hodisa",
+      "date": "Sana",
+      "policy": "Polis",
+      "amount": "Summa",
+      "state": "Holati",
+      "overdue": "Muddati o‘tgan qarz",
+      "claim": "Da’vo {{number}}",
+      "openDays": "ochiq, {{days}} kun",
+      "more": "Yana yozuvlar: {{count}}.",
+      "note": "Muddati o‘tgan qarzlar — sug‘urtalanuvchi bildirgan to‘lov sanasi bo‘yicha; da’volar — topshirilgan sana bo‘yicha."
+    },
+    "provenance": {
+      "title": "Hisobot asoslari",
+      "calculated": "Reyting hisoblangan",
+      "proposed": "Reyting taklif qilingan",
+      "confirmed": "Reyting tasdiqlangan",
+      "notConfirmed": "tasdiqlanmagan",
+      "engine": "hisoblash tizimi {{version}}",
+      "statement": "{{year}}-yil hisoboti"
+    },
+    "expand": "To‘liq hisobotni ko‘rsatish",
+    "collapse": "Tafsilotlarni yig‘ish"
   },
   "policyholders": {
     "subtitle": "Sug‘urtalanuvchilar (sotuvchilar) — TCI polislari egalari",

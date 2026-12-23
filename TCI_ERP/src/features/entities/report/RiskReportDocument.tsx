@@ -6,12 +6,13 @@
  * the tab they are about and the charts are responsive.
  */
 
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Trans } from 'react-i18next'
 import type { TFunction } from 'i18next'
 
 import { HERO_MOSAIC_URI } from '../../../components/ui/heroMosaic'
-import { BrandMark, RatingGauge, RatingLegend } from '../../../components/ui'
+import { BrandMark, Button, RatingGauge, RatingLegend } from '../../../components/ui'
 import { BRAND } from '../../../lib/brand'
 import {
   EM_DASH,
@@ -24,7 +25,6 @@ import {
 } from '../../../lib/format'
 import { SCALE_LABEL_KEYS, placeScore } from '../../../lib/ratingScale'
 import type { ScalePoint } from '../../../lib/ratingScale'
-import { refName } from '../api'
 import { statementPeriodLabel } from '../types'
 import type { StatementBundle } from '../types'
 import { hasPersistentNegativeCfo } from '../financials/cashflow'
@@ -32,11 +32,12 @@ import { RISK_ROWS, buildRiskPeriods } from '../financials/risk'
 import { buildFactorBullets } from '../rating/chips'
 import { ScoreChangeNote } from '../rating/ScoreChangeNote'
 import type { FactorBullet } from '../rating/chips'
-import type { CommentaryParagraph, CommentarySentence, ValueFormat } from './commentary'
+import type { Commentary, CommentaryParagraph, CommentarySentence, ValueFormat } from './commentary'
 import { DynamicCharts } from './DynamicCharts'
 import type { KeyFigure } from './model'
 import { formatNarrativeParams } from './narrativeParams'
 import { ReportGroupSection } from './ReportGroupSection'
+import { PaymentExperience, ReportProvenance, ReportSummary } from './ReportSummary'
 import {
   GroupKeyCompanies,
   GroupStructureTable,
@@ -67,7 +68,6 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
     score,
     owners,
     affiliates,
-    exposureUzs,
     figures,
     narrative,
     company,
@@ -90,6 +90,7 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
     displayCurrency,
     fxFootnotes,
   } = report
+  const [full, setFull] = useState(false)
   const rating = latestAssessment?.calculation_trace?.rating ?? null
   const bullets = rating ? buildFactorBullets(rating.components, t, locale) : []
   const money = (v: number | null) =>
@@ -97,131 +98,8 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
 
   return (
     <>
-                  {/* 1. General information ---------------------------------- */}
-                  <section className="rpt-section" style={{ marginTop: 4 }}>
-                    <h2 className="rpt-h2">{t('report.sections2.generalInfo')}</h2>
-                    <div className="rpt-general">
-                      <table className="rpt-kv">
-                        <tbody>
-                          <Kv label={t('report.general.companyName')} strong>
-                            {entity.name}
-                          </Kv>
-                          {entity.legal_form && (
-                            <Kv label={t('report.general.legalForm')}>{entity.legal_form}</Kv>
-                          )}
-                          <Kv label={t('report.general.registrationDate')} strong>
-                            {entity.founded_date ? formatDate(entity.founded_date, locale) : EM_DASH}
-                          </Kv>
-                          <Kv label={t('report.general.country')}>
-                            {refName(entity.countries, locale) || EM_DASH}
-                          </Kv>
-                          <Kv label={t('report.general.owners')}>
-                            {owners.length > 0
-                              ? owners.map((o) => ownerText(o, locale)).join('; ')
-                              : EM_DASH}
-                          </Kv>
-                          <Kv label={t('report.general.lineOfBusiness')}>
-                            {refName(entity.industries, locale) || EM_DASH}
-                          </Kv>
-                          <Kv label={t('report.general.registrationCodes')}>{''}</Kv>
-                          <Kv label={t('report.registrationId')} sub>
-                            {entity.registration_number ?? EM_DASH}
-                          </Kv>
-                          <Kv label={t('report.general.address')}>{entity.address ?? EM_DASH}</Kv>
-                          {entity.website && (
-                            <Kv label={t('report.general.website')}>{entity.website}</Kv>
-                          )}
-                          <Kv label={t('report.general.affiliatedCompanies')}>
-                            {affiliates ?? EM_DASH}
-                          </Kv>
-                          <Kv label={t('report.general.latestStatements')}>
-                            {latestYear !== null ? (
-                              <>
-                                <span className={stale ? 'is-neg' : ''} style={{ fontWeight: 700 }}>
-                                  {t('report.general.fy', { year: latestYear })}
-                                </span>
-                                {stale && (
-                                  <span className="is-neg">
-                                    {' '}
-                                    – {t('report.general.olderThanYear')}
-                                  </span>
-                                )}
-                              </>
-                            ) : (
-                              EM_DASH
-                            )}
-                          </Kv>
-                          <tr className="is-limit is-limit-first">
-                            <td>{t('report.general.recommendedLimit')}:</td>
-                            <td>
-                              <span className="rpt-big">
-                                {latestAssessment && latestAssessment.suggested_limit !== null
-                                  ? `${formatAmount(Number(latestAssessment.suggested_limit), locale, 0)} ${latestAssessment.limit_currency ?? ''}`
-                                  : EM_DASH}
-                              </span>
-                            </td>
-                          </tr>
-                          <tr className="is-limit">
-                            <td>{t('report.general.limitBasis')}:</td>
-                            <td className="rpt-basis">
-                              {latestAssessment?.source === 'manual'
-                                ? t('report.manualRating', { grade: latestAssessment.rating_grade })
-                                : latestAssessment && score !== null && latestAssessment.suggested_limit !== null
-                                  ? limitBasisText(
-                                      t,
-                                      locale,
-                                      score,
-                                      Number(latestAssessment.suggested_limit),
-                                      latestAssessment.limit_currency ?? '',
-                                      latest,
-                                    )
-                                  : t('report.noAssessment')}
-                            </td>
-                          </tr>
-                          <tr className="is-limit">
-                            <td>{t('report.general.creditRating')}:</td>
-                            <td>
-                              <span className="rpt-big">
-                                {score === null ? EM_DASH : formatAmount(score, locale, 0)}
-                              </span>
-                            </td>
-                          </tr>
-                          {exposureUzs != null && (
-                            <tr className="is-limit">
-                              <td>{t('report.general.approvedExposure')}:</td>
-                              <td style={{ fontWeight: 700 }}>
-                                {formatAmount(Number(exposureUzs), locale, 0)} UZS
-                              </td>
-                            </tr>
-                          )}
-                        </tbody>
-                      </table>
-
-                      <div className="rpt-gauge-card">
-                        <div className="rpt-gauge">
-                          {/* The change in words, not an arrow on a lower-is-better scale. */}
-                          <RatingGauge score={score} t={t} />
-                          <ScoreChangeNote
-                            score={score}
-                            previousScore={
-                              previousAssessment?.rating_score == null ? null : Number(previousAssessment.rating_score)
-                            }
-                            t={t}
-                            locale={locale}
-                          />
-                        </div>
-                        {bullets.length > 0 && <FactorBullets bullets={bullets} onClick={onFactor} />}
-                      </div>
-                    </div>
-
-                    <RatingLegend t={t} score={score} className="rpt-keep mt-4" />
-                    {stale && latestYear !== null && (
-                      <div className="rpt-freshness">
-                        <strong>{t('report.freshness.label')}</strong>{' '}
-                        {t('report.freshness.stale', { year: latestYear })}
-                      </div>
-                    )}
-                  </section>
+                  {/* 0. What a decider asks first ------------------------------ */}
+                  <ReportSummary report={report} t={t} locale={locale} />
 
                   {/* 2. Key figures -------------------------------------------- */}
                   {latest && (
@@ -282,6 +160,95 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                     </div>
                   </section>
 
+                  {/* How it pays US: overdue accounts and claims on our policies. */}
+                  <PaymentExperience entityId={entity.id} t={t} locale={locale} />
+
+                  {/* 1. General information ---------------------------------- */}
+                  <section className="rpt-section">
+                    <h2 className="rpt-h2">{t('report.sections2.generalInfo')}</h2>
+                    <div className="rpt-general">
+                      <table className="rpt-kv">
+                        <tbody>
+                          <Kv label={t('report.general.companyName')} strong>
+                            {entity.name}
+                          </Kv>
+                          {entity.legal_form && (
+                            <Kv label={t('report.general.legalForm')}>{entity.legal_form}</Kv>
+                          )}
+                          <Kv label={t('report.general.registrationDate')} strong>
+                            {entity.founded_date ? formatDate(entity.founded_date, locale) : EM_DASH}
+                          </Kv>
+                          <Kv label={t('report.general.owners')}>
+                            {owners.length > 0
+                              ? owners.map((o) => ownerText(o, locale)).join('; ')
+                              : EM_DASH}
+                          </Kv>
+                          <Kv label={t('report.registrationId')}>
+                            {entity.registration_number ?? EM_DASH}
+                          </Kv>
+                          <Kv label={t('report.general.address')}>{entity.address ?? EM_DASH}</Kv>
+                          {entity.website && (
+                            <Kv label={t('report.general.website')}>{entity.website}</Kv>
+                          )}
+                          <Kv label={t('report.general.affiliatedCompanies')}>
+                            {affiliates ?? EM_DASH}
+                          </Kv>
+                          <tr className="is-limit is-limit-first">
+                            <td>{t('report.general.limitBasis')}:</td>
+                            <td className="rpt-basis">
+                              {latestAssessment?.source === 'manual'
+                                ? t('report.manualRating', { grade: latestAssessment.rating_grade })
+                                : latestAssessment && score !== null && latestAssessment.suggested_limit !== null
+                                  ? limitBasisText(
+                                      t,
+                                      locale,
+                                      score,
+                                      Number(latestAssessment.suggested_limit),
+                                      latestAssessment.limit_currency ?? '',
+                                      latest,
+                                    )
+                                  : t('report.noAssessment')}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+
+                      <div className="rpt-gauge-card">
+                        <div className="rpt-gauge">
+                          {/* The change in words, not an arrow on a lower-is-better scale. */}
+                          <RatingGauge score={score} t={t} />
+                          <ScoreChangeNote
+                            score={score}
+                            previousScore={
+                              previousAssessment?.rating_score == null ? null : Number(previousAssessment.rating_score)
+                            }
+                            t={t}
+                            locale={locale}
+                          />
+                        </div>
+                        {bullets.length > 0 && <FactorBullets bullets={bullets} onClick={onFactor} />}
+                      </div>
+                    </div>
+
+                    <RatingLegend t={t} score={score} className="rpt-keep mt-4" />
+                    {stale && latestYear !== null && (
+                      <div className="rpt-freshness">
+                        <strong>{t('report.freshness.label')}</strong>{' '}
+                        {t('report.freshness.stale', { year: latestYear })}
+                      </div>
+                    )}
+                  </section>
+
+                  {/* On the card the detail opens on request: the tab starts
+                      with the answer, not with a 4,600 px document. */}
+                  {variant === 'screen' && (
+                    <p className="rpt-more">
+                      <Button variant="secondary" size="sm" aria-expanded={full} onClick={() => setFull(!full)}>
+                        {t(full ? 'report.collapse' : 'report.expand')}
+                      </Button>
+                    </p>
+                  )}
+                  {(full || variant === 'print') && (<>
                   {company.length === 0 ? (
                     <p className="rpt-note" style={{ marginTop: 16 }}>
                       {t('report.noStatements')}
@@ -290,7 +257,7 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                     <>
                       {/* 4. Group: key companies ------------------------------- */}
                       {showGroupTables && (
-                        <section className="rpt-section rpt-page-break">
+                        <section className="rpt-section">
                           <h2 className="rpt-h2">{t('report.sections2.groupKeyCompanies')}</h2>
                           <GroupKeyCompanies
                             t={t}
@@ -304,7 +271,7 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                       )}
 
                       {/* 5. Balance sheet ---------------------------------------- */}
-                      <section className={`rpt-section ${showGroupTables ? '' : 'rpt-page-break'}`}>
+                      <section className="rpt-section">
                         <h2 className="rpt-h2">{t('report.sections.balanceSheet')}</h2>
                         <p className="rpt-caption">
                           {t('report.tables.bsCompany', { to: latestYear })}
@@ -482,6 +449,9 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                     </p>
                   )}
 
+                  <ReportProvenance report={report} t={t} locale={locale} />
+                  </>)}
+
                   <div className="rpt-disclaimer rpt-keep">
                     {t('report.disclaimer', { company: BRAND.copyright })}
                   </div>
@@ -550,15 +520,13 @@ function Kv({
   label,
   children,
   strong = false,
-  sub = false,
 }: {
   label: string
   children: ReactNode
   strong?: boolean
-  sub?: boolean
 }) {
   return (
-    <tr className={`${strong ? 'is-strong' : ''} ${sub ? 'is-sub' : ''}`}>
+    <tr className={strong ? 'is-strong' : ''}>
       <td>{label}:</td>
       <td>{children}</td>
     </tr>
@@ -769,7 +737,19 @@ function formatValue(
     case 'ratio':
       return `${formatRatio(value, locale)}x`
     case 'days':
-      return `${formatAmount(value, locale, 2)} ${t('report.tables.days')}`
+      return `${formatAmount(value, locale, 0)} ${t('report.tables.days')}`
+  }
+}
+
+/** A margin moves by points, a period by days, the rest by per cent. */
+function moveText(c: Extract<Commentary, { kind: 'change' }>, t: TFunction, locale: string): string {
+  switch (c.unit) {
+    case 'pct':
+      return formatPercent(c.by, locale, 1)
+    case 'pp':
+      return `${formatAmount(c.by * 100, locale, 1)} ${t('report.pp')}`
+    case 'days':
+      return `${formatAmount(c.by, locale, 0)} ${t('report.tables.daysShort')}`
   }
 }
 
@@ -800,7 +780,7 @@ function Sentence({
     <Trans
       t={t}
       i18nKey="report.commentary.change"
-      values={{ ...values, move, pct: formatPercent(c.pct, locale, 2) }}
+      values={{ ...values, move, pct: moveText(c, t, locale) }}
       components={{ hl: <span className={`rpt-hl ${tone}`} /> }}
     />
   )
@@ -886,6 +866,7 @@ function RiskSummary({
   )
 }
 
+/** Only terms the report prints without spelling them out. */
 const GLOSSARY_KEYS = [
   'ebit',
   'cfo',

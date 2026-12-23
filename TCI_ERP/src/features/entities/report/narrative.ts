@@ -206,6 +206,16 @@ export function buildNarrative(input: {
       params: { from: Math.round(prevDso), to: Math.round(dso) },
     })
   }
+  // Paying suppliers two weeks later than a year ago: our own warning sign.
+  const dpo = ratios.payables_days.value
+  const prevDpo = baseRatios?.payables_days.value ?? null
+  if (dpo !== null && prevDpo !== null && dpo - prevDpo >= 15) {
+    bullets.push({
+      theme: 'activity',
+      key: 'dpo_up',
+      params: { from: Math.round(prevDpo), to: Math.round(dpo) },
+    })
+  }
   const ccc = ratios.working_capital_cycle.value
   if (ccc !== null) {
     bullets.push({ theme: 'activity', key: 'ccc_level', params: { days: Math.round(ccc) } })
@@ -229,6 +239,6 @@ export function buildNarrative(input: {
     }
   }
 
-  // Group by theme order, cap at 10 bullets.
-  return THEME_ORDER.flatMap((theme) => bullets.filter((b) => b.theme === theme)).slice(0, 10)
+  // Group by theme order, cap at 11 bullets.
+  return THEME_ORDER.flatMap((theme) => bullets.filter((b) => b.theme === theme)).slice(0, 11)
 }
