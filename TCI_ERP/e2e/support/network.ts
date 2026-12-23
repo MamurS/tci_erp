@@ -21,7 +21,8 @@ const STUB_HOST = new URL(STUB_URL).hostname
 
 export interface NetworkSeal {
   /** Every request that tried to leave the machine (aborted), and anything
-   * that answered from outside it. Empty when the test stayed sealed. */
+   * that answered from outside it — and every screen that failed to render
+   * (components/ui/ErrorBoundary.tsx). Empty when the test stayed clean. */
   violations: () => string[]
 }
 
@@ -44,6 +45,12 @@ export async function sealNetwork(context: BrowserContext): Promise<NetworkSeal>
     page.on('websocket', (socket) => {
       if (!LOCAL.has(new URL(socket.url()).hostname)) seen.push(`websocket ${socket.url().slice(0, 160)}`)
     })
+  })
+  // A screen the ErrorBoundary caught looks calm to a layout check: it is a
+  // failure of the test all the same.
+  context.on('console', (message) => {
+    const text = message.text()
+    if (text.startsWith('A screen failed to render')) seen.push(text.slice(0, 400).replace(/\n\s*/g, ' | '))
   })
   return { violations: () => [...new Set(seen)] }
 }

@@ -7,7 +7,10 @@
 import type { BalanceSheetKey, IncomeStatementKey } from '../types'
 
 /** 'up_good': growth is green. 'up_bad': growth is red (expenses, debt). */
-export type LineDirection = 'up_good' | 'up_bad'
+/** neutral: a move is neither good nor bad on its own — it is shown without a
+ * colour (the cash conversion cycle, which shortens both when customers pay
+ * faster and when the company pays its suppliers later). */
+export type LineDirection = 'up_good' | 'up_bad' | 'neutral'
 
 export type LineLevel = 'line' | 'subtotal' | 'grand'
 
@@ -139,8 +142,10 @@ export const INCOME_STATEMENT_SECTIONS: SectionDef<IncomeStatementKey>[] = [
 /**
  * Direction of every risk-analysis row: 'up_good' = an increase is an
  * improvement (green ▲), 'up_bad' = an increase is deterioration (red ▲).
- * Note payables_days is up_good: a longer DPO reduces the financing need
- * (consistent with additional_credit_need = DSO + DIO − DPO being up_bad).
+ * Read as a CREDIT INSURER reads it: payables_days is up_bad — a buyer paying
+ * its suppliers later is paying our policyholders later — and the cycle it
+ * shortens (additional_credit_need = DSO + DIO − DPO) is neutral, or the same
+ * stretched payables would come back as a green number.
  */
 export const RISK_ROW_DIRECTIONS: Record<string, LineDirection> = {
   z_score: 'up_good',
@@ -152,8 +157,8 @@ export const RISK_ROW_DIRECTIONS: Record<string, LineDirection> = {
   cfo_to_current_liabilities: 'up_good',
   receivables_days: 'up_bad',
   inventory_days: 'up_bad',
-  payables_days: 'up_good',
-  additional_credit_need: 'up_bad',
+  payables_days: 'up_bad',
+  additional_credit_need: 'neutral',
   long_term_debt_ratio: 'up_bad',
   leverage: 'up_bad',
   borrowed_concentration: 'up_bad',

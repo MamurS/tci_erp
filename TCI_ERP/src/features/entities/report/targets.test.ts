@@ -17,7 +17,7 @@ const NARRATIVE_KEYS = [
   'leverage_low', 'leverage_moderate', 'leverage_high',
   'liquidity_ok', 'liquidity_breach',
   'cfo_positive', 'cfo_negative', 'cfo_negative_persistent',
-  'dso_up', 'dso_down', 'ccc_level',
+  'dso_up', 'dso_down', 'dpo_up', 'ccc_level',
   'z_safe', 'z_grey', 'z_distress', 'norm_breaches',
 ]
 

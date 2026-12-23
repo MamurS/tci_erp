@@ -36,6 +36,7 @@ export const NARRATIVE_TARGETS: Record<string, BuyerPageTarget> = {
   leverage_high: FIN('ratios'),
   dso_up: FIN('ratios'),
   dso_down: FIN('ratios'),
+  dpo_up: FIN('ratios'),
   ccc_level: FIN('ratios'),
   // cash flow → derived cash flow statement
   cfo_positive: FIN('cashflow'),

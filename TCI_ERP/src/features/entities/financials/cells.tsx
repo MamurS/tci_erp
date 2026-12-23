@@ -44,7 +44,7 @@ export function DeltaCell({
   const up = value > 0
   const arrow = up ? '▲' : '▼'
   const improvement = direction === 'up_good' ? up : !up
-  const tone = Math.abs(value) < 0.0005 ? 'text-slate-500' : improvement ? 'text-pos-500' : 'text-neg-500'
+  const tone = Math.abs(value) < 0.0005 || direction === 'neutral' ? 'text-slate-500' : improvement ? 'text-pos-500' : 'text-neg-500'
   return (
     <span className={`num block ${tone}`}>
       <span aria-hidden="true" className="mr-0.5 text-caption align-[1px]">

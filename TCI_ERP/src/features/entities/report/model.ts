@@ -299,7 +299,7 @@ export type Tone = 'pos' | 'neg' | null
 
 /** Green = improvement, red = deterioration (DESIGN.md, direction-aware). */
 export function toneFor(trend: Trend, direction: LineDirection): Tone {
-  if (trend === null) return null
+  if (trend === null || direction === 'neutral') return null
   const good = direction === 'up_good' ? trend === 'up' : trend === 'down'
   return good ? 'pos' : 'neg'
 }
@@ -506,14 +506,21 @@ export interface RatioRowDef {
 export interface RatioRow {
   key: string
   values: (number | null)[]
-  /** Relative change vs the previous column (first column null). */
+  /** Change vs the previous column (first column null): percentage points
+   * for a margin, days for a turnover period, per cent for an amount. */
   changes: (number | null)[]
   tones: Tone[]
 }
 
+/** What a table's change column is in: a margin that moved 10% → 6% fell by
+ * 4 percentage points, not «by 40%», and per cent of a negative figure or of
+ * a day count says nothing. */
+export type RatioChange = 'pp' | 'pct' | 'days'
+
 export interface RatioTable {
   key: RatioTableKey
   format: RatioFormat
+  change: RatioChange
   rows: RatioRow[]
 }
 
@@ -530,10 +537,11 @@ const RATIO_ROWS: Record<RatioTableKey, RatioRowDef[]> = {
   ],
   turnover: [
     { key: 'dio', direction: 'up_bad' },
-    // A longer DPO reduces the financing need (financials/lines.ts).
-    { key: 'dpo', direction: 'up_good' },
+    // A credit insurer's reading (financials/lines.ts): paying suppliers later
+    // is a warning, and the cycle it shortens is neutral.
+    { key: 'dpo', direction: 'up_bad' },
     { key: 'dso', direction: 'up_bad' },
-    { key: 'ccc', direction: 'up_bad' },
+    { key: 'ccc', direction: 'neutral' },
   ],
 }
 
@@ -603,15 +611,31 @@ export function ratioTables(
     turnover: 'days',
   }
 
+  const changeIn: Record<RatioTableKey, RatioChange> = {
+    profitability: 'pp',
+    liquidity: 'pct',
+    turnover: 'days',
+  }
+  const changeOf = (kind: RatioChange, now: number | null, before: number | null) =>
+    kind === 'pct'
+      ? relativeMove(now, before)
+      : now === null || before === null
+        ? null
+        : kind === 'days'
+          ? // Days print whole: 94 → 93 is one day, never «0».
+            Math.round(now) - Math.round(before)
+          : now - before
+
   return (Object.keys(RATIO_ROWS) as RatioTableKey[]).map((tableKey) => ({
     key: tableKey,
     format: formats[tableKey],
+    change: changeIn[tableKey],
     rows: RATIO_ROWS[tableKey]
       .map((def) => {
         const base = displayed.map((s) => original(def.key, s))
         const values = shown.map((s, i) => (shown === displayed ? base[i] : display(def.key, s)))
         const ok = (i: number) => i > 0 && comparable(displayed[i], displayed[i - 1])
-        const changes = base.map((v, i) => (ok(i) ? relativeMove(v, base[i - 1]) : null))
+        const changes = base.map((v, i) => (ok(i) ? changeOf(changeIn[tableKey], v, base[i - 1]) : null))
         const tones = base.map((v, i) =>
           ok(i) ? toneFor(trendOf(v, base[i - 1]), def.direction) : null,
         )

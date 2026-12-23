@@ -11,17 +11,11 @@ import { CircleMinus, CirclePlus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Badge, Card, HumanAmount, SectionTitle, Skeleton } from '../../components/ui'
-import { todayIso } from '../../components/ui/dateEntry'
 import { EM_DASH, formatAmount, formatCompact, formatDate, formatPercent } from '../../lib/format'
-import { useClaims } from '../claims'
-import { isOpen as claimIsOpen } from '../claims/machine'
-import { useStatements } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
-import { useOverdueNotifications } from '../overdue/api'
-import { useBuyerDecisions, useBuyerExposure } from './api'
 import { useSuggestedInCurrency } from './useSuggestedInCurrency'
-import { dossierPoints, dossierYears } from './dossier'
-import type { DossierPoint } from './dossier'
+import type { dossierYears, DossierPoint } from './dossier'
+import { useBuyerRecord } from './useBuyerRecord'
 import { outcomeTone } from './machine'
 import type { LimitRequestWithRefs } from './types'
 
@@ -31,12 +25,7 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const buyer = request.entity_id
-  const statements = useStatements(buyer)
   const assessments = useAssessments(buyer)
-  const decisions = useBuyerDecisions(buyer)
-  const exposure = useBuyerExposure(buyer)
-  const overdues = useOverdueNotifications()
-  const claims = useClaims({ entityId: buyer })
   const latest = assessments.data?.[0] ?? null
   const recommended = useSuggestedInCurrency(
     latest?.suggested_limit ?? null,
@@ -44,9 +33,12 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
     request.currency_code,
   )
 
-  const queries = [statements, assessments, decisions, exposure, overdues, claims]
-  // «No overdue accounts on record» is only said once the record was read.
-  if (queries.some((q) => q.isError)) {
+  const record = useBuyerRecord(buyer, {
+    requested: Number(request.requested_amount),
+    recommended: recommended.value,
+  })
+
+  if (record.failed) {
     return (
       <Card className="flex flex-col gap-3 p-5">
         <SectionTitle>{t('limits.dossier.title')}</SectionTitle>
@@ -54,7 +46,7 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
       </Card>
     )
   }
-  if (queries.some((q) => q.isLoading)) {
+  if (record.loading) {
     return (
       <Card className="flex flex-col gap-3 p-5" aria-busy>
         <SectionTitle>{t('limits.dossier.title')}</SectionTitle>
@@ -65,32 +57,10 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
     )
   }
 
-  const buyerOverdues = (overdues.data ?? []).filter((o) => o.buyer_entity_id === buyer)
-  const openOverdues = buyerOverdues.filter((o) => o.status === 'open')
-  const buyerClaims = claims.data ?? []
-  const openClaims = buyerClaims.filter((c) => claimIsOpen(c.status))
-  const past = decisions.data ?? []
-  const years = dossierYears(statements.data ?? [])
-  const points = dossierPoints({
-    years,
-    latestPeriodEnd: (statements.data ?? []).reduce<string | null>(
-      (max, s) => (max === null || s.period_end_date > max ? s.period_end_date : max),
-      null,
-    ),
-    grades: (assessments.data ?? []).map((a) => a.rating_grade),
-    openOverdues,
-    resolvedOverdues: buyerOverdues.length - openOverdues.length,
-    openClaims: openClaims.length,
-    closedClaims: buyerClaims.filter((c) => !claimIsOpen(c.status) && Number(c.approved_indemnity ?? 0) > 0)
-      .length,
-    revocations: past.filter((d) => d.outcome === 'revoked').length,
-    requested: Number(request.requested_amount),
-    recommended: recommended.value,
-    today: todayIso(),
-  })
+  const { overdues, openOverdues, claims, openClaims, decisions: past, years, points } = record
   const against = points.filter((p) => p.side === 'against')
   const pro = points.filter((p) => p.side === 'for')
-  const exposureUzs = exposure.data?.exposure_uzs ?? null
+  const exposureUzs = record.exposure?.exposure_uzs ?? null
 
   return (
     <Card className="flex flex-col gap-5 p-5" data-buyer-dossier>
@@ -108,9 +78,9 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
         <Fact
           label={t('limits.dossier.exposure')}
           note={[
-            t('limits.dossier.exposurePolicies', { count: exposure.data?.policies_count ?? 0 }),
-            exposure.data?.missing_rates
-              ? t('limits.dossier.exposureMissing', { count: exposure.data.missing_rates })
+            t('limits.dossier.exposurePolicies', { count: record.exposure?.policies_count ?? 0 }),
+            record.exposure?.missing_rates
+              ? t('limits.dossier.exposureMissing', { count: record.exposure.missing_rates })
               : null,
           ]
             .filter(Boolean)
@@ -120,14 +90,14 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
         </Fact>
         <Fact
           label={t('limits.dossier.overdues')}
-          note={t('limits.dossier.of', { count: buyerOverdues.length })}
+          note={t('limits.dossier.of', { count: overdues.length })}
           tone={openOverdues.length > 0 ? 'neg' : undefined}
         >
           {formatAmount(openOverdues.length, locale, 0)}
         </Fact>
         <Fact
           label={t('limits.dossier.claims')}
-          note={t('limits.dossier.of', { count: buyerClaims.length })}
+          note={t('limits.dossier.of', { count: claims.length })}
           tone={openClaims.length > 0 ? 'neg' : undefined}
         >
           {formatAmount(openClaims.length, locale, 0)}

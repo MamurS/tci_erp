@@ -209,7 +209,7 @@ export function movedChipText(s: CommentarySentence, currency: string, t: TFunct
   }
   const c = s.commentary
   if (s.format === 'amount' && c.kind === 'change' && (c.move === 'up' || c.move === 'down')) {
-    return `${label} ${formatSignedPercent(c.move === 'up' ? c.pct : -c.pct, locale, 1)}`
+    return `${label} ${formatSignedPercent(c.move === 'up' ? c.by : -c.by, locale, 1)}`
   }
   const range = `${value(s.from)} → ${value(s.to)}`
   if (s.format === 'amount') return `${label} ${range} ${currency}`

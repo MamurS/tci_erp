@@ -77,18 +77,51 @@ function sortKeys(value: unknown): unknown {
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range' }
 
+/** Answers the recording predates: functions added to the screens since. */
+const SINCE_RECORDED: Record<string, unknown> = {
+  // tci.group_rating_state (0074): no group rating set.
+  'POST rpc/group_rating_state?': {
+    parent_id: '00000000-0000-4000-8000-000000000001',
+    parent_name: null,
+    members: 1,
+    may_set: false,
+    seniors: [],
+    active: null,
+    history: [],
+    capped: [],
+  },
+}
+
+const columnsOf = (select: string) => new Set(select.split(',').map((c) => c.trim()).filter(Boolean))
+
+function closest(
+  candidates: { columns: Set<string>; reply: RecordedReply }[] | undefined,
+  asked: Set<string>,
+): RecordedReply | undefined {
+  let best: { score: number; reply: RecordedReply } | undefined
+  for (const { columns, reply } of candidates ?? []) {
+    const score = columns.has('*') ? asked.size : [...asked].filter((c) => columns.has(c)).length
+    if (!best || score > best.score) best = { score, reply }
+  }
+  return best?.reply
+}
+
 /** A `respond` for stubBackend that replays a role's recorded responses. */
 export function replay(fixture: RoleFixture): (request: StubRequest) => StubReply | undefined {
   const byKey = new Map(Object.entries(fixture.responses))
-  // Fallbacks: the first recording per (method, resource, select) and per (method, resource).
+  for (const [key, json] of Object.entries(SINCE_RECORDED)) if (!byKey.has(key)) byKey.set(key, { status: 200, json })
+  // Fallbacks: the first recording per (method, resource, select); else, per
+  // (method, resource), the one that recorded the most of the asked columns —
+  // a select that gained a column must not be answered by a two-column row.
   const bySelect = new Map<string, RecordedReply>()
-  const byResource = new Map<string, RecordedReply>()
+  const byResource = new Map<string, { columns: Set<string>; reply: RecordedReply }[]>()
   for (const [key, reply] of byKey) {
     const [method, rest = ''] = key.split(' ')
     const [resource = '', query = ''] = rest.split('?')
     const select = new URLSearchParams(query).get('select') ?? ''
     if (!bySelect.has(`${method} ${resource} ${select}`)) bySelect.set(`${method} ${resource} ${select}`, reply)
-    if (!byResource.has(`${method} ${resource}`)) byResource.set(`${method} ${resource}`, reply)
+    const of = `${method} ${resource}`
+    byResource.set(of, [...(byResource.get(of) ?? []), { columns: columnsOf(select), reply }])
   }
   return (request) => {
     const resource = `${request.rpc ? 'rpc/' : ''}${request.resource}`
@@ -97,7 +130,7 @@ export function replay(fixture: RoleFixture): (request: StubRequest) => StubRepl
     const found =
       byKey.get(requestKey(method, request.resource, request.rpc, request.url, request.body)) ??
       bySelect.get(`${method} ${resource} ${select}`) ??
-      byResource.get(`${method} ${resource}`)
+      closest(byResource.get(`${method} ${resource}`), columnsOf(select))
     if (!found) return undefined
     let json = found.json
     if (!request.rpc) {
