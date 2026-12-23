@@ -1297,7 +1297,13 @@ is fine for internal test accounts and not fine for customers.
   money and cover are judged on the terms of their own date; a renewal is a
   linked draft that takes the credit limits over when it is activated, with an
   Agenda reminder 60 days before the end. See **Policy endorsement and renewal
-  rules** below
+  rules** below. **Canonical: 0101–0103 applied 2026-12-23 AT MERGE** through
+  `apply_migration` (ledger texts md5-identical to the files): the 15 objects
+  they replace verified identical to a local replay of 0100 first; every tci
+  function, policy, view and the policies' columns, constraints, indexes and
+  triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
+  with role impersonation (forced rollback, every policy and count unchanged).
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
