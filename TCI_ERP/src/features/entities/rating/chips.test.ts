@@ -50,6 +50,21 @@ describe('factor chips', () => {
     expect(weaknesses[0].text).toBe('rating.factors.total_assets_dynamic: rating.bands.strong_decline (−35.0%)')
   })
 
+  it('reads debt over a negative EBIT or equity as a weakness, never as minimal debt', () => {
+    const rows = [
+      c('debt_to_ebit', -2.41, 24, 'negative_or_zero'),
+      c('debt_to_equity', -11.6, 24, 'negative_or_zero'),
+      c('current_ratio', 0.9, 55, 'adequate'),
+    ]
+    expect(buildFactorChips(rows, t, 'en').strengths).toEqual([])
+    const bullets = buildFactorBullets(rows, t, 'en')
+    expect(bullets.map((b) => b.tone)).toEqual(['neutral', 'weakness', 'weakness'])
+    expect(bullets[1].text).toContain('rating.bands.operating_loss')
+    expect(bullets[2].text).toContain('rating.bands.negative_equity')
+    // No debt at all stays what it is.
+    expect(buildFactorChips([c('debt_to_ebit', 0, 24, 'negative_or_zero')], t, 'en').strengths).toHaveLength(1)
+  })
+
   it('formats each kind of value the way it is read', () => {
     expect(formatFactorValue('revenue_dynamic', 0.22, t, 'en')).toBe('+22.0%')
     expect(formatFactorValue('equity_ratio', 0.9, t, 'en')).toBe('90.0%')

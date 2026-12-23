@@ -674,6 +674,8 @@
       "elevated": "повышенный",
       "extreme": "экстремальный",
       "negative_or_zero": "минимальный",
+      "operating_loss": "операционный убыток",
+      "negative_equity": "капитал ниже нуля",
       "minimal": "минимальный",
       "very_short": "очень короткий",
       "short": "короткий",

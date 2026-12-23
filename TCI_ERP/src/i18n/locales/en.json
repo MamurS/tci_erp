@@ -668,6 +668,8 @@
       "elevated": "elevated",
       "extreme": "extreme",
       "negative_or_zero": "minimal",
+      "operating_loss": "operating loss",
+      "negative_equity": "negative equity",
       "minimal": "minimal",
       "very_short": "very short",
       "short": "short",

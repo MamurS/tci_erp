@@ -67,7 +67,7 @@ import { useAssessments } from './assessmentsApi'
 import { useBuyerRiskContext, useCountryRisk, useRiskSettings } from '../../risk/api'
 import { engineRiskContext } from '../../risk/rules'
 import type { AssessmentRow } from './assessmentsApi'
-import { buildFactorChips, formatFactorValue, isUnchangedDynamic } from './chips'
+import { buildFactorChips, displayBand, formatFactorValue } from './chips'
 import type { FactorChip } from './chips'
 import { FactorChipList } from './FactorChips'
 import { limitReason } from './limitReasons'
@@ -550,11 +550,7 @@ function ResultView({
                 </td>
                 <td className="num">{formatAmount(c.weight, locale, 1)}</td>
                 <td className="text-slate-500">
-                  {c.value !== null && isUnchangedDynamic(c.factor, c.value)
-                    ? t('rating.bands.unchanged')
-                    : c.band
-                      ? t(`rating.bands.${c.band}`, { defaultValue: c.band })
-                      : EM_DASH}
+                  {displayBand(c) ? t(`rating.bands.${displayBand(c)}`, { defaultValue: c.band ?? '' }) : EM_DASH}
                 </td>
               </tr>
             ))}

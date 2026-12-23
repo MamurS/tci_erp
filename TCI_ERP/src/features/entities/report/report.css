@@ -734,6 +734,15 @@
   cursor: pointer;
   text-underline-offset: 0.125rem;
 }
+/* A one-line factor is a target of at least 24 px (WCAG 2.5.8). */
+.rpt-embedded .is-small .rpt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+.rpt-embedded .rpt-bullets.is-small > li:has(> .rpt-link)::before {
+  top: 0.5938rem;
+}
 .rpt-link:hover,
 .rpt-link:focus-visible {
   text-decoration: underline;
