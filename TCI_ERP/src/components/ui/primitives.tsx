@@ -17,6 +17,7 @@ import { FieldLabelIdContext } from './fieldContext'
 import type { ButtonVariant } from './buttonStyles'
 import { COL, tableMinWidth } from './columns'
 import { OnBandContext } from './bandContext'
+import { ErrorBoundary } from './ErrorBoundary'
 import { HeroBand } from './HeroBand'
 import { PageHelpContext } from './pageHelp'
 import { Pictogram } from './pictograms'
@@ -519,8 +520,9 @@ interface SectionPageProps {
   active: string
   onChange: (key: string) => void
   children: ReactNode
-  /** The section's key figures as inverse KpiCards: the band grows to the
-   * dashboard's and carries them on EVERY view, so the tabs never move. */
+  /** The section's key figures as inverse KpiCards, in ONE line beside the
+   * title on every view: the tabs never move and the list starts high
+   * (audit 2026-12: the tiles pushed the rows off the first screen). */
   figures?: ReactNode
 }
 
@@ -535,7 +537,7 @@ export function SectionPage({ title, subtitle, tabs, active, onChange, children,
   return (
     <div>
       {figures ? (
-        <HeroBand title={title} subtitle={subtitle}>
+        <HeroBand title={title} compact line>
           {figures}
         </HeroBand>
       ) : (
@@ -552,7 +554,7 @@ export function SectionPage({ title, subtitle, tabs, active, onChange, children,
           </div>
         }
       >
-        {children}
+        <ErrorBoundary resetKey={active}>{children}</ErrorBoundary>
       </Suspense>
     </div>
   )

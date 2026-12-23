@@ -32,6 +32,8 @@ describe('ru: retired variants', () => {
     ['AFL «Совокупная франшиза»', /совокупн\S* франшиз/i],
     ['grade band «рейтинговый класс»', /рейтингов\S* класс/i],
     ['engine limit «Расчётный лимит»', /расч[её]тн\S* лимит/i],
+    ['max liability «Максимальная ответственность»', /максимальн\S* ответственност/i],
+    ['deductible «Франшиза по убытку»', /франшиз\S* по убытку/i],
     ['claim «Требование о возмещении»', /требовани\S* о возмещении/i],
   ])('no ru string uses %s', (_label, pattern) => {
     expect(offenders(ru as Json, pattern)).toEqual([])

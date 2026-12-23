@@ -23,6 +23,7 @@ import { useNewVersion } from '../../lib/useNewVersion'
 import { DemoBanner, useDemoModeTabSync } from '../../features/demo'
 import { useUiScaleValue } from '../../lib/uiScale'
 import { useAuth } from '../../auth/AuthContext'
+import { ErrorBoundary } from '../ui/ErrorBoundary'
 import { LayerScope, Portal } from '../ui/Overlay'
 import { TablePrefsContext } from '../ui/tablePrefs'
 import { PageHelpContext } from '../ui/pageHelp'
@@ -312,7 +313,9 @@ export function AppShell() {
             <TablePrefsContext.Provider value={tablePrefs}>
               <PageHelpContext.Provider value={PageHelpLink}>
                 <Suspense fallback={<PageLoading />}>
-                  <Outlet />
+                  <ErrorBoundary page resetKey={pathname}>
+                    <Outlet />
+                  </ErrorBoundary>
                 </Suspense>
               </PageHelpContext.Provider>
             </TablePrefsContext.Provider>

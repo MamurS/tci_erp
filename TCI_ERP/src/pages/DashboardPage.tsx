@@ -28,6 +28,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
 import {
   Card,
+  ErrorBoundary,
   gradeSolid,
   HeroBand,
   KpiCard,
@@ -69,6 +70,7 @@ import {
   formatDue,
 } from '../lib/format'
 import { todayIso } from '../components/ui/dateEntry'
+import { RoleKpis } from './RoleKpis'
 import { buildSignals, dayPart, gradeExposure, gradeMix } from './dashboard'
 import type { Signal } from './dashboard'
 import { DemoModeChip } from '../features/demo'
@@ -175,47 +177,56 @@ export function DashboardPage() {
         }
         actions={isStaff(roles) ? <DemoModeChip /> : undefined}
       >
-        <Kpi
-          to="/policies?view=registry"
-          icon={FileText}
-          label={t('dashboard.activePolicies')}
-          value={count(activePolicies)}
+        {/* Each department's own figures; admin oversees the whole book. */}
+        <RoleKpis
+          role={roles[0]}
+          premium={seesDeclarations && accrual ? <PremiumKpi accrual={accrual} locale={locale} /> : null}
         />
-        <Kpi
-          to="/entities"
-          icon={Building2}
-          label={t('dashboard.entities')}
-          value={count(entities?.length)}
-          current={entityTrend ? entityTrend[entityTrend.length - 1] : null}
-          baseline={entityTrend ? entityTrend[entityTrend.length - 2] : null}
-          baselineLabel={t('dashboard.vsMonthStart')}
-          trend={entityTrend}
-          sub={
-            policyholders !== undefined
-              ? t('dashboard.policyholdersSub', { count: policyholders })
-              : null
-          }
-        />
-        {seesClaims && (
-          <Kpi
-            to="/claims"
-            icon={FileWarning}
-            label={t('dashboard.claimsOpen')}
-            value={count(openClaims)}
-            sub={paidThisMonth ? t('dashboard.paidSub', { count: paidThisMonth }) : null}
-          />
+        {(roles.length === 0 || hasRole(roles, 'admin')) && (
+          <>
+            <Kpi
+              to="/policies?view=registry"
+              icon={FileText}
+              label={t('dashboard.activePolicies')}
+              value={count(activePolicies)}
+            />
+            <Kpi
+              to="/entities"
+              icon={Building2}
+              label={t('dashboard.entities')}
+              value={count(entities?.length)}
+              current={entityTrend ? entityTrend[entityTrend.length - 1] : null}
+              baseline={entityTrend ? entityTrend[entityTrend.length - 2] : null}
+              baselineLabel={t('dashboard.vsMonthStart')}
+              trend={entityTrend}
+              sub={
+                policyholders !== undefined
+                  ? t('dashboard.policyholdersSub', { count: policyholders })
+                  : null
+              }
+            />
+            {seesClaims && (
+              <Kpi
+                to="/claims"
+                icon={FileWarning}
+                label={t('dashboard.claimsOpen')}
+                value={count(openClaims)}
+                sub={paidThisMonth ? t('dashboard.paidSub', { count: paidThisMonth }) : null}
+              />
+            )}
+            {seesOverdues && (
+              <Kpi
+                to="/overdues"
+                icon={AlarmClock}
+                label={t('dashboard.overduesOpen')}
+                value={count(openOverdues?.length)}
+                sub={lateOverdues ? t('dashboard.lateSub', { count: lateOverdues }) : null}
+                subTone="neg"
+              />
+            )}
+            {seesDeclarations && accrual && <PremiumKpi accrual={accrual} locale={locale} />}
+          </>
         )}
-        {seesOverdues && (
-          <Kpi
-            to="/overdues"
-            icon={AlarmClock}
-            label={t('dashboard.overduesOpen')}
-            value={count(openOverdues?.length)}
-            sub={lateOverdues ? t('dashboard.lateSub', { count: lateOverdues }) : null}
-            subTone="neg"
-          />
-        )}
-        {seesDeclarations && accrual && <PremiumKpi accrual={accrual} locale={locale} />}
       </HeroBand>
 
       {/* Side by side, one height (PanelGrid): the shorter card keeps its
@@ -269,7 +280,9 @@ export function DashboardPage() {
 
         <div className="flex min-w-0 flex-col gap-6">
           {/* The book by grade: where the rated buyers sit on the scale. */}
-          <GradeMixPanel />
+          <ErrorBoundary>
+            <GradeMixPanel />
+          </ErrorBoundary>
 
           {/* Everything else that is not zero */}
           <Panel title={t('dashboard.signals')}>

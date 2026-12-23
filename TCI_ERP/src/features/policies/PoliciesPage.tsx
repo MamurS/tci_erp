@@ -146,18 +146,16 @@ export function PoliciesPage() {
     <div>
       <ViewBar
         hint={t('policies.subtitle')}
+        // Searching and filtering is the top-bar field's.
         actions={
-          mayWritePolicies(roles) ? (
-            <Button onClick={() => void navigate('/policies/new')}>{t('policies.newPolicy')}</Button>
-          ) : undefined
+          <>
+            <TableSettings table="policies" columns={columnLabels} />
+            {mayWritePolicies(roles) && (
+              <Button onClick={() => void navigate('/policies/new')}>{t('policies.newPolicy')}</Button>
+            )}
+          </>
         }
       />
-
-      {/* Searching and filtering is the top-bar field's; the table's own
-          settings stay beside the table. */}
-      <div className="mb-4 flex justify-end">
-        <TableSettings table="policies" columns={columnLabels} />
-      </div>
 
       {isLoading ? (
         <Table id="policies" columns={COLUMNS}>

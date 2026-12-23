@@ -906,7 +906,8 @@ is fine for internal test accounts and not fine for customers.
 - [x] Interface text size (migration 0076, owner request 2026-10-25):
   each person picks «Размер текста» — 100 / 125 / 150 / 175 / 200 % —
   on the account page (staff and portal) or in the staff user menu; it is
-  kept in `tci.user_profiles.ui_scale` (NULL = the default, **150 %**) and
+  kept in `tci.user_profiles.ui_scale` (NULL = the default, 100 % since the
+  audit of 2026-12 — was 150 %) and
   cached per browser only for the first paint. The whole interface scales:
   every size is rem (no `text-[Npx]` left; `uiScale.test.ts` refuses new
   ones), the root font size is the chosen per cent, and the Tailwind
@@ -1005,7 +1006,8 @@ is fine for internal test accounts and not fine for customers.
   the real portal accounts checked read-only — no draft listed; no new
   advisor finding
 - [x] Text size apart from zoom + owner review (migration 0081, 2026-10-27):
-  «Размер текста» (100 / 110 / 125 / 140 / 150 %, NULL = 100 %,
+  «Размер текста» (100 / 110 / 125 / 140 / 150 %, NULL = 110 % since
+  2026-12, was 100 %,
   `tci.user_profiles.ui_text_scale`) multiplies only the type tokens and the
   boxes and columns that hold text; «Масштаб» (0076) still scales everything.
   Same batch, no migration: «Кредитные лимиты» and «Полисы» carry their
@@ -1255,6 +1257,16 @@ is fine for internal test accounts and not fine for customers.
   card hint, the import progress and the guide say so in en/ru/uz.
   `tests/db/sanctions_registry.sql`
 - [ ] Audit Phase B — operational floor: replay harness `tools/db/` + PG17 CI (`db.yml`), nightly age-encrypted backup workflow + `docs/BACKUP-RESTORE.md`, schema fingerprint for the ledger check, `Fineye*`/samples/screenshots moved to `legacy/` — DONE; waiting for the owner: the two backup secrets and the first restore drill; later: the canonical diff and the ledger rewrite
+- [x] Upgrade stage 1 — the working screen (2026-12, after the owner's audit;
+  NO migration): registries show at least 8 rows at 1440×900 (the section
+  band is one line, zoom default 100 %, text default 110 %); a render error
+  stays in its panel or page (`ErrorBoundary`); the limit decision starts
+  with no outcome chosen and is based on the buyer's current rating unless
+  changed; the BUYER DOSSIER beside it (`limits/dossier.ts`, `BuyerDossier`:
+  arguments for / against by fixed rules, exposure on all policies, overdue
+  accounts, claims, three years, past decisions — an aid no database function
+  reads); the dashboard's figures per acting role (`pages/RoleKpis.tsx`);
+  «Максимальный лимит ответственности» everywhere
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -2671,20 +2683,20 @@ open (risk report, contract print, offer print), and `@media print` forces
 scaled on the Overview tab.
 
 **The server is the truth.** `useUiScaleSync` reads `ui_scale` once a
-session exists (NULL ⇒ 150 %) and applies it; the picker applies at once
+session exists (NULL ⇒ 100 %) and applies it; the picker applies at once
 and saves through the column grant (`update (ui_scale)` on
 `user_profiles`, own row by the existing policy). The browser cache only
 seeds the sign-in page and the first paint.
 
 **The text size is a second number (0081).** `--ui-text` on `<html>`
-(`ui_text_scale` / 100, NULL ⇒ 1) multiplies the seven type tokens
+(`ui_text_scale` / 100, NULL ⇒ 1.1) multiplies the seven type tokens
 (`textSized` in `src/design/palette.ts`), the `h-text-*` / `leading-text-*`
 utilities (badges, counters, one-line hints), every table column and min
 width (the Table primitive), the Agenda's tag and due tracks, the sidebar
 width and the hero tiles' least width — nothing else: spacing, breakpoints
 and other boxes keep the zoom's geometry. Inline SVG labels read
 `useUiTextScaleValue()`. It is read in its OWN query (`useUiTextScaleSync`),
-so a database without the column leaves the text at 100 % and the zoom
+so a database without the column leaves the text at the default and the zoom
 working. Print routes pin it to 100 % with the zoom.
 
 ### Colour theme rules (migration 0082)

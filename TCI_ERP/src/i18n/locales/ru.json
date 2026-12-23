@@ -222,7 +222,35 @@
     "gradeMixBuyers": "Байеры",
     "gradeMixExposure": "Экспозиция",
     "gradeMixUzs": "Действующие лимиты, в UZS-экв.",
-    "gradeMixUnrated": "Действующие лимиты, в UZS-экв. Ещё {{amount}} UZS приходится на байеров без рейтинга."
+    "gradeMixUnrated": "Действующие лимиты, в UZS-экв. Ещё {{amount}} UZS приходится на байеров без рейтинга.",
+    "role": {
+      "queue": "Ждут решения",
+      "queueSum": "на {{amount}} UZS",
+      "oldest": "Дольше всех ждёт",
+      "reviews": "Пересмотр в ближайшие 30 дней",
+      "reviewsOverdue": "просрочен: {{count}}",
+      "deteriorated": "Рейтинг хуже, чем при решении",
+      "overdues": "Открытые просрочки",
+      "ratings": "Рейтинги в работе",
+      "noRating": "Без рейтинга",
+      "newStatement": "Есть новая отчётность",
+      "staleRating": "Рейтинг старше года",
+      "activePolicies": "Действующие полисы",
+      "expiring": "Истекают в течение 90 дней",
+      "premiumOverdue": "Полисы с просроченной премией",
+      "claims": "Претензии в работе",
+      "submissions": "Заявки в работе",
+      "withClient": "у клиента: {{count}}",
+      "withSales": "Ждут продаж",
+      "claimsAwaitingInfo": "Ожидают сведений",
+      "claimsPaid": "Выплачено за месяц",
+      "dataRequests": "Открытые запросы данных",
+      "mine": "у меня: {{count}}",
+      "proposals": "Предложенные байеры",
+      "noStatements": "Нет отчётности",
+      "staleStatements": "Отчётность устарела",
+      "missingRegistry": "Не хватает реквизитов"
+    }
   },
   "buyers": {
     "subtitle": "Реестр байеров (дебиторов) на кредитной оценке",
@@ -1525,7 +1553,7 @@
       "days": "{{count}} дн.",
       "daysSuffix": "дн.",
       "liabilityBasis": {
-        "label": "Основа максимальной ответственности",
+        "label": "Основа максимального лимита ответственности",
         "amount": "Сумма",
         "multiple": "× премии"
       }
@@ -1631,7 +1659,7 @@
     "fields": {
       "buyer": "Байер",
       "status": "Статус",
-      "grade": "Грейд",
+      "grade": "Рейтинг",
       "ageDays": "Возраст",
       "requestedAmount": "Запрошенная сумма",
       "approvedAmount": "Одобренная сумма",
@@ -2334,7 +2362,63 @@
     },
     "quickView": {
       "openRequest": "Открыть запрос"
-    }
+    },
+    "dossier": {
+      "title": "Досье байера",
+      "against": "Против",
+      "for": "За",
+      "noAgainst": "Возражений по имеющимся данным нет.",
+      "noFor": "Аргументов за по имеющимся данным нет.",
+      "rulesNote": "Собрано по правилам из данных системы — это подсказка, решение за андеррайтером.",
+      "exposure": "Действующие лимиты на байера",
+      "exposurePolicies_one": "по {{count}} полису",
+      "exposurePolicies_few": "по {{count}} полисам",
+      "exposurePolicies_many": "по {{count}} полисам",
+      "exposurePolicies_other": "по {{count}} полисам",
+      "exposureMissing": "без курса: {{count}}",
+      "overdues": "Открытые просрочки",
+      "claims": "Претензии в работе",
+      "of": "всего: {{count}}",
+      "years": "Отчётность, {{currency}}",
+      "year": "Год",
+      "revenue": "Выручка",
+      "netProfit": "Чистая прибыль",
+      "equityRatio": "Капитал / активы",
+      "payablesDays": "Оплата поставщикам, дн.",
+      "noYears": "Годовой отчётности нет.",
+      "decisions": "Прошлые решения",
+      "noDecisions": "Решений по этому байеру ещё не было.",
+      "allDecisions": "Все решения",
+      "failed": "Не удалось собрать досье. Обновите страницу.",
+      "points": {
+        "openOverdues_one": "Открыта {{count}} просрочка, до {{days}} дн.",
+        "openOverdues_few": "Открыты {{count}} просрочки, до {{days}} дн.",
+        "openOverdues_many": "Открыто {{count}} просрочек, до {{days}} дн.",
+        "openOverdues_other": "Открыто просрочек: {{count}}, до {{days}} дн.",
+        "openClaims": "Претензий в работе: {{count}}",
+        "pastClaims": "Возмещений по этому байеру: {{count}}",
+        "revocations": "Лимит уже отзывали: {{count}}",
+        "pastOverdues": "Погашенных просрочек в прошлом: {{count}}",
+        "cleanRecord": "Просрочек и претензий не было",
+        "noStatements": "Нет финансовой отчётности",
+        "staleStatements": "Отчётности уже {{months}} мес.",
+        "loss": "Убыток за {{year}} год",
+        "profitable": "Прибыль {{count}} года подряд",
+        "negativeEquity": "Отрицательный капитал",
+        "thinEquity": "Капитал — лишь {{pct}} % активов",
+        "strongEquity": "Капитал — {{pct}} % активов",
+        "revenueFell": "Выручка упала на {{pct}} %",
+        "revenueGrew": "Выручка выросла на {{pct}} %",
+        "paysLater": "Платит поставщикам на {{days}} дн. позже, чем год назад",
+        "unrated": "Рейтинга нет",
+        "downgraded": "Рейтинг понижен",
+        "upgraded": "Рейтинг повышен",
+        "aboveRecommended": "Запрос выше рекомендуемого лимита",
+        "withinRecommended": "Запрос в пределах рекомендуемого лимита"
+      }
+    },
+    "chooseOutcome": "Сначала выберите решение.",
+    "assessmentHint": "По умолчанию — текущий рейтинг байера: от него зависит, хватит ли ваших полномочий."
   },
   "entities": {
     "subtitle": "Единый реестр — страхователи, байеры и организации на анализе",
@@ -3010,14 +3094,14 @@
       "insured_percentage": "Процент покрытия",
       "premium_rate_pct": "Ставка премии, %",
       "minimum_premium": "Минимальная премия",
-      "max_liability_amount": "Максимальная ответственность",
-      "max_liability_premium_multiple": "Максимальная ответственность, × премии",
+      "max_liability_amount": "Максимальный лимит ответственности",
+      "max_liability_premium_multiple": "Максимальный лимит ответственности, × премии",
       "discretionary_limit": "Дискреционный лимит",
       "nql_amount": "Невозмещаемые убытки (NQL)",
       "deductible_each_loss": "Франшиза по каждому убытку",
       "aggregate_first_loss": "Агрегатная франшиза",
       "waiting_period_days": "Период ожидания",
-      "max_extension_period_days": "Максимальный период продления",
+      "max_extension_period_days": "Максимальный период пролонгации",
       "max_payment_terms_days": "Максимальная отсрочка платежа",
       "declaration_frequency": "Периодичность деклараций",
       "estimated_annual_turnover": "Оценочный годовой оборот"
@@ -5033,9 +5117,9 @@
       "eligibleFrom": "Можно подать с",
       "insuredPercentage": "Процент покрытия",
       "nql": "Невозмещаемые убытки (NQL)",
-      "deductible": "Франшиза по убытку",
+      "deductible": "Франшиза по каждому убытку",
       "aggregateFirstLoss": "Агрегатная франшиза",
-      "maxLiability": "Максимальная ответственность",
+      "maxLiability": "Максимальный лимит ответственности",
       "maxPaymentTerms": "Максимальная отсрочка, дней",
       "waitingPeriod": "Период ожидания, дней",
       "invoiceNumber": "Счёт",
@@ -5134,7 +5218,7 @@
         "insuredPercentage": "Процент покрытия",
         "deductible": "Минус франшиза",
         "aggregateFirstLoss": "Минус агрегатная франшиза",
-        "maxLiability": "Ограничено максимальной ответственностью",
+        "maxLiability": "Ограничено максимальным лимитом ответственности",
         "nqlThreshold": "Порог невозмещаемых убытков (NQL)"
       },
       "qualifies": "Проходит порог",
@@ -5174,7 +5258,7 @@
       "emptyHint": "По этому объекту претензий не заявлялось."
     },
     "liability": {
-      "max": "Максимальная ответственность",
+      "max": "Максимальный лимит ответственности",
       "consumed": "Использовано",
       "remaining": "Остаток",
       "uncapped": "Не ограничена",
@@ -5651,8 +5735,8 @@
       "policy_expiry_date": "Дата окончания",
       "policy_currency": "Валюта договора",
       "policy_insured_percentage": "Процент покрытия",
-      "policy_max_liability_amount": "Максимальная ответственность",
-      "policy_max_liability_multiple": "Максимальная ответственность, кратность премии",
+      "policy_max_liability_amount": "Максимальный лимит ответственности",
+      "policy_max_liability_multiple": "Максимальный лимит ответственности, кратность премии",
       "policy_nql_amount": "Невозмещаемые убытки (NQL)",
       "policy_deductible": "Франшиза по каждому убытку",
       "policy_aggregate_first_loss": "Агрегатная франшиза",
@@ -5662,7 +5746,7 @@
       "policy_estimated_turnover": "Ожидаемый годовой оборот",
       "policy_discretionary_limit": "Дискреционный лимит",
       "policy_waiting_period_days": "Период ожидания, дней",
-      "policy_max_extension_days": "Максимальный срок продления, дней",
+      "policy_max_extension_days": "Максимальный период пролонгации, дней",
       "policy_max_payment_terms_days": "Максимальная отсрочка платежа, дней",
       "policy_declaration_frequency": "Периодичность деклараций",
       "policy_noa_window_days": "Срок уведомления о просрочке, дней",
@@ -5735,7 +5819,7 @@
       "earned": "заработано {{amount}}",
       "premiumPaid": "Премия оплачена",
       "overdue": "просрочено {{amount}}",
-      "maxLiability": "Максимальная ответственность",
+      "maxLiability": "Максимальный лимит ответственности",
       "claims": "Претензии",
       "openClaims_one": "{{count}} в работе",
       "openClaims_few": "{{count}} в работе",
@@ -7915,6 +7999,15 @@
         "title": "Демо-режим",
         "text": "Демо-режим показывает экраны с примерами данных — так можно освоить экран до того, как на нём появится реальная работа. Включается здесь, в меню пользователя или на странице аккаунта; жёлтая полоса вверху вернёт к рабочим данным."
       }
+    }
+  },
+  "errors": {
+    "render": {
+      "page": "Экран не открылся",
+      "panel": "Этот раздел не открылся",
+      "hint": "Остальная система работает, сохранённые данные на месте. Если ошибка повторится, сообщите администратору, на какой странице она появилась.",
+      "retry": "Повторить",
+      "reload": "Перезагрузить страницу"
     }
   }
 }

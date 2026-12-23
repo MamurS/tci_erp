@@ -22,6 +22,7 @@ import {
   Card,
   DateInput,
   EmptyState,
+  ErrorBoundary,
   Field,
   GradeScale,
   gradeSolid,
@@ -59,8 +60,9 @@ import {
   useSubmitLimitRequest,
   useWithdrawLimitRequest,
 } from './api'
-import { convertAtLatest, preflight } from './authority'
+import { preflight } from './authority'
 import type { AuthorityPreflight } from './authority'
+import { BuyerDossier } from './BuyerDossier'
 import { DecisionBar } from './DecisionBar'
 import { GroupChip, GroupPreflightNotice, preflightState, useGroupPreflight } from '../groups'
 import type { GroupPreflight } from '../groups'
@@ -71,6 +73,7 @@ import { InformationSection } from './InformationSection'
 import { mayWaiveInformation } from './information'
 import { DecisionMark } from './DecisionMark'
 import { ReleaseBadge } from './ReleaseBadge'
+import { useSuggestedInCurrency } from './useSuggestedInCurrency'
 import { SendForValidationModal } from './ValidationDialogs'
 import {
   CommitteePanel,
@@ -431,7 +434,14 @@ export function LimitRequestPage() {
           <RequestCard request={request} locale={locale} />
         </div>
         <div className="flex flex-col gap-5">
-          <BuyerSnapshot request={request} locale={locale} />
+          <ErrorBoundary resetKey={request.id}>
+            <BuyerSnapshot request={request} locale={locale} />
+          </ErrorBoundary>
+          {/* What we already know of the debtor, so the decision is made
+              here and not across five sections. */}
+          <ErrorBoundary resetKey={request.id}>
+            <BuyerDossier request={request} />
+          </ErrorBoundary>
           {/* What the policyholder changed (0075). */}
           <RequestChangesSection requestId={request.id} />
           {/* The auto-decision rule's answer (0061): the credit desk only. */}
@@ -785,25 +795,38 @@ function DecisionForm({
   )
   const assessments = useAssessments(request.entity_id)
 
-  const [chosenOutcome, setOutcome] = useState<'approved' | 'partial' | 'declined'>('approved')
-  const [amount, setAmount] = useState(amountToPlain(request.requested_amount))
+  const [chosenOutcome, setOutcome] = useState<'approved' | 'partial' | 'declined' | null>(
+    null,
+  )
+  const [amount, setAmount] = useState('')
   const [validFrom, setValidFrom] = useState(new Date().toISOString().slice(0, 10))
   const [validUntil, setValidUntil] = useState('')
   const [conditions, setConditions] = useState<ConditionInput[]>([])
   const [comment, setComment] = useState('')
-  const [assessmentId, setAssessmentId] = useState('')
+  // null = untouched: the buyer's current rating.
+  const [pickedAssessment, setAssessmentId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [escalatedInfo, setEscalatedInfo] = useState<string | null>(null)
 
   const currency = request.currency_code
   const latest = assessments.data?.[0] ?? null
+  const assessmentId = pickedAssessment ?? latest?.id ?? ''
   const bar = useBarFigures(request)
   // Prompt 31: a sanctioned company or country gets no cover — only a
   // decline remains (the database refuses the rest whatever is sent) — and
   // the cover matrix may need a higher authority rank than the decider's.
   const { ctx: risk } = useDecisionRisk(request.entity_id)
   const coverBlocked = Boolean(risk?.cover_block)
-  const outcome = outcomeBlocked(chosenOutcome, risk) ? 'declined' : chosenOutcome
+  // Nothing is chosen for the decider: an approval is theirs to state.
+  const outcome =
+    chosenOutcome && outcomeBlocked(chosenOutcome, risk) ? 'declined' : chosenOutcome
+  const choose = (next: 'approved' | 'partial' | 'declined') => {
+    // «Approved» means what was asked; a partial amount is always typed.
+    if (next !== chosenOutcome) {
+      setAmount(next === 'approved' ? amountToPlain(request.requested_amount) : '')
+    }
+    setOutcome(next)
+  }
 
   // The band comes from the assessment the decision is based on; with none
   // chosen the SQL function judges the decision as 'unrated'.
@@ -813,7 +836,7 @@ function DecisionForm({
   const { data: rates } = useLatestRatesFor(currency)
   const parsedAmount = parseAmount(amount) ?? Number.NaN
   const amountValid = Number.isFinite(parsedAmount) && parsedAmount > 0
-  const needsAmount = outcome !== 'declined'
+  const needsAmount = outcome === 'approved' || outcome === 'partial'
 
   // Where this decision would leave the whole group. The scope of the request
   // being decided is netted off, because the new decision supersedes it rather
@@ -840,6 +863,7 @@ function DecisionForm({
   const overAuthority = (check !== null && check.withinAuthority === false) || rankRequired
 
   const handleDecide = async () => {
+    if (!outcome) return
     setError(null)
     setEscalatedInfo(null)
     try {
@@ -884,7 +908,8 @@ function DecisionForm({
           <button
             key={o}
             type="button"
-            onClick={() => setOutcome(o)}
+            aria-pressed={outcome === o}
+            onClick={() => choose(o)}
             // No cover for a sanctioned party: only the decline stays.
             disabled={outcomeBlocked(o, risk)}
             title={outcomeBlocked(o, risk) ? t('risk.decision.approveBlocked') : undefined}
@@ -919,7 +944,7 @@ function DecisionForm({
               </p>
             )}
           </Field>
-          <Field label={t('limits.fields.basedOnAssessment')}>
+          <Field label={t('limits.fields.basedOnAssessment')} hint={t('limits.assessmentHint')}>
             <Select value={assessmentId} onChange={(e) => setAssessmentId(e.target.value)}>
               <option value="">{t('common.notSelected')}</option>
               {(assessments.data ?? []).map((a) => (
@@ -950,7 +975,11 @@ function DecisionForm({
           requested={Number(request.requested_amount)}
           recommended={bar.recommended}
           current={bar.currentAmount}
-          decision={{ amount: needsAmount && amountValid ? parsedAmount : null, outcome, live: true }}
+          decision={
+            outcome
+              ? { amount: needsAmount && amountValid ? parsedAmount : null, outcome, live: true }
+              : null
+          }
         />
         {check && <AuthorityMeter check={check} currency={currency} />}
         <GroupMeter preflight={groupCheck} />
@@ -958,10 +987,11 @@ function DecisionForm({
 
       {needsAmount && <ConditionsRepeater conditions={conditions} onChange={setConditions} />}
 
-      <Field label={t('policies.transitionComment')}>
-        <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} />
-      </Field>
-
+      {outcome && (
+        <Field label={t('policies.transitionComment')}>
+          <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} />
+        </Field>
+      )}
 
       {escalatedInfo && (
         <div
@@ -977,7 +1007,9 @@ function DecisionForm({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      {!outcome && <p className="text-small text-slate-500">{t('limits.chooseOutcome')}</p>}
+
+      <div className={outcome ? 'flex flex-wrap items-center gap-3' : 'hidden'}>
         {/* Beyond authority the decision cannot be taken here at all: the
             one thing to do is send it for validation. */}
         {overAuthority ? (
@@ -1011,7 +1043,7 @@ function DecisionForm({
         )}
       </div>
 
-      {validationOpen && (
+      {validationOpen && outcome && (
         <SendForValidationModal
           requestId={request.id}
           stream="credit"
@@ -1232,34 +1264,6 @@ function ConditionsRepeater({
 // ---------------------------------------------------------------------------
 // The engine's suggested limit, in the request's currency
 // ---------------------------------------------------------------------------
-
-/** The engine computes its limit in the currency of the statements it rated
- * (KZT for a Kazakh buyer), while the request is in its own currency.
- * «3,333,248,000 KZT» next to a 300,000 USD request reads as nonsense, so it
- * is shown in the request currency first with the original in brackets — or,
- * when there is no rate, in the original with that said out loud. Converted
- * at the latest rates through UZS (convertAtLatest), for reading only. */
-/** The engine's suggested limit in the request's currency, converted at the
- * latest rates through UZS (convertAtLatest), for reading only. `value` is
- * what to show in `to`; null when there is none, or no rate to convert. */
-function useSuggestedInCurrency(amount: number | string | null, from: string | null, to: string) {
-  const fromRates = useLatestRatesFor(!from || from === to ? '' : from)
-  const toRates = useLatestRatesFor(!from || from === to ? '' : to)
-  if (amount === null || amount === '' || !from) return { value: null, original: null, state: 'none' as const }
-  const original = Number(amount)
-  if (from === to) return { value: original, original, state: 'same' as const }
-  if (fromRates.isLoading || toRates.isLoading) return { value: null, original, state: 'loading' as const }
-  const converted = convertAtLatest(
-    original,
-    from,
-    to,
-    [...(fromRates.data ?? []), ...(toRates.data ?? [])],
-    new Date().toISOString().slice(0, 10),
-  )
-  return converted === null
-    ? { value: null, original, state: 'noRate' as const }
-    : { value: converted, original, state: 'converted' as const }
-}
 
 function SuggestedLimit({
   amount,

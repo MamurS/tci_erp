@@ -7,8 +7,8 @@ order: 8
 
 Display settings are personal and kept on the server: on any computer you see the system as you set it up. They are in the user menu ({{ui:account.display.title}}) and on {{ui:account.title}}.
 
-- **Zoom** — 100–200 %, enlarges the whole interface, like browser zoom. The default is 150 %.
-- **Text size** — 100–150 %, enlarges only the text; spacing and layout stay as they are.
+- **Zoom** — 100–200 %, enlarges the whole interface, like browser zoom. The default is 100 %.
+- **Text size** — 100–150 %, enlarges only the text; spacing and layout stay as they are. The default is 110 %.
 - **Colour theme** — blue (the default), salad green, teal, plum, graphite; light, dark or "as the device".
 - **Text on coloured badges** — pastel badges with dark text (the default) or solid ones with white.
 

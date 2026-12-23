@@ -31,21 +31,21 @@ describe('interface text size', () => {
     expect([...UI_SCALES]).toEqual([100, 125, 150, 175, 200])
   })
 
-  it('NULL and anything unknown read as the default, 150 %', () => {
-    expect(DEFAULT_UI_SCALE).toBe(150)
-    expect(uiScaleOrDefault(null)).toBe(150)
-    expect(uiScaleOrDefault(300)).toBe(150)
+  it('NULL and anything unknown read as the default, 100 %', () => {
+    expect(DEFAULT_UI_SCALE).toBe(100)
+    expect(uiScaleOrDefault(null)).toBe(100)
+    expect(uiScaleOrDefault(300)).toBe(100)
     expect(uiScaleOrDefault(200)).toBe(200)
     expect(isUiScale(125)).toBe(true)
     expect(isUiScale('125')).toBe(false)
   })
 
-  it('offers exactly the text sizes the database accepts; NULL reads as 100 %', () => {
+  it('offers exactly the text sizes the database accepts; NULL reads as 110 %', () => {
     expect(M81).toContain('check (ui_text_scale in (100, 110, 125, 140, 150))')
     expect([...UI_TEXT_SCALES]).toEqual([100, 110, 125, 140, 150])
-    expect(DEFAULT_UI_TEXT_SCALE).toBe(100)
-    expect(uiTextScaleOrDefault(null)).toBe(100)
-    expect(uiTextScaleOrDefault(175)).toBe(100)
+    expect(DEFAULT_UI_TEXT_SCALE).toBe(110)
+    expect(uiTextScaleOrDefault(null)).toBe(110)
+    expect(uiTextScaleOrDefault(175)).toBe(110)
     expect(isUiTextScale(125)).toBe(true)
   })
 
