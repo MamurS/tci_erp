@@ -79,6 +79,9 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-expose-header
 
 /** Answers the recording predates: functions added to the screens since. */
 const SINCE_RECORDED: Record<string, unknown> = {
+  // tci.client_notices / limit_notice_receipts (0100): nothing to tell.
+  'POST rpc/client_notices?': [],
+  'POST rpc/limit_notice_receipts?': [],
   // tci.group_rating_state (0074): no group rating set.
   'POST rpc/group_rating_state?': {
     parent_id: '00000000-0000-4000-8000-000000000001',

@@ -398,5 +398,13 @@
     "client"
    ]
   }
+ ],
+ "/portal/notices": [
+  {
+   "id": "portal-notices",
+   "roles": [
+    "client"
+   ]
+  }
  ]
 }

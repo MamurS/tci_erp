@@ -2458,7 +2458,15 @@
       }
     },
     "chooseOutcome": "Avval qarorni tanlang.",
-    "assessmentHint": "Odatda bayerning joriy reytingi: vakolatingiz yetarliligi shunga bog‘liq."
+    "assessmentHint": "Odatda bayerning joriy reytingi: vakolatingiz yetarliligi shunga bog‘liq.",
+    "notices": {
+      "title": "Sug‘urtalanuvchini xabardor qilish",
+      "hint": "Qaror portalda sug‘urtalanuvchiga qachon ko‘ringani va uni kim o‘qigani.",
+      "reached": "Portalda {{date}} dan ko‘rinadi",
+      "read": "O‘qidi: {{name}}, {{date}}",
+      "unread": "Hali o‘qilmagan",
+      "nobody": "Sug‘urtalanuvchining portalga kirishi yo‘q — unga boshqa yo‘l bilan xabar bering"
+    }
   },
   "entities": {
     "subtitle": "Yagona reyestr — sug‘urtalanuvchilar, bayerlar va tahlildagi tashkilotlar",
@@ -4538,6 +4546,106 @@
       "overdues": "Bayer, summa yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating",
       "claims": "Da’vo raqami, bayer, polis yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating",
       "declarations": "Davr, polis, summa yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating"
+    },
+    "notices": {
+      "title": "Xabarlar",
+      "subtitle": "Sug‘urtangizdagi barcha o‘zgarishlar: limitlar, deklaratsiyalar, da’volar, sug‘urta mukofoti va hujjatlar.",
+      "unread": "O‘qilmagan",
+      "critical": "E’tiboringizni talab qiladi",
+      "answer": "Tanishdim",
+      "answered": "o‘qilgan: {{date}}",
+      "open": "O‘tish",
+      "policy": "polis {{policy}}",
+      "empty": "Hozircha xabarlar yo‘q",
+      "emptyHint": "Bu yerda limitlar bo‘yicha qarorlar, deklaratsiya va da’volar bo‘yicha javoblar, hisoblar va hujjatlar paydo bo‘ladi.",
+      "failed": "Xabarlarni yuklab bo‘lmadi",
+      "answerFailed": "O‘qilganlik belgisi saqlanmadi. Qayta urinib ko‘ring.",
+      "bell_one": "Xabarlar: {{count}} ta o‘qilmagan",
+      "bell_other": "Xabarlar: {{count}} ta o‘qilmagan",
+      "more_one": "Yana {{count}} ta xabar",
+      "more_other": "Yana {{count}} ta xabar",
+      "kinds": {
+        "limit_granted": {
+          "title": "{{buyer}} bayeri uchun limit: {{amount}}",
+          "detail": "Limit {{until}} gacha amal qiladi."
+        },
+        "limit_increased": {
+          "title": "{{buyer}} bayeri uchun limit {{amount}} gacha oshirildi",
+          "detail": "Avvalgi limit — {{previous}}."
+        },
+        "limit_reduced": {
+          "title": "{{buyer}} bayeri uchun limit {{amount}} gacha kamaytirildi",
+          "detail": "Avvalgi limit — {{previous}}. Yangi jo‘natmalar faqat yangi summa doirasida qoplanadi."
+        },
+        "limit_changed": {
+          "title": "{{buyer}} bayeri uchun limit o‘zgartirildi: {{amount}}",
+          "detail": "Avvalgi limit — {{previous}}."
+        },
+        "limit_renewed": {
+          "title": "{{buyer}} bayeri uchun limit tasdiqlandi: {{amount}}",
+          "detail": "Limit {{until}} gacha amal qiladi."
+        },
+        "limit_declined": {
+          "title": "{{buyer}} bayeri uchun limit ma’qullanmadi",
+          "detail": "Bu bayerga jo‘natmalar qoplanmaydi."
+        },
+        "limit_revoked": {
+          "title": "{{buyer}} bayeri uchun limit bekor qilindi",
+          "detail": "Bu bayerga yangi jo‘natmalar {{date}} dan boshlab qoplanmaydi. Bu sanagacha qilingan jo‘natmalarga ta’sir qilmaydi."
+        },
+        "limit_expiring": {
+          "title": "{{buyer}} bayeri uchun limit muddati {{until}} da tugaydi",
+          "detail": "Bu bayerga jo‘natishni davom ettirsangiz, yangi limitni oldindan so‘rang."
+        },
+        "policy_expiring": {
+          "title": "{{policy}} polisi {{until}} da tugaydi",
+          "detail": "Sug‘urtani uzilishsiz uzaytirish uchun menejeringizga murojaat qiling."
+        },
+        "declaration_accepted": {
+          "title": "{{from}} — {{to}} davri uchun deklaratsiya qabul qilindi",
+          "detail": "Davr uchun sug‘urta mukofoti hisoblandi, u «Deklaratsiyalar» bo‘limida ko‘rinadi."
+        },
+        "declaration_disputed": {
+          "title": "{{from}} — {{to}} davri uchun deklaratsiya bo‘yicha savollar bor",
+          "detail": "Deklaratsiyani oching: unda nimani aniqlashtirish kerakligi ko‘rsatilgan."
+        },
+        "claim_info_requested": {
+          "title": "{{claim}} da’vosi bo‘yicha ma’lumot kerak",
+          "detail": "Javob bermaguningizcha ko‘rib chiqish to‘xtatib turiladi."
+        },
+        "claim_approved": {
+          "title": "{{claim}} da’vosi tan olindi",
+          "detail": "Qoplama: {{amount}}."
+        },
+        "claim_partially_approved": {
+          "title": "{{claim}} da’vosi qisman tan olindi",
+          "detail": "Qoplama: {{amount}}. Hisob-kitob da’voda ko‘rsatilgan."
+        },
+        "claim_declined": {
+          "title": "{{claim}} da’vosi rad etildi",
+          "detail": "Sababi da’voda ko‘rsatilgan."
+        },
+        "claim_paid": {
+          "title": "{{claim}} da’vosi bo‘yicha qoplama to‘landi",
+          "detail": "Qoplama summasi: {{amount}}."
+        },
+        "premium_invoiced": {
+          "title": "{{invoice}} hisobi {{amount}} ga taqdim etildi",
+          "detail": "To‘lov muddati: {{due}}."
+        },
+        "premium_overdue": {
+          "title": "Sug‘urta mukofoti to‘lovi kechikmoqda: {{amount}}",
+          "detail": "To‘lov muddati {{due}} edi."
+        },
+        "offer_published": {
+          "title": "Siz uchun {{offer}} taklifi tayyor",
+          "detail": "Taklif {{until}} gacha amal qiladi."
+        },
+        "contract_shared": {
+          "title": "{{contract}} shartnoma loyihasi tanishish uchun tayyor",
+          "detail": "Uni o‘qib, izoh qoldirishingiz mumkin."
+        }
+      }
     }
   },
   "declarations": {

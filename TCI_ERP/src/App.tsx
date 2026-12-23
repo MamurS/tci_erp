@@ -83,6 +83,7 @@ const PortalPremiumPage = lazyPage(portal, 'PortalPremiumPage')
 const PortalOverduesPage = lazyPage(portal, 'PortalOverduesPage')
 const PortalClaimsPage = lazyPage(portal, 'PortalClaimsPage')
 const PortalSubmissionsPage = lazyPage(portal, 'PortalSubmissionsPage')
+const PortalNoticesPage = lazyPage(() => import('./features/notices/PortalNoticesPage'), 'PortalNoticesPage')
 const PortalAccountPage = lazyPage(portal, 'PortalAccountPage')
 
 /** Old /buyers and /policyholders bookmarks land on /entities (query kept). */
@@ -132,6 +133,7 @@ export default function App() {
               <Route path="contracts" element={<PortalContractsPage />} />
               <Route path="offers" element={<PortalOffersPage />} />
               <Route path="offers/:offerId" element={<PortalOfferPage />} />
+              <Route path="notices" element={<PortalNoticesPage />} />
               <Route path="account" element={<PortalAccountPage />} />
               {/* The user guide, portal face: the client topics only. */}
               <Route path="help" element={<PortalHelpPage />} />
