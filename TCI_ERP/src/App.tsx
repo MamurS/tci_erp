@@ -11,7 +11,7 @@ import { MfaVerifyPage } from './pages/MfaVerifyPage'
 import { NoAccessPage } from './pages/NoAccessPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PortalRedirect } from './auth/PortalRedirect'
-import { LoadingScreen } from './components/ui'
+import { ErrorBoundary, LoadingScreen } from './components/ui'
 import { lazyPage } from './lib/lazyPage'
 import { legacyRedirect } from './features/entities/redirects'
 import { LEGACY_POLICY_VIEW_PATHS } from './features/policies/views'
@@ -93,12 +93,14 @@ function LegacyRedirect() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   // The person's interface text size, once signed in (0076).
   useUiScaleSync()
   useUiTextScaleSync()
   useUiThemeSync()
   useUiBadgeInkSync()
   return (
+    <ErrorBoundary page resetKey={pathname}>
     <Suspense fallback={<LoadingScreen />}>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
@@ -220,5 +222,6 @@ export default function App() {
       </Route>
     </Routes>
     </Suspense>
+    </ErrorBoundary>
   )
 }

@@ -218,7 +218,35 @@
     "gradeMixBuyers": "Buyers",
     "gradeMixExposure": "Exposure",
     "gradeMixUzs": "Active limits, UZS equivalent.",
-    "gradeMixUnrated": "Active limits, UZS equivalent. A further {{amount}} UZS is on buyers with no grade."
+    "gradeMixUnrated": "Active limits, UZS equivalent. A further {{amount}} UZS is on buyers with no grade.",
+    "role": {
+      "queue": "Awaiting a decision",
+      "queueSum": "{{amount}} UZS in all",
+      "oldest": "Longest wait",
+      "reviews": "Reviews due in 30 days",
+      "reviewsOverdue": "overdue: {{count}}",
+      "deteriorated": "Rated worse than at decision",
+      "overdues": "Open overdue accounts",
+      "ratings": "Ratings to work",
+      "noRating": "No rating",
+      "newStatement": "New statements",
+      "staleRating": "Rating over a year old",
+      "activePolicies": "Active policies",
+      "expiring": "Expiring within 90 days",
+      "premiumOverdue": "Policies with premium overdue",
+      "claims": "Claims in progress",
+      "submissions": "Submissions in progress",
+      "withClient": "with the client: {{count}}",
+      "withSales": "Waiting on sales",
+      "claimsAwaitingInfo": "Awaiting information",
+      "claimsPaid": "Paid this month",
+      "dataRequests": "Open data requests",
+      "mine": "mine: {{count}}",
+      "proposals": "Proposed buyers",
+      "noStatements": "No statements",
+      "staleStatements": "Statements out of date",
+      "missingRegistry": "Registry details missing"
+    }
   },
   "buyers": {
     "subtitle": "Register of buyers (debtors) under credit assessment",
@@ -2324,7 +2352,59 @@
     },
     "quickView": {
       "openRequest": "Open request"
-    }
+    },
+    "dossier": {
+      "title": "Buyer dossier",
+      "against": "Against",
+      "for": "For",
+      "noAgainst": "Nothing on record speaks against it.",
+      "noFor": "Nothing on record speaks for it.",
+      "rulesNote": "Put together by rules from the system's data — a hint; the decision is the underwriter's.",
+      "exposure": "Active limits on the buyer",
+      "exposurePolicies_one": "on {{count}} policy",
+      "exposurePolicies_other": "on {{count}} policies",
+      "exposureMissing": "no rate: {{count}}",
+      "overdues": "Open overdue accounts",
+      "claims": "Claims in progress",
+      "of": "in all: {{count}}",
+      "years": "Statements, {{currency}}",
+      "year": "Year",
+      "revenue": "Revenue",
+      "netProfit": "Net profit",
+      "equityRatio": "Equity / assets",
+      "payablesDays": "Days payable",
+      "noYears": "No annual statements.",
+      "decisions": "Past decisions",
+      "noDecisions": "No decision has been made on this buyer yet.",
+      "allDecisions": "All decisions",
+      "failed": "The dossier could not be put together. Refresh the page.",
+      "points": {
+        "openOverdues_one": "{{count}} open overdue account, up to {{days}} days",
+        "openOverdues_other": "{{count}} open overdue accounts, up to {{days}} days",
+        "openClaims": "Claims in progress: {{count}}",
+        "pastClaims": "Claims indemnified on this buyer: {{count}}",
+        "revocations": "Limit revoked before: {{count}}",
+        "pastOverdues": "Overdue accounts settled in the past: {{count}}",
+        "cleanRecord": "No overdue accounts or claims on record",
+        "noStatements": "No financial statements",
+        "staleStatements": "Statements are {{months}} months old",
+        "loss": "Loss in {{year}}",
+        "profitable": "Profitable {{count}} years running",
+        "negativeEquity": "Negative equity",
+        "thinEquity": "Equity is only {{pct}}% of assets",
+        "strongEquity": "Equity is {{pct}}% of assets",
+        "revenueFell": "Revenue fell by {{pct}}%",
+        "revenueGrew": "Revenue grew by {{pct}}%",
+        "paysLater": "Pays its suppliers {{days}} days later than a year ago",
+        "unrated": "No rating",
+        "downgraded": "Rating lowered",
+        "upgraded": "Rating raised",
+        "aboveRecommended": "Request is above the recommended limit",
+        "withinRecommended": "Request is within the recommended limit"
+      }
+    },
+    "chooseOutcome": "Choose the outcome first.",
+    "assessmentHint": "The buyer's current rating by default: it sets which of your authorities applies."
   },
   "entities": {
     "subtitle": "Unified registry — policyholders, buyers and analysis prospects",
@@ -7841,6 +7921,15 @@
         "title": "Demo mode",
         "text": "Demo mode shows the screens with example data, so you can learn a screen before real work reaches it. Switch it here, in the user menu or on the account page; the yellow bar takes you back."
       }
+    }
+  },
+  "errors": {
+    "render": {
+      "page": "This screen could not be shown",
+      "panel": "This section could not be shown",
+      "hint": "The rest of the system works and what was saved on other screens is safe. If it happens again, tell your administrator which page it was.",
+      "retry": "Try again",
+      "reload": "Reload the page"
     }
   }
 }

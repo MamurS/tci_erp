@@ -15,7 +15,6 @@ import {
   EmptyState,
   Highlight,
   LinkRow,
-  KeyFigures,
   labelCol,
   SkeletonRows,
   Table,
@@ -97,7 +96,23 @@ export function InForceView() {
 
   return (
     <div>
-      <ViewBar hint={t('limits.workbench.inforce.subtitle')} />
+      {/* The whole book's figures are on the band; a search says here what it
+          found, in the hint's own place, so nothing below moves. */}
+      <ViewBar
+        hint={
+          query.trim()
+            ? [
+                `${t('portfolio.credit.limits')}: ${formatAmount(rows.length, locale)}`,
+                `${t('portfolio.credit.buyers')}: ${formatAmount(buyers, locale)}`,
+                `${t('portfolio.credit.exposure')}: ${formatCompact(total.uzs, locale)} UZS`,
+                total.missing > 0 ? t('portfolio.credit.exposureMissing', { count: total.missing }) : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')
+            : t('limits.workbench.inforce.subtitle')
+        }
+        actions={<TableSettings table="limits-inforce" columns={columnLabels} />}
+      />
 
       {isLoading ? (
         // Rows in their place while the register loads, never a spinner.
@@ -113,23 +128,6 @@ export function InForceView() {
         </Card>
       ) : (
         <div className="grid gap-4">
-          <KeyFigures
-            className=""
-            items={[
-              { label: t('portfolio.credit.limits'), value: formatAmount(rows.length, locale) },
-              { label: t('portfolio.credit.buyers'), value: formatAmount(buyers, locale) },
-              {
-                label: t('portfolio.credit.exposure'),
-                value: `${formatCompact(total.uzs, locale)} UZS`,
-                meta: total.missing > 0 ? t('portfolio.credit.exposureMissing', { count: total.missing }) : undefined,
-              },
-            ]}
-          />
-
-          <div className="flex justify-end">
-            <TableSettings table="limits-inforce" columns={columnLabels} />
-          </div>
-
           {!rows.length ? (
             <Card className="p-6">
               <EmptyState title={t('limits.workbench.inforce.noMatch')} hint={t('limits.workbench.inforce.noMatchHint')} />

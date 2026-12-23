@@ -42,8 +42,8 @@ export const COL = {
   pct: '5.5rem',
   /** A currency code on its own */
   currency: '4.5rem',
-  /** A grade badge (A1 … D) */
-  grade: '5rem',
+  /** A grade badge (A1 … D) under its header («Рейтинг») */
+  grade: '6.25rem',
   /** A flag and an ISO country code */
   country: '5.5rem',
   /** One icon button (⋯, remove) */

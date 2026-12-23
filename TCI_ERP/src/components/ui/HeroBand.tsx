@@ -16,8 +16,12 @@ import type { ReactNode } from 'react'
 import { OnBandContext } from './bandContext'
 import { PageHelpContext } from './pageHelp'
 import { HERO_MOSAIC_URI } from './heroMosaic'
+import { BandFiguresContext } from './bandFigures'
 
 interface HeroBandProps {
+  /** The figures (`children`) in one line beside the title instead of tiles:
+   * a working screen, whose list must start high. */
+  line?: boolean
   eyebrow?: ReactNode
   title: ReactNode
   subtitle?: ReactNode
@@ -71,6 +75,7 @@ export function HeroBand({
   bleed = 'app',
   compact = false,
   stats,
+  line = false,
 }: HeroBandProps) {
   const Help = useContext(PageHelpContext)
   return (
@@ -109,6 +114,11 @@ export function HeroBand({
               </div>
               {subtitle && <div className="mt-2 text-body text-accent-100">{subtitle}</div>}
             </div>
+            {line && children && (
+              <BandFiguresContext.Provider value="line">
+                <div className="flex min-w-0 flex-wrap items-end gap-x-8 gap-y-3">{children}</div>
+              </BandFiguresContext.Provider>
+            )}
             {stats && stats.length > 0 && (
               <dl className="flex flex-wrap items-end gap-x-8 gap-y-3">
                 {stats.map((stat) => (
@@ -135,7 +145,7 @@ export function HeroBand({
             </OnBandContext.Provider>
           )}
         </div>
-        {children && (
+        {!line && children && (
           // As many tiles to a row as fit at their least width, which grows
           // with the person's text size (uiScale.ts): a figure never cut.
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(10rem*var(--ui-text,1))),1fr))] gap-4">

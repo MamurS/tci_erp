@@ -218,7 +218,35 @@
     "gradeMixBuyers": "Bayerlar",
     "gradeMixExposure": "Ekspozitsiya",
     "gradeMixUzs": "Amaldagi limitlar, UZS ekv.",
-    "gradeMixUnrated": "Amaldagi limitlar, UZS ekv. Yana {{amount}} UZS reytingsiz bayerlarga to‘g‘ri keladi."
+    "gradeMixUnrated": "Amaldagi limitlar, UZS ekv. Yana {{amount}} UZS reytingsiz bayerlarga to‘g‘ri keladi.",
+    "role": {
+      "queue": "Qaror kutmoqda",
+      "queueSum": "jami {{amount}} UZS",
+      "oldest": "Eng uzoq kutayotgani",
+      "reviews": "30 kun ichida qayta ko‘rish",
+      "reviewsOverdue": "muddati o‘tgan: {{count}}",
+      "deteriorated": "Reytingi qarordagidan yomon",
+      "overdues": "Ochiq muddati o‘tgan qarzlar",
+      "ratings": "Ishdagi reytinglar",
+      "noRating": "Reytingsiz",
+      "newStatement": "Yangi hisobot bor",
+      "staleRating": "Reytingga bir yildan oshgan",
+      "activePolicies": "Amaldagi polislar",
+      "expiring": "90 kun ichida tugaydi",
+      "premiumOverdue": "Mukofoti kechikkan polislar",
+      "claims": "Ishdagi da’volar",
+      "submissions": "Ishdagi arizalar",
+      "withClient": "mijozda: {{count}}",
+      "withSales": "Sotuvni kutmoqda",
+      "claimsAwaitingInfo": "Ma’lumot kutilmoqda",
+      "claimsPaid": "Shu oyda to‘langan",
+      "dataRequests": "Ochiq ma’lumot so‘rovlari",
+      "mine": "menda: {{count}}",
+      "proposals": "Taklif qilingan bayerlar",
+      "noStatements": "Hisobot yo‘q",
+      "staleStatements": "Hisobot eskirgan",
+      "missingRegistry": "Rekvizitlar yetishmaydi"
+    }
   },
   "buyers": {
     "subtitle": "Kredit bahosidagi bayerlar (debitorlar) reyestri",
@@ -1519,7 +1547,7 @@
       "days": "{{count}} kun",
       "daysSuffix": "kun",
       "liabilityBasis": {
-        "label": "Maksimal javobgarlik asosi",
+        "label": "Javobgarlikning maksimal limiti asosi",
         "amount": "Summa",
         "multiple": "× mukofot"
       }
@@ -2324,7 +2352,59 @@
     },
     "quickView": {
       "openRequest": "So‘rovni ochish"
-    }
+    },
+    "dossier": {
+      "title": "Bayer dosyesi",
+      "against": "Qarshi",
+      "for": "Yoqlab",
+      "noAgainst": "Mavjud ma’lumotlarda qarshi dalil yo‘q.",
+      "noFor": "Mavjud ma’lumotlarda yoqlovchi dalil yo‘q.",
+      "rulesNote": "Tizim ma’lumotlaridan qoidalar asosida yig‘ilgan — bu maslahat, qaror anderrayterniki.",
+      "exposure": "Bayerga amaldagi limitlar",
+      "exposurePolicies_one": "{{count}} ta polis bo‘yicha",
+      "exposurePolicies_other": "{{count}} ta polis bo‘yicha",
+      "exposureMissing": "kurssiz: {{count}}",
+      "overdues": "Ochiq muddati o‘tgan qarzlar",
+      "claims": "Ishdagi da’volar",
+      "of": "jami: {{count}}",
+      "years": "Hisobot, {{currency}}",
+      "year": "Yil",
+      "revenue": "Tushum",
+      "netProfit": "Sof foyda",
+      "equityRatio": "Kapital / aktivlar",
+      "payablesDays": "Yetkazib beruvchilarga to‘lov, kun",
+      "noYears": "Yillik hisobot yo‘q.",
+      "decisions": "Oldingi qarorlar",
+      "noDecisions": "Bu bayer bo‘yicha hali qaror qabul qilinmagan.",
+      "allDecisions": "Barcha qarorlar",
+      "failed": "Dosyeni yig‘ib bo‘lmadi. Sahifani yangilang.",
+      "points": {
+        "openOverdues_one": "{{count}} ta ochiq muddati o‘tgan qarz, {{days}} kungacha",
+        "openOverdues_other": "{{count}} ta ochiq muddati o‘tgan qarz, {{days}} kungacha",
+        "openClaims": "Ishdagi da’volar: {{count}}",
+        "pastClaims": "Bu bayer bo‘yicha to‘langan da’volar: {{count}}",
+        "revocations": "Limit avval bekor qilingan: {{count}}",
+        "pastOverdues": "O‘tmishda yopilgan muddati o‘tgan qarzlar: {{count}}",
+        "cleanRecord": "Muddati o‘tgan qarz va da’volar bo‘lmagan",
+        "noStatements": "Moliyaviy hisobot yo‘q",
+        "staleStatements": "Hisobotga {{months}} oy bo‘lgan",
+        "loss": "{{year}}-yilda zarar",
+        "profitable": "Ketma-ket {{count}} yil foydada",
+        "negativeEquity": "Kapital manfiy",
+        "thinEquity": "Kapital aktivlarning atigi {{pct}} %i",
+        "strongEquity": "Kapital aktivlarning {{pct}} %i",
+        "revenueFell": "Tushum {{pct}} % ga kamaygan",
+        "revenueGrew": "Tushum {{pct}} % ga o‘sgan",
+        "paysLater": "Yetkazib beruvchilarga bir yil avvalgidan {{days}} kun kech to‘laydi",
+        "unrated": "Reyting yo‘q",
+        "downgraded": "Reyting pasaytirilgan",
+        "upgraded": "Reyting ko‘tarilgan",
+        "aboveRecommended": "So‘rov tavsiya etilgan limitdan yuqori",
+        "withinRecommended": "So‘rov tavsiya etilgan limit doirasida"
+      }
+    },
+    "chooseOutcome": "Avval qarorni tanlang.",
+    "assessmentHint": "Odatda bayerning joriy reytingi: vakolatingiz yetarliligi shunga bog‘liq."
   },
   "entities": {
     "subtitle": "Yagona reyestr — sug‘urtalanuvchilar, bayerlar va tahlildagi tashkilotlar",
@@ -2990,8 +3070,8 @@
       "insured_percentage": "Sug‘urta qoplamasi foizi",
       "premium_rate_pct": "Mukofot stavkasi, %",
       "minimum_premium": "Minimal mukofot",
-      "max_liability_amount": "Maksimal javobgarlik",
-      "max_liability_premium_multiple": "Maksimal javobgarlik, × mukofot",
+      "max_liability_amount": "Javobgarlikning maksimal limiti",
+      "max_liability_premium_multiple": "Javobgarlikning maksimal limiti, × mukofot",
       "discretionary_limit": "Diskretsion limit",
       "nql_amount": "Qoplanmaydigan zarar (NQL)",
       "deductible_each_loss": "Har bir zarar bo‘yicha franshiza",
@@ -5011,7 +5091,7 @@
       "nql": "Qoplanmaydigan zarar (NQL)",
       "deductible": "Har bir zarar bo‘yicha franshiza",
       "aggregateFirstLoss": "Yig‘ma franshiza",
-      "maxLiability": "Maksimal javobgarlik",
+      "maxLiability": "Javobgarlikning maksimal limiti",
       "maxPaymentTerms": "Maksimal kredit muddati, kun",
       "waitingPeriod": "Kutish muddati, kun",
       "invoiceNumber": "Hisob-faktura",
@@ -5108,7 +5188,7 @@
         "insuredPercentage": "Qoplash foizi",
         "deductible": "Franshiza chegirilgan",
         "aggregateFirstLoss": "Yig‘ma franshiza chegirilgan",
-        "maxLiability": "Maksimal javobgarlik bilan cheklangan",
+        "maxLiability": "Javobgarlikning maksimal limiti bilan cheklangan",
         "nqlThreshold": "Qoplanmaydigan zarar chegarasi (NQL)"
       },
       "qualifies": "Chegaradan o‘tadi",
@@ -5148,7 +5228,7 @@
       "emptyHint": "Ushbu ob’ekt bo‘yicha da’vo bildirilmagan."
     },
     "liability": {
-      "max": "Maksimal javobgarlik",
+      "max": "Javobgarlikning maksimal limiti",
       "consumed": "Ishlatilgan",
       "remaining": "Qoldiq",
       "uncapped": "Cheklanmagan",
@@ -5621,8 +5701,8 @@
       "policy_expiry_date": "Tugash sanasi",
       "policy_currency": "Shartnoma valyutasi",
       "policy_insured_percentage": "Sug‘urtalangan ulush",
-      "policy_max_liability_amount": "Eng yuqori javobgarlik",
-      "policy_max_liability_multiple": "Eng yuqori javobgarlik, mukofotga karrali",
+      "policy_max_liability_amount": "Javobgarlikning maksimal limiti",
+      "policy_max_liability_multiple": "Javobgarlikning maksimal limiti, mukofotga karrali",
       "policy_nql_amount": "Qoplanmaydigan zarar (NQL)",
       "policy_deductible": "Har bir zarar bo‘yicha franshiza",
       "policy_aggregate_first_loss": "Agregat franshiza",
@@ -5703,7 +5783,7 @@
       "earned": "ishlab topilgan {{amount}}",
       "premiumPaid": "To‘langan mukofot",
       "overdue": "muddati o‘tgan {{amount}}",
-      "maxLiability": "Maksimal javobgarlik",
+      "maxLiability": "Javobgarlikning maksimal limiti",
       "claims": "Sug‘urta da’volari",
       "openClaims_one": "{{count}} ta ishda",
       "openClaims_other": "{{count}} ta ishda",
@@ -7841,6 +7921,15 @@
         "title": "Demo rejim",
         "text": "Demo rejim ekranlarni namunaviy ma’lumotlar bilan ko‘rsatadi — shunda ekranni haqiqiy ish paydo bo‘lishidan oldin o‘rganib olasiz. U shu yerda, foydalanuvchi menyusida yoki hisob sahifasida yoqiladi; yuqoridagi sariq chiziq ishchi ma’lumotlarga qaytaradi."
       }
+    }
+  },
+  "errors": {
+    "render": {
+      "page": "Bu ekran ochilmadi",
+      "panel": "Bu bo‘lim ochilmadi",
+      "hint": "Tizimning qolgan qismi ishlayapti, boshqa ekranlarda saqlangan ma’lumotlar joyida. Xato takrorlansa, u qaysi sahifada chiqqanini administratorga ayting.",
+      "retry": "Qayta urinish",
+      "reload": "Sahifani qayta yuklash"
     }
   }
 }

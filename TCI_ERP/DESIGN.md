@@ -431,8 +431,9 @@ the band is the one loud element.
   hero's foot, so nothing moves when it appears. Its height is
   `--card-sticky-h`, under which the financial rows stick.
 * **A section's book is on its band.** «Кредитные лимиты» (credit desk) and
-  «Полисы» (commercial desk) carry their book's key figures as tiles on the
-  navy band — exposure, active limits, buyers, policies; active policies,
+  «Полисы» (commercial desk) carry their book's key figures on the navy
+  band, in ONE line beside the title (`HeroBand line`; tiles until the audit
+  of 2026-12, when they pushed the list off the first screen) — exposure, active limits, buyers, policies; active policies,
   open claims, credit limits, overdue premium — on EVERY view of the section
   (`SectionPage figures`, `portfolio/BookFigures.tsx`), so the tabs under
   the band never move. Roles without the overview keep the compact band.
@@ -1002,10 +1003,10 @@ mode; `themes.test.ts` keeps the lists in step with 0082.
 
 Two personal settings, both kept on the server (`src/lib/uiScale.ts`):
 
-* **Zoom** (0076, 100–200 %, default 150 %) — the root font size. Every size
+* **Zoom** (0076, 100–200 %, default 100 %) — the root font size. Every size
   is rem and follows it; the breakpoints are container queries in rem on
   `<body>`, so the layout responds as it would to browser zoom.
-* **Text size** (0081, 100 / 110 / 125 / 140 / 150 %, default 100 %) — only
+* **Text size** (0081, 100 / 110 / 125 / 140 / 150 %, default 110 %) — only
   the type. The seven text tokens are `calc(size × var(--ui-text))`; a box
   that IS a line of text grows with them (`h-text-*`, `leading-text-*` —
   badges, counters); so do the widths reserved for text: table columns

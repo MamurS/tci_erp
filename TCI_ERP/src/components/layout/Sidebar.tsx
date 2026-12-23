@@ -83,7 +83,8 @@ export function Sidebar({
         }
       >
         <Icon className="size-4 shrink-0" strokeWidth={1.75} />
-        <span className="flex-1 truncate" title={t(`nav.${item.key}`)}>{t(`nav.${item.key}`)}</span>
+        {/* A long name takes a second line; it is never cut. */}
+        <span className="min-w-0 flex-1 leading-snug">{t(`nav.${item.key}`)}</span>
         {showEscalated && (
           <Count value={escalatedCount} digits={1} className="bg-warning-100 text-warning-800 in-data-[badge-ink=white]:bg-warning-300 in-data-[badge-ink=white]:text-slate-900" title={t('limits.tabs.escalated')} />
         )}

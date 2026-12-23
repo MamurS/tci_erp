@@ -12,9 +12,9 @@ A limit request waits for a credit decision.
 
 ## Steps
 
-1. Open the request: on the right, the buyer, their grade, the recommended limit, other active limits, the group, open overdue notifications.
+1. Open the request: on the right, the buyer, their grade, the recommended limit, other active limits, the group, open overdue notifications. {{ui:limits.dossier.title}} below the profile gathers the points against and for, overdue accounts and claims, three years of statements and past decisions. It is a hint by rules, not a decision.
 2. Press {{ui:limits.actions.startReview}} — the request moves to {{ui:limits.statuses.under_review}}.
-3. Fill in the decision: {{ui:limits.outcomes.approved}}, {{ui:limits.outcomes.partial}} or {{ui:limits.outcomes.declined}}; amount, payment terms, validity, conditions. The meters above the form show your authority and the group exposure after the decision.
+3. Choose the outcome (none is preselected): {{ui:limits.outcomes.approved}}, {{ui:limits.outcomes.partial}} or {{ui:limits.outcomes.declined}}; amount, payment terms, validity, conditions. The meters above the form show your authority and the group exposure after the decision.
 4. {{ui:limits.actions.decide}}. If the amount in UZS is above your authority for the rating band, nothing is recorded: the system offers {{ui:limits.validation.send}} (see {{link:credit-authority}}).
 5. If the decision would exceed the {{term:group-limit|group limit}}, the request moves to {{ui:limits.statuses.escalated}} and the credit desk gets a task.
 

@@ -29,8 +29,10 @@ import { useSyncExternalStore } from 'react'
 export const UI_SCALES = [100, 125, 150, 175, 200] as const
 export type UiScale = (typeof UI_SCALES)[number]
 
-/** The owner's choice (2026-10-25): larger than the browser's default. */
-export const DEFAULT_UI_SCALE: UiScale = 150
+/** The layout as designed (audit 2026-12): at 150 % — the default until then —
+ * a registry's first row was below a 1440×900 screen. Larger LETTERS are the
+ * text size's job, and its default grew instead. */
+export const DEFAULT_UI_SCALE: UiScale = 100
 
 const STORAGE_KEY = 'tci-erp-ui-scale'
 
@@ -38,8 +40,8 @@ const STORAGE_KEY = 'tci-erp-ui-scale'
 export const UI_TEXT_SCALES = [100, 110, 125, 140, 150] as const
 export type UiTextScale = (typeof UI_TEXT_SCALES)[number]
 
-/** The tokens as designed; a person who wants larger type says so. */
-export const DEFAULT_UI_TEXT_SCALE: UiTextScale = 100
+/** Larger than the tokens as designed («the text at 100 % is too small»). */
+export const DEFAULT_UI_TEXT_SCALE: UiTextScale = 110
 
 const TEXT_STORAGE_KEY = 'tci-erp-ui-text'
 

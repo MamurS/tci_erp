@@ -6,11 +6,13 @@
  * a link when it leads somewhere.
  */
 
+import { useContext } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { formatPercent } from '../../lib/format'
+import { BandFiguresContext } from './bandFigures'
 import { kpiDelta, sparklinePath } from './kpi'
 import type { GoodDirection } from './kpi'
 
@@ -72,8 +74,32 @@ export function KpiCard({
 }: KpiCardProps) {
   const inv = tone === 'inverse'
   const { i18n } = useTranslation()
+  const line = useContext(BandFiguresContext) === 'line' && inv
   const delta = kpiDelta(current, baseline, good)
   const path = trend ? sparklinePath(trend) : null
+  if (line) {
+    // One figure of a working screen's band: label over value, the rest on hover.
+    const hint = [title, typeof meta === 'string' ? meta : null].filter(Boolean).join('\n') || undefined
+    const figure = (
+      <>
+        <span className="text-caption font-medium whitespace-nowrap text-accent-100">{label}</span>
+        <span className="flex items-baseline gap-2 font-display text-headline leading-none font-bold whitespace-nowrap text-white tabular-nums">
+          {value}
+          {unit && <span className="font-sans text-caption font-medium text-accent-100">{unit}</span>}
+        </span>
+      </>
+    )
+    const cls = 'flex min-h-6 min-w-0 flex-col gap-1 rounded-md text-left'
+    return to ? (
+      <Link to={to} data-kpi title={hint} className={`${cls} underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200`}>
+        {figure}
+      </Link>
+    ) : (
+      <div data-kpi title={hint} className={cls}>
+        {figure}
+      </div>
+    )
+  }
   const body = (
     <>
       {ribbon && <span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${ribbon}`} />}

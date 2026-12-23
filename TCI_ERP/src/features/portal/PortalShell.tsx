@@ -6,7 +6,7 @@
  */
 
 import { Suspense, useEffect, useMemo, useRef } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { PageLoading } from '../../components/layout/PageLoading'
 import { SignInNotice } from '../../auth/SignInNotice'
 import { NewVersionNotice } from '../../components/layout/NewVersionNotice'
@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { LogOut } from 'lucide-react'
 
 import { useAuth } from '../../auth/AuthContext'
-import { BrandMark, PageHelpContext, TablePrefsContext } from '../../components/ui'
+import { BrandMark, ErrorBoundary, PageHelpContext, TablePrefsContext } from '../../components/ui'
 import { HelpButton, PageHelpLink } from '../help/HelpButton'
 import { useHelpHotkey } from '../help/useHelpHotkey'
 import { LanguageSwitcher } from '../../components/layout/LanguageSwitcher'
@@ -25,6 +25,7 @@ import { PORTAL_NAV_ITEMS } from './navigation'
 import { useMyEntity } from './api'
 
 export function PortalShell() {
+  const { pathname } = useLocation()
   const newVersion = useNewVersion()
   useDemoModeTabSync()
   // F1: the guide's topic for the portal page that is open.
@@ -113,7 +114,9 @@ export function PortalShell() {
         <TablePrefsContext.Provider value={tablePrefs}>
           <PageHelpContext.Provider value={PageHelpLink}>
             <Suspense fallback={<PageLoading />}>
-              <Outlet />
+              <ErrorBoundary page resetKey={pathname}>
+                <Outlet />
+              </ErrorBoundary>
             </Suspense>
           </PageHelpContext.Provider>
         </TablePrefsContext.Provider>
