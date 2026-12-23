@@ -56,8 +56,10 @@ real engine output. `demo-workflow.sql` holds the workflow, written by hand.
 
 ## Cast
 
-All demo users share one password, given out of band. Only its bcrypt hash
-is in the repository.
+The password hash is NOT in the repository (removed 2026-12-23: the repository
+is public): `demo-seed.sql` carries the placeholder `__DEMO_BCRYPT_HASH__`,
+replaced locally before a run. Demonstrations move to the separate project
+Demo_tci_erp — see `docs/DEMO-ENVIRONMENT.md`.
 
 | Login | Role | Notes |
 |---|---|---|

@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -75,9 +75,35 @@ function guideAssets(): Plugin {
   }
 }
 
+/**
+ * public/_headers names the PRODUCTION Supabase host in the CSP. A build for
+ * another environment (the demo site) carries its own VITE_SUPABASE_URL, so
+ * the built _headers gets that host INSTEAD: each site may reach only its own
+ * database.
+ */
+const CSP_HOST = 'reunqrpeumokqgarknge.supabase.co'
+function cspHost(): Plugin {
+  let headers = ''
+  let host = CSP_HOST
+  return {
+    name: 'tci-csp-host',
+    apply: 'build',
+    configResolved(config) {
+      headers = path.resolve(config.root, config.build.outDir, '_headers')
+      const url = loadEnv(config.mode, config.envDir || config.root, 'VITE_').VITE_SUPABASE_URL
+      if (url) host = new URL(url).host
+    },
+    closeBundle() {
+      if (host === CSP_HOST || !fs.existsSync(headers)) return
+      if (!/^[a-z0-9.-]+$/.test(host)) throw new Error(`VITE_SUPABASE_URL: unexpected host ${host}`)
+      fs.writeFileSync(headers, fs.readFileSync(headers, 'utf8').replaceAll(CSP_HOST, host))
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), appVersion(), guideAssets()],
+  plugins: [react(), tailwindcss(), appVersion(), guideAssets(), cspHost()],
   // The standard wording templates ship as .docx assets (src/features/wording/defaults).
   assetsInclude: ['**/*.docx'],
 })

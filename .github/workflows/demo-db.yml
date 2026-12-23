@@ -1,0 +1,53 @@
+name: Demo database
+
+# Keeps the DEMO Supabase project (Demo_tci_erp) on the schema of `main`.
+# Demonstrations run there, so a demo account can never reach production data.
+# apply.sh skips what the project already has and refuses the canonical project.
+#
+# Needs one repository secret:
+#   DEMO_DB_URL  session-pooler connection string of Demo_tci_erp
+# Without it the job is SKIPPED with a notice, never failed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'TCI_ERP/supabase/migrations/**'
+      - 'TCI_ERP/tools/db/apply.sh'
+      - '.github/workflows/demo-db.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: demo-db
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the demo secret
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.secret.outputs.ready }}
+    steps:
+      - id: secret
+        env:
+          DB_URL: ${{ secrets.DEMO_DB_URL }}
+        run: |
+          if [ -n "$DB_URL" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else
+            echo "::warning title=Demo database skipped::Repository secret DEMO_DB_URL is not set."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  migrate:
+    name: Apply pending migrations
+    needs: check
+    if: needs.check.outputs.ready == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Apply
+        env:
+          DB_URL: ${{ secrets.DEMO_DB_URL }}
+        run: bash TCI_ERP/tools/db/apply.sh irujfhgyuhtvililuonf

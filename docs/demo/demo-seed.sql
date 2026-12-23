@@ -90,7 +90,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '7b506d75-5d76-6a3f-6381-15a969e1b6b0', 'authenticated', 'authenticated', 'demo.sales@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '7b506d75-5d76-6a3f-6381-15a969e1b6b0', 'authenticated', 'authenticated', 'demo.sales@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Dilnoza Karimova'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -103,7 +103,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '84a5a84b-70d2-3e5d-a890-b11ea01a1eab', 'authenticated', 'authenticated', 'demo.commercial@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '84a5a84b-70d2-3e5d-a890-b11ea01a1eab', 'authenticated', 'authenticated', 'demo.commercial@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Rustam Aliyev'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -120,7 +120,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '9edf48e0-0d16-dfc2-3708-363974de2e31', 'authenticated', 'authenticated', 'demo.credit@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '9edf48e0-0d16-dfc2-3708-363974de2e31', 'authenticated', 'authenticated', 'demo.credit@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Nodira Yusupova'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -138,7 +138,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '786267eb-8b8e-b7c5-3a0e-1ade9c709538', 'authenticated', 'authenticated', 'demo.credit.junior@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '786267eb-8b8e-b7c5-3a0e-1ade9c709538', 'authenticated', 'authenticated', 'demo.credit.junior@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Bekzod Tursunov'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -154,7 +154,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '02142852-795e-40aa-5630-0a9c7a9d0ecd', 'authenticated', 'authenticated', 'demo.claims@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '02142852-795e-40aa-5630-0a9c7a9d0ecd', 'authenticated', 'authenticated', 'demo.claims@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Sardor Rakhimov'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -167,7 +167,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '1552a892-2d66-d792-98cb-d0b110a819c7', 'authenticated', 'authenticated', 'demo.info@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '1552a892-2d66-d792-98cb-d0b110a819c7', 'authenticated', 'authenticated', 'demo.info@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Malika Nazarova'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
@@ -180,7 +180,7 @@ insert into auth.users (
   email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token, is_super_admin, is_sso_user, is_anonymous
 ) values (
-  '00000000-0000-0000-0000-000000000000', '9f2a60e1-2059-c5e6-fa04-2ed0c63843af', 'authenticated', 'authenticated', 'demo.client@demo.invalid', '$2a$10$3P9YD9MrkbL2D5Rd2Q4U7eG0YJR9NaVVH638g2XG2l5uBrUyZUN5m',
+  '00000000-0000-0000-0000-000000000000', '9f2a60e1-2059-c5e6-fa04-2ed0c63843af', 'authenticated', 'authenticated', 'demo.client@demo.invalid', '__DEMO_BCRYPT_HASH__',
   now(), now() - interval '120 days', now(), '{"provider":"email","providers":["email"]}'::jsonb,
   jsonb_build_object('full_name', 'Aziz Saidov'), '', '', '', '', '', '', '', '', null, false, false);
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
