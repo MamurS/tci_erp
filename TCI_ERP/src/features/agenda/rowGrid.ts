@@ -24,6 +24,10 @@
  *   honest against the three locale files.
  * - DUE: the widest due label is uz «365 kundan keyin» — 113 px (13 px
  *   semibold, tabular digits) → 7.25rem = 116 px. Right-aligned.
+ * On a phone the row stacks: the tag and the due date on the first line, the
+ * title, its context and the (always visible) actions below them; the owner is
+ * left out. The stripe runs down both lines.
+ *
  * - OWNER: the 28 px avatar (size-7).
  */
 
@@ -44,16 +48,16 @@ export const DUE_TRACK = '7.25rem'
  * (`--ui-text`, uiScale.ts). Gaps are gap-x-3; the right edge is pr-4, as before.
  */
 export const ROW_GRID =
-  'grid grid-cols-[3px_1.5rem_calc(8.75rem*var(--ui-text,1))_minmax(0,1fr)_calc(7.25rem*var(--ui-text,1))_1.75rem] gap-x-3 pr-4'
+  'grid grid-cols-[3px_1.5rem_calc(8.75rem*var(--ui-text,1))_minmax(0,1fr)_calc(7.25rem*var(--ui-text,1))_1.75rem] gap-x-3 pr-4 phone:grid-cols-[3px_minmax(0,1fr)_auto_auto]'
 
 /** The tracks by name, for placing a cell that spans more than one. */
 export const TRACK = {
-  stripe: 'col-start-1',
-  chevron: 'col-start-2',
-  tag: 'col-start-3',
-  main: 'col-start-4',
-  due: 'col-start-5',
-  owner: 'col-start-6',
+  stripe: 'col-start-1 phone:row-[1/span_2]',
+  chevron: 'col-start-2 phone:col-start-4 phone:row-start-1 phone:mt-2',
+  tag: 'col-start-3 phone:col-start-2 phone:row-start-1 phone:pt-3',
+  main: 'col-start-4 phone:col-start-2 phone:col-end-[-1] phone:row-start-2',
+  due: 'col-start-5 phone:col-start-3 phone:row-start-1 phone:pt-3',
+  owner: 'col-start-6 phone:hidden',
   /** From the tag track to the right edge: a composer under the row. */
-  tagToEnd: 'col-start-3 col-end-[-1]',
+  tagToEnd: 'col-start-3 col-end-[-1] phone:col-start-2',
 } as const

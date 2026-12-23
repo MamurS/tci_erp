@@ -4195,6 +4195,8 @@
     }
   },
   "portal": {
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
     "title": "Client portal",
     "loadFailed": "Could not load your data. Please try again.",
     "showTerms": "Show terms",

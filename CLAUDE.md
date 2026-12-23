@@ -1274,6 +1274,11 @@ is fine for internal test accounts and not fine for customers.
   for the policyholder waits for the owner's decision on what it may contain
   (grades and financials are never shown to a client today). See **Risk
   report rules**
+- [x] Upgrade stage 3a — phone (2026-12, NO migration): every recorded screen
+  fits 390 px (`e2e/layout/phone.spec.ts`), a register's row is a card
+  (`Table`, `.table-stack`, `TablePrefsContext.stackOnPhone`), the portal's
+  header is one row with a menu, the Agenda's row shows its title and actions
+  without hover. See DESIGN.md «Phone»
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)

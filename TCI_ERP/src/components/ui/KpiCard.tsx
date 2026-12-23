@@ -117,7 +117,7 @@ export function KpiCard({
         <span
           // A long figure breaks at its space («≈ 203.2» / «млн») rather
           // than be cut when the text size grows.
-          className={`font-display leading-none font-bold tabular-nums ${inv ? 'text-display text-white' : 'text-headline text-accent-700'}`}
+          className={`font-display leading-none font-bold tabular-nums ${inv ? 'text-display text-white phone:text-headline' : 'text-headline text-accent-700'}`}
         >
           {value}
         </span>

@@ -195,7 +195,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
             {expanded ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
           </button>
         ) : (
-          <span aria-hidden className={TRACK.chevron} />
+          <span aria-hidden className={`${TRACK.chevron} phone:hidden`} />
         )}
         <span className={`${TRACK.tag} flex min-w-0`}>
           <TypeTag
@@ -204,8 +204,8 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
             groupLimit={row.lead.task_type === 'limit_escalated' && row.lead.params?.reason === 'group_limit'}
           />
         </span>
-        <div className={`${TRACK.main} flex min-w-0 items-center gap-3`}>
-          <div className="min-w-0 flex-1 py-2">
+        <div className={`${TRACK.main} flex min-w-0 items-center gap-3 phone:flex-wrap phone:gap-y-0`}>
+          <div className="min-w-0 flex-1 py-2 phone:basis-full">
             <div className="flex min-w-0 items-center gap-2">
               <Link
                 to={object}
@@ -242,7 +242,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
           {/* Revealed by OPACITY, never display: the buttons' space is always
               taken, so hovering a row never moves its title, due date or owner. */}
           <div
-            className={`relative z-[1] flex shrink-0 items-center gap-2 transition-opacity ${
+            className={`relative z-[1] flex shrink-0 items-center gap-2 transition-opacity phone:pointer-events-auto phone:pb-3 phone:opacity-100 ${
               focused || commenting
                 ? ''
                 : 'pointer-events-none opacity-0 group-focus-within/row:pointer-events-auto group-focus-within/row:opacity-100 group-hover/row:pointer-events-auto group-hover/row:opacity-100'

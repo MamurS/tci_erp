@@ -57,7 +57,14 @@ export function parseDensity(value: string | null, fallback: Density): Density {
 
 /** Who the preferences belong to and the default density of the surface
  * (staff screens regular, the client portal relaxed). */
-export const TablePrefsContext = createContext<{ user: string; defaultDensity: Density }>({
+export const TablePrefsContext = createContext<{
+  user: string
+  defaultDensity: Density
+  /** On a phone every row is a card with its columns' names beside the values
+   * (index.css `.table-stack`): every table of the client portal; on staff
+   * screens the registers only — a financial (dense) sheet is read across. */
+  stackOnPhone?: 'all' | 'registers'
+}>({
   user: 'anonymous',
   defaultDensity: 'regular',
 })

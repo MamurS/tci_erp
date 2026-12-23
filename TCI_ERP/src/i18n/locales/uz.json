@@ -4195,6 +4195,8 @@
     }
   },
   "portal": {
+    "menuOpen": "Menyuni ochish",
+    "menuClose": "Menyuni yopish",
     "title": "Mijoz portali",
     "loadFailed": "Ma’lumotlarni yuklab bo‘lmadi. Qaytadan urinib ko‘ring.",
     "showTerms": "Shartlarni ko‘rsatish",

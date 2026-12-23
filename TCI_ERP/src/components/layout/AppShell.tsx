@@ -120,7 +120,7 @@ export function AppShell() {
   useHelpHotkey()
   const { session } = useAuth()
   const userId = session?.user.id ?? 'anonymous'
-  const tablePrefs = useMemo(() => ({ user: userId, defaultDensity: 'regular' as const }), [userId])
+  const tablePrefs = useMemo(() => ({ user: userId, defaultDensity: 'regular' as const, stackOnPhone: 'registers' as const }), [userId])
   const isDesktop = useIsDesktop()
   const [docked, setDocked] = useState<SidebarState>(readSidebar)
   const [peeking, setPeeking] = useState(false)
