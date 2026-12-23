@@ -32,6 +32,12 @@ export interface Policy {
   max_extension_period_days: number
   max_payment_terms_days: number
   declaration_frequency: DeclarationFrequency
+  noa_window_days: number
+  /** The policy this one renews, and the decision not to renew it (0103);
+   * written only by the renewal functions. */
+  renewed_from_id: string | null
+  renewal_declined_at: string | null
+  renewal_decline_reason: string | null
   notes: string | null
   created_by: string
   created_at: string

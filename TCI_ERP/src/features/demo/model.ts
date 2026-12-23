@@ -7,7 +7,7 @@
  * groups the counts and names the rules the screens repeat.
  */
 
-/** The 66 tables of `tci.demo_world_tables()`, grouped for the admin screen. */
+/** The 67 tables of `tci.demo_world_tables()`, grouped for the admin screen. */
 export const DEMO_AREAS = {
   companies: [
     'legal_entities',
@@ -50,6 +50,7 @@ export const DEMO_AREAS = {
   ],
   policies: [
     'policies',
+    'policy_endorsements',
     'policy_status_history',
     'policy_documents',
     'premium_instalments',

@@ -44,6 +44,7 @@ const policies = () => import('./features/policies')
 const PoliciesSection = lazyPage(policies, 'PoliciesSection')
 const PolicyDetailPage = lazyPage(policies, 'PolicyDetailPage')
 const PolicyFormPage = lazyPage(policies, 'PolicyFormPage')
+const EndorsementPrintPage = lazyPage(policies, 'EndorsementPrintPage')
 const declarations = () => import('./features/declarations')
 const DeclarationsPage = lazyPage(declarations, 'DeclarationsPage')
 const DeclarationDetailPage = lazyPage(declarations, 'DeclarationDetailPage')
@@ -110,6 +111,8 @@ export default function App() {
         <Route path="buyers/:id/report" element={<LegacyRedirect />} />
         {/* A contract draft on paper: the browser's «Save as PDF» (0057). */}
         <Route path="policies/contracts/:draftId/print" element={<ContractPrintPage />} />
+        {/* An endorsement on paper, for the policyholder's signature (0102). */}
+        <Route path="policies/:id/endorsements/:endorsementId/print" element={<EndorsementPrintPage />} />
         {/* A commercial offer on paper (0058); the role guard of /requests is
             not needed here — RLS returns nothing to anyone else. */}
         <Route path="requests/offers/:offerId/print" element={<OfferPrintPage />} />

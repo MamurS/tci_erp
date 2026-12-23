@@ -83,6 +83,10 @@ export const TASK_TYPES = [
   // analyst; the lists in use are missing or old
   'sanctions_match_review',
   'sanctions_list_due',
+  // Policy endorsements and renewals (migrations 0101–0103): the author reads
+  // the policyholder's answer; commercial underwriting renews an ending policy
+  'endorsement_answered',
+  'policy_renewal_due',
 ] as const
 
 export type TaskType = (typeof TASK_TYPES)[number]
@@ -117,6 +121,8 @@ export type TaskObjectType =
   | 'limit_validation'
   // a rating proposal waiting for (or answered by) a colleague or a level (0073)
   | 'rating_proposal_step'
+  // an endorsement the policyholder answered (0102)
+  | 'policy_endorsement'
   // a sector (one per industry) and its reviews (0085)
   | 'sector'
   // an internal country grade waiting for the head of credit analysis (0085)

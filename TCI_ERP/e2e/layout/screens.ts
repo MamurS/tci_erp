@@ -66,6 +66,7 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/policies/new': { skip: FORM },
   '/policies/:id': { role: 'commercial' },
   '/policies/:id/edit': { skip: FORM },
+  '/policies/:id/endorsements/:endorsementId/print': { skip: 'one printed A4 page: no table or list (e2e/shell/endorsements.spec.ts opens it)' },
   '/declarations': { role: 'commercial' },
   '/declarations/:id': { role: 'commercial' },
   '/overdues': { role: 'commercial' },

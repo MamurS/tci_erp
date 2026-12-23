@@ -136,6 +136,9 @@ export function rowTitle(
         : lead.task_type === 'limit_validation_result' && str(p.status)
           ? // how it ended (0060): approved / approved_modified / returned / rejected
             `agenda.row.limit_validation_result_${p.status as string}`
+          : lead.task_type === 'endorsement_answered' && str(p.outcome)
+          ? // what the policyholder said (0102): agreed / declined
+            `agenda.row.endorsement_answered_${p.outcome as string}`
           : lead.task_type === 'adt_review' && isAdtReviewReason(p.reason)
             ? // why the ADT needs review (0061): used up, or suspended for a reason
               `agenda.row.adt_review_${p.reason}`
@@ -193,6 +196,12 @@ export function rowFacts(
           ? t('agenda.facts.unpaid', { amount: money(p.amount ?? p.overdue_amount, p.currency, locale) })
           : null,
       )
+      break
+    case 'endorsement_answered':
+      facts.push(ref, str(p.in_force_from) ? t('agenda.facts.holdsFrom', { date: formatDate(p.in_force_from as string, locale) }) : null)
+      break
+    case 'policy_renewal_due':
+      facts.push(ref, str(p.expiry_date) ? t('agenda.facts.endsOn', { date: formatDate(p.expiry_date as string, locale) }) : null)
       break
     case 'declaration_due':
     case 'declaration_overdue':

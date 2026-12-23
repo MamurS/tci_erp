@@ -276,6 +276,22 @@ const informationNeeded: Builder = (_row, lead, names) => {
   }
 }
 
+/** A policy's endorsement (0102) or its renewal (0103): both on its page. */
+const policyWork =
+  (action: ActionKey, tab: 'endorsements' | null): Builder =>
+  (_row, lead) => {
+    const id = str(lead.params?.policy_id) ?? lead.object_id
+    return {
+      path: `/policies/${id}${tab ? `?tab=${tab}` : ''}`,
+      action,
+      crumbs: [
+        { key: 'nav.policies' },
+        named({ reference: str(lead.params?.policy_number) }, 'agenda.dest.policy'),
+        { key: tab ? 'agenda.dest.place.endorsements' : 'agenda.dest.place.renewal' },
+      ],
+    }
+  }
+
 export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
   buyer_needs_entity: (row, lead, names) =>
     lead.object_type === 'client_buyer_proposal'
@@ -367,6 +383,8 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
     action: 'open',
     crumbs: [{ key: 'nav.sanctions' }, { key: 'agenda.dest.place.sanctionsLists' }],
   }),
+  endorsement_answered: policyWork('open', 'endorsements'),
+  policy_renewal_due: policyWork('review', null),
   country_downgrade_review: () => ({
     path: '/sectors?view=countries',
     action: 'review',

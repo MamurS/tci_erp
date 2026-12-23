@@ -160,7 +160,11 @@ function StepRow({
           })
       break
     case 'claims.indemnity.step.insuredPercentage':
-      applied = `× ${d.insured_percentage}%`
+      // A claim over an endorsement (0102): each shipment keeps its percentage.
+      applied =
+        Array.isArray(d.insured_percentages) && d.insured_percentages.length > 1
+          ? t('claims.indemnity.percentagesByShipment', { list: d.insured_percentages.map((p) => `${String(p)}%`).join(' / ') })
+          : `× ${d.insured_percentage}%`
       break
     case 'claims.indemnity.step.deductible':
     case 'claims.indemnity.step.aggregateFirstLoss':
