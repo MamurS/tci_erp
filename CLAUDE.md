@@ -1279,6 +1279,12 @@ is fine for internal test accounts and not fine for customers.
   (`Table`, `.table-stack`, `TablePrefsContext.stackOnPhone`), the portal's
   header is one row with a menu, the Agenda's row shows its title and actions
   without hover. See DESIGN.md «Phone»
+- [x] Upgrade stage 3b — client notices (migration 0100): the portal's bell,
+  «Уведомления» and the critical notice (a limit revoked or reduced, a claim
+  declined, information requested) above every page until answered; staff see
+  on the limit request when a decision became visible and who read it. See
+  **Client notice rules** below. E-mail delivery waits for the owner's sender
+  domain and the hosted service
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3334,6 +3340,7 @@ property to keep true than "every column of every table is safe".
 | the buyer package | `v_client_submission_buyers` | same gate |
 | status history | `v_client_submission_history` | statuses + timestamps only, **no `comment`** |
 | countries, currencies, industries | base tables | all authenticated (reference data) |
+| own notices and receipts | `client_notices()`, `client_notice_receipts` | `my_client_entities()`; `user_id = auth.uid()` |
 | own profile / roles / mapping | base tables | `user_id = auth.uid()` |
 
 **Never visible to a client**: `legal_entities` (the registry — reachable only
@@ -3361,6 +3368,25 @@ distinction needed is not staff-versus-client but "nobody, by hand".
 **`client_review → sales_confirmation`** is new in 0025: "request changes"
 means the cover is wanted and the terms are not. It re-opens sales' existing
 Agenda task, now carrying the client's comment.
+
+### Client notice rules (migration 0100)
+
+**The feed is derived, never stored.** `tci.client_notices()` computes the
+last year from the facts at read time: a limit released by silent consent
+writes no event, so an event-driven feed would never mention it. A decision
+is told at `decision_effective_from`, and not at all when a later decision on
+the same policy and buyer was made before that moment (`limit_notices_of`,
+internal); «increased / reduced» compares with the last decision that REACHED
+the policyholder. A new kind goes into the function, `NOTICE_KINDS` and the
+three locales together (`notices/model.test.ts`).
+
+**A receipt is evidence.** `client_notice_receipts` holds who read what and
+when: written only by `client_mark_notices_seen` for the caller's own
+notices, once, never changed, with no foreign key so it outlives the account.
+A critical notice is answered by its own button; the rest are recorded by
+opening the page. The UI is not optimistic here. `limit_notice_receipts`
+(staff) shows it on the limit request, and says when the policyholder has no
+portal user at all.
 
 ### The analytics service in production (Phase 3d)
 

@@ -81,6 +81,7 @@ import {
   ValidationPanel,
   ValidationStatusLine,
 } from './ValidationSection'
+import { NoticeReceipts } from '../notices/NoticeReceipts'
 import { RequestChangesSection } from './RequestChangesSection'
 import { BuyerRiskFacts, BuyerRiskNotices } from '../risk/integrationDecision'
 import { useDecisionRisk } from '../risk/integrationHooks'
@@ -444,6 +445,8 @@ export function LimitRequestPage() {
           </ErrorBoundary>
           {/* What the policyholder changed (0075). */}
           <RequestChangesSection requestId={request.id} />
+          {/* Whether the policyholder knows (0100). */}
+          <NoticeReceipts requestId={request.id} />
           {/* The auto-decision rule's answer (0061): the credit desk only. */}
           <AutoDecisionPanel requestId={request.id} />
         </div>

@@ -21,6 +21,7 @@ import { BrandMark, ErrorBoundary, PageHelpContext, TablePrefsContext } from '..
 import { HelpButton, PageHelpLink } from '../help/HelpButton'
 import { useHelpHotkey } from '../help/useHelpHotkey'
 import { LanguageSwitcher } from '../../components/layout/LanguageSwitcher'
+import { CriticalNotices, NoticeBell } from '../notices/PortalNoticeBar'
 import { PORTAL_NAV_ITEMS } from './navigation'
 import { useMyEntity } from './api'
 
@@ -63,7 +64,7 @@ export function PortalShell() {
   return (
     <div className="flex min-h-screen flex-col">
       <header ref={headerRef} data-brand-surface className="bg-gradient-to-r from-accent-700 to-accent-800 text-white">
-        <div className="mx-auto flex w-full max-w-[96rem] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-4 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[96rem] flex-wrap items-center gap-x-1 gap-y-2 px-4 py-3 sm:gap-4 sm:px-6">
           <div className="flex flex-col">
             <BrandMark size="sm" inverse />
             <span className="mt-1 text-caption font-medium tracking-[0.18em] text-white/70 uppercase">
@@ -71,6 +72,7 @@ export function PortalShell() {
             </span>
           </div>
           <div className="flex-1" />
+          <NoticeBell />
           {/* The user guide, portal face (/portal/help); F1 does the same. */}
           <HelpButton inverse />
           <button
@@ -168,6 +170,7 @@ export function PortalShell() {
           <PageHelpContext.Provider value={PageHelpLink}>
             <Suspense fallback={<PageLoading />}>
               <ErrorBoundary page resetKey={pathname}>
+                <CriticalNotices />
                 <Outlet />
               </ErrorBoundary>
             </Suspense>

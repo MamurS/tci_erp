@@ -2458,7 +2458,15 @@
       }
     },
     "chooseOutcome": "Choose the outcome first.",
-    "assessmentHint": "The buyer's current rating by default: it sets which of your authorities applies."
+    "assessmentHint": "The buyer's current rating by default: it sets which of your authorities applies.",
+    "notices": {
+      "title": "Policyholder notification",
+      "hint": "When the decision became visible to the policyholder in the portal, and who read it.",
+      "reached": "Visible in the portal since {{date}}",
+      "read": "Read by {{name}}, {{date}}",
+      "unread": "Not read yet",
+      "nobody": "The policyholder has no portal access: inform them another way"
+    }
   },
   "entities": {
     "subtitle": "Unified registry — policyholders, buyers and analysis prospects",
@@ -4538,6 +4546,106 @@
       "overdues": "Search by buyer, amount or status — separate terms with commas",
       "claims": "Search by claim number, buyer, policy or status — separate terms with commas",
       "declarations": "Search by period, policy, amount or status — separate terms with commas"
+    },
+    "notices": {
+      "title": "Notifications",
+      "subtitle": "Everything that changed in your cover: limits, declarations, claims, premium and documents.",
+      "unread": "Unread",
+      "critical": "Needs your attention",
+      "answer": "I have read this",
+      "answered": "read {{date}}",
+      "open": "Open",
+      "policy": "policy {{policy}}",
+      "empty": "No notifications yet",
+      "emptyHint": "Limit decisions, answers on declarations and claims, invoices and documents will appear here.",
+      "failed": "Notifications could not be loaded",
+      "answerFailed": "The acknowledgement was not saved. Please try again.",
+      "bell_one": "Notifications: {{count}} unread",
+      "bell_other": "Notifications: {{count}} unread",
+      "more_one": "{{count}} more notification",
+      "more_other": "{{count}} more notifications",
+      "kinds": {
+        "limit_granted": {
+          "title": "Limit on {{buyer}}: {{amount}}",
+          "detail": "The limit is valid until {{until}}."
+        },
+        "limit_increased": {
+          "title": "Limit on {{buyer}} increased to {{amount}}",
+          "detail": "The previous limit was {{previous}}."
+        },
+        "limit_reduced": {
+          "title": "Limit on {{buyer}} reduced to {{amount}}",
+          "detail": "The previous limit was {{previous}}. New shipments are covered only within the new amount."
+        },
+        "limit_changed": {
+          "title": "Limit on {{buyer}} changed: {{amount}}",
+          "detail": "The previous limit was {{previous}}."
+        },
+        "limit_renewed": {
+          "title": "Limit on {{buyer}} confirmed: {{amount}}",
+          "detail": "The limit is valid until {{until}}."
+        },
+        "limit_declined": {
+          "title": "Limit on {{buyer}} not approved",
+          "detail": "Shipments to this buyer are not covered."
+        },
+        "limit_revoked": {
+          "title": "Limit on {{buyer}} revoked",
+          "detail": "New shipments to this buyer are not covered from {{date}}. Shipments made before that date are not affected."
+        },
+        "limit_expiring": {
+          "title": "Limit on {{buyer}} expires on {{until}}",
+          "detail": "If you keep shipping to this buyer, request a new limit in good time."
+        },
+        "policy_expiring": {
+          "title": "Policy {{policy}} ends on {{until}}",
+          "detail": "Contact your account manager to renew the cover without a gap."
+        },
+        "declaration_accepted": {
+          "title": "Declaration for {{from}} — {{to}} accepted",
+          "detail": "The premium for the period has been calculated; see «Declarations»."
+        },
+        "declaration_disputed": {
+          "title": "There are questions on the declaration for {{from}} — {{to}}",
+          "detail": "Open the declaration to see what needs clarifying."
+        },
+        "claim_info_requested": {
+          "title": "Information needed on claim {{claim}}",
+          "detail": "The assessment is paused until you reply."
+        },
+        "claim_approved": {
+          "title": "Claim {{claim}} approved",
+          "detail": "Indemnity: {{amount}}."
+        },
+        "claim_partially_approved": {
+          "title": "Claim {{claim}} partially approved",
+          "detail": "Indemnity: {{amount}}. The calculation is shown in the claim."
+        },
+        "claim_declined": {
+          "title": "Claim {{claim}} declined",
+          "detail": "The reason is given in the claim."
+        },
+        "claim_paid": {
+          "title": "Indemnity on claim {{claim}} paid",
+          "detail": "Indemnity amount: {{amount}}."
+        },
+        "premium_invoiced": {
+          "title": "Invoice {{invoice}} issued for {{amount}}",
+          "detail": "Please pay by {{due}}."
+        },
+        "premium_overdue": {
+          "title": "Premium payment overdue: {{amount}}",
+          "detail": "It was due on {{due}}."
+        },
+        "offer_published": {
+          "title": "Offer {{offer}} is ready for you",
+          "detail": "The offer is valid until {{until}}."
+        },
+        "contract_shared": {
+          "title": "Draft contract {{contract}} is ready to read",
+          "detail": "You can read it and leave comments."
+        }
+      }
     }
   },
   "declarations": {

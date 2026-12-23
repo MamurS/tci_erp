@@ -43,6 +43,7 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/portal/overdues': { role: 'client' },
   '/portal/claims': { role: 'client' },
   '/portal/submissions': { role: 'client' },
+  '/portal/notices': { skip: 'the notices feed (0100): a list of texts, no table; e2e/shell/notices.spec.ts drives it on stubbed rows' },
   '/portal/account': { role: 'client' },
   '/change-password': { skip: FORM },
   '/no-access': { skip: 'a notice page' },
