@@ -128,7 +128,7 @@ export function EntitiesPage() {
   const tableColumns = [
     COL.fill,
     '9rem',
-    '10rem',
+    '8.75rem',
     '13.5rem',
     COL.date,
     COL.grade,

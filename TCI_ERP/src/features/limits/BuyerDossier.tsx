@@ -104,7 +104,7 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
         <Points title={t('limits.dossier.for')} points={pro} empty={t('limits.dossier.noFor')} />
       </div>
 
-      <dl className="grid grid-cols-3 gap-3 border-t border-slate-200 pt-4">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(calc(7rem*var(--ui-text,1)),1fr))] gap-3 border-t border-slate-200 pt-4">
         <Fact
           label={t('limits.dossier.exposure')}
           note={[
@@ -138,7 +138,10 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
         {years.length === 0 ? (
           <p className="text-small text-slate-500">{t('limits.dossier.noYears')}</p>
         ) : (
-          <YearsTable years={years} locale={locale} />
+          // Large text: the figures scroll in their own box, never the page.
+          <div className="overflow-x-auto">
+            <YearsTable years={years} locale={locale} />
+          </div>
         )}
       </section>
 

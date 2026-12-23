@@ -191,8 +191,13 @@ test('an empty list is explained, never highlighted empty', async ({ browser }) 
   try {
     const { page } = await open(context, ANALYST, 'en', {})
     await expect(dialog(page)).toBeVisible({ timeout: 30_000 })
-    for (let i = 0; i < 12 && (await settledStep(page)) !== 'ratings'; i++)
+    // One click per step: the next is pressed only once the card has moved on.
+    for (let i = 0, step = await settledStep(page); i < 12 && step !== 'ratings'; i++) {
+      const left = step
       await dialog(page).getByRole('button', { name: text('en', 'tour.ui.next'), exact: true }).click()
+      await expect.poll(() => dialog(page).getAttribute('data-tour-step'), { timeout: 15_000 }).not.toBe(left)
+      step = await settledStep(page)
+    }
     expect(await settledStep(page)).toBe('ratings')
     await expect(dialog(page).locator('[data-tour-no-data]')).toContainText(text('en', 'tour.ui.noData'))
     await expect(page.locator('[data-tour-highlight]')).toHaveCount(0)
