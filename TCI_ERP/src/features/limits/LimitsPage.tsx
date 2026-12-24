@@ -53,7 +53,7 @@ const QUEUE_TABS: readonly QueueTab[] = ['drafts', 'information', 'review', 'esc
 // narrow columns hold their longest header word in en / ru / uz.
 const QUEUE_COLUMNS = [
   COL.fill,
-  '10.75rem',
+  '10rem',
   '9.5rem',
   labelCol('limitStatus'),
   COL.date,
