@@ -38,9 +38,10 @@
 			"class_name": "AnalyticsContainer",
 			"image": "../../Dockerfile",
 			"image_build_context": "../..",
-			// Smallest preset: 1/16 vCPU, 256 MiB, 2 GB disk. The service
-			// measures ~27 MiB RSS; the image is ~200 MB.
-			"instance_type": "lite",
+			// 1/4 vCPU, 1 GiB, 4 GB disk. Memory is not the reason (the
+			// service uses ~45 MiB): it is the cold start after every idle
+			// period, measured 1.5 s here against 7 s on `lite` (1/16 vCPU).
+			"instance_type": "basic",
 			// The Worker only ever addresses one instance (one Durable Object
 			// name). The second slot is headroom, not a second replica.
 			"max_instances": 2

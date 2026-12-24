@@ -326,8 +326,9 @@ already have (Supabase, Cloudflare, GitHub):
   Workers, deployed from this repo by Workers Builds, cold start 1–3s.
   Requires the **Workers Paid plan ($5/mo)** on the Cloudflare account that
   already serves Pages; there is no free tier for Containers. The image is
-  ~200 MB against a 2 GB limit and the service measures **27 MiB RSS**, so
-  the smallest `lite` instance fits with room to spare.
+  ~200 MB against a 4 GB disk and the service uses ~45 MiB. The instance is
+  `basic` (1/4 vCPU): on `lite` a cold start took 16–22 s, 7 s with the
+  standard library precompiled; `basic` starts in 1.5 s (2026-12-24).
 * **Porting off Python** (TS engine + Deno Edge Functions) was rejected.
   `credit_engine` has no numpy/pandas/scipy — only pydantic — so the port
   is not blocked, but it is ~2,900 lines across two new runtimes and the
@@ -1309,7 +1310,11 @@ is fine for internal test accounts and not fine for customers.
   term, 3 by default) — in the queue (closest first, late in red), on the
   request page, on the Agenda tasks and the dashboard — and the policyholder
   sees «Ответ до …», the sales window included. See **Limit decision deadline
-  rules** below
+  rules** below. **Canonical: 0105 applied 2026-12-24** before merge
+  (additive) through `apply_migration` (ledger text md5-identical to the file):
+  the five objects it touches verified identical to a local replay first, every
+  0105 object identical afterwards, `tests/db/limit_deadline.sql` run with role
+  impersonation (forced rollback, counts unchanged)
 - [x] A dashboard for every role (owner, 2026-12-24; NO migration): the band's
   figures (`pages/RoleKpis.tsx`) and the panels under it (`pages/RoleBoard.tsx`)
   belong to the ACTING role — its own queue first, its Agenda, then what it
@@ -3115,6 +3120,11 @@ validators, level members, colleagues, hand-over candidates) adds
 `tci.user_in_world(id)`: demo accounts never receive real work. A new
 definer reader of business rows needs the same filter.
 
+**The 13 demo accounts on CANONICAL are blocked** (owner, 2026-12-24: most of
+their password hashes were once in the public repository). Look at demo data
+there with one's own account in demo mode; an account comes back only with a
+new password (`docs/create-user.sql`).
+
 **Load and unload are admin's, and they go through the workflow.**
 `tci.seed_demo_data(password?)` creates 13 demo accounts (one per role,
 `demo.<key>@demo.invalid`, a password only if given, ≥ 12), seats them on
@@ -3497,13 +3507,18 @@ escalated because it passed.
 **Not hosted yet — the deploy is prepared and waits for the owner's
 dashboard steps.** Host: **Cloudflare Containers** on the existing account
 ($5/mo Workers Paid). `deploy/cloudflare-analytics/` holds the Worker that
-fronts one `lite` container built from the repo-root `Dockerfile` (build
+fronts one `basic` container built from the repo-root `Dockerfile` (build
 context = the root, because the service imports `credit_engine` as a path
 dependency); it overwrites the client-IP headers from the edge's
 `CF-Connecting-IP` and passes the service's env from Worker vars/secrets.
 Owner steps, secrets and the follow-up CSP change:
 [`services/analytics/README.md` → Cloudflare Containers](services/analytics/README.md#cloudflare-containers).
-`render.yaml` stays as a fallback. Until the steps are done, users are
+The build adds
+`VITE_ANALYTICS_API_URL`'s origin to the CSP (`cspHost`), so no code changes
+once the owner sets it; the owner's steps in Russian are
+`docs/HOSTING-ANALYTICS.md`. Its key is a separate Supabase SECRET key
+(`sb_secret_…`, sent in `apikey` only), not the legacy `service_role`, which
+Supabase deprecates in early 2027. `render.yaml` stays as a fallback. Until the steps are done, users are
 created by hand: `docs/create-user.sql`.
 
 Hardening that must not regress: CORS allowlist + an ANCHORED preview regex

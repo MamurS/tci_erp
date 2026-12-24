@@ -85,6 +85,18 @@ class TestCreateUser:
         assert body["email_confirm"] is True
         assert body["user_metadata"]["must_change_password"] is True
 
+    async def test_a_current_secret_key_travels_in_apikey_alone(
+        self, configured: None, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # sb_secret_ keys are not JWTs: Supabase wants them out of Authorization.
+        monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "sb_secret_" + "x" * 8)
+        seen = mock_client(lambda r: httpx.Response(200, json={"id": "u1"}), monkeypatch)
+        await SupabaseAdmin().create_user("a@b.uz", "pw", {})
+        await SupabaseAdmin().user_from_token("caller-access-token")
+        assert seen[0].headers["apikey"].startswith("sb_secret_")
+        assert "authorization" not in seen[0].headers
+        assert seen[1].headers["authorization"] == "Bearer caller-access-token"
+
     async def test_carries_the_service_key_in_both_expected_headers(
         self, configured: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:

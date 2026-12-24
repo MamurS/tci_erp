@@ -14,3 +14,10 @@ it('the CSP names exactly the host the build replaces', () => {
   expect(hosts.length).toBeGreaterThan(0)
   expect(new Set(hosts)).toEqual(new Set([host]))
 })
+
+it('the CSP has the one connect-src the build appends the analytics service to', () => {
+  const csp = readFileSync(join(ROOT, 'public/_headers'), 'utf8').match(/^\s+Content-Security-Policy:.*$/m)?.[0] ?? ''
+  expect(csp.match(/; connect-src [^;]+/g)).toHaveLength(1)
+  // Its address comes from the environment, never from the repository.
+  expect(csp).not.toContain('workers.dev')
+})

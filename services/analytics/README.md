@@ -70,7 +70,7 @@ browser ──https──▶ Worker "tci-analytics" (deploy/cloudflare-analytics
 | What | Where | Value |
 |---|---|---|
 | Worker + container config | `deploy/cloudflare-analytics/wrangler.jsonc` | `image: ../../Dockerfile`, `image_build_context: ../..` (the repo root — the service needs `credit_engine/`) |
-| Instance type | same | `lite` — 1/16 vCPU, 256 MiB, 2 GB disk (the service measures ~27 MiB RSS) |
+| Instance type | same | `basic` — 1/4 vCPU, 1 GiB, 4 GB disk. Chosen for the cold start: 1.5 s against 7 s on `lite` (measured under Docker with the same CPU and memory limits, standard library precompiled in the image). Memory in use ~45 MiB. |
 | Instances | same | `max_instances: 2`; the Worker only ever addresses ONE instance, because the rate limiter is in-process. The second slot is headroom. |
 | Sleep | `src/index.ts` | `sleepAfter = '10m'`: the container stops after 10 idle minutes (billing stops with it); the next request cold-starts it |
 | Readiness probe | `src/index.ts` | `pingEndpoint = 'localhost/health'` |
@@ -109,7 +109,7 @@ state for this.
 | `CORS_ALLOW_ORIGINS` | var (`wrangler.jsonc`) | `https://tci-erp.pages.dev` — plus `,https://<custom-domain>` once one is added (by commit) |
 | `TRUST_PROXY_HEADERS` | var (`wrangler.jsonc`) | `true` |
 | `LOG_LEVEL` | var (`wrangler.jsonc`) | `INFO` |
-| `SUPABASE_SERVICE_ROLE_KEY` | **secret** (dashboard) | Supabase → Project Settings → API keys → `service_role` |
+| `SUPABASE_SERVICE_ROLE_KEY` | **secret** (dashboard) | a separate **secret key** (`sb_secret_…`): Supabase → Settings → API Keys → Secret keys. The legacy `service_role` key also works, but Supabase deprecates it in early 2027 |
 | `COMPANIES_HOUSE_API_KEY` | **secret** (dashboard), optional | key from developer.company-information.service.gov.uk; unset = source off |
 | `CORS_PREVIEW_REGEX`, `MAX_BODY_BYTES`, `REQUEST_TIMEOUT_SECONDS`, `PROVISIONING_PER_IP_PER_HOUR`, `PROVISIONING_PER_CALLER_PER_HOUR`, `COMPUTE_PER_IP_PER_HOUR` | not set | the service defaults (see **Environment variables** below) apply |
 | `PORT` | set by the Worker | `8000` |
@@ -162,7 +162,7 @@ All in the Cloudflare dashboard of the account that already serves the
 
    | Name | Value |
    |---|---|
-   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard → Project Settings → API keys → `service_role` → reveal → copy |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard → Settings → API Keys → **Secret keys** → create one named `tci_analytics` → copy |
    | `COMPANIES_HOUSE_API_KEY` | *(optional)* the Companies House key; skip to leave the UK source off |
 
    **Deploy.** Do not add the plain vars here — they come from
@@ -188,16 +188,15 @@ All in the Cloudflare dashboard of the account that already serves the
 
    Vite inlines it at BUILD time: **Deployments → … → Retry deployment** on the
    latest production deployment (or push any commit).
-8. **Hand the URL to the developer** for the CSP change below. Until that
-   change is deployed, the browser blocks every call to the service and the
-   screens stay in their unavailable state.
+   The same build adds the address to `connect-src` of the
+   Content-Security-Policy (`cspHost` in `TCI_ERP/vite.config.ts`), so nothing
+   in the repository has to change. A value with a path or a trailing slash
+   fails the build on purpose.
+
+A step-by-step version in Russian: [`docs/HOSTING-ANALYTICS.md`](../../docs/HOSTING-ANALYTICS.md).
 
 ### Then the developer
 
-* Add `<service-url>` to `connect-src` in `TCI_ERP/public/_headers`
-  (the comment there already says so), e.g.
-  `connect-src 'self' https://reunqrpeumokqgarknge.supabase.co wss://reunqrpeumokqgarknge.supabase.co https://tci-analytics.<sub>.workers.dev;`
-  — the exact origin, never `*.workers.dev`. Re-run the headless CSP check.
 * If the owner adds a custom domain to the Pages project, append it to
   `CORS_ALLOW_ORIGINS` in `deploy/cloudflare-analytics/wrangler.jsonc`.
 * Update the status lines in the root `CLAUDE.md` and in this README.
@@ -211,11 +210,11 @@ All in the Cloudflare dashboard of the account that already serves the
 * **Logs**: the Worker → **Observability**, or [Workers & Pages → Containers](https://dash.cloudflare.com/?to=/:account/workers/containers)
   for instance status. The service's JSON access lines appear there (no
   header values, no bodies, no key).
-* **Rotate the service-role key**: rotate in Supabase, replace
+* **Rotate the secret key**: create a second secret key in Supabase, replace
   `SUPABASE_SERVICE_ROLE_KEY` in the Worker's Variables and Secrets →
   **Deploy**, then wait 10 idle minutes (or retry a build that changes the
   image) so the container restarts with it; check
-  `/users/provisioning-status`.
+  `/users/provisioning-status`, then delete the old key in Supabase.
 * **Local run** (developer, needs Docker): `cd deploy/cloudflare-analytics &&
   npm ci && npx wrangler dev`, with test values in a git-ignored `.dev.vars`.
   Never `wrangler deploy` from a laptop with real secrets in `.dev.vars`.
