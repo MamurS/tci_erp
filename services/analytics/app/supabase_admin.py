@@ -59,6 +59,10 @@ class SupabaseAdmin:
 
     @property
     def _auth_headers(self) -> dict[str, str]:
+        # A current secret key (sb_secret_…) is not a JWT and belongs in `apikey`
+        # alone; the legacy service_role key is a JWT and is sent as both.
+        if self._key.startswith("sb_secret_"):
+            return {"apikey": self._key}
         return {"apikey": self._key, "Authorization": f"Bearer {self._key}"}
 
     def _rest_headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:

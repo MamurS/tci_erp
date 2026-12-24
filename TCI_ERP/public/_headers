@@ -10,10 +10,10 @@
 #  - connect-src: the Supabase project (REST, Auth, Storage) and its
 #    websocket, named exactly (the canonical project ref) rather than
 #    `*.supabase.co`, which would let an injected script exfiltrate to ANY
-#    Supabase project. Change it together with VITE_SUPABASE_URL. WHEN THE ANALYTICS
-#    SERVICE IS HOSTED, append its origin (the value of
-#    VITE_ANALYTICS_API_URL) to connect-src, or every rating call is
-#    blocked by the browser.
+#    Supabase project. The build puts VITE_SUPABASE_URL's
+#    host here and appends the analytics service's origin
+#    (VITE_ANALYTICS_API_URL, when it is an https address): vite.config.ts,
+#    cspHost. Nothing to edit by hand.
 #  - frame-src: the Turnstile challenge iframe. frame-ancestors 'none' means
 #    no one may frame the app (clickjacking).
 #  - img-src: QR codes for MFA enrolment are data: URIs; storage previews

@@ -143,26 +143,9 @@
 - пользователей создаёт только SQL из [`docs/create-user.sql`](create-user.sql);
 - **клиентский портал нельзя открывать реальным страхователям**.
 
-План — Cloudflare Containers на вашем аккаунте Cloudflare, $5 в месяц (тариф
-Workers Paid). Пошагово, с таблицами значений:
-[`services/analytics/README.md` → Cloudflare Containers → Owner steps](../services/analytics/README.md#owner-steps).
-Коротко:
-
-1. Workers & Pages → Plans → **Workers Paid**.
-2. **Create application → GitHub** → этот репозиторий:
-   - имя `tci-analytics`;
-   - ветка `main`;
-   - Deploy command `npx wrangler deploy`;
-   - Root directory `deploy/cloudflare-analytics`.
-3. В настройках сборки отключите Preview Builds и задайте Build watch paths.
-4. **Секрет `SUPABASE_SERVICE_ROLE_KEY`**: Supabase → Project Settings → API
-   keys → `service_role`. Он даёт полный доступ к базе: только сюда, никуда
-   больше.
-5. Проверка: `<адрес>/health` и `<адрес>/users/provisioning-status`.
-6. В Pages-проекте `tci-erp` переменная `VITE_ANALYTICS_API_URL` = адрес
-   сервиса, затем Retry deployment.
-7. **Пришлите мне адрес** — я добавлю его в CSP (`connect-src`). Без этого
-   браузер не пустит запросы к сервису.
+Пошаговая инструкция: **[`docs/HOSTING-ANALYTICS.md`](HOSTING-ANALYTICS.md)** —
+тариф Cloudflare Workers Paid (5 $ в месяц), сервис из репозитория, отдельный
+секретный ключ Supabase, проверка и подключение сайта.
 
 ---
 

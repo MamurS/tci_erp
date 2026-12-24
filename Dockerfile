@@ -36,6 +36,10 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY services/analytics/app ./app
 RUN uv sync --frozen --no-dev
 
+# The slim image ships the standard library WITHOUT bytecode, so every cold
+# start would compile it again: most of the start time on a fractional vCPU.
+RUN python -m compileall -q -j 0 /usr/local/lib/python3.14 /app/credit_engine/src ./app
+
 # Never run as root on a public host.
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
 USER appuser

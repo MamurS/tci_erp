@@ -79,24 +79,39 @@ function guideAssets(): Plugin {
  * public/_headers names the PRODUCTION Supabase host in the CSP. A build for
  * another environment (the demo site) carries its own VITE_SUPABASE_URL, so
  * the built _headers gets that host INSTEAD: each site may reach only its own
- * database.
+ * database. The analytics service (VITE_ANALYTICS_API_URL) is ADDED to
+ * connect-src the same way, once it is hosted.
  */
 const CSP_HOST = 'reunqrpeumokqgarknge.supabase.co'
 function cspHost(): Plugin {
   let headers = ''
   let host = CSP_HOST
+  let analytics = ''
   return {
     name: 'tci-csp-host',
     apply: 'build',
     configResolved(config) {
       headers = path.resolve(config.root, config.build.outDir, '_headers')
-      const url = loadEnv(config.mode, config.envDir || config.root, 'VITE_').VITE_SUPABASE_URL
-      if (url) host = new URL(url).host
+      const env = loadEnv(config.mode, config.envDir || config.root, 'VITE_')
+      if (env.VITE_SUPABASE_URL) host = new URL(env.VITE_SUPABASE_URL).host
+      // The analytics service, once it is hosted: its exact origin and nothing
+      // else. A local address (the dev default) never reaches a deployed CSP.
+      if (env.VITE_ANALYTICS_API_URL?.startsWith('https://')) {
+        const value = env.VITE_ANALYTICS_API_URL
+        // The callers append "/rating" and the like, so a trailing slash or a
+        // path would break every request: refuse the build instead.
+        if (!/^https:\/\/[a-z0-9.-]+$/.test(value)) {
+          throw new Error('VITE_ANALYTICS_API_URL: expected https://host, without a path or a trailing slash')
+        }
+        analytics = value
+      }
     },
     closeBundle() {
-      if (host === CSP_HOST || !fs.existsSync(headers)) return
+      if (!fs.existsSync(headers)) return
       if (!/^[a-z0-9.-]+$/.test(host)) throw new Error(`VITE_SUPABASE_URL: unexpected host ${host}`)
-      fs.writeFileSync(headers, fs.readFileSync(headers, 'utf8').replaceAll(CSP_HOST, host))
+      let text = fs.readFileSync(headers, 'utf8').replaceAll(CSP_HOST, host)
+      if (analytics) text = text.replace(/; connect-src [^;]+/, (m) => `${m} ${analytics}`)
+      fs.writeFileSync(headers, text)
     },
   }
 }
