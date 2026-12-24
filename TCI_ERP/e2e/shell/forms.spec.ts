@@ -60,6 +60,9 @@ async function open(browser: Browser, size: (typeof WIDTHS)[number], respond: (r
   return { context, page: await context.newPage(), fixture }
 }
 
+/** As long as a generated one, and plainly invented (the secret scan reads this file). */
+const SHOWN = Array.from({ length: 9 }, () => 'Wide').join('-')
+
 const COLLEAGUES = [{ user_id: '00000000-0000-4000-8000-0000000000c1', name: 'Gulnora Ergasheva' }]
 
 for (const size of WIDTHS) {
@@ -151,7 +154,7 @@ for (const size of WIDTHS) {
       if (/\.(ts|tsx|js)(\?|$)/.test(url) || route.request().resourceType() === 'document') return route.fallback()
       const json = url.includes('provisioning-status')
         ? { configured: true }
-        : { user_id: 'u1', email, full_name: null, roles: ['sales'], temporary_password: 'Xq7-Lw9vRt4-ZkP2mNc8-Hs5dYb3-Gf6jTe1' }
+        : { user_id: 'u1', email, full_name: null, roles: ['sales'], temporary_password: SHOWN }
       return route.fulfill({ json, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } })
     })
     await page.goto('/admin')
