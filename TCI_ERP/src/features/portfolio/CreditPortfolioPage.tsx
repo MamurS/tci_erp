@@ -88,7 +88,7 @@ export function CreditPortfolioPage() {
           <AttentionPanel rows={rows} />
 
           <PanelGrid>
-            <TableCard columns={['7rem', '5.5rem', '8.5rem', '4.75rem']}
+            <TableCard yields={[1]} columns={['8.5rem', '5.5rem', '8.5rem', '4.75rem']}
               title={t('portfolio.credit.byBand')}
               hint={t('portfolio.credit.byBandHint')}
               empty={null}
@@ -113,7 +113,7 @@ export function CreditPortfolioPage() {
               ))}
             </TableCard>
 
-            <TableCard fillMin="7rem" columns={[COL.fill, '5.5rem', '8.5rem', '4.75rem']}
+            <TableCard yields={[1]} fillMin="8.5rem" columns={[COL.fill, '5.5rem', '8.5rem', '4.75rem']}
               title={t('portfolio.credit.byCountry')}
               empty={countries.length ? null : t('portfolio.none')}
               head={

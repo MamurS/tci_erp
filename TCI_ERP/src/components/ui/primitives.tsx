@@ -1102,7 +1102,7 @@ export function Table({ children, dense = false, className = '', columns, fillMi
     ? 'table-fixed [:where(&_td,&_th)]:overflow-hidden [:where(&_td,&_th)]:text-ellipsis [:where(&_td)]:whitespace-nowrap [&_th]:whitespace-normal [&_th]:align-bottom [&_th]:[text-wrap:balance]'
     : '[&_th]:whitespace-nowrap'
   // Navy is the sidebar's: every table head is light (Prompt 30) — the
-  // financial (dense) one in the condensed face, as narrow as its figures, without zebra rows.
+  // financial (dense) one as narrow as its figures, without zebra rows.
   const head = dense
     ? '[&_thead_th]:bg-slate-50 [&_thead_th]:text-slate-600 [&_thead_th]:text-caption [&_thead_th]:font-semibold [&_thead_th]:border-slate-200'
     : '[&_thead_th]:bg-slate-50 [&_thead_th]:text-slate-500 [&_thead_th]:text-caption [&_thead_th]:font-semibold [&_thead_th]:border-slate-200'
@@ -1110,7 +1110,9 @@ export function Table({ children, dense = false, className = '', columns, fillMi
     <div
       ref={boxRef}
       data-table={id}
-      className={`scrollbar-thin overflow-x-auto ${stickyHead ? 'max-h-[calc(100dvh-10rem)] overflow-y-auto [scrollbar-gutter:stable]' : ''} ${
+      // relative: text for screen readers inside a cell is placed against this
+      // box, so it cannot widen the page.
+      className={`scrollbar-thin relative overflow-x-auto ${stickyHead ? 'max-h-[calc(100dvh-10rem)] overflow-y-auto [scrollbar-gutter:stable]' : ''} ${
         framed ? 'rounded-md' : 'rounded-lg border border-slate-200/80 bg-white shadow-card'
       } ${stackOnPhone ? `table-stack ${framed ? 'table-stack-flush' : ''}` : ''} ${className}`}
     >
