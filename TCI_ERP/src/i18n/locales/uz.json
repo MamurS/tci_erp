@@ -1143,6 +1143,45 @@
         "empty": "Kamida bitta blokni baholang.",
         "adjustment": "Yakuniy reyting o‘rtacha tortilgandan farq qiladi: sabab shu yo‘nalishdagi tuzatishni tushuntirishi kerak."
       }
+    },
+    "studio": {
+      "statementHint": "Bloklardagi ko‘rsatkichlar undan olinadi; tanlanmasa — oxirgi yillik hisobotdan.",
+      "noGrade": "Reyting hali aniqlanmagan",
+      "noGradeHint": "Chapda kamida bitta blokni baholang.",
+      "weightsNow": "Vaznlar yig‘indisi {{sum}} %, 100 % bo‘lishi kerak",
+      "fixWeights": "Vaznlarni tuzatish",
+      "adjust": "Reytingni tuzatish",
+      "adjustHint": "Nuqta o‘rtacha tortilgan reytingni bildiradi. U qaltislikni aks ettirmasa, boshqasini bosing.",
+      "whyAdjusted": "Nega {{weighted}} emas, {{grade}}?",
+      "whoApproves": "Kim tasdiqlaydi",
+      "routeSelf": "Darhol, sizning nomingiz bilan kuchga kiradi",
+      "routeColleague": "Hamkasb javobidan keyin kuchga kiradi",
+      "needJustification": "asoslashni yozing",
+      "recommended": "tavsiya etiladi",
+      "byEngine": "hisob-kitob bo‘yicha",
+      "engineSays": "hisob-kitob bo‘yicha — {{grade}}",
+      "pickGrade": "Reytingni bosing yoki blokni baholamay qoldiring",
+      "leaveOut": "Blokni baholamaslik",
+      "why": "Asosiy sabab",
+      "less": "Vaznni kamaytirish",
+      "more": "Vaznni oshirish",
+      "noStatements": "Yillik hisobot yo‘q, bu blok uchun ko‘rsatkichlar yo‘q.",
+      "years_one": "{{count}} yil",
+      "years_other": "{{count}} yil",
+      "facts": {
+        "age": "Kompaniya yoshi",
+        "revenue": "Tushum",
+        "equityRatio": "Kapital / aktivlar",
+        "debtToEquity": "Qarz / kapital",
+        "currentRatio": "Joriy likvidlik",
+        "revenueChange": "Yillik tushum o‘zgarishi",
+        "netMargin": "Sof rentabellik",
+        "interestCover": "Foizlarni qoplash",
+        "openOverdues": "Ochiq kechikishlar",
+        "allOverdues": "Jami kechikishlar",
+        "claims": "Da’volar",
+        "revocations": "Limit bekor qilingan holatlar"
+      }
     }
   },
   "report": {
@@ -2000,7 +2039,8 @@
       "currentTerms": "Hozir {{terms}}; o‘zgartirmaslik uchun bo‘sh qoldiring",
       "termsUnchanged": "To‘lov shartlarini o‘zgartirmaslik uchun bo‘sh qoldiring",
       "enterAmount": "Tuzatilgan summani kiriting",
-      "overAuthority": "Tijorat vakolatingizdan yuqori: faqat tasdiqlovchi tasdiqlay oladi"
+      "overAuthority": "Tijorat vakolatingizdan yuqori: faqat tasdiqlovchi tasdiqlay oladi",
+      "doSet": "O‘rnatish: {{amount}}"
     },
     "proposals": {
       "empty": "Aniqlanishi kerak bo‘lgan bayerlar yo‘q",
@@ -2666,6 +2706,27 @@
         "days": "{{min}} dan {{max}} gacha ish kunini kiriting",
         "daysServer": "Qaror muddati — 1 dan 30 gacha ish kuni.",
         "dayRequired": "Kunni va u ish kuni yoki dam olish kuni ekanini ko‘rsating."
+      }
+    },
+    "decide": {
+      "approvedNote": "To‘liq so‘rov: {{amount}}",
+      "partialNote": "So‘ralganidan kamroq",
+      "declinedNote": "Limit berilmaydi",
+      "quickAmounts": "Summani tez tanlash",
+      "otherRating": "Boshqasini tanlash",
+      "validity": "Amal qilish muddati",
+      "untilReview": "Qayta ko‘rib chiqishgacha",
+      "months_one": "{{count}} oy",
+      "months_other": "{{count}} oy",
+      "doApprove": "Tasdiqlash: {{amount}}",
+      "doPartial": "Qisman tasdiqlash: {{amount}}",
+      "doDecline": "So‘rovni rad etish",
+      "templates": {
+        "parentGuarantee": "Bosh kompaniya kafolati",
+        "bankGuarantee": "Bank kafolati yoki garov",
+        "quarterlyStatements": "Bayerning choraklik moliyaviy hisoboti",
+        "freshStatements": "Birinchi jo‘natishgacha oxirgi yil hisoboti",
+        "noOverdue": "Jo‘natish sanasida muddati o‘tgan qarz yo‘q"
       }
     }
   },
@@ -3578,7 +3639,11 @@
       "rotationRequired": "Foydalanuvchilarni boshqarishdan oldin vaqtinchalik parolni o‘zgartiring.",
       "mfaRequired": "Foydalanuvchilarni boshqarishdan oldin ikki bosqichli autentifikatsiyadan o‘ting.",
       "accountLocked": "Hisobingiz vaqtincha bloklangan. Keyinroq urinib ko‘ring."
-    }
+    },
+    "copyBoth": "Ikkalasini nusxalash",
+    "copyValue": "Nusxalash: {{label}}",
+    "rolesHint": "Bir nechtasini tanlash mumkin: xodim bir vaqtda bitta rolda ishlaydi va ular orasida almashadi. «Mijoz» faqat alohida tanlanadi.",
+    "createHint": "Vaqtinchalik parol ekranda bir marta ko‘rinadi; birinchi kirishda xodim o‘z parolini o‘rnatadi."
   },
   "agenda": {
     "title": "Mening kun tartibim",
@@ -7078,6 +7143,12 @@
       "required": "To‘ldiring — bu majburiy maydon",
       "email": "name@company.uz ko‘rinishidagi manzilni kiriting",
       "url": "company.uz ko‘rinishidagi sayt manzilini kiriting"
+    },
+    "unsaved": {
+      "title": "Saqlamasdan yopilsinmi?",
+      "message": "Kiritilgan ma’lumotlar saqlanmaydi.",
+      "stay": "To‘ldirishni davom ettirish",
+      "leave": "Saqlamasdan yopish"
     }
   },
   "search": {

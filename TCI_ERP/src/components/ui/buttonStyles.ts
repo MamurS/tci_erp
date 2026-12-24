@@ -20,6 +20,6 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
 }
 
 export function buttonClassName(variant: ButtonVariant = 'primary', size: 'md' | 'sm' = 'md', className = ''): string {
-  const sizing = size === 'sm' ? 'h-8 px-3 text-small' : 'h-9 px-4 text-body'
+  const sizing = size === 'sm' ? 'h-8 px-3 text-small' : 'h-9 in-data-dialog:h-10 px-4 text-body'
   return `inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 disabled:cursor-not-allowed [&_svg]:size-4 ${sizing} ${BUTTON_VARIANTS[variant]} ${className}`
 }

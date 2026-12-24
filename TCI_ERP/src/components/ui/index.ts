@@ -6,6 +6,7 @@ export {
   Count,
   EmptyState,
   Field,
+  FieldGroup,
   FormSection,
   Input,
   Modal,
@@ -24,7 +25,9 @@ export {
   Textarea,
   ViewBar,
 } from './primitives'
-export type { TabDef } from './primitives'
+export type { ModalSize, TabDef } from './primitives'
+export { ChoiceCards, Chips, GradeRail } from './choices'
+export type { Chip, ChipTone, Choice } from './choices'
 export { BADGE_TONES, BadgeSizeContext, badgeClassName } from './badgeStyles'
 export type { BadgeSize, BadgeTone } from './badgeStyles'
 export { BrandMark } from './BrandMark'

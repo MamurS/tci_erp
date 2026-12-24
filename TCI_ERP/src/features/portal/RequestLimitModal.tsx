@@ -6,7 +6,7 @@
  * request becomes a proposal for an information manager: a client never
  * creates a company in the registry, and this form has no path that does. */
 
-import { PencilLine } from 'lucide-react'
+import { PencilLine, Send } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -15,6 +15,7 @@ import {
   Button,
   Callout,
   Field,
+  FieldGroup,
   Input,
   Modal,
   SearchInput,
@@ -27,6 +28,7 @@ import { DlNote } from '../limits/DlNote'
 import { clientCoverRefusal } from '../risk/integration'
 import { useEntitySearch, useRequestLimit } from './api'
 import type { ClientPolicy, EntitySearchHit } from './types'
+import { PaymentTermsField } from '../limits/PaymentTermsField'
 
 interface Props {
   policies: ClientPolicy[]
@@ -118,6 +120,7 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
   if (done) {
     return (
       <Modal
+        icon={<Send />}
         open={open}
         title={t('portal.limits.requestTitle')}
         onClose={close}
@@ -134,6 +137,7 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
 
   return (
     <Modal
+      icon={<Send />}
       open={open}
       wide
       title={t('portal.limits.requestTitle')}
@@ -164,7 +168,7 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
 
         {/* --- the buyer ------------------------------------------------- */}
         {picked ? (
-          <Field label={t('portal.limits.buyer')}>
+          <FieldGroup label={t('portal.limits.buyer')}>
             <div className="flex items-center justify-between rounded-md border border-slate-300 bg-slate-50 px-3 py-2">
               <span className="text-body font-medium text-slate-900">
                 {picked.name}
@@ -178,7 +182,7 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
                 {t('portal.limits.changeBuyer')}
               </Button>
             </div>
-          </Field>
+          </FieldGroup>
         ) : proposing ? (
           <>
             <Callout tone="info" title={t('portal.limits.proposalNote')} />
@@ -200,7 +204,7 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
             </Button>
           </>
         ) : (
-          <Field label={t('portal.limits.buyer')}>
+          <FieldGroup label={t('portal.limits.buyer')}>
             <SearchInput value={query} onChange={setQuery} placeholder={t('portal.limits.searchPlaceholder')} />
             {query.trim().length > 0 && query.trim().length < 3 && (
               <span className="text-caption text-slate-500">{t('portal.limits.searchMin')}</span>
@@ -236,7 +240,7 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
                 </button>
               </div>
             )}
-          </Field>
+          </FieldGroup>
         )}
 
         {/* --- what they want -------------------------------------------- */}
@@ -252,19 +256,17 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
               <span className="text-small text-neg-500">{t('portal.limits.amountInvalid')}</span>
             )}
           </Field>
-          <Field label={t('portal.limits.paymentTerms')}>
-            <AmountInput
-              decimals={0}
-              value={paymentTerms}
-              onChange={setPaymentTerms}
-              suffix={t('policies.terms.daysSuffix')}
-            />
-            {policy?.max_payment_terms_days != null && (
-              <span className="text-caption text-slate-500">
-                {t('portal.limits.maxTerms', { days: policy.max_payment_terms_days })}
-              </span>
-            )}
-          </Field>
+          <PaymentTermsField
+            label={t('portal.limits.paymentTerms')}
+            value={paymentTerms}
+            onChange={setPaymentTerms}
+            max={policy?.max_payment_terms_days ?? null}
+            hint={
+              policy?.max_payment_terms_days != null
+                ? t('portal.limits.maxTerms', { days: policy.max_payment_terms_days })
+                : undefined
+            }
+          />
         </div>
 
         {policy && (

@@ -5,6 +5,7 @@
  * and is said in words here, never as server text.
  */
 
+import { Ban, Banknote } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -57,6 +58,7 @@ export function InvoiceDialog({
 
   return (
     <Modal
+      icon={<Banknote />}
       open
       title={t('premium.invoice.title', { sequence: instalment.sequence })}
       onClose={onClose}
@@ -148,6 +150,7 @@ export function PaymentDialog({
 
   return (
     <Modal
+      icon={<Banknote />}
       open
       title={t('premium.payment.title')}
       onClose={onClose}
@@ -164,7 +167,7 @@ export function PaymentDialog({
     >
       <div className="space-y-4">
         <p className="text-body text-slate-600">{t('premium.payment.hint', { amount: money(outstanding) })}</p>
-        <div className="grid grid-cols-[1fr_8rem] gap-3">
+        <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-3">
           <Field label={t('premium.fields.amount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={currency} autoFocus invalid={Boolean(error) && !(value > 0)} />
           </Field>
@@ -172,7 +175,7 @@ export function PaymentDialog({
             <Input value={currency} readOnly disabled />
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('premium.fields.paymentDate')}>
             <DateInput value={date} onChange={setDate} max={todayIso()} />
           </Field>
@@ -225,6 +228,8 @@ export function ReverseDialog({
 
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       title={t('premium.reverse.title', { amount: money(payment.amount) })}
       onClose={onClose}

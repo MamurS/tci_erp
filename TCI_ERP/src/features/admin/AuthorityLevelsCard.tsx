@@ -6,6 +6,7 @@
  * decides nothing.
  */
 
+import { ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -253,6 +254,7 @@ function LevelGrantModal({
 
   return (
     <Modal
+      icon={<ShieldCheck />}
       open
       onClose={onClose}
       title={t('admin.levels.setAuthorityFor', { level: levelName(t, stream, level.rank, level.is_committee) })}

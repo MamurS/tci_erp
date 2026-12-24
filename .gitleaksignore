@@ -14,3 +14,9 @@
 #   base64 of the literal text «token-2017», the same for everyone and printed
 #   on the EU's own page. The import screen links it for the analysts.
 168b033fb4aa4ece2049857ea75cdbe973428e2b:TCI_ERP/src/features/sanctions/model.ts:generic-api-key:117
+#
+# 6fb802f3eef4b010db78ceb7657ba5bdd4957f3c:TCI_ERP/e2e/shell/forms.spec.ts:generic-api-key:154
+#   Not a secret: a password invented for a browser test of the one-time
+#   credentials card, answered by a stub. No account ever had it; the test
+#   now builds a plainly fake one.
+6fb802f3eef4b010db78ceb7657ba5bdd4957f3c:TCI_ERP/e2e/shell/forms.spec.ts:generic-api-key:154

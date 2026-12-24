@@ -16,6 +16,7 @@
  * The database decides; nothing here is optimistic.
  */
 
+import { PencilLine } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -512,6 +513,7 @@ function ResolveModal({
 
   return (
     <Modal
+      icon={<PencilLine />}
       open
       onClose={onClose}
       title={t(`limits.validation.actions.${action}`)}
@@ -788,6 +790,7 @@ export function CommitteePanel({
 
       {dialog && (
         <Modal
+          icon={<PencilLine />}
           open
           onClose={() => setDialog(null)}
           title={t(`limits.validation.voteActions.${dialog}`)}

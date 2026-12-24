@@ -4,6 +4,7 @@
  * The confirming button names the action ("Revoke sessions"), never "OK".
  */
 
+import { CircleHelp, TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button, Modal } from './primitives'
@@ -35,7 +36,11 @@ export function ConfirmDialog({
   return (
     <Modal
       open={open}
+      size="sm"
+      tone={tone === 'danger' ? 'danger' : 'default'}
+      icon={tone === 'danger' ? <TriangleAlert /> : <CircleHelp />}
       title={title}
+      description={message}
       onClose={onCancel}
       footer={
         <>
@@ -48,7 +53,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <p className="text-body leading-relaxed text-slate-600">{message}</p>
+      {null}
     </Modal>
   )
 }

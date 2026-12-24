@@ -8,6 +8,7 @@
  *  and on a submission (the target is fixed), and on the contracts page,
  *  where the policy or submission is chosen in the dialog itself. */
 
+import { Gauge } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -214,6 +215,7 @@ export function GenerateContractModal(props: GenerateContractModalProps) {
 
   return (
     <Modal
+      icon={<Gauge />}
       open={open}
       wide={active.length > 1 || edited}
       title={subject && !choices ? `${title} · ${subject.reference}` : title}

@@ -13,6 +13,7 @@
  * one too (tci.resolve_sanctions_match).
  */
 
+import { Ban, FilePlus2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -29,6 +30,7 @@ import {
   DateInput,
   EmptyState,
   Field,
+  FieldGroup,
   Input,
   Modal,
   RowActions,
@@ -338,6 +340,7 @@ function AddFlagModal({
   return (
     <>
       <Modal
+        icon={<FilePlus2 />}
         open={open && !confirming}
         title={t('admin.risk.sanctions.addTitle')}
         onClose={close}
@@ -360,13 +363,13 @@ function AddFlagModal({
           </>
         }
       >
-        <Field label={t('admin.risk.sanctions.columns.scope')}>
+        <FieldGroup label={t('admin.risk.sanctions.columns.scope')}>
           <Segmented
             value={scope}
             options={SANCTION_SCOPES.map((s) => ({ key: s, label: t(`admin.risk.sanctions.scopes.${s}`) }))}
             onChange={(key) => setScope(key as SanctionScope)}
           />
-        </Field>
+        </FieldGroup>
         {scope === 'country' ? (
           <Field
             label={t('admin.risk.sanctions.country')}
@@ -451,6 +454,8 @@ function LiftFlagModal({
 
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       title={t('admin.risk.sanctions.liftTitle', { party: partyName })}
       onClose={onClose}

@@ -6,6 +6,7 @@
  * deleted or edited. Every change screens the company again at once.
  */
 
+import { Ban, UserCog } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -167,6 +168,7 @@ function AddOwnerModal({ entityId, onClose }: { entityId: string; onClose: () =>
 
   return (
     <Modal
+      icon={<UserCog />}
       open
       title={t('sanctions.owners.addTitle')}
       onClose={onClose}
@@ -230,6 +232,8 @@ function EndOwnerModal({ owner, onClose }: { owner: BeneficialOwner; onClose: ()
   }
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       title={t('sanctions.owners.endTitle', { name: owner.full_name })}
       onClose={onClose}

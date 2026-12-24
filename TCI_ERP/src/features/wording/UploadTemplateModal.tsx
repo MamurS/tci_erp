@@ -72,6 +72,7 @@ export function UploadTemplateModal({ open, onClose }: { open: boolean; onClose:
 
   return (
     <Modal
+      icon={<Upload />}
       open={open}
       wide
       title={t('wording.upload.title')}

@@ -6,7 +6,7 @@
 
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Users, Zap } from 'lucide-react'
+import { AlarmClock, Users, Zap } from 'lucide-react'
 
 import { ActionsMenu, Button, DateInput, Field, Modal, Textarea, badgeClassName } from '../../components/ui'
 import { todayIso } from '../../components/ui/dateEntry'
@@ -164,6 +164,7 @@ export function SnoozeMenu({
         ]}
       />
       <Modal
+        icon={<AlarmClock />}
         open={picking}
         title={t('agenda.snooze.pickTitle')}
         onClose={() => setPicking(false)}

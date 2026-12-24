@@ -8,6 +8,7 @@
  * analyst; nobody else may.
  */
 
+import { UserCog } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -246,6 +247,7 @@ function AssignAnalystModal({ sector, onClose }: { sector: SectorRow; onClose: (
 
   return (
     <Modal
+      icon={<UserCog />}
       open
       title={t('risk.sectors.assign.title', { sector: industryName(sector, lang) })}
       onClose={onClose}

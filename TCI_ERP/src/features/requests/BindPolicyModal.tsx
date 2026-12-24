@@ -5,6 +5,7 @@
  * verbatim by tci.bind_insurance_request.
  */
 
+import { FileText } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -77,6 +78,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
 
   return (
     <Modal
+      icon={<FileText />}
       open={open}
       onClose={onClose}
       title={t('requests.bind.title')}
@@ -120,7 +122,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
           />
           {message('policy_number')}
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('policies.fields.inceptionDate')}>
             <DateInput value={form.inception_date} onChange={(iso) => set({ inception_date: iso })} />
             {message('inception_date')}

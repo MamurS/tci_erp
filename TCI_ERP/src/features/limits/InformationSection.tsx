@@ -5,6 +5,7 @@
  * request it did not raise — the waiver with a reason.
  */
 
+import { ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -89,6 +90,7 @@ export function InformationSection({
 
       {waiveOpen && (
         <Modal
+          icon={<ShieldCheck />}
           open
           onClose={() => setWaiveOpen(false)}
           title={t('limits.information.waiveTitle')}

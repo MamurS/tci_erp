@@ -4,6 +4,7 @@
  * open request for the same company is joined, not duplicated.
  */
 
+import { Send } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -36,6 +37,7 @@ export function RequestStatementsButton({ entityId }: { entityId: string }) {
         {t('data.statementsRequest.button')}
       </Button>
       <Modal
+        icon={<Send />}
         open={open}
         title={t('data.statementsRequest.title')}
         onClose={close}

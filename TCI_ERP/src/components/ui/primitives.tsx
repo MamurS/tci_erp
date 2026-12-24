@@ -7,7 +7,7 @@
  * marker, condensed PT Sans Narrow for titles / labels / key figures, Inter
  * for running UI text. Crisp 6–10px radii, hairline borders, soft shadows.
  */
-import { Suspense, createContext, useContext, useEffect, useId, useRef } from 'react'
+import { Suspense, createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { BADGE_TONES, BadgeSizeContext, badgeClassName } from './badgeStyles'
@@ -102,7 +102,7 @@ export function Button({
 // ---------------------------------------------------------------------------
 
 const CONTROL_CLASSES =
-  'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-body text-slate-900 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-500/20 disabled:bg-slate-50 disabled:text-slate-400 in-data-invalid:border-danger-500 in-data-invalid:focus:ring-danger-500/20'
+  'w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-body text-slate-900 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-500/20 disabled:bg-slate-50 disabled:text-slate-400 in-data-invalid:border-danger-500 in-data-invalid:focus:ring-danger-500/20'
 
 interface FieldProps {
   label?: string
@@ -120,7 +120,7 @@ interface FieldProps {
 export function Field({ label, hint, error, children, className = '' }: FieldProps) {
   const labelId = useId()
   return (
-    <label className={`flex flex-col gap-2 ${className}`} data-invalid={error ? '' : undefined}>
+    <label className={`flex min-w-0 flex-col gap-2 ${className}`} data-invalid={error ? '' : undefined}>
       {label && (
         <span id={labelId} className="text-small font-medium text-slate-700">
           {label}
@@ -138,6 +138,33 @@ export function Field({ label, hint, error, children, className = '' }: FieldPro
   )
 }
 
+/** Field for a GROUP of controls — cards, chips, a scale. Not a <label>: a
+ * press on the caption of a label activates the first button inside it. */
+export function FieldGroup({ label, hint, error, children, className = '' }: FieldProps) {
+  const labelId = useId()
+  return (
+    <div
+      role="group"
+      aria-labelledby={label ? labelId : undefined}
+      className={`flex min-w-0 flex-col gap-2 ${className}`}
+    >
+      {label && (
+        <span id={labelId} className="text-small font-medium text-slate-700">
+          {label}
+        </span>
+      )}
+      {children}
+      {error ? (
+        <span className="text-caption font-medium text-danger-700" role="alert">
+          {error}
+        </span>
+      ) : (
+        hint && <span className="text-caption text-slate-500">{hint}</span>
+      )}
+    </div>
+  )
+}
+
 /** A titled group of fields in a long form: what belongs together, together. */
 export function FormSection({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) {
   return (
@@ -151,7 +178,7 @@ export function FormSection({ title, hint, children }: { title: string; hint?: R
 
 /** React 19: `ref` is an ordinary prop and reaches the <input> through rest. */
 export function Input({ className = '', ...rest }: ComponentProps<'input'>) {
-  return <input className={`h-9 ${CONTROL_CLASSES} ${className}`} {...rest} />
+  return <input className={`h-9 in-data-dialog:h-10 ${CONTROL_CLASSES} ${className}`} {...rest} />
 }
 
 export function Textarea({ className = '', ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -160,7 +187,7 @@ export function Textarea({ className = '', ...rest }: TextareaHTMLAttributes<HTM
 
 export function Select({ className = '', children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={`h-9 ${CONTROL_CLASSES} pr-8 ${className}`} {...rest}>
+    <select className={`select-chevron h-9 truncate in-data-dialog:h-10 ${CONTROL_CLASSES} pr-9 ${className}`} {...rest}>
       {children}
     </select>
   )
@@ -732,13 +759,46 @@ export function Tabs({ tabs, active, onChange, size = 'md' }: TabsProps) {
 // Modal
 // ---------------------------------------------------------------------------
 
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'studio'
+
+const MODAL_WIDTH: Record<ModalSize, string> = {
+  sm: 'max-w-md',
+  md: 'max-w-lg',
+  lg: 'max-w-3xl',
+  xl: 'max-w-5xl',
+  studio: 'h-full max-w-[90rem]',
+}
+
+const MODAL_ICON: Record<'default' | 'danger' | 'success', string> = {
+  default: 'bg-accent-50 text-accent-700 ring-accent-100',
+  danger: 'bg-danger-50 text-danger-700 ring-danger-100',
+  success: 'bg-success-50 text-success-700 ring-success-100',
+}
+
 interface ModalProps {
   open: boolean
   title: string
+  /** One sentence under the title: what this form does. */
+  description?: ReactNode
+  /** The mark of the action, in a tile beside the title. */
+  icon?: ReactNode
+  /** The mark's colour: danger for what destroys, success for a result. */
+  tone?: 'default' | 'danger' | 'success'
   onClose: () => void
   children: ReactNode
   footer?: ReactNode
+  /** Left of the buttons: what is still missing, or what will happen. */
+  status?: ReactNode
+  /** sm — a question; md — a short form (the default); lg — a form in two
+   * columns; xl — a form beside its context; studio — a full workspace. */
+  size?: ModalSize
+  /** The older spelling of `size="lg"`. */
   wide?: boolean
+  /** The body lays itself out: no padding, no scroll of its own (a studio). */
+  flush?: boolean
+  /** Something typed here would be lost: Escape, × and a press outside ask
+   * first. */
+  unsaved?: boolean
 }
 
 /** Open modals, innermost last: Escape closes only the one on top. */
@@ -748,25 +808,50 @@ const openModals: string[] = []
  * A dialog. It is portalled to <body> on the modal layer (layers.ts), so it
  * is never clipped or sized by whatever opened it — the top bar, a table row,
  * an Agenda row. Centred in the viewport below the demo banner
- * (`--demo-banner-bottom`), at most the viewport's height less a margin: a long
- * form scrolls between the fixed head and buttons. The backdrop covers the
+ * (`--demo-banner-bottom`) — on a phone a sheet at the bottom edge — at most
+ * the viewport's height less a margin: a long form scrolls between the fixed
+ * head and buttons. The backdrop covers the
  * whole viewport — `w-screen`, not `inset-0`: a fixed box stops at the page's
  * reserved scrollbar gutter (`scrollbar-gutter: stable`), which would leave a
  * strip uncovered where scrollbars are hidden or overlaid; Tab stays inside; Escape (the top dialog only) and a press
- * on the backdrop close it; focus returns to what opened it.
+ * on the backdrop close it; focus returns to what opened it. A press on the
+ * backdrop never throws away what was typed; with `unsaved` nothing does
+ * without asking.
  */
-export function Modal({ open, title, onClose, children, footer, wide = false }: ModalProps) {
+export function Modal({
+  open,
+  title,
+  description,
+  icon,
+  tone = 'default',
+  onClose,
+  children,
+  footer,
+  status,
+  size,
+  wide = false,
+  flush = false,
+  unsaved = false,
+}: ModalProps) {
   const { t } = useTranslation()
   const titleId = useId()
+  const descriptionId = useId()
   const zIndex = useLayerZ('modal')
   const dialogRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef(onClose)
+  const typed = useRef(false)
+  const [asking, setAsking] = useState(false)
+  const requestClose = () => {
+    if (unsaved) setAsking(true)
+    else onClose()
+  }
+  const closeRef = useRef(requestClose)
   useEffect(() => {
-    closeRef.current = onClose
-  }, [onClose])
+    closeRef.current = requestClose
+  })
 
   useEffect(() => {
     if (!open) return
+    typed.current = false
     openModals.push(titleId)
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !e.defaultPrevented && openModals[openModals.length - 1] === titleId) closeRef.current()
@@ -774,6 +859,7 @@ export function Modal({ open, title, onClose, children, footer, wide = false }: 
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
+      setAsking(false)
       const at = openModals.lastIndexOf(titleId)
       if (at >= 0) openModals.splice(at, 1)
     }
@@ -784,15 +870,16 @@ export function Modal({ open, title, onClose, children, footer, wide = false }: 
   useFocusTrap(dialogRef, open)
 
   if (!open) return null
+  const width = MODAL_WIDTH[size ?? (wide ? 'lg' : 'md')]
   return (
     <Portal layer="modal">
       <div
         data-overlay="modal"
         data-backdrop
         style={{ zIndex, paddingTop: 'calc(var(--demo-banner-bottom, 0px) + 1rem)' }}
-        className="fixed inset-y-0 left-0 flex w-screen items-center justify-center overflow-hidden bg-scrim/45 px-4 pb-4 backdrop-blur-[2px]"
+        className="fixed inset-y-0 left-0 flex w-screen items-end justify-center overflow-hidden bg-scrim/50 backdrop-blur-[3px] sm:items-center sm:px-4 sm:pb-4"
         onMouseDown={(e) => {
-          if (e.target === e.currentTarget) onClose()
+          if (e.target === e.currentTarget && !typed.current) requestClose()
         }}
       >
         <div
@@ -800,23 +887,36 @@ export function Modal({ open, title, onClose, children, footer, wide = false }: 
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
+          aria-describedby={description ? descriptionId : undefined}
           tabIndex={-1}
-          data-dialog
+          data-dialog={size ?? (wide ? 'lg' : 'md')}
           // The head and the buttons stay put; a long form scrolls between them.
-          className={`animate-fade-in flex max-h-full w-full flex-col ${wide ? 'max-w-2xl' : 'max-w-md'} overflow-hidden rounded-xl bg-white shadow-pop ring-1 ring-slate-900/5 focus:outline-none`}
+          className={`animate-dialog-in flex max-h-full w-full min-w-0 flex-col ${width} overflow-clip rounded-t-2xl bg-white shadow-pop ring-1 ring-slate-900/5 focus:outline-none sm:rounded-2xl`}
         >
-          <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2
-              id={titleId}
-              className="text-lead font-semibold text-slate-900"
-            >
-              {title}
-            </h2>
+          <div className="flex shrink-0 items-start gap-4 px-5 pt-5 pb-4 sm:px-6">
+            {icon && (
+              <span
+                aria-hidden
+                className={`flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 [&_svg]:size-5 ${MODAL_ICON[tone]}`}
+              >
+                {icon}
+              </span>
+            )}
+            <div className={`min-w-0 flex-1 ${icon && !description ? 'self-center' : ''}`}>
+              <h2 id={titleId} className="text-lead font-semibold text-pretty text-slate-900">
+                {title}
+              </h2>
+              {description && (
+                <p id={descriptionId} className="mt-1 text-small text-pretty text-slate-600">
+                  {description}
+                </p>
+              )}
+            </div>
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               aria-label={t('common.close')}
-              className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-600"
+              className="-mt-1 -mr-2 flex size-8 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-500"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -824,15 +924,58 @@ export function Modal({ open, title, onClose, children, footer, wide = false }: 
             </button>
           </div>
           {/* Fields placed directly in a dialog are spaced evenly, never touching. */}
-          <div className="scrollbar-thin flex min-h-0 flex-col gap-4 overflow-y-auto px-5 py-4">{children}</div>
+          <div
+            onChange={() => {
+              typed.current = true
+            }}
+            className={
+              flush
+                ? 'flex min-h-0 flex-1 flex-col'
+                : `scrollbar-thin flex min-h-0 min-w-0 flex-col gap-5 overflow-y-auto px-5 pt-1 sm:px-6 ${footer ? 'pb-5' : 'pb-6'} ${size === 'studio' ? 'flex-1' : ''}`
+            }
+          >
+            {children}
+          </div>
           {footer && (
-            <div className="flex shrink-0 justify-end gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3">
+            <div className="flex shrink-0 flex-wrap items-center justify-end gap-x-3 gap-y-3 border-t border-slate-200 bg-slate-50/70 px-5 py-4 sm:px-6">
+              {status && <div className="mr-auto min-w-0 flex-1 basis-60 text-small text-slate-600">{status}</div>}
               {footer}
             </div>
           )}
         </div>
       </div>
+      {asking && (
+        <Modal
+          open
+          size="sm"
+          tone="danger"
+          icon={<WarningMark />}
+          title={t('ui.unsaved.title')}
+          description={t('ui.unsaved.message')}
+          onClose={() => setAsking(false)}
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setAsking(false)}>
+                {t('ui.unsaved.stay')}
+              </Button>
+              <Button variant="danger" onClick={onClose}>
+                {t('ui.unsaved.leave')}
+              </Button>
+            </>
+          }
+        >
+          {null}
+        </Modal>
+      )}
     </Portal>
+  )
+}
+
+function WarningMark() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 3.5l7.5 13h-15z M10 8.5v3.5 M10 14.4v.1" />
+    </svg>
   )
 }
 

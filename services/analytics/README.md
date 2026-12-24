@@ -48,12 +48,9 @@ claimed in a request body is never trusted; there is no such field.
 
 ## Cloudflare Containers
 
-> **Status: prepared, not yet deployed.** The chosen host is Cloudflare
-> Containers on the existing Cloudflare account. Everything the deploy needs is
-> in [`deploy/cloudflare-analytics/`](../../deploy/cloudflare-analytics); what
-> is left are the owner's dashboard steps below. Until they are done, users are
-> created by hand with `docs/create-user.sql` (root `CLAUDE.md`, **Creating
-> users while the service is unhosted**).
+> **Status: live since 2026-12-24**, redeployed from `main` by Workers Builds.
+> The steps below are how it was set up. If it is down, users are created by
+> hand with `docs/create-user.sql`.
 
 ### How it is put together
 

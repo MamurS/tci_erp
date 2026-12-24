@@ -17,6 +17,7 @@
  * decision reads.
  */
 
+import { Gauge } from 'lucide-react'
 import { useId, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -515,6 +516,7 @@ function ProposeModal({ byCode, onClose }: { byCode: Map<string, CountryRiskRow>
 
   return (
     <Modal
+      icon={<Gauge />}
       open
       title={t('risk.countries.propose.title')}
       onClose={onClose}

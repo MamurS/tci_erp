@@ -11,6 +11,7 @@
  * «История» lists them.
  */
 
+import { Gauge } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -255,6 +256,7 @@ function AgencyRatingModal({
 
   return (
     <Modal
+      icon={<Gauge />}
       open
       title={t('agencyRatings.modalTitle')}
       onClose={onClose}

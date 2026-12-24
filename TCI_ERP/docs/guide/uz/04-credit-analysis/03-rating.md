@@ -13,7 +13,7 @@ Bayerda reyting yo‘q, yangi hisobot keldi yoki reyting eskirgan.
 
 1. Tashkilot kartochkasi › {{ui:entities.tabs.rating}} › hisoblash. Model {{term:recommended-grade|tavsiya etilgan reyting}} va {{term:recommended-limit|tavsiya etilgan limitni}} omillar bo‘yicha taqsimot bilan beradi.
 2. **O‘zgarishsiz tasdiqlash** — {{ui:rating.confirmation.confirm}}. Reytingni hisoblagan xodim uni o‘zi tasdiqlamaydi.
-3. **O‘z reytingingiz** — {{term:scorecard|baholash kartasini}} tuzing: to‘rt blok (umumiy, kapital va qarz, foyda va zarar, to‘lov intizomi), har birida subreyting, vazn va standart sabab. Tizim tortilgan reytingni hisoblaydi; yakuniy reyting undan faqat mos yo‘nalishdagi sabab bilan farq qilishi mumkin. Asoslash majburiy.
+3. **O‘z reytingingiz** — {{term:scorecard|baholash kartasini}} tuzing: to‘rt blok (umumiy, kapital va qarz, foyda va zarar, to‘lov intizomi), har birida subreyting, vazn va standart sabab. Tizim tortilgan reytingni hisoblaydi; yakuniy reyting undan faqat mos yo‘nalishdagi sabab bilan farq qilishi mumkin. Asoslash majburiy. Hisobot ko‘rsatkichlari va to‘lov tajribasi blokning o‘zida ko‘rinadi; reyting va sabab bosib tanlanadi, baholab bo‘lmaydigan blok o‘tkazib yuboriladi. Natija o‘ng tomonda qayta hisoblanadi.
 4. Tasdiqlash yo‘nalishini tanlang:
    - **o‘zim tasdiqlayman** — reyting darhol kuchga kiradi (agar sizda baholash ham, tasdiqlash ham huquqi bo‘lsa);
    - **hamkasbga** — nomlangan hamkasbga yoki reytinglarni tasdiqlaydigan istalgan kishiga;

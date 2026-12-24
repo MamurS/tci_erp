@@ -213,4 +213,22 @@ describe('layout contract', () => {
     }
     expect(offenders).toEqual([])
   })
+
+  it('writes a flexible grid track as minmax(0,1fr), never a bare 1fr', () => {
+    // A bare 1fr is minmax(auto,1fr): it refuses to be narrower than its
+    // longest word, and a generated password pushed its column through the
+    // card's border (owner, 2026-12-24).
+    const offenders: string[] = []
+    for (const [path, text] of files)
+      for (const m of text.matchAll(/grid-cols-\[([^\]]+)\]/g)) {
+        // Innermost brackets first, so minmax(calc(7rem*var(--x,1)),1fr) goes whole.
+        let tracks = m[1] ?? ''
+        for (let last = ''; last !== tracks; ) {
+          last = tracks
+          tracks = tracks.replace(/(minmax|min|max|calc|var)\([^()]*\)/g, '')
+        }
+        if (tracks.includes('1fr')) offenders.push(`${path}: ${m[0]}`)
+      }
+    expect(offenders).toEqual([])
+  })
 })

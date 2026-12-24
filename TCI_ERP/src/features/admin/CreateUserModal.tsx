@@ -7,9 +7,22 @@
  */
 
 import { useEffect, useState } from 'react'
+import {
+  BriefcaseBusiness,
+  Database,
+  Gauge,
+  Handshake,
+  ShieldAlert,
+  ShieldCheck,
+  UserCog,
+  UserRound,
+  UserRoundCheck,
+  UserRoundPlus,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Field, Input, Modal } from '../../components/ui'
+import { Button, Field, FieldGroup, Input, Modal } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
 import { USER_ROLES } from '../../lib/roles'
 import type { UserRole } from '../../lib/roles'
@@ -26,14 +39,23 @@ interface CreateUserModalProps {
   /** Locks the form to a client user of this company (the company card
    * flow). Omit for the admin flow, which chooses roles freely. */
   lockedEntityId?: string
-  onCreated?: (user: ProvisionedUser) => void
+}
+
+const ROLE_ICON: Record<UserRole, LucideIcon> = {
+  admin: UserCog,
+  sales: Handshake,
+  commercial_underwriter: BriefcaseBusiness,
+  credit_underwriter: ShieldCheck,
+  credit_analyst: Gauge,
+  claims: ShieldAlert,
+  information_manager: Database,
+  client: UserRound,
 }
 
 export function CreateUserModal({
   open,
   onClose,
   lockedEntityId,
-  onCreated,
 }: CreateUserModalProps) {
   const { t } = useTranslation()
   const { roles: callerRoles } = useAuth()
@@ -78,7 +100,6 @@ export function CreateUserModal({
         entity_id: needsEntity ? entityId : null,
       })
       setResult(created)
-      onCreated?.(created)
     } catch (error) {
       setErrorKey(provisioningErrorKey(error))
     }
@@ -88,7 +109,7 @@ export function CreateUserModal({
   // left is to acknowledge them.
   if (result) {
     return (
-      <Modal open={open} onClose={onClose} title={t('provisioning.userCreated')}>
+      <Modal open={open} onClose={onClose} tone="success" icon={<UserRoundCheck />} title={t('provisioning.userCreated')}>
         <TempPasswordPanel user={result} onDismiss={onClose} />
       </Modal>
     )
@@ -98,6 +119,9 @@ export function CreateUserModal({
     <Modal
       open={open}
       onClose={onClose}
+      size={clientOnly ? 'md' : 'lg'}
+      icon={<UserRoundPlus />}
+      description={t('provisioning.createHint')}
       title={clientOnly ? t('provisioning.inviteClient') : t('provisioning.createUser')}
       footer={
         <>
@@ -110,7 +134,8 @@ export function CreateUserModal({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
+        <div className="grid gap-5 sm:grid-cols-2">
         <Field label={t('provisioning.fields.email')}>
           <Input
             type="email"
@@ -123,35 +148,48 @@ export function CreateUserModal({
         <Field label={t('provisioning.fields.fullName')}>
           <Input value={fullName} onChange={(e) => setFullName(e.target.value)} />
         </Field>
+        </div>
 
         {clientOnly ? (
           <p className="text-small text-slate-500">{t('provisioning.clientOnlyHint')}</p>
         ) : (
-          <Field label={t('provisioning.fields.roles')}>
-            <div className="flex flex-wrap gap-2">
+          <FieldGroup label={t('provisioning.fields.roles')} hint={t('provisioning.rolesHint')}>
+            <div className="grid gap-2 sm:grid-cols-2">
               {USER_ROLES.map((role) => {
                 const active = selectedRoles.includes(role)
+                const Icon = ROLE_ICON[role]
                 return (
                   <button
                     key={role}
                     type="button"
+                    aria-pressed={active}
                     onClick={() =>
+                      // `client` is held alone (0062): choosing it leaves the
+                      // rest, choosing another leaves it.
                       setSelectedRoles((prev) =>
-                        prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role],
+                        prev.includes(role)
+                          ? prev.filter((r) => r !== role)
+                          : role === 'client'
+                            ? ['client']
+                            : [...prev.filter((r) => r !== 'client'), role],
                       )
                     }
-                    className={`rounded-md border px-3 py-1 text-small font-medium transition-colors ${
+                    className={`flex min-w-0 items-start gap-3 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 ${
                       active
-                        ? 'border-accent-600 bg-accent-50 text-accent-700'
-                        : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
+                        ? 'border-accent-600 bg-accent-50 ring-1 ring-accent-600'
+                        : 'border-slate-200 bg-white hover:border-slate-400'
                     }`}
                   >
-                    {t(`roles.${role}`)}
+                    <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-700" />
+                    <span className="min-w-0">
+                      <span className="block text-body font-semibold text-slate-900">{t(`roles.${role}`)}</span>
+                      <span className="block text-caption text-slate-600">{t(`roles.descriptions.${role}`)}</span>
+                    </span>
                   </button>
                 )
               })}
             </div>
-          </Field>
+          </FieldGroup>
         )}
 
         {/* A client user is meaningless without its company; the service
@@ -161,8 +199,6 @@ export function CreateUserModal({
             <EntityPicker value={entityId || null} onChange={(id) => setEntityId(id ?? '')} />
           </Field>
         )}
-
-        <p className="text-caption text-slate-500">{t('provisioning.noEmailHint')}</p>
 
         {errorKey && (
           <p className="text-small text-neg-500" role="alert">

@@ -22,6 +22,8 @@ interface AmountInputProps
   /** Shown inside the field on the right: the currency code, «%», «дн.». */
   suffix?: string
   invalid?: boolean
+  /** The one figure a form is about: tall, in the display face. */
+  large?: boolean
 }
 
 export function AmountInput({
@@ -31,6 +33,7 @@ export function AmountInput({
   allowNegative = false,
   suffix,
   invalid = false,
+  large = false,
   className = '',
   ...rest
 }: AmountInputProps) {
@@ -60,9 +63,9 @@ export function AmountInput({
             if (document.activeElement === el) el.setSelectionRange(at, at)
           })
         }}
-        className={`num h-9 w-full rounded-md border bg-white py-2 pl-3 text-right text-body text-slate-900 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
-          suffix ? 'pr-12' : 'pr-3'
-        } ${invalid ? 'border-neg-500' : 'border-slate-300'} ${className}`}
+        className={`num w-full rounded-md border bg-white py-2 pl-3 text-right text-slate-900 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
+          large ? 'h-14 font-display text-headline font-bold' : 'h-9 text-body in-data-dialog:h-10'
+        } ${suffix ? (large ? 'pr-16' : 'pr-12') : 'pr-3'} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${className}`}
         {...rest}
       />
       {suffix && (

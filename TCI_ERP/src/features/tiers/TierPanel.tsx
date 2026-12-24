@@ -7,6 +7,7 @@
  * a tier is a service class.
  */
 
+import { Ban, Gauge } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -209,6 +210,7 @@ function SetTierModal({ row, onClose }: { row: PolicyholderTier; onClose: () => 
 
   return (
     <Modal
+      icon={<Gauge />}
       open
       title={t('tiers.set.title', { name: row.entity_name })}
       onClose={onClose}
@@ -260,6 +262,8 @@ function EndOverrideModal({ entityId, onClose }: { entityId: string; onClose: ()
   }
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       title={t('tiers.end.title')}
       onClose={onClose}

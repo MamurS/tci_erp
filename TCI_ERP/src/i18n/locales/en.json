@@ -1143,6 +1143,45 @@
         "empty": "Grade at least one pillar.",
         "adjustment": "The overall grade differs from the weighted one: the reason must explain the adjustment in that direction."
       }
+    },
+    "studio": {
+      "statementHint": "The figures in the pillars come from it; with none chosen, from the latest annual one.",
+      "noGrade": "No grade yet",
+      "noGradeHint": "Grade at least one pillar on the left.",
+      "weightsNow": "The weights add up to {{sum}} %, not 100 %",
+      "fixWeights": "Fix the weights",
+      "adjust": "Adjust the grade",
+      "adjustHint": "The dot marks the weighted grade. Press another if it does not reflect the risk.",
+      "whyAdjusted": "Why {{grade}} and not {{weighted}}?",
+      "whoApproves": "Who approves",
+      "routeSelf": "In force at once, under your name",
+      "routeColleague": "In force once a colleague answers",
+      "needJustification": "write the justification",
+      "recommended": "recommended",
+      "byEngine": "calculated",
+      "engineSays": "calculated: {{grade}}",
+      "pickGrade": "Press a grade, or leave the pillar out",
+      "leaveOut": "Leave this pillar out",
+      "why": "Main reason",
+      "less": "Less weight",
+      "more": "More weight",
+      "noStatements": "No annual statements, so no figures for this pillar.",
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} years",
+      "facts": {
+        "age": "Company age",
+        "revenue": "Revenue",
+        "equityRatio": "Equity / assets",
+        "debtToEquity": "Debt / equity",
+        "currentRatio": "Current ratio",
+        "revenueChange": "Revenue, year on year",
+        "netMargin": "Net margin",
+        "interestCover": "Interest cover",
+        "openOverdues": "Open overdues",
+        "allOverdues": "Overdues in all",
+        "claims": "Claims",
+        "revocations": "Limit revocations"
+      }
     }
   },
   "report": {
@@ -2000,7 +2039,8 @@
       "currentTerms": "Now {{terms}}; leave empty to keep",
       "termsUnchanged": "Leave empty to keep the terms as decided",
       "enterAmount": "Enter the adjusted amount",
-      "overAuthority": "Above your commercial authority: only a validator can approve it"
+      "overAuthority": "Above your commercial authority: only a validator can approve it",
+      "doSet": "Set {{amount}}"
     },
     "proposals": {
       "empty": "No buyers waiting to be identified",
@@ -2666,6 +2706,27 @@
         "days": "Enter {{min}} to {{max}} working days",
         "daysServer": "The decision term is 1 to 30 working days.",
         "dayRequired": "Name the day and whether it is a working day or a day off."
+      }
+    },
+    "decide": {
+      "approvedNote": "The full request: {{amount}}",
+      "partialNote": "Less than requested",
+      "declinedNote": "No limit",
+      "quickAmounts": "Quick amounts",
+      "otherRating": "Choose another",
+      "validity": "Validity",
+      "untilReview": "Until review",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "doApprove": "Approve {{amount}}",
+      "doPartial": "Approve partially: {{amount}}",
+      "doDecline": "Decline the request",
+      "templates": {
+        "parentGuarantee": "Parent company guarantee",
+        "bankGuarantee": "Bank guarantee or collateral",
+        "quarterlyStatements": "Quarterly financial statements of the buyer",
+        "freshStatements": "Statements for the last year before the first shipment",
+        "noOverdue": "No overdue amounts on the shipment date"
       }
     }
   },
@@ -3578,7 +3639,11 @@
       "rotationRequired": "Change your temporary password before managing users.",
       "mfaRequired": "Complete two-factor authentication before managing users.",
       "accountLocked": "Your account is temporarily locked. Try again later."
-    }
+    },
+    "copyBoth": "Copy both",
+    "copyValue": "Copy: {{label}}",
+    "rolesHint": "You can choose several: a person works in one role at a time and switches. «Client» is held alone.",
+    "createHint": "The temporary password appears on screen once; the person sets their own at first sign-in."
   },
   "agenda": {
     "title": "My agenda",
@@ -7078,6 +7143,12 @@
       "required": "Fill this in — it is required",
       "email": "Enter an address like name@company.uz",
       "url": "Enter a web address like company.uz"
+    },
+    "unsaved": {
+      "title": "Close without saving?",
+      "message": "What you entered will be lost.",
+      "stay": "Keep editing",
+      "leave": "Close without saving"
     }
   },
   "search": {

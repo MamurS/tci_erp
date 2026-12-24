@@ -438,7 +438,7 @@ function LineInput<K extends string>({
         : ''
 
   return (
-    <div className={`grid grid-cols-[1fr_170px] items-center gap-2 border-t border-slate-100 px-4 py-1 ${emphasis}`}>
+    <div className={`grid grid-cols-[minmax(0,1fr)_170px] items-center gap-2 border-t border-slate-100 px-4 py-1 ${emphasis}`}>
       <div>
         <span className="text-small text-slate-700">{t(`fin.lines.${line.key}`)}</span>
         {warning && warning.totalKey !== 'balance_equation' && (

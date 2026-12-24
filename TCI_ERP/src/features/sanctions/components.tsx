@@ -8,7 +8,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Check, Copy, ExternalLink, Shield, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldQuestionMark, ShieldX } from 'lucide-react'
+import { Check, CircleCheck, Copy, ExternalLink, Shield, ShieldAlert, ShieldCheck, ShieldEllipsis, ShieldQuestionMark, ShieldX } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { useAuth } from '../../auth/AuthContext'
@@ -282,6 +282,7 @@ function ResolveMatchModal({
 
   return (
     <Modal
+      icon={<CircleCheck />}
       open
       title={t(outcome === 'confirmed' ? 'sanctions.resolve.confirmTitle' : 'sanctions.resolve.clearTitle')}
       onClose={onClose}

@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Plus, X } from 'lucide-react'
+import { FilePlus2, Plus, X } from 'lucide-react'
 
 import { AmountInput, Button, Field, Modal, Textarea } from '../../components/ui'
 import { parseAmount } from '../../components/ui/amount'
@@ -74,6 +74,7 @@ export function RequestFormModal({ open, onClose }: { open: boolean; onClose: ()
 
   return (
     <Modal
+      icon={<FilePlus2 />}
       open={open}
       onClose={onClose}
       wide
@@ -89,7 +90,7 @@ export function RequestFormModal({ open, onClose }: { open: boolean; onClose: ()
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <Field label={t('requests.fields.applicant')}>
           <EntityPicker value={entityId} onChange={setEntityId} allowRequest autoFocus />
         </Field>

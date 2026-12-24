@@ -1,6 +1,7 @@
 /** The policy's «Аддендумы» tab: every change of the terms, newest first, with
  * who answered and from when it holds. */
 
+import { Ban, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -142,6 +143,8 @@ function AnswerModal({ endorsement, today, onClose }: { endorsement: StaffEndors
   }
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       onClose={onClose}
       title={t('policies.endorsements.recordTitle', { number: endorsement.endorsement_number })}
@@ -199,6 +202,8 @@ function WithdrawModal({ endorsement, onClose }: { endorsement: StaffEndorsement
   }
   return (
     <Modal
+      icon={<Undo2 />}
+      tone="danger"
       open
       onClose={onClose}
       title={t('policies.endorsements.withdrawTitle', { number: endorsement.endorsement_number })}

@@ -1,5 +1,6 @@
 /** Read-only drill-down: the original local statement exactly as entered. */
 
+import { Files } from 'lucide-react'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -28,6 +29,7 @@ export function LocalSourceModal({ open, onClose, statement }: LocalSourceModalP
 
   return (
     <Modal
+      icon={<Files />}
       open={open}
       onClose={onClose}
       title={`${t('fin.local.sourceTitle')} — ${statementPeriodLabel(statement)}`}

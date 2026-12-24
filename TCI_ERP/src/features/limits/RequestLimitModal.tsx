@@ -1,6 +1,7 @@
 /** "Request limit" modal on the policy page: buyer picker with search,
  * amount (policy currency), terms, justification → creates a draft. */
 
+import { Send } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +13,7 @@ import { DlNote } from './DlNote'
 import type { PolicyWithRefs } from '../policies/types'
 import { useCreateLimitRequest } from './api'
 import { refusalOr } from '../../lib/optimistic'
+import { PaymentTermsField } from './PaymentTermsField'
 
 export function RequestLimitModal({
   open,
@@ -66,6 +68,7 @@ export function RequestLimitModal({
 
   return (
     <Modal
+      icon={<Send />}
       open={open}
       onClose={onClose}
       title={t('limits.requestLimit')}
@@ -80,22 +83,15 @@ export function RequestLimitModal({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <Field label={t('limits.fields.buyer')}>
           <EntityPicker value={entityId} onChange={setBuyerId} exclude={excludedBuyerIds} allowRequest autoFocus />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('limits.fields.requestedAmount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={policy.currency_code} />
           </Field>
-          <Field label={t('limits.fields.paymentTerms')}>
-            <AmountInput
-              decimals={0}
-              value={terms}
-              onChange={setTerms}
-              suffix={t('policies.terms.daysSuffix')}
-            />
-          </Field>
+          <PaymentTermsField label={t('limits.fields.paymentTerms')} value={terms} onChange={setTerms} max={policy.max_payment_terms_days} />
         </div>
         <DlNote
           amount={amountValid ? parsedAmount : null}

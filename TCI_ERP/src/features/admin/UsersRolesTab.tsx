@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plus } from 'lucide-react'
+import { Plus, UserCog } from 'lucide-react'
 
 import {
   actionsCol,
@@ -287,7 +287,6 @@ export function UsersRolesTab({
       <CreateUserModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        onCreated={(user) => setCredentials(user)}
       />
     </>
   )
@@ -337,6 +336,7 @@ function ManagerModal({
 
   return (
     <Modal
+      icon={<UserCog />}
       open
       onClose={onClose}
       title={t('admin.manager.title', { email: user.full_name?.trim() || user.email })}
@@ -418,6 +418,7 @@ function RolesModal({
 
   return (
     <Modal
+      icon={<UserCog />}
       open
       onClose={onClose}
       title={t('admin.rolesFor', { email: user.email })}

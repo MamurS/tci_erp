@@ -53,7 +53,7 @@ export function Meter({ label, value, cap, base = null, figure, note, tone }: Me
     <div className="flex flex-col gap-2" data-meter={reading}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="text-small font-medium text-slate-700">{label}</span>
-        {figure && <span className="num text-small text-slate-600">{figure}</span>}
+        {figure && <span className="num min-w-0 text-small text-slate-600">{figure}</span>}
       </div>
       <div
         className="relative h-2 overflow-hidden rounded-full bg-slate-100"

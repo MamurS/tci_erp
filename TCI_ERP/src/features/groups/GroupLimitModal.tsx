@@ -6,6 +6,7 @@
  * ULTIMATE PARENT's assessment, and the refusal is mapped, not swallowed.
  */
 
+import { Network } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -63,6 +64,7 @@ export function GroupLimitModal({
 
   return (
     <Modal
+      icon={<Network />}
       open={open}
       onClose={onClose}
       title={currentAmount ? t('groups.actions.changeGroupLimit') : t('groups.actions.setGroupLimit')}
@@ -82,11 +84,11 @@ export function GroupLimitModal({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <p className="text-small text-slate-500">
           {t('groups.limitModalHint', { name: ultimateParentName })}
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('groups.fields.maxAmount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={currency} />
           </Field>

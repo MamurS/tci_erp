@@ -7,6 +7,7 @@
  * Trade's content, entered under its terms of use.
  */
 
+import { Gauge } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -92,6 +93,7 @@ export function ReferenceRatingsModal({
 
   return (
     <Modal
+      icon={<Gauge />}
       open
       title={t('risk.reference.title')}
       onClose={onClose}

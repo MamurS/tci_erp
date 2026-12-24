@@ -6,6 +6,7 @@
  * refusal needs a reason the requester will read.
  */
 
+import { Ban, UserCog } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -284,6 +285,8 @@ function RejectModal({
   const [note, setNote] = useState('')
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open={open}
       title={t('data.actions.reject')}
       onClose={onClose}
@@ -326,6 +329,7 @@ function ReassignModal({
   const choices = people.filter((p) => p.user_id !== current)
   return (
     <Modal
+      icon={<UserCog />}
       open={open}
       title={t('data.actions.reassign')}
       onClose={onClose}

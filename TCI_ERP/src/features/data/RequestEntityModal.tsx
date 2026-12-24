@@ -6,6 +6,7 @@
  * person is told who has it and is told again when it is done.
  */
 
+import { Send } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -58,6 +59,7 @@ export function RequestEntityModal({
 
   return (
     <Modal
+      icon={<Send />}
       open={open}
       title={t('data.requestModal.title')}
       onClose={onClose}

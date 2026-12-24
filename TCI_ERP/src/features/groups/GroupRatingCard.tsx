@@ -6,6 +6,7 @@
  * member goes up by being rated again. The credit desk and admin read it.
  */
 
+import { Ban } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -154,6 +155,7 @@ function GroupRatingDialog({
 
   return (
     <Modal
+      icon={<Ban />}
       open
       title={kind === 'set' ? t('groups.rating.setTitle') : t('groups.rating.endTitle')}
       onClose={onClose}
@@ -168,7 +170,7 @@ function GroupRatingDialog({
         </>
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-5">
         <p className="text-body text-slate-600">{kind === 'set' ? t('groups.rating.setHint') : t('groups.rating.endHint')}</p>
         {kind === 'set' && (
           <GradePicker value={grade} onChange={setGrade} label={t('groups.rating.grade')} bands={bands} />

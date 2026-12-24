@@ -6,6 +6,7 @@
  * demo mode. The database does the work; this screen asks and reports.
  */
 
+import { Ban, FilePlus2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -188,6 +189,7 @@ export function DemoDataTab() {
       </Card>
 
       <Modal
+        icon={<FilePlus2 />}
         open={loadOpen}
         title={t('demo.admin.loadTitle')}
         onClose={() => setLoadOpen(false)}
@@ -214,7 +216,7 @@ export function DemoDataTab() {
           </>
         }
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-5">
           <p className="text-small text-slate-700">{t('demo.admin.loadBody')}</p>
           <Field
             label={t('demo.admin.password')}
@@ -231,6 +233,8 @@ export function DemoDataTab() {
       </Modal>
 
       <Modal
+        icon={<Ban />}
+        tone="danger"
         open={unloadOpen}
         title={t('demo.admin.unloadTitle')}
         onClose={() => setUnloadOpen(false)}
@@ -262,7 +266,7 @@ export function DemoDataTab() {
           </>
         }
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-5">
           <p className="text-body leading-relaxed text-slate-600">
             {t('demo.admin.unloadBody', { rows: fmt(total), users: fmt(data?.demo_users ?? 0) })}
           </p>

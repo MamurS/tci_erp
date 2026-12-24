@@ -5,6 +5,7 @@
  * every decision on the buyer. Never by the one who calculated it.
  */
 
+import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -137,6 +138,7 @@ export function RatingConfirmation({
       )}
 
       <Modal
+        icon={<CircleCheck />}
         open={open}
         title={t('rating.confirmation.title')}
         onClose={() => setOpen(false)}
@@ -151,7 +153,7 @@ export function RatingConfirmation({
           </>
         }
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-5">
           <p className="text-body text-slate-600">{t('rating.confirmation.hint', { grade: engineGrade })}</p>
           <GradePicker
             value={grade}
@@ -159,7 +161,6 @@ export function RatingConfirmation({
             label={t('rating.confirmation.grade')}
             bands={bands}
             recommended={engineGrade}
-            allowEmpty={false}
           />
           <Field
             label={t('rating.confirmation.comment')}

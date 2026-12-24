@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Check, Download, Plus } from 'lucide-react'
+import { Banknote, Check, Download, Files, Plus } from 'lucide-react'
 
 import {
   actionsCol,
@@ -412,6 +412,7 @@ function ManualRateModal({ need, onClose }: { need: RateNeed; onClose: () => voi
 
   return (
     <Modal
+      icon={<Banknote />}
       open
       onClose={onClose}
       title={t('fin.fx.manualTitle', { ccy: need.currency_code, date: formatDate(need.rate_date, locale) })}
@@ -545,7 +546,9 @@ function ManageStatementsModal({
 
   return (
     <>
-      <Modal open={open} onClose={onClose} title={t('fin.manageStatements')} wide>
+      <Modal
+        icon={<Files />}
+        open={open} onClose={onClose} title={t('fin.manageStatements')} wide>
         {deleteFailed && (
           <p className="mb-3 text-small text-neg-500" role="alert">
             {t('fin.deleteStatement.failed')}
