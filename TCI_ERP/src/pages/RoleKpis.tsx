@@ -1,7 +1,6 @@
 /** The dashboard's key figures for the acting role (audit 2026-12). Each set
  * runs only its own queries; a figure not loaded yet reads «—», never 0. */
 
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AlarmClock,
@@ -13,24 +12,37 @@ import {
   FileWarning,
   Gauge,
   Hourglass,
+  KeyRound,
+  Lock,
+  ShieldAlert,
   TrendingDown,
   UserRoundSearch,
+  Users,
   Wallet,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { useAuth } from '../auth/AuthContext'
 import { KpiCard } from '../components/ui'
+import { todayIso } from '../components/ui/dateEntry'
+import { useAdminUsers } from '../features/admin/api'
+import { useSecurityAlerts, useUserSecurity } from '../features/admin/securityApi'
 import { useClaims } from '../features/claims'
 import { isOpen as claimIsOpen } from '../features/claims/machine'
 import { useDataFreshness, useEntityRequests, usePendingProposalCount } from '../features/data/api'
+import { useUzsRates } from '../features/declarations/api'
+import { premiumAccrualUzs } from '../features/declarations/summary'
+import { latestUzsRate } from '../features/limits/authority'
 import { useLimitQueue, useRatingWorklist } from '../features/limits/workbench/api'
 import { countByReason } from '../features/limits/workbench/model'
 import { useOverdueNotifications } from '../features/overdue/api'
+import { useAllPolicyPremium } from '../features/policies/premiumApi'
 import { useCreditPortfolio, usePolicyPortfolio } from '../features/portfolio/api'
 import { useInsuranceRequests } from '../features/requests/api'
 import type { UserRole } from '../lib/roles'
-import { EM_DASH, formatAmount, formatCompact } from '../lib/format'
+import { EM_DASH, formatAmount, formatCompact, formatPercent } from '../lib/format'
+import { accountFigures } from './roleBoards'
+import { useReferenceSources } from './useReferenceSources'
 import {
   creditBookFigures,
   creditQueueFigures,
@@ -39,21 +51,23 @@ import {
   submissionFigures,
 } from './roleFigures'
 
-/** The acting role's own set, or null: the caller shows the general one. */
-export function RoleKpis({ role, premium }: { role: UserRole | undefined; premium?: ReactNode }) {
+/** The acting role's own set. */
+export function RoleKpis({ role }: { role: UserRole | undefined }) {
   switch (role) {
     case 'credit_underwriter':
       return <CreditKpis />
     case 'credit_analyst':
       return <AnalystKpis />
     case 'commercial_underwriter':
-      return <CommercialKpis premium={premium} />
+      return <CommercialKpis />
     case 'sales':
-      return <SalesKpis premium={premium} />
+      return <SalesKpis />
     case 'claims':
       return <ClaimsKpis />
     case 'information_manager':
       return <DataKpis />
+    case 'admin':
+      return <AdminKpis />
     default:
       return null
   }
@@ -111,7 +125,7 @@ function AnalystKpis() {
   )
 }
 
-function CommercialKpis({ premium }: { premium?: ReactNode }) {
+function CommercialKpis() {
   const book = usePolicyPortfolio()
   const f = book.data ? policyBookFigures(book.data) : null
   return (
@@ -120,12 +134,12 @@ function CommercialKpis({ premium }: { premium?: ReactNode }) {
       <Tile to="/policies?view=overview" icon={CalendarClock} k="expiring" value={f?.expiring} />
       <Tile to="/policies?view=payments" icon={Wallet} k="premiumOverdue" value={f?.premiumOverdue} />
       <ClaimsTile />
-      {premium}
+      <PremiumKpi />
     </>
   )
 }
 
-function SalesKpis({ premium }: { premium?: ReactNode }) {
+function SalesKpis() {
   const { t } = useTranslation()
   const submissions = useInsuranceRequests()
   const book = usePolicyPortfolio()
@@ -143,7 +157,7 @@ function SalesKpis({ premium }: { premium?: ReactNode }) {
       <Tile to="/requests" icon={Hourglass} k="withSales" value={s?.withSales} />
       <Tile to="/policies?view=registry" icon={FileText} k="activePolicies" value={f?.active} />
       <Tile to="/policies?view=registry" icon={CalendarClock} k="expiring" value={f?.expiring} />
-      {premium}
+      <PremiumKpi />
     </>
   )
 }
@@ -192,6 +206,36 @@ function DataKpis() {
       <Tile to="/data?view=freshness" icon={FileQuestion} k="noStatements" value={f?.noStatements} />
       <Tile to="/data?view=freshness" icon={FileClock} k="staleStatements" value={f?.stale} />
       <Tile to="/data?view=freshness" icon={FileWarning} k="missingRegistry" value={f?.registry} />
+    </>
+  )
+}
+
+function AdminKpis() {
+  const { t } = useTranslation()
+  const users = useAdminUsers()
+  const security = useUserSecurity()
+  const alerts = useSecurityAlerts()
+  const sources = useReferenceSources()
+  const f = users.data && security.data ? accountFigures(users.data, security.data) : null
+  return (
+    <>
+      <Tile
+        to="/admin?tab=users"
+        icon={Users}
+        k="users"
+        value={f?.active}
+        note={f?.noRole ? t('dashboard.role.noRole', { count: f.noRole }) : null}
+        bad
+      />
+      <Tile to="/admin?tab=security" icon={Lock} k="locked" value={f?.locked} />
+      <Tile to="/admin?tab=security" icon={KeyRound} k="adminsNoMfa" value={f?.adminsNoMfa} />
+      <Tile to="/admin?tab=security" icon={ShieldAlert} k="alerts" value={alerts.data?.length} />
+      <Tile
+        to="/admin?tab=risk"
+        icon={FileClock}
+        k="sourcesOutdated"
+        value={sources.data?.filter((s) => s.state !== 'current').length}
+      />
     </>
   )
 }
@@ -247,5 +291,63 @@ function Tile({
       tone="inverse"
       meta={note ? <span className={bad ? 'font-semibold text-danger-200' : undefined}>{note}</span> : null}
     />
+  )
+}
+
+/**
+ * Earned premium across the book, in UZS. Each currency is converted by the
+ * fx rule; a currency with no rate is left out and named in amber, and the
+ * booked amounts per currency are listed on hover.
+ */
+function PremiumKpi() {
+  const { t, i18n } = useTranslation()
+  const locale = i18n.language
+  const { data: policyPremium } = useAllPolicyPremium()
+  const { data: fxRates, isLoading: fxLoading } = useUzsRates(policyPremium?.map((p) => p.currency_code) ?? [])
+  if (!policyPremium || fxLoading)
+    return (
+      <KpiCard to="/declarations" icon={<ClipboardList />} tone="inverse" label={t('dashboard.premiumEarned')} value={EM_DASH} />
+    )
+  const today = todayIso()
+  const { earnedUzs, minimumUzs, byCurrency, missingRates } = premiumAccrualUzs(policyPremium, (ccy) =>
+    latestUzsRate(fxRates ?? [], ccy, today),
+  )
+  const converted = byCurrency.filter((row) => !missingRates.includes(row.currency))
+  const nothingConverted = converted.length === 0 && byCurrency.length > 0
+  const ratio = minimumUzs > 0 ? earnedUzs / minimumUzs : null
+  const title = [
+    t('dashboard.premiumConverted'),
+    ...byCurrency.map((row) => `${formatAmount(row.earned, locale, 2)} ${row.currency}`),
+  ].join('\n')
+
+  return (
+    <KpiCard
+      to="/declarations"
+      icon={<ClipboardList />}
+      tone="inverse"
+      label={t('dashboard.premiumEarned')}
+      value={nothingConverted ? EM_DASH : `≈ ${formatCompact(earnedUzs, locale, 1)}`}
+      unit={nothingConverted ? undefined : t('dashboard.premiumUzsUnit')}
+      title={title}
+      meta={
+        ratio !== null
+          ? t('dashboard.premiumOfMinimum', { pct: formatPercent(ratio, locale, 0) })
+          : null
+      }
+    >
+      {ratio !== null && (
+        <div className="h-1.5 overflow-hidden rounded-full bg-white/20">
+          <div
+            className="h-full rounded-full bg-sky-300"
+            style={{ width: `${Math.min(100, ratio * 100)}%` }}
+          />
+        </div>
+      )}
+      {missingRates.length > 0 && (
+        <div className="text-caption leading-snug font-medium text-warning-200">
+          {t('dashboard.premiumNoRate', { currencies: missingRates.join(', ') })}
+        </div>
+      )}
+    </KpiCard>
   )
 }

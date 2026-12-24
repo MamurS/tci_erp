@@ -1310,6 +1310,13 @@ is fine for internal test accounts and not fine for customers.
   request page, on the Agenda tasks and the dashboard — and the policyholder
   sees «Ответ до …», the sales window included. See **Limit decision deadline
   rules** below
+- [x] A dashboard for every role (owner, 2026-12-24; NO migration): the band's
+  figures (`pages/RoleKpis.tsx`) and the panels under it (`pages/RoleBoard.tsx`)
+  belong to the ACTING role — its own queue first, its Agenda, then what it
+  watches; which rows and in what order is pure (`pages/roleBoards.ts`,
+  tested). Only the Agenda is shared. Admin sees the outside data decisions rest on
+  (exchange rates older than 7 days, sanctions lists, OECD) and accounts.
+  `e2e/shell/role-dashboards.spec.ts` opens all seven at 1440 and 390 px
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
