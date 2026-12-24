@@ -5447,7 +5447,8 @@
     "pastDueHint": "Days since the due date of the oldest unpaid invoice.",
     "openClaim": {
       "hint": "This opens a draft claim for the policyholder, linked to this notification. Add the unpaid invoices and the required documents on the claim, then file it.",
-      "referenceHint": "Optional: the number the court or the administrator gave the insolvency case."
+      "referenceHint": "Optional: the number the court or the administrator gave the insolvency case.",
+      "needs": "Documents needed: {{list}}"
     }
   },
   "claims": {
@@ -5481,16 +5482,10 @@
       "hint": "A claim starts from an overdue account the policyholder has already reported."
     },
     "tabs": {
-      "overview": "Overview",
-      "invoices": "Invoices and coverage",
+      "assessment": "Assessment",
       "documents": "Documents",
-      "indemnity": "Indemnity",
       "money": "Payments and recoveries",
       "history": "History"
-    },
-    "overview": {
-      "file": "The file",
-      "terms": "Policy terms that apply"
     },
     "statuses": {
       "draft": "Draft",
@@ -5638,7 +5633,18 @@
     "override": {
       "title": "Change the verdict on {{invoice}}",
       "hint": "The system verdict is kept beside yours, not replaced.",
-      "justificationHint": "Required: the reason becomes part of the claim file."
+      "justificationHint": "Required: the reason becomes part of the claim file.",
+      "yours": "Your verdict",
+      "coveredNote": "The whole amount under consideration — {{amount}}",
+      "partialNote": "A part of it: say how much",
+      "notCoveredNote": "Nothing is payable on this invoice",
+      "system": "as the system",
+      "share": "{{pct}}%",
+      "tooMuch": "No more than the amount under consideration — {{amount}}.",
+      "reasonMissing": "To save, write the justification.",
+      "amountMissing": "To save, enter the covered amount.",
+      "do": "Save: {{amount}} covered",
+      "doNot": "Save: not covered"
     },
     "documents": {
       "checklistTitle": "Required documents",
@@ -5695,7 +5701,15 @@
       "nqlShortfall": "short by {{amount}}",
       "belowNql": "The confirmed covered loss of {{covered}} is below the non-qualifying loss threshold of {{threshold}}, so this claim is not indemnifiable. The non-qualifying loss is a minimum size, not a deduction: nothing is payable at all.",
       "payableEstimate": "Estimated indemnity (not yet approved)",
-      "percentagesByShipment": "× {{list}} — by shipment date"
+      "percentagesByShipment": "× {{list}} — by shipment date",
+      "short": {
+        "deductible": "deductible",
+        "aggregateFirstLoss": "aggregate first loss",
+        "maxLiability": "maximum liability",
+        "nqlThreshold": "non-qualifying loss threshold"
+      },
+      "notApplied": "No effect: {{list}}.",
+      "ofClaimed": "of {{amount}} claimed"
     },
     "money": {
       "approved": "Approved",
@@ -5715,7 +5729,18 @@
       "paymentsHint": "Indemnity paid to the policyholder, capped by the approved amount.",
       "grossLessCosts": "{{gross}} received less {{costs}} costs",
       "paymentRequiredHint": "Enter the amount paid and the payment date.",
-      "recoveryRequiredHint": "Enter the gross amount recovered and the date it arrived."
+      "recoveryRequiredHint": "Enter the gross amount recovered and the date it arrived.",
+      "whole": "All that is owed · {{amount}}",
+      "half": "Half · {{amount}}",
+      "tooMuch": "{{amount}} is still owed.",
+      "doPay": "Record a payment of {{amount}}",
+      "doRecover": "Record a recovery of {{amount}}",
+      "paidOf": "{{paid}} of {{approved}}",
+      "rest": "{{amount}} is still owed.",
+      "allPaid": "The indemnity is paid in full.",
+      "split": "How it will be split",
+      "splitNet": "To split after costs: {{amount}}",
+      "costsTooMuch": "Costs cannot exceed the amount recovered."
     },
     "history": {
       "emptyTitle": "No history yet",
@@ -5791,6 +5816,144 @@
     "indemnityPending": "Not decided yet",
     "quickView": {
       "openClaim": "Open claim"
+    },
+    "stages": {
+      "label": "Claim stages",
+      "filing": "Filing",
+      "assessment": "Assessment",
+      "decision": "Decision",
+      "settlement": "Payment",
+      "closed": "Closed"
+    },
+    "checks": {
+      "title": "Checks",
+      "hint": "What the decision stands on: a breached policy condition takes cover away.",
+      "state": {
+        "ok": "Met",
+        "warn": "Look at this",
+        "fail": "Breached",
+        "todo": "Not checked yet"
+      },
+      "notification": {
+        "name": "Overdue notification",
+        "inTime": "The overdue account was notified in time.",
+        "notNeeded": "Not required for this cause of loss.",
+        "late": "Notified {{days}} day(s) late: cover is taken away from every invoice.",
+        "missing": "Never notified: without a notification no invoice is covered.",
+        "open": "Open the notification"
+      },
+      "waiting": {
+        "name": "Waiting period",
+        "waived": "Does not apply to insolvency.",
+        "over": "Ended on {{date}}.",
+        "running": "Still running — the claim can be filed from {{date}}."
+      },
+      "documents": {
+        "name": "Required documents",
+        "unknown": "Being checked.",
+        "complete": "All attached.",
+        "missing": "Missing: {{list}}.",
+        "open": "Go to documents"
+      },
+      "coverage": {
+        "name": "Invoice coverage",
+        "noInvoices": "No invoices yet — add them below.",
+        "unverified": "Check coverage: invoices without a verdict — {{count}}.",
+        "none": "No invoice is covered.",
+        "partial": "{{amount}} of {{of}} is covered.",
+        "full": "The whole amount is covered — {{amount}}."
+      },
+      "dispute": {
+        "name": "Trade dispute",
+        "disputed": "The buyer disputes {{amount}}. That part is not considered until the dispute is settled."
+      },
+      "threshold": {
+        "name": "Non-qualifying loss threshold",
+        "met": "Met: {{amount}} against a threshold of {{of}}.",
+        "below": "Not met: {{amount}} against a threshold of {{of}} — nothing is payable."
+      },
+      "override": {
+        "name": "Verdicts changed by hand",
+        "changed": "Invoices with a changed verdict: {{count}}. The justification is on the invoice."
+      }
+    },
+    "facts": {
+      "title": "Claim details and policy terms"
+    },
+    "line": {
+      "shipped": "Shipped {{date}}",
+      "due": "due {{date}}",
+      "terms": "{{days}} days’ credit",
+      "coveredOf": "{{covered}} of {{claimable}}",
+      "notVerified": "Coverage not checked",
+      "edit": "Edit the invoice",
+      "remove": "Remove the invoice",
+      "removeTitle": "Remove the invoice from the claim",
+      "removeConfirm": "Invoice {{invoice}} will be removed from the claim and the coverage of the others recalculated. This cannot be undone.",
+      "limitAtShipment": "Limit at the shipment date",
+      "dlAtShipment": "Discretionary limit at the shipment date",
+      "balance": "debt before shipment {{before}} + this invoice {{amount}}, cap {{cap}}",
+      "noCap": "No limit was active at the shipment date.",
+      "split": "Invoice amount {{amount}}, paid by the buyer {{paid}}, disputed {{disputed}}.",
+      "limitValid": "The limit was valid: {{from}} — {{to}}",
+      "open": "no end date",
+      "title": "Invoices"
+    },
+    "invoiceForm": {
+      "description": "Coverage is judged at the shipment date and recalculated after saving.",
+      "terms": "Credit period",
+      "termDays": "{{count}} days",
+      "claimable": "Under consideration",
+      "claimableNote": "the invoice less what was paid and what is disputed",
+      "warn": {
+        "terms": "A credit period of {{days}} days is beyond the policy maximum ({{max}} days) — the invoice will not be covered.",
+        "before": "Shipped before the policy started — the invoice will not be covered.",
+        "after": "Shipped after the policy ended — the invoice will not be covered."
+      },
+      "add": "Add the invoice",
+      "save": "Save the invoice"
+    },
+    "decide": {
+      "title": "Calculation and decision",
+      "doApprove": "Approve {{amount}}",
+      "doPartial": "Approve in part {{amount}}",
+      "nothing": "Nothing is payable: the claim cannot be approved, decline it instead.",
+      "after": "What happens next",
+      "afterFrozen": "{{amount}} is fixed and never recalculated.",
+      "afterClient": "The policyholder sees the decision in the portal.",
+      "afterLimit": "The limit on {{buyer}} stays suspended.",
+      "afterPartial": "{{amount}} is not covered and stays with the policyholder.",
+      "approveNote": "Full or partial approval follows from the verdicts on the invoices.",
+      "declineNote": "The policyholder reads this justification in the portal.",
+      "infoNote": "The assessment clock stops until the policyholder answers.",
+      "grounds": "Grounds found by the checks",
+      "noGrounds": "The checks found no breach — justify the refusal in your own words.",
+      "belowNql": "The loss is below the non-qualifying loss threshold",
+      "reason": "Justification of the refusal",
+      "whatToAsk": "What to ask for",
+      "message": "Message to the policyholder",
+      "messageMissing": "Write what information is needed.",
+      "comment": "Comment (optional)",
+      "ask": {
+        "debtAcknowledgement": "The buyer’s written acknowledgement of the debt",
+        "reconciliation": "The latest reconciliation statement with the buyer",
+        "deliveryProof": "Proof that the buyer received the goods",
+        "correspondence": "Correspondence with the buyer about the overdue account",
+        "buyerPayments": "Payments received from the buyer after the due date"
+      },
+      "askDocument": "Document: {{name}}",
+      "send": "Send the request",
+      "decline": "Decline"
+    },
+    "next": {
+      "draft": "Complete and file",
+      "submitted": "Begin assessment",
+      "under_assessment": "Decide",
+      "info_requested": "Waiting for the policyholder",
+      "approved": "Pay",
+      "partially_approved": "Pay",
+      "paid": "Recover from the buyer",
+      "declined": "Close"
     }
   },
   "groups": {

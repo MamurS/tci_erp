@@ -198,6 +198,15 @@ never lost to a stray press: the backdrop does nothing, and Esc or × asks.
   (`layoutContract.test.ts`), long values wrap (`wrap-anywhere`), and
   `e2e/shell/forms.spec.ts` measures it at 1440 and 390 px.
 
+**The case panel** (`ClaimDetailPage`, 2026-12-24). An object a person decides
+on is one page: its stages across the top (`StatusTimeline`), the work in tabs
+on the left, and on the right one sticky panel, the SAME on every tab, with the
+figure the case comes to, how it is derived and the moves open now — never a
+second set of actions in the header. The checks the decision rests on are a
+list of sentences with a state each, and what they find is offered as text in
+the refusal and in the request for information. On a phone the panel comes
+first.
+
 ### Motion
 
 IBM Carbon's two modes. **Productive** (≈ 95 %: hover, press, menus, row

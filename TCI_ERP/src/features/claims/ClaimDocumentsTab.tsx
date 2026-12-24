@@ -80,7 +80,8 @@ export function ClaimDocumentsTab({ claim }: { claim: Claim }) {
     <div>
       {error && <Callout tone="neg" title={error} className="mb-5" />}
 
-      <PanelGrid cols="lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      {/* One under the other: the case panel stands beside them. */}
+      <PanelGrid cols="">
         <Panel
           title={t('claims.documents.checklistTitle')}
           hint={t(`claims.documents.checklistHint.${claim.cause_of_loss}`)}
@@ -105,6 +106,21 @@ export function ClaimDocumentsTab({ claim }: { claim: Claim }) {
                       ? t('claims.documents.filesCount', { count: counts.get(r) ?? 0 })
                       : t('claims.documents.missing')}
                   </span>
+                  {!ok && canUpload && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={upload.isPending}
+                      onClick={() => {
+                        // The file is asked for under the type that is missing.
+                        setType(r)
+                        fileRef.current?.click()
+                      }}
+                    >
+                      <Upload aria-hidden />
+                      {t('claims.documents.upload')}
+                    </Button>
+                  )}
                 </li>
               )
             })}

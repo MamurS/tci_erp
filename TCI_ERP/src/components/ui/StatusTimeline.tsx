@@ -55,7 +55,9 @@ export function StatusTimeline({
               )}
             </span>
             <span
-              className={`text-caption leading-tight ${
+              // Five names do not fit a phone side by side: the current one is
+              // read there, the others stay for a screen reader.
+              className={`text-caption leading-tight ${steps.length > 4 && !here ? 'sr-only sm:not-sr-only' : ''} ${
                 here ? 'font-semibold text-slate-900' : done ? 'text-slate-700' : 'text-slate-500'
               }`}
             >

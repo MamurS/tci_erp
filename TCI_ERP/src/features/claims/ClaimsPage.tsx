@@ -320,6 +320,9 @@ function ClaimRow({
       </td>
       <td className="whitespace-nowrap">
         <Badge tone={STATUS_TONE[claim.status]}>{t(`claims.statuses.${claim.status}`)}</Badge>
+        {!['closed', 'withdrawn'].includes(claim.status) && (
+          <span className="mt-1 block text-caption text-slate-500">{t(`claims.next.${claim.status}`)}</span>
+        )}
       </td>
       <RowActions reveal>
         <QuickViewButton name={claim.claim_number} onClick={onPeek} />

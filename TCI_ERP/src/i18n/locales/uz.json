@@ -5447,7 +5447,8 @@
     "pastDueHint": "Eng eski to‘lanmagan hisob-faktura bo‘yicha to‘lov sanasidan beri o‘tgan kunlar.",
     "openClaim": {
       "hint": "Sug‘urtalanuvchi nomidan ushbu xabarnoma bilan bog‘langan da’vo qoralamasi yaratiladi. Da’voga to‘lanmagan hisob-fakturalar va majburiy hujjatlarni qo‘shing, so‘ng uni taqdim eting.",
-      "referenceHint": "Ixtiyoriy: sud yoki boshqaruvchi to‘lovga qobiliyatsizlik ishiga bergan raqam."
+      "referenceHint": "Ixtiyoriy: sud yoki boshqaruvchi to‘lovga qobiliyatsizlik ishiga bergan raqam.",
+      "needs": "Kerakli hujjatlar: {{list}}"
     }
   },
   "claims": {
@@ -5481,16 +5482,10 @@
       "hint": "Da’vo sug‘urtalanuvchi allaqachon xabar qilgan muddati o‘tgan qarzdan boshlanadi."
     },
     "tabs": {
-      "overview": "Umumiy",
-      "invoices": "Hisob-fakturalar va qoplash",
+      "assessment": "Ko‘rib chiqish",
       "documents": "Hujjatlar",
-      "indemnity": "Tovon hisobi",
       "money": "To‘lovlar va undirishlar",
       "history": "Tarix"
-    },
-    "overview": {
-      "file": "Ish",
-      "terms": "Qo‘llaniladigan shartnoma shartlari"
     },
     "statuses": {
       "draft": "Qoralama",
@@ -5638,7 +5633,18 @@
     "override": {
       "title": "{{invoice}} bo‘yicha xulosani o‘zgartirish",
       "hint": "Tizim xulosasi sizniki bilan yonma-yon saqlanadi, almashtirilmaydi.",
-      "justificationHint": "Majburiy: asoslash ish materiallariga kiradi."
+      "justificationHint": "Majburiy: asoslash ish materiallariga kiradi.",
+      "yours": "Sizning xulosangiz",
+      "coveredNote": "Ko‘rib chiqiladigan butun summa — {{amount}}",
+      "partialNote": "Bir qismi: qanchaligini kiriting",
+      "notCoveredNote": "Bu hisob-faktura bo‘yicha tovon bo‘lmaydi",
+      "system": "tizimdagidek",
+      "share": "{{pct}}%",
+      "tooMuch": "Ko‘rib chiqiladigan summadan oshmasin — {{amount}}.",
+      "reasonMissing": "Saqlash uchun asoslashni yozing.",
+      "amountMissing": "Saqlash uchun qoplangan summani kiriting.",
+      "do": "Saqlash: {{amount}} qoplangan",
+      "doNot": "Saqlash: qoplanmagan"
     },
     "documents": {
       "checklistTitle": "Majburiy hujjatlar",
@@ -5695,7 +5701,15 @@
       "nqlShortfall": "{{amount}} yetishmaydi",
       "belowNql": "Tasdiqlangan qoplangan zarar {{covered}} qoplanmaydigan zarar chegarasi {{threshold}} dan kam, shuning uchun da’vo bo‘yicha tovon to‘lanmaydi. NQL — bu chegirma emas, zararning eng kam hajmi: hech narsa to‘lanmaydi.",
       "payableEstimate": "Hisoblangan tovon (hali tan olinmagan)",
-      "percentagesByShipment": "× {{list}} — jo‘natma sanasi bo‘yicha"
+      "percentagesByShipment": "× {{list}} — jo‘natma sanasi bo‘yicha",
+      "short": {
+        "deductible": "franshiza",
+        "aggregateFirstLoss": "agregat franshiza",
+        "maxLiability": "javobgarlikning maksimal limiti",
+        "nqlThreshold": "NQL chegarasi"
+      },
+      "notApplied": "Ta’sir qilmadi: {{list}}.",
+      "ofClaimed": "{{amount}} da’vo summasidan"
     },
     "money": {
       "approved": "Tan olingan",
@@ -5715,7 +5729,18 @@
       "paymentsHint": "Sug‘urtalanuvchiga to‘langan tovon — tan olingan summadan oshmaydi.",
       "grossLessCosts": "{{gross}} olindi, xarajatlar {{costs}}",
       "paymentRequiredHint": "To‘lov summasi va sanasini kiriting.",
-      "recoveryRequiredHint": "Undirilgan brutto summa va tushgan sanani kiriting."
+      "recoveryRequiredHint": "Undirilgan brutto summa va tushgan sanani kiriting.",
+      "whole": "Butun qoldiq · {{amount}}",
+      "half": "Yarmi · {{amount}}",
+      "tooMuch": "To‘lash qoldi: {{amount}}.",
+      "doPay": "{{amount}} to‘lovni kiritish",
+      "doRecover": "{{amount}} undirishni kiritish",
+      "paidOf": "{{approved}} dan {{paid}}",
+      "rest": "To‘lash qoldi: {{amount}}.",
+      "allPaid": "Tovon to‘liq to‘langan.",
+      "split": "Qanday taqsimlanadi",
+      "splitNet": "Xarajatlardan keyin taqsimlanadi: {{amount}}",
+      "costsTooMuch": "Xarajatlar undirilgan summadan oshmasligi kerak."
     },
     "history": {
       "emptyTitle": "Tarix bo‘sh",
@@ -5791,6 +5816,144 @@
     "indemnityPending": "Hali aniqlanmagan",
     "quickView": {
       "openClaim": "Da’voni ochish"
+    },
+    "stages": {
+      "label": "Da’vo bosqichlari",
+      "filing": "Taqdim etish",
+      "assessment": "Ko‘rib chiqish",
+      "decision": "Qaror",
+      "settlement": "To‘lov",
+      "closed": "Yopish"
+    },
+    "checks": {
+      "title": "Tekshiruvlar",
+      "hint": "Qaror nimaga asoslanadi: shartnoma sharti buzilsa, qoplash yo‘qoladi.",
+      "state": {
+        "ok": "Bajarilgan",
+        "warn": "E’tibor bering",
+        "fail": "Buzilgan",
+        "todo": "Hali tekshirilmagan"
+      },
+      "notification": {
+        "name": "Muddati o‘tgan qarz haqida xabarnoma",
+        "inTime": "Xabarnoma muddatida berilgan.",
+        "notNeeded": "Bu zarar sababi uchun talab etilmaydi.",
+        "late": "Xabarnoma {{days}} kun kech berilgan: barcha hisob-fakturalar bo‘yicha qoplash yo‘qoladi.",
+        "missing": "Xabarnoma berilmagan: usiz hech bir hisob-faktura qoplanmaydi.",
+        "open": "Xabarnomani ochish"
+      },
+      "waiting": {
+        "name": "Kutish muddati",
+        "waived": "Bankrotlikda qo‘llanilmaydi.",
+        "over": "{{date}} kuni tugagan.",
+        "running": "Hali davom etmoqda — da’voni {{date}} dan taqdim etish mumkin."
+      },
+      "documents": {
+        "name": "Majburiy hujjatlar",
+        "unknown": "Tekshirilmoqda.",
+        "complete": "Hammasi ilova qilingan.",
+        "missing": "Yetishmaydi: {{list}}.",
+        "open": "Hujjatlarga o‘tish"
+      },
+      "coverage": {
+        "name": "Hisob-fakturalar qoplanishi",
+        "noInvoices": "Hisob-fakturalar hali yo‘q — quyida qo‘shing.",
+        "unverified": "Qoplashni tekshiring: xulosasiz hisob-fakturalar — {{count}}.",
+        "none": "Hech bir hisob-faktura qoplanmagan.",
+        "partial": "{{of}} dan {{amount}} qoplangan.",
+        "full": "Butun summa qoplangan — {{amount}}."
+      },
+      "dispute": {
+        "name": "Tijorat nizosi",
+        "disputed": "Bayer {{amount}} bo‘yicha e’tiroz bildirgan. Nizo hal bo‘lguncha bu summa ko‘rib chiqilmaydi."
+      },
+      "threshold": {
+        "name": "Qoplanmaydigan zarar chegarasi (NQL)",
+        "met": "O‘tgan: {{amount}}, chegara {{of}}.",
+        "below": "O‘tmagan: {{amount}}, chegara {{of}} — tovon to‘lanmaydi."
+      },
+      "override": {
+        "name": "Qo‘lda o‘zgartirilgan xulosalar",
+        "changed": "Xulosasi o‘zgartirilgan hisob-fakturalar: {{count}}. Asoslash hisob-fakturaning o‘zida."
+      }
+    },
+    "facts": {
+      "title": "Da’vo ma’lumotlari va shartnoma shartlari"
+    },
+    "line": {
+      "shipped": "Jo‘natilgan {{date}}",
+      "due": "to‘lov muddati {{date}}",
+      "terms": "kredit muddati {{days}} kun",
+      "coveredOf": "{{claimable}} dan {{covered}}",
+      "notVerified": "Qoplash tekshirilmagan",
+      "edit": "Hisob-fakturani o‘zgartirish",
+      "remove": "Hisob-fakturani o‘chirish",
+      "removeTitle": "Hisob-fakturani da’vodan o‘chirish",
+      "removeConfirm": "{{invoice}} hisob-fakturasi da’vodan o‘chiriladi, qolganlarining qoplanishi qayta hisoblanadi. Bu amal qaytarilmas.",
+      "limitAtShipment": "Yuk jo‘natilgan sanadagi limit",
+      "dlAtShipment": "Yuk jo‘natilgan sanadagi diskretsion limit",
+      "balance": "jo‘natishgacha qarz {{before}} + ushbu hisob-faktura {{amount}}, chegara {{cap}}",
+      "noCap": "Yuk jo‘natilgan sanada amaldagi limit bo‘lmagan.",
+      "split": "Hisob-faktura summasi {{amount}}, bayer to‘lagan {{paid}}, bahsli {{disputed}}.",
+      "limitValid": "Limit amal qilgan: {{from}} — {{to}}",
+      "open": "muddatsiz",
+      "title": "Hisob-fakturalar"
+    },
+    "invoiceForm": {
+      "description": "Qoplash yuk jo‘natilgan sana bo‘yicha tekshiriladi va saqlangandan keyin qayta hisoblanadi.",
+      "terms": "Kredit muddati",
+      "termDays": "{{count}} kun",
+      "claimable": "Ko‘rib chiqishga tegishli",
+      "claimableNote": "hisob-faktura summasidan to‘langan va bahsli qismi chegirilgan",
+      "warn": {
+        "terms": "Kredit muddati {{days}} kun shartnomadagi maksimaldan ({{max}} kun) ortiq — hisob-faktura qoplanmaydi.",
+        "before": "Yuk shartnoma kuchga kirishidan oldin jo‘natilgan — hisob-faktura qoplanmaydi.",
+        "after": "Yuk shartnoma tugaganidan keyin jo‘natilgan — hisob-faktura qoplanmaydi."
+      },
+      "add": "Hisob-faktura qo‘shish",
+      "save": "Hisob-fakturani saqlash"
+    },
+    "decide": {
+      "title": "Hisob va qaror",
+      "doApprove": "{{amount}} tan olish",
+      "doPartial": "{{amount}} qisman tan olish",
+      "nothing": "To‘lanadigan tovon chiqmaydi: da’voni tan olib bo‘lmaydi, rad etishni rasmiylashtiring.",
+      "after": "Keyin nima bo‘ladi",
+      "afterFrozen": "{{amount}} qayd etiladi va boshqa qayta hisoblanmaydi.",
+      "afterClient": "Sug‘urtalanuvchi qarorni portalda ko‘radi.",
+      "afterLimit": "{{buyer}} bo‘yicha limit to‘xtatilgan holda qoladi.",
+      "afterPartial": "{{amount}} qoplanmaydi va sug‘urtalanuvchida qoladi.",
+      "approveNote": "To‘liq yoki qisman tan olish hisob-fakturalar bo‘yicha xulosalardan kelib chiqadi.",
+      "declineNote": "Sug‘urtalanuvchi bu asoslashni portalda o‘qiydi.",
+      "infoNote": "Sug‘urtalanuvchi javob berguncha ko‘rib chiqish muddati to‘xtaydi.",
+      "grounds": "Tekshiruvda topilgan asoslar",
+      "noGrounds": "Tekshiruv buzilish topmadi — rad etishni o‘z so‘zlaringiz bilan asoslang.",
+      "belowNql": "Zarar qoplanmaydigan zarar chegarasidan (NQL) kam",
+      "reason": "Rad etish asosi",
+      "whatToAsk": "Nimani so‘rash",
+      "message": "Sug‘urtalanuvchiga xabar",
+      "messageMissing": "Qanday ma’lumot kerakligini yozing.",
+      "comment": "Izoh (ixtiyoriy)",
+      "ask": {
+        "debtAcknowledgement": "Bayerning qarzni yozma tan olishi",
+        "reconciliation": "Bayer bilan so‘nggi solishtirma dalolatnoma",
+        "deliveryProof": "Bayer tovarni olganligining tasdig‘i",
+        "correspondence": "Muddati o‘tgan qarz bo‘yicha bayer bilan yozishmalar",
+        "buyerPayments": "To‘lov muddatidan keyin bayerdan tushgan to‘lovlar haqida ma’lumot"
+      },
+      "askDocument": "Hujjat: {{name}}",
+      "send": "So‘rovni yuborish",
+      "decline": "Rad etish"
+    },
+    "next": {
+      "draft": "To‘ldirib taqdim etish",
+      "submitted": "Ko‘rib chiqishni boshlash",
+      "under_assessment": "Qaror qabul qilish",
+      "info_requested": "Sug‘urtalanuvchini kutmoqda",
+      "approved": "To‘lash",
+      "partially_approved": "To‘lash",
+      "paid": "Bayerdan undirish",
+      "declined": "Yopish"
     }
   },
   "groups": {

@@ -27,4 +27,4 @@ Staff may override a verdict with a reason; the system's verdict stays beside it
 5. − what is left of the {{term:afl|aggregate first loss}} after earlier claims.
 6. No more than what is left of the {{term:max-liability|maximum liability}}.
 
-No step goes below zero; the whole calculation is shown on the {{ui:claims.tabs.indemnity}} tab.
+No step goes below zero; the whole calculation is shown in the “{{ui:claims.decide.title}}” panel on the right.

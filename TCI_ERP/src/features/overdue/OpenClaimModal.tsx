@@ -9,9 +9,10 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Callout, DescriptionList, Field, Input, Modal, Select } from '../../components/ui'
+import { Button, Callout, ChoiceCards, DescriptionList, Field, FieldGroup, Input, Modal } from '../../components/ui'
 import { formatAmount, formatDate } from '../../lib/format'
 import { useOpenClaim } from '../claims/api'
+import { requiredDocuments } from '../claims/documents'
 import { CAUSES_OF_LOSS } from '../claims/types'
 import type { CauseOfLoss } from '../claims/types'
 import { openClaimErrorKey } from './openClaim'
@@ -46,6 +47,7 @@ export function OpenClaimModal({ noa, onClose }: { noa: OverdueNotification; onC
       icon={<ShieldAlert />}
       open
       title={t('claims.actions.open')}
+      description={t('overdues.openClaim.hint')}
       onClose={onClose}
       footer={
         <>
@@ -71,16 +73,23 @@ export function OpenClaimModal({ noa, onClose }: { noa: OverdueNotification; onC
           },
         ]}
       />
-      <p className="text-small leading-relaxed text-slate-600">{t('overdues.openClaim.hint')}</p>
-      <Field label={t('claims.fields.cause')}>
-        <Select value={cause} onChange={(e) => setCause(e.target.value as CauseOfLoss)}>
-          {CAUSES_OF_LOSS.map((c) => (
-            <option key={c} value={c}>
-              {t(`claims.causes.${c}`)}
-            </option>
-          ))}
-        </Select>
-      </Field>
+      <FieldGroup label={t('claims.fields.cause')}>
+        <ChoiceCards<CauseOfLoss>
+          columns={1}
+          label={t('claims.fields.cause')}
+          value={cause}
+          onChange={setCause}
+          options={CAUSES_OF_LOSS.map((c) => ({
+            key: c,
+            title: t(`claims.causes.${c}`),
+            description: t('overdues.openClaim.needs', {
+              list: requiredDocuments(c)
+                .map((d) => t(`claims.documentTypes.${d}`))
+                .join(', '),
+            }),
+          }))}
+        />
+      </FieldGroup>
       {cause === 'insolvency' && (
         <Field label={t('claims.fields.insolvencyReference')} hint={t('overdues.openClaim.referenceHint')}>
           <Input value={reference} onChange={(e) => setReference(e.target.value)} />
