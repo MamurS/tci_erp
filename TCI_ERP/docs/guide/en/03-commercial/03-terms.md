@@ -18,7 +18,7 @@ order: 3
 | {{term:nql|Non-qualifying loss (NQL)}} | A threshold: a loss below it is not paid at all; one equal to it is paid in full, with nothing deducted. |
 | {{term:deductible|Deductible}} | An amount taken off each loss after the insured percentage. |
 | {{term:afl|Aggregate first loss}} | Losses in a period the policyholder bears themselves; what is left of it is deducted. |
-| {{term:max-liability|Maximum liability}} | The cap on all payments under the policy, usually a multiple of the premium. |
+| {{term:max-liability|Maximum liability}} | The cap on all payments under the policy, usually a multiple of the minimum premium. |
 | {{term:dl|Discretionary limit}} | Up to this amount the policyholder assesses a buyer themselves, with no limit. |
 | Waiting period | How many days after the overdue date a claim may be filed. |
 | Maximum payment terms | Invoices with longer terms are not covered. |

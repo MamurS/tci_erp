@@ -145,11 +145,11 @@ for (const size of WIDTHS) {
     await expect(page.locator('[data-term="insured_percentage"] [data-was]')).toContainText('90%')
     await page.getByRole('textbox', { name: 'Ставка премии' }).fill('0.36')
     await expect(page.locator('[data-premium-change]')).toContainText('На 100')
-    // A multiple caps nothing in the claim calculation: said, not hidden.
+    // A multiple counts from the minimum premium.
     const liability = page.locator('[data-term="max_liability"]')
-    await liability.getByText('× премии', { exact: true }).click()
+    await liability.getByText('× мин. премии', { exact: true }).click()
     await liability.getByRole('group', { name: /Быстрый выбор/ }).getByRole('button').first().click()
-    await expect(page.locator('[data-terms-reading]')).toContainText('не ограничивает выплату автоматически')
+    await expect(page.locator('[data-terms-reading]')).toContainText('минимальной премии')
     await shot(page, `cu-form-${size.width}`, true)
     await fits(page, page.locator('main'))
     await page.getByRole('button', { name: 'Сохранить', exact: true }).click()

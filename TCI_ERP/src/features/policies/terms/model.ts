@@ -96,9 +96,10 @@ export interface TermsReading {
   minimumShare: number | null
   /** What the year brings at least: the larger of the two. */
   premiumBase: number | null
-  /** The maximum liability in money; a multiple counts on the premium base. */
+  /** The maximum liability in money; a multiple counts on the MINIMUM premium
+   * (tci.max_liability_of, 0106). */
   liability: number | null
-  /** The maximum liability as a multiple of the premium base. */
+  /** The maximum liability as a multiple of the minimum premium. */
   liabilityMultiple: number | null
 }
 
@@ -107,15 +108,14 @@ export function readTerms(terms: TermsColumns): TermsReading {
   const expected = rate !== null && turnover !== null ? cents((turnover * rate) / 100) : null
   const base = expected === null ? minimum : Math.max(expected, minimum ?? 0)
   const multiple = terms.max_liability_premium_multiple
-  const liability =
-    terms.max_liability_amount ?? (multiple !== null && base !== null ? cents(multiple * base) : null)
+  const liability = terms.max_liability_amount ?? (multiple !== null && minimum ? cents(multiple * minimum) : null)
   return {
     expectedPremium: expected,
     minimumPremium: minimum,
     minimumShare: expected && minimum !== null ? minimum / expected : null,
     premiumBase: base,
     liability,
-    liabilityMultiple: liability !== null && base ? liability / base : null,
+    liabilityMultiple: liability !== null && minimum ? liability / minimum : null,
   }
 }
 
@@ -188,7 +188,7 @@ export function shortcuts(key: TermKey | 'max_liability', draft: TermsDraft): Sh
   if (key === 'max_liability') {
     if (draft.max_liability_basis === 'multiple')
       return [20, 30, 40].map((m) => ({ key: String(m), value: String(m), kind: 'timesPremium', figure: m }))
-    const base = reading.premiumBase
+    const base = reading.minimumPremium
     return base ? [20, 30, 40].map((m) => ({ key: String(m), value: String(Math.round(base * m)), kind: 'timesPremium', figure: m })) : []
   }
   const fixed = FIXED[key]

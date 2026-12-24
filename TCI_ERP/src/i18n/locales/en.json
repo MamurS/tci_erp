@@ -1713,9 +1713,9 @@
       "insuredPercentage": "Insured percentage",
       "maxLiability": "Maximum liability",
       "maxLiabilityAmount": "Maximum liability (amount)",
-      "maxLiabilityMultiple": "Maximum liability (× premium)",
-      "premiumMultiple": "{{value}}× premium",
-      "timesPremium": "× premium",
+      "maxLiabilityMultiple": "Maximum liability (× minimum premium)",
+      "premiumMultiple": "{{value}}× min. premium",
+      "timesPremium": "× min. premium",
       "nql": "Non-qualifying loss (NQL)",
       "deductibleEachLoss": "Deductible each loss",
       "aggregateFirstLoss": "Aggregate first loss",
@@ -1732,7 +1732,7 @@
       "liabilityBasis": {
         "label": "Basis of the maximum liability",
         "amount": "Amount",
-        "multiple": "× premium"
+        "multiple": "× min. premium"
       },
       "noaWindow": "Time to report an overdue account"
     },
@@ -1935,7 +1935,7 @@
       },
       "shortcuts": "Quick choice: {{term}}",
       "ofExpected": "{{pct}} of expected",
-      "times": "{{n}}× premium",
+      "times": "{{n}}× min. premium",
       "before": "Before:",
       "yearPremium": "Premium for the year",
       "premiumNeeds": "Enter the rate and the expected turnover to see the figure.",
@@ -1945,8 +1945,8 @@
       "lessPremium": "{{pct}} less: it was {{before}}.",
       "minimumShare": "{{pct}} of the expected premium is guaranteed.",
       "minimumAbove": "Above the expected premium: the year is charged at the minimum.",
-      "liabilityTimes": "{{n}}× the year’s premium",
-      "multipleWarning": "A premium multiple does not cap a payment automatically: the claim calculation knows an amount only. State the maximum liability as an amount.",
+      "liabilityTimes": "{{n}}× the minimum premium",
+      "multipleNeedsMinimum": "The multiple counts from the minimum premium. State the minimum premium, or payments will not be capped.",
       "missing": "Still empty:",
       "example": "If a buyer does not pay",
       "losses": {
@@ -3513,7 +3513,7 @@
       "premium_rate_pct": "Premium rate, %",
       "minimum_premium": "Minimum premium",
       "max_liability_amount": "Maximum liability",
-      "max_liability_premium_multiple": "Maximum liability, × premium",
+      "max_liability_premium_multiple": "Maximum liability, × minimum premium",
       "discretionary_limit": "Discretionary limit",
       "nql_amount": "Non-qualifying loss (NQL)",
       "deductible_each_loss": "Deductible, each loss",
@@ -4671,7 +4671,7 @@
       "subtitle": "The cover you hold, and the terms it is written on.",
       "empty": "You have no policies yet",
       "emptyHint": "Once a submission is accepted and the policy is issued, it appears here.",
-      "premiumMultiple": "{{value}} × premium",
+      "premiumMultiple": "{{value}} × minimum premium",
       "terms": "Policy terms",
       "period": "Policy period",
       "next": {
@@ -6508,7 +6508,7 @@
       "policy_currency": "Policy currency",
       "policy_insured_percentage": "Insured percentage",
       "policy_max_liability_amount": "Maximum liability",
-      "policy_max_liability_multiple": "Maximum liability as a multiple of premium",
+      "policy_max_liability_multiple": "Maximum liability as a multiple of the minimum premium",
       "policy_nql_amount": "Non-qualifying loss (NQL)",
       "policy_deductible": "Deductible each loss",
       "policy_aggregate_first_loss": "Aggregate first loss",
