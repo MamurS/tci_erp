@@ -2,6 +2,7 @@
  * been paid and what came back. The tabs follow the order an assessor works in.
  */
 
+import { Ban } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -215,6 +216,7 @@ export function ClaimDetailPage() {
       {active === 'history' && <ClaimHistoryTab claimId={claim.id} />}
 
       <Modal
+        icon={<Ban />}
         open={pending !== null}
         title={
           pending === 'approve'

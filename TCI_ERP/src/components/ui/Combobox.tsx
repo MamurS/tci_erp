@@ -239,7 +239,7 @@ export function Combobox({
           if (!open) setEditing(false)
         }}
         onKeyDown={onKeyDown}
-        className={`h-9 py-2 pr-9 pl-9 ${SEARCH_FIELD_CLASS} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${
+        className={`h-9 in-data-dialog:h-10 py-2 pr-9 pl-9 ${SEARCH_FIELD_CLASS} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${
           selected && !editing ? 'font-medium' : ''
         }`}
       />

@@ -1,7 +1,7 @@
 /** Invoices and their coverage verdicts. Every line shows what the engine
  * decided, the numbers behind it, and — where a human disagreed — both. */
 
-import { ChevronRight, PenLine, Plus, RefreshCw } from 'lucide-react'
+import { Banknote, ChevronRight, PenLine, Plus, RefreshCw, ShieldAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -323,6 +323,7 @@ function OverrideModal({
 
   return (
     <Modal
+      icon={<Banknote />}
       open
       title={t('claims.override.title', { invoice: line.invoice_number })}
       onClose={onClose}
@@ -414,6 +415,7 @@ function InvoiceModal({ claim, onClose }: { claim: Claim; onClose: () => void })
 
   return (
     <Modal
+      icon={<ShieldAlert />}
       open
       wide
       title={t('claims.actions.addInvoice')}

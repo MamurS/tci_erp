@@ -4,6 +4,7 @@
  * loss is a decision. It opens a DRAFT — invoices, documents and filing
  * happen on the claim page, where this lands. */
 
+import { ShieldAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -42,6 +43,7 @@ export function OpenClaimModal({ noa, onClose }: { noa: OverdueNotification; onC
 
   return (
     <Modal
+      icon={<ShieldAlert />}
       open
       title={t('claims.actions.open')}
       onClose={onClose}

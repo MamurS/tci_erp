@@ -230,7 +230,7 @@ export function ProposedTermsSection({ request }: { request: InsuranceRequestWit
           )}
         </div>
       ) : (
-        <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-small">
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-small">
           {PROPOSED_TERM_FIELDS.filter((key) => key !== 'max_liability_premium_multiple').map((key) => (
             <div key={key} className="contents">
               <dt className="text-slate-500">{t(`requests.terms.${key}`)}</dt>

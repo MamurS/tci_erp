@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Download } from 'lucide-react'
+import { ArrowLeft, CircleCheck, Download, Undo2 } from 'lucide-react'
 
 import {
   Badge,
@@ -208,6 +208,7 @@ export function PortalOfferPage() {
 
       {confirming && (
         <Modal
+          icon={<CircleCheck />}
           open
           title={t('offers.portal.acceptTitle', { number: offer.offer_number })}
           onClose={() => setConfirming(false)}
@@ -234,6 +235,8 @@ export function PortalOfferPage() {
 
       {asking && (
         <Modal
+          icon={<Undo2 />}
+          tone="danger"
           open
           title={t('offers.portal.requestChanges')}
           onClose={() => setAsking(false)}

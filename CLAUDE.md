@@ -311,13 +311,11 @@ The endpoints authenticate the CALLER with the caller's own access token and
 load their roles from `tci.user_roles` server-side; a role claimed in a
 request body is never trusted.
 
-**Deployment: PREPARED, NOT DONE.** Phase 3d built everything the deploy
-needs — `Dockerfile` + `render.yaml` at the repository root, CORS, rate
-limits, the runbook in `services/analytics/README.md` — but the owner has
-deferred hosting, so **the service runs nowhere**. Until it does, the
-provisioning screens sit permanently in their «Сервис подготовки
-пользователей недоступен» state and **no user can be created through the
-UI**. See **Creating users while the service is unhosted** below.
+**Deployment: LIVE since 2026-12-24** on Cloudflare Containers, redeployed
+from `main` by Workers Builds; the site reads the address from `VITE_ANALYTICS_API_URL`.
+Users are created and reset in the app; `docs/create-user.sql` is the
+fallback (below). A changed secret is picked up only when the container next
+starts — after about 10 minutes without a request.
 
 Hosting options were assessed after Phase 3d, constrained to accounts we
 already have (Supabase, Cloudflare, GitHub):
@@ -338,9 +336,9 @@ already have (Supabase, Cloudflare, GitHub):
   **Do NOT put analytics logic into Edge Functions** rule above and the
   Phase 5 plan for a Python analytics service.
 
-### Creating users while the service is unhosted
+### Creating users by hand (the fallback)
 
-`docs/create-user.sql` is the interim path: parameterised snippets to run
+`docs/create-user.sql` is for when the service is down: parameterised snippets to run
 in the Supabase SQL editor of the canonical project that create a user
 (staff or client), reset a password, and disable/enable an account. They
 write exactly the rows `services/analytics/app/users.py` writes —
@@ -350,16 +348,6 @@ write exactly the rows `services/analytics/app/users.py` writes —
 taken from a row GoTrue itself created in this project, then verified
 column-for-column against it (20/20) in a live smoke that cleaned up after
 itself.
-
-**The portal must not be opened to real policyholders until the service is
-hosted.** Client sign-in and every portal screen work without it — those
-go through the `tci.v_client_*` views and `tci.client_*` functions of
-migration 0025, which never touch the service. What does not work is
-everything around the account: sales and commercial underwriting cannot
-invite their own clients from the company card, and a locked-out client
-cannot be reset except by whoever holds database access. Onboarding and
-lockout recovery both funnel through one person with a SQL editor, which
-is fine for internal test accounts and not fine for customers.
 
 ## Current status / roadmap
 
@@ -1329,6 +1317,16 @@ is fine for internal test accounts and not fine for customers.
   tested). Only the Agenda is shared. Admin sees the outside data decisions rest on
   (exchange rates older than 7 days, sanctions lists, OECD) and accounts.
   `e2e/shell/role-dashboards.spec.ts` opens all seven at 1440 and 390 px
+- [x] Analytics service hosted (2026-12-24, Cloudflare Containers): rating
+  calculation, registry search and account provisioning work in production
+- [x] Forms 2.0 (owner, 2026-12-24; NO migration): one dialog design for
+  every form (`Modal`: icon, description, sizes up to a full workspace, a
+  bottom sheet on the phone, nothing typed lost to a stray press); the
+  manual rating is a workspace with the buyer's figures inside each pillar
+  (`rating/RatingStudio.tsx`, `evidence.ts`), the limit decision is pressed
+  rather than typed (`limits/DecisionForm.tsx`, `decisionForm.ts`), roles
+  are cards, the one-time password wraps in its row. See DESIGN.md «Forms
+  2.0»; `e2e/shell/forms.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -2091,7 +2089,7 @@ normalises GLEIF and Companies House records into one shape; «Взять эту
 запись» opens the company form pre-filled for a human to check and save.
 Companies House needs `COMPANIES_HOUSE_API_KEY` (service env only, 503
 without it); upstream failures are opaque 502s. While the service is
-unhosted the panel says so and manual entry is the path.
+down the panel says so and manual entry is the path.
 
 **Freshness is a view, not a job.** `tci.v_data_freshness`
 (security_invoker) lists companies with LIVE business — an open limit
@@ -3511,8 +3509,7 @@ escalated because it passed.
 
 ### The analytics service in production (Phase 3d)
 
-**Not hosted yet — the deploy is prepared and waits for the owner's
-dashboard steps.** Host: **Cloudflare Containers** on the existing account
+**Live since 2026-12-24.** Host: **Cloudflare Containers** on the existing account
 ($5/mo Workers Paid). `deploy/cloudflare-analytics/` holds the Worker that
 fronts one `basic` container built from the repo-root `Dockerfile` (build
 context = the root, because the service imports `credit_engine` as a path
@@ -3525,8 +3522,7 @@ The build adds
 once the owner sets it; the owner's steps in Russian are
 `docs/HOSTING-ANALYTICS.md`. Its key is a separate Supabase SECRET key
 (`sb_secret_…`, sent in `apikey` only), not the legacy `service_role`, which
-Supabase deprecates in early 2027. `render.yaml` stays as a fallback. Until the steps are done, users are
-created by hand: `docs/create-user.sql`.
+Supabase deprecates in early 2027. `render.yaml` stays as a fallback.
 
 Hardening that must not regress: CORS allowlist + an ANCHORED preview regex
 (never `*`), 1 MB body cap, 30s request deadline, opaque 500s with a request

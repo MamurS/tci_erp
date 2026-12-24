@@ -5,6 +5,7 @@
  * client_review, so "not agreed yet" is a database fact here, not a UI
  * choice. */
 
+import { PencilLine } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -273,6 +274,7 @@ function RespondModal({
 
   return (
     <Modal
+      icon={<PencilLine />}
       open
       title={t(`portal.submissions.${action}`)}
       onClose={onClose}

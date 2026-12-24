@@ -15,7 +15,7 @@ import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { Ban, ChevronDown, ChevronRight } from 'lucide-react'
 
 import {
   ActionsMenu,
@@ -363,6 +363,8 @@ function AssignModal({
 
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       title={t('premium.bank.assign.title')}
       onClose={onClose}
@@ -385,7 +387,7 @@ function AssignModal({
         </>
       }
     >
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-small">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-small">
         <dt className="text-slate-500">{t('premium.bank.fields.value_date')}</dt>
         <dd>{formatDate(line.value_date, locale)}</dd>
         <dt className="text-slate-500">{t('premium.bank.fields.amount')}</dt>
@@ -460,6 +462,8 @@ function IgnoreModal({
   }
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open={line !== null}
       title={t('premium.bank.ignore.title')}
       onClose={close}

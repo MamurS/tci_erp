@@ -8,6 +8,7 @@
  * (submit_sector_review) and its refusal is shown in words.
  */
 
+import { Gauge } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -82,6 +83,7 @@ export function ReviewFormModal({
 
   return (
     <Modal
+      icon={<Gauge />}
       open
       wide
       title={t('risk.sectors.form.title', { sector: sectorName })}

@@ -3,6 +3,7 @@
  * the client note are chosen on the offer screen that opens next) and
  * withdraw a live one (a reason is required). */
 
+import { FileText, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -53,6 +54,7 @@ export function CreateOfferModal({
 
   return (
     <Modal
+      icon={<FileText />}
       open
       title={t('offers.create.title')}
       onClose={onClose}
@@ -69,7 +71,7 @@ export function CreateOfferModal({
     >
       <div className="space-y-4">
         <p className="text-body text-slate-600">{t('offers.create.hint')}</p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('offers.fields.language')} hint={t('offers.create.languageHint')}>
             <Select value={language} onChange={(e) => setLanguage(e.target.value as OfferLang)}>
               {OFFER_LANGS.map((l) => (
@@ -119,6 +121,8 @@ export function WithdrawOfferModal({ offer, onClose }: { offer: OfferRow; onClos
 
   return (
     <Modal
+      icon={<Undo2 />}
+      tone="danger"
       open
       title={t('offers.withdraw.title', { number: offer.offer_number })}
       onClose={onClose}

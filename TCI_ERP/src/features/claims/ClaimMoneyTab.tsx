@@ -1,6 +1,7 @@
 /** Payments out and recoveries back, with the cumulative position between them.
  * The split is computed and frozen by tci.record_recovery; this only shows it. */
 
+import { ShieldAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -188,6 +189,7 @@ function PaymentModal({ claim, onClose }: { claim: Claim; onClose: () => void })
   const [error, setError] = useState<string | null>(null)
   return (
     <Modal
+      icon={<ShieldAlert />}
       open
       title={t('claims.actions.recordPayment')}
       onClose={onClose}
@@ -245,6 +247,7 @@ function RecoveryModal({ claim, onClose }: { claim: Claim; onClose: () => void }
   const [error, setError] = useState<string | null>(null)
   return (
     <Modal
+      icon={<ShieldAlert />}
       open
       title={t('claims.actions.recordRecovery')}
       onClose={onClose}

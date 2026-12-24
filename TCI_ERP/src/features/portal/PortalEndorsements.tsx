@@ -1,6 +1,7 @@
 /** A policy's endorsements in the portal: the change waiting for the
  * policyholder's answer first, then what was agreed. */
 
+import { Ban } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -103,6 +104,7 @@ function AnswerModal({
   const label = t(accept ? 'portal.endorsements.accept' : 'portal.endorsements.decline')
   return (
     <Modal
+      icon={<Ban />}
       open
       onClose={onClose}
       title={t(accept ? 'portal.endorsements.acceptTitle' : 'portal.endorsements.declineTitle', {

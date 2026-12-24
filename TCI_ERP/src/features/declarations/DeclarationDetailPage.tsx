@@ -7,6 +7,7 @@
  * screen and the premium it earns can never disagree.
  */
 
+import { Ban } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -214,6 +215,8 @@ export function DeclarationDetailPage() {
       </Panel>
 
       <Modal
+        icon={<Ban />}
+        tone="danger"
         open={disputing}
         title={t('declarations.actions.dispute')}
         onClose={() => setDisputing(false)}

@@ -2,6 +2,7 @@
  * what the insurer decided. Every read is a tci.v_client_* view and every
  * write a tci.client_* function — nothing here touches a base table. */
 
+import { ShieldAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -310,6 +311,7 @@ function FileClaimModal({
 
   return (
     <Modal
+      icon={<ShieldAlert />}
       open
       title={t('portal.claims.file.title')}
       onClose={onClose}
@@ -386,6 +388,7 @@ function RespondModal({
   const [comment, setComment] = useState('')
   return (
     <Modal
+      icon={<ShieldAlert />}
       open
       title={t('portal.claims.respond.title', { number: claim.claim_number })}
       onClose={onClose}

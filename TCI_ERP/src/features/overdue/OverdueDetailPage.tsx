@@ -1,6 +1,7 @@
 /** One overdue notification: the ageing, the lateness verdict, what the
  * filing did to the buyer's cover, and how a human closes it. */
 
+import { CircleCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -151,6 +152,7 @@ export function OverdueDetailPage() {
       {openingClaim && <OpenClaimModal noa={noa} onClose={() => setOpeningClaim(false)} />}
 
       <Modal
+        icon={<CircleCheck />}
         open={resolving}
         title={t('overdues.resolveTitle')}
         onClose={() => {

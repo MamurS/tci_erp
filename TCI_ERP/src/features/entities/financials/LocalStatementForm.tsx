@@ -135,7 +135,7 @@ export function LocalStatementForm({ frameworkCode, existing, onStateChange }: L
                     </div>
                   )}
                   <div
-                    className={`grid grid-cols-[64px_1fr_150px] items-center gap-2 border-t border-slate-100 px-4 py-1 ${emphasis}`}
+                    className={`grid grid-cols-[64px_minmax(0,1fr)_150px] items-center gap-2 border-t border-slate-100 px-4 py-1 ${emphasis}`}
                   >
                     <span className="num truncate text-caption text-slate-500" title={line.line_code}>
                       {line.line_code}

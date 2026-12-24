@@ -3,6 +3,7 @@
  *  - pg_trgm name similarity (threshold 0.4, top 5) -> non-blocking
  *    "possible duplicates" suggestions. */
 
+import { FilePlus2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -174,6 +175,7 @@ export function EntityFormModal({
 
   return (
     <Modal
+      icon={<FilePlus2 />}
       open={open}
       wide
       onClose={onClose}
@@ -191,7 +193,7 @@ export function EntityFormModal({
         </>
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-5">
         <FormSection title={t('entities.formSections.identity')}>
           <div className="grid gap-3 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Field label={t('buyers.fields.name')} error={problem('name')}>
@@ -228,7 +230,7 @@ export function EntityFormModal({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('buyers.fields.country')}>
               <CountryPicker
                 value={countryCode || null}
@@ -272,7 +274,7 @@ export function EntityFormModal({
         </FormSection>
 
         <FormSection title={t('entities.formSections.profile')}>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('buyers.fields.foundedDate')}>
               <DateInput value={foundedDate} onChange={setFoundedDate} max={todayIso()} />
             </Field>
@@ -291,7 +293,7 @@ export function EntityFormModal({
         </FormSection>
 
         <FormSection title={t('entities.formSections.contact')}>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('policyholders.fields.contactPerson')}>
               <Input value={contactPerson} onChange={(e) => setContactPerson(e.target.value)} />
             </Field>
@@ -299,7 +301,7 @@ export function EntityFormModal({
               <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
             </Field>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('policyholders.fields.contactEmail')} error={problem('email')}>
               <Input
                 type="email"

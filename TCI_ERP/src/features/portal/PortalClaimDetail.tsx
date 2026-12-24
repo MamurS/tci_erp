@@ -2,6 +2,7 @@
  * still needed, what has been paid, and the policyholder's share of anything
  * recovered from the buyer. */
 
+import { ShieldAlert } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -242,6 +243,7 @@ function AddInvoice({ claim, onError }: { claim: ClientClaim; onError: (e: unkno
         {t('portal.claims.actions.addInvoice')}
       </Button>
       <Modal
+        icon={<ShieldAlert />}
         open={open}
         wide
         title={t('portal.claims.actions.addInvoice')}

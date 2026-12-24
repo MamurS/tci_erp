@@ -9,6 +9,7 @@
  * mandatory.
  */
 
+import { Send } from 'lucide-react'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -83,6 +84,7 @@ export function SendForValidationModal({
 
   return (
     <Modal
+      icon={<Send />}
       open
       wide
       onClose={onClose}
@@ -118,7 +120,7 @@ export function SendForValidationModal({
         </Callout>
       )}
 
-      <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-small text-slate-700">
+      <div className="rounded-xl bg-slate-50 px-4 py-3 text-body text-slate-800">
         <span className="text-slate-500">{t('limits.validation.proposal')}: </span>
         {proposal}
       </div>

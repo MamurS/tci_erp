@@ -11,6 +11,7 @@
  * test of tci.set_buyer_adt, and each refusal comes back named (refusals.ts).
  */
 
+import { Ban, Gauge } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -301,6 +302,7 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
 
   return (
     <Modal
+      icon={<Gauge />}
       open
       onClose={onClose}
       title={t(live ? 'limits.adt.replaceTitle' : 'limits.adt.setTitle')}
@@ -315,7 +317,7 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
         </>
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-5">
         <p className="text-small leading-relaxed text-slate-600">{t('limits.adt.setHint')}</p>
         {assessments.isLoading ? (
           <Skeleton className="h-10 w-full" />
@@ -408,6 +410,8 @@ function DisableAdtModal({
 
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       onClose={onClose}
       title={t('limits.adt.disableTitle')}
@@ -422,7 +426,7 @@ function DisableAdtModal({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <p className="text-body leading-relaxed text-slate-600">{t('limits.adt.disableConfirm')}</p>
         <Field label={t('limits.adt.fields.comment')} hint={t('limits.adt.commentHint')}>
           <Textarea rows={2} value={comment} onChange={(e) => setComment(e.target.value)} />
@@ -460,6 +464,7 @@ function BanModal({
 
   return (
     <Modal
+      icon={<Ban />}
       open
       onClose={onClose}
       title={t(ban ? 'limits.adt.banTitle' : 'limits.adt.unbanTitle')}
@@ -474,7 +479,7 @@ function BanModal({
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <p className="text-body leading-relaxed text-slate-600">
           {t(ban ? 'limits.adt.banHint' : 'limits.adt.unbanConfirm')}
         </p>

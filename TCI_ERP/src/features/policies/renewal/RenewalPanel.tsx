@@ -4,6 +4,7 @@
  * decisions — prepare the renewal, or do not renew, with the reason.
  */
 
+import { Ban, FileText } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -138,6 +139,7 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
   }
   return (
     <Modal
+      icon={<FileText />}
       open
       onClose={onClose}
       title={t('policies.renewal.title', { number: policy.policy_number })}
@@ -190,6 +192,8 @@ function DeclineModal({ policy, onClose }: { policy: PolicyWithRefs; onClose: ()
   }
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       onClose={onClose}
       title={t('policies.renewal.declineTitle', { number: policy.policy_number })}

@@ -104,6 +104,10 @@
     @apply text-body leading-normal text-slate-900;
     container: app / inline-size;
     background-color: var(--color-canvas);
+    /* A word longer than its box (an e-mail, a generated password) breaks
+       instead of running over the edge. `break-word` does not change how
+       tables size their columns, `anywhere` would. */
+    overflow-wrap: break-word;
   }
   /* The portal's navy header continues into the reserved scrollbar gutter
      (PortalShell sets the class and the header's height). */
@@ -243,6 +247,30 @@
 /* Productive entrance (DESIGN.md «Motion»): 150 ms, ease-out. */
 @utility animate-fade-in {
   animation: fade-in var(--duration-moderate-01) var(--ease-productive-entrance) both;
+}
+
+/* A dialog rises into place; on a phone it comes up from the edge. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-dialog-in {
+  animation: dialog-in var(--duration-moderate-02) var(--ease-expressive-entrance) both;
+}
+
+/* The native select in the look of the other controls: its own chevron. */
+@utility select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23808080' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 1rem;
 }
 
 @keyframes panel-in {

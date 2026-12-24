@@ -6,10 +6,11 @@
  * tci.save_entity_relationship makes.
  */
 
+import { Network } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AmountInput, Button, DateInput, Field, Input, Modal, Select } from '../../components/ui'
+import { AmountInput, Button, DateInput, Field, FieldGroup, Input, Modal, Select } from '../../components/ui'
 import { parseAmount } from '../../components/ui/amount'
 import { EntityPicker } from '../entities/EntityPicker'
 import { useSaveRelationship } from './api'
@@ -66,6 +67,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
 
   return (
     <Modal
+      icon={<Network />}
       open={open}
       onClose={onClose}
       title={t('groups.actions.addRelationship')}
@@ -85,10 +87,10 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
         </>
       }
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         {/* Two full sentences, both visible: a native select cut them off
             («PAO Ozon Holding — матер…») exactly where the meaning is. */}
-        <Field label={t('groups.fields.direction')}>
+        <FieldGroup label={t('groups.fields.direction')}>
           <div role="radiogroup" aria-label={t('groups.fields.direction')} data-card-row className="grid gap-2 sm:grid-cols-2">
             {([true, false] as const).map((parent) => {
               const selected = thisIsParent === parent
@@ -120,13 +122,13 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
               )
             })}
           </div>
-        </Field>
+        </FieldGroup>
 
         <Field label={t('groups.fields.counterparty')}>
           <EntityPicker value={otherId} onChange={setOtherId} exclude={[entityId]} allowRequest />
         </Field>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('groups.fields.relationshipType')}>
             <Select
               value={relationshipType}
@@ -146,7 +148,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('groups.fields.validFrom')}>
             <DateInput value={validFrom} onChange={setValidFrom} />
           </Field>

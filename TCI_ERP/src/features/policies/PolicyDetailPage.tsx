@@ -5,6 +5,7 @@
  * the compact status history timeline.
  */
 
+import { Ban, FileText } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -313,6 +314,8 @@ function StatusActions({
 
       {pending && (
         <Modal
+          icon={<Ban />}
+          tone="danger"
           open
           onClose={() => setPending(null)}
           title={t(`policies.transitions.${pending}`)}
@@ -371,6 +374,7 @@ function NoteModal({ policy, onClose }: { policy: PolicyWithRefs; onClose: () =>
   }
   return (
     <Modal
+      icon={<FileText />}
       open
       onClose={onClose}
       title={t('policies.note.edit')}

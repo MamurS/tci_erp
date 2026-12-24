@@ -566,7 +566,7 @@ function History({
       <h3 className="mb-3 text-caption font-semibold tracking-[0.08em] text-slate-600 uppercase">{t('agenda.history.title')}</h3>
       <ol className="flex flex-col gap-2">
         {shown.map((e) => (
-          <li key={e.id} className="grid grid-cols-[calc(11rem*var(--ui-text,1))_1fr] gap-4 text-body">
+          <li key={e.id} className="grid grid-cols-[calc(11rem*var(--ui-text,1))_minmax(0,1fr)] gap-4 text-body">
             <span className="text-slate-600 tabular-nums">{formatMoment(e.created_at, i18n.language)}</span>
             <span className="text-slate-800">
               {t(`agenda.history.events.${e.event_type.replace(/\./g, '_')}`, {

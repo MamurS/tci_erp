@@ -12,7 +12,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AmountInput, Badge, Button, Card, Field, Input, SectionTitle } from '../../components/ui'
+import { AmountInput, Badge, Button, Card, Chips, Field, FieldGroup, Input, SectionTitle } from '../../components/ui'
 import { refusalOr } from '../../lib/optimistic'
 import { parseAmount } from '../../components/ui/amount'
 import { useAuth } from '../../auth/AuthContext'
@@ -28,9 +28,12 @@ import {
   useSalesWindowHours,
 } from './api'
 import { preflight } from './authority'
+import { shareChanges } from './decisionForm'
+import { AuthorityMeter, GroupMeter } from './DecisionMeters'
+import { PaymentTermsField } from './PaymentTermsField'
 import { fourEyesNoticeKey, fourEyesRefusal } from './fourEyes'
 import { outcomeTone } from './machine'
-import { GroupPreflightNotice, groupErrorKey, useGroupPreflight } from '../groups'
+import { groupErrorKey, useGroupPreflight } from '../groups'
 import { DecisionMark } from './DecisionMark'
 import { ReleaseBadge } from './ReleaseBadge'
 import type { LimitRequestWithRefs } from './types'
@@ -131,6 +134,7 @@ export function CommercialStageSection({
   // never needs one (submit_adjustment_for_validation refuses it).
   const validatable =
     amountValid && limit.credit_amount !== null && adjustmentCanBeValidated(parsedAmount, Number(limit.credit_amount))
+  const changes = shareChanges(limit.approved_amount === null ? null : Number(limit.approved_amount))
   const overAuthority = !isReduction && check?.withinAuthority === false
 
   const handleAdjust = async () => {
@@ -228,10 +232,10 @@ export function CommercialStageSection({
       ) : (
         <>
           <p className="text-small text-slate-500">{t('limits.commercial.scopeHint')}</p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {/* No placeholders: a grey «250,000» in the box read as a value
                 already entered. What stands today is said under the box. */}
-            <Field
+            <FieldGroup
               label={t('limits.commercial.newAmount')}
               hint={
                 limit.approved_amount !== null
@@ -241,10 +245,28 @@ export function CommercialStageSection({
                   : undefined
               }
             >
-              <AmountInput value={amount} onChange={setAmount} suffix={limit.currency_code} />
-            </Field>
-            <Field
+              <AmountInput
+                value={amount}
+                onChange={setAmount}
+                suffix={limit.currency_code}
+                aria-label={t('limits.commercial.newAmount')}
+              />
+              {changes.length > 0 && (
+                <Chips
+                  value={changes.find((c) => c.amount === parsedAmount)?.amount.toString() ?? null}
+                  label={t('limits.decide.quickAmounts')}
+                  options={changes.map((c) => ({
+                    key: c.amount.toString(),
+                    label: `${c.pct > 0 ? '+' : '−'}${Math.abs(c.pct)}%`,
+                  }))}
+                  onChange={setAmount}
+                />
+              )}
+            </FieldGroup>
+            <PaymentTermsField
               label={t('limits.fields.paymentTerms')}
+              value={terms}
+              onChange={setTerms}
               hint={
                 limit.payment_terms_days != null
                   ? t('limits.commercial.currentTerms', {
@@ -252,14 +274,7 @@ export function CommercialStageSection({
                     })
                   : t('limits.commercial.termsUnchanged')
               }
-            >
-              <AmountInput
-                decimals={0}
-                value={terms}
-                onChange={setTerms}
-                suffix={t('policies.terms.daysSuffix')}
-              />
-            </Field>
+            />
           </div>
           <Field label={t('policies.transitionComment')}>
             <Input value={comment} onChange={(e) => setComment(e.target.value)} />
@@ -271,35 +286,13 @@ export function CommercialStageSection({
             </div>
           )}
 
-          {/* Commercial authority preflight — same rule as the SQL function. */}
-          {/* 0060: a reduction is never authority-checked. */}
-          {check && !isReduction && (
-            check.withinAuthority === null ? (
-              <div className="rounded-md border border-warn-500/30 bg-warn-50 px-4 py-3 text-small text-warn-500">
-                {t('limits.preflight.missingRate', { currency: limit.currency_code })}
-              </div>
-            ) : check.withinAuthority ? (
-              <div className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-small text-slate-600">
-                {t('limits.commercial.within', {
-                  band: t(`limits.bands.${check.band}`),
-                  authority: formatAmount(check.authorityUzs ?? 0, locale),
-                })}
-              </div>
-            ) : (
-              // Amber, not red: not a refusal — the way on is a validator.
-              <div className="rounded-md border border-warn-500/30 bg-warn-50 px-4 py-3 text-small text-warn-500">
-                {t('limits.commercial.exceeds', {
-                  band: t(`limits.bands.${check.band}`),
-                  authority: formatAmount(check.authorityUzs ?? 0, locale),
-                })}
-              </div>
-            )
-          )}
-
-          {/* The group control applies to INCREASES only: a reduction lowers
-              the group's exposure and is never blocked. */}
-          {!isReduction && (
-            <GroupPreflightNotice preflight={groupCheck} />
+          {/* The same rule as the SQL function. A reduction is never
+              authority-checked (0060), and it lowers the group's exposure. */}
+          {!isReduction && (check || groupCheck) && (
+            <div className="flex flex-col gap-5 rounded-xl bg-slate-50 p-4 sm:p-5">
+              {check && <AuthorityMeter check={check} currency={limit.currency_code} />}
+              <GroupMeter preflight={groupCheck} />
+            </div>
           )}
 
           {result && (
@@ -325,7 +318,9 @@ export function CommercialStageSection({
                   loading={adjust.isPending}
                   variant={isReduction ? 'danger' : 'primary'}
                 >
-                  {t('limits.commercial.action')}
+                  {amountValid
+                    ? t('limits.commercial.doSet', { amount: `${formatAmount(parsedAmount, locale)} ${limit.currency_code}` })
+                    : t('limits.commercial.action')}
                 </Button>
                 {/* A second opinion on an increase; a reduction works at once. */}
                 {!isReduction && (

@@ -7,6 +7,7 @@
  * every task ticked (tci.task_transfer_candidates) — the database decides.
  */
 
+import { Send } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -70,6 +71,7 @@ export function TransferModal({
 
   return (
     <Modal
+      icon={<Send />}
       open
       wide
       title={t('agenda.transfer.title')}

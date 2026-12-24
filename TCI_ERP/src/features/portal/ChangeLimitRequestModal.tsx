@@ -4,6 +4,7 @@
  * in one transaction on the server. The buyer and the policy never change:
  * a different buyer is a different request. */
 
+import { PencilLine } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -14,6 +15,7 @@ import { DlNote } from '../limits/DlNote'
 import { useChangeLimitRequest } from './api'
 import { isUnchanged } from './requestChanges'
 import type { ClientLimitRequest, ClientPolicy } from './types'
+import { PaymentTermsField } from '../limits/PaymentTermsField'
 
 export function ChangeLimitRequestModal({
   request,
@@ -58,6 +60,7 @@ export function ChangeLimitRequestModal({
 
   return (
     <Modal
+      icon={<PencilLine />}
       open
       wide
       title={t('portal.limits.change.title', { buyer })}
@@ -73,7 +76,7 @@ export function ChangeLimitRequestModal({
         </>
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-5">
         {error && <Callout tone="neg" title={error} />}
         <Callout tone={mode === 'amend' ? 'info' : 'warn'} title={t(`portal.limits.change.${mode}Title`)}>
           {t(`portal.limits.change.${mode}Hint`)}
@@ -92,14 +95,17 @@ export function ChangeLimitRequestModal({
               <span className="text-small text-neg-500">{t('portal.limits.amountInvalid')}</span>
             )}
           </Field>
-          <Field label={t('portal.limits.paymentTerms')}>
-            <AmountInput decimals={0} value={terms} onChange={setTerms} suffix={t('policies.terms.daysSuffix')} />
-            {policy?.max_payment_terms_days != null && (
-              <span className="text-caption text-slate-500">
-                {t('portal.limits.maxTerms', { days: policy.max_payment_terms_days })}
-              </span>
-            )}
-          </Field>
+          <PaymentTermsField
+            label={t('portal.limits.paymentTerms')}
+            value={terms}
+            onChange={setTerms}
+            max={policy?.max_payment_terms_days ?? null}
+            hint={
+              policy?.max_payment_terms_days != null
+                ? t('portal.limits.maxTerms', { days: policy.max_payment_terms_days })
+                : undefined
+            }
+          />
         </div>
 
         {policy && (

@@ -6,6 +6,7 @@
  * point the request is indistinguishable from one a colleague typed. The
  * client never writes tci.legal_entities; this is the queue that feeds it. */
 
+import { CircleCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -225,6 +226,7 @@ function ResolveModal({
 
   return (
     <Modal
+      icon={<CircleCheck />}
       open
       wide
       title={t('limits.proposals.resolveTitle')}

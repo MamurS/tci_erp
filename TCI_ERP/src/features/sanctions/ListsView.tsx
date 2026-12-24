@@ -8,7 +8,7 @@
 
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Upload } from 'lucide-react'
 
 import { useAuth } from '../../auth/AuthContext'
 import {
@@ -217,6 +217,7 @@ function ImportListModal({ onClose }: { onClose: () => void }) {
 
   return (
     <Modal
+      icon={<Upload />}
       open
       title={t('sanctions.import.title')}
       onClose={busy ? () => undefined : onClose}

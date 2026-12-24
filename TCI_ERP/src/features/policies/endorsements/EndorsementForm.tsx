@@ -1,6 +1,7 @@
 /** «Новый аддендум»: the terms as they stand, edited in place; what differs is
  * the endorsement. The values are checked again by the database. */
 
+import { Ban } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -66,6 +67,8 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
 
   return (
     <Modal
+      icon={<Ban />}
+      tone="danger"
       open
       wide
       onClose={onClose}

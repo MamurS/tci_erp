@@ -10,6 +10,7 @@
  * as «0 USD» with a validity date: a policyholder who takes it for a live
  * limit keeps shipping on cover that no longer exists. */
 
+import { Files, Undo2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -349,6 +350,7 @@ export function PortalLimitsPage() {
       )}
       {withdrawing && (
         <Modal
+          icon={<Undo2 />}
           open
           title={t('portal.limits.change.withdrawTitle', { buyer: withdrawing.buyer_name ?? withdrawing.proposed_name ?? '' })}
           onClose={() => setWithdrawing(null)}
@@ -363,7 +365,7 @@ export function PortalLimitsPage() {
             </>
           }
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-5">
             <p className="text-body text-slate-700">{t('portal.limits.change.withdrawMessage')}</p>
             <Field label={t('portal.limits.change.withdrawReason')}>
               <Input value={withdrawReason} onChange={(e) => setWithdrawReason(e.target.value)} maxLength={500} />
@@ -407,7 +409,9 @@ function HistoryModal({ limit, onClose }: { limit: ClientLimit; onClose: () => v
   const { data: history, isLoading } = useMyLimitHistory(limit.buyer_id)
 
   return (
-    <Modal open wide title={t('portal.limits.historyFor', { buyer: limit.buyer_name })} onClose={onClose}>
+    <Modal
+        icon={<Files />}
+        open wide title={t('portal.limits.historyFor', { buyer: limit.buyer_name })} onClose={onClose}>
       {isLoading ? (
         <Spinner label={t('common.loading')} />
       ) : !history?.length ? (

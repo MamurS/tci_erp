@@ -5,6 +5,7 @@
  * database's refusal shown in words.
  */
 
+import { PencilLine } from 'lucide-react'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -51,6 +52,7 @@ export function ReasonModal({
 
   return (
     <Modal
+      icon={<PencilLine />}
       open
       title={title}
       onClose={onClose}

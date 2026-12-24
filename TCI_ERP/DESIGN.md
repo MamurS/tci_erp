@@ -174,6 +174,30 @@ on and off, 1280×720 and 1920×1080, en / ru / uz — portalled, wholly inside
 the viewport, on top, and (dialogs) a full backdrop, below the banner,
 focus inside, Tab kept, Esc closing.
 
+**Forms 2.0** (owner, 2026-12-24). One `Modal` for every form: an icon tile
+and the title, one line of `description` on what the form does, the body,
+and a footer that holds the buttons with `status` on their left («Чтобы
+отправить: …»). `size`: `sm` a confirmation, `md` a short form, `lg` a form
+in two columns, `xl` wide content, `studio` a full workspace (the rating
+studio). Below `sm` a dialog is a sheet at the bottom of the screen.
+`tone="danger"` marks what withdraws, rejects or ends. Something typed is
+never lost to a stray press: the backdrop does nothing, and Esc or × asks.
+
+* **Press before type.** A choice of up to seven is on the screen, not in a
+  list: `ChoiceCards` (a decision, with one line on its consequence),
+  `Chips` (a reason, an amount, a term), `GradeRail` (the rating scale; the
+  dot is the suggestion, never a selection). A figure that can be suggested
+  is offered as a chip and stays open to typing.
+* **`FieldGroup`, not `Field`, round buttons.** `Field` is a `<label>`: a
+  press on its caption would press the first button inside.
+* **The evidence sits where the judgement is made**, and the outcome (the
+  grade, the authority meter) is live beside it.
+* **The button says what it does, with the figure**: «Одобрить 80,000 USD».
+  A long form keeps its buttons in a bar at the bottom.
+* **Text never leaves its box.** Flexible tracks are `minmax(0,1fr)`
+  (`layoutContract.test.ts`), long values wrap (`wrap-anywhere`), and
+  `e2e/shell/forms.spec.ts` measures it at 1440 and 390 px.
+
 ### Motion
 
 IBM Carbon's two modes. **Productive** (≈ 95 %: hover, press, menus, row

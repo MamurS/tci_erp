@@ -152,7 +152,6 @@ export function EntityClientAccessSection({ entityId }: { entityId: string }) {
         open={inviteOpen}
         onClose={() => setInviteOpen(false)}
         lockedEntityId={entityId}
-        onCreated={(user) => setCredentials(user)}
       />
     </Card>
   )

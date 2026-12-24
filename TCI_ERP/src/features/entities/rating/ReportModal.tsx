@@ -1,6 +1,7 @@
 /** Risk Report generation modal (language / report type / currency picker).
  * Opened from the Rating tab and the buyer dashboard. */
 
+import { Gauge } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -22,6 +23,7 @@ export function ReportModal({
 
   return (
     <Modal
+      icon={<Gauge />}
       open={open}
       onClose={onClose}
       title={t('rating.reportModal.title')}
@@ -44,7 +46,7 @@ export function ReportModal({
         </>
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-5">
         <div className="flex flex-col gap-2">
           <span className="text-small font-medium text-slate-600">
             {t('rating.reportModal.language')}

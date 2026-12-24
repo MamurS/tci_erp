@@ -2,6 +2,7 @@
  * proposed terms, the buyer package with its credit/commercial/effective
  * columns, the sales window panel, and the transition history. */
 
+import { Ban } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -255,6 +256,8 @@ export function RequestDetailPage() {
 
       {pending && (
         <Modal
+          icon={<Ban />}
+          tone="danger"
           open
           onClose={() => setPending(null)}
           title={t(`requests.transitions.${pending}`)}

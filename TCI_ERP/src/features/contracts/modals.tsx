@@ -2,6 +2,7 @@
  * reason the database requires), signing with the scan, and saving a
  * version with its change note. */
 
+import { FileText } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -40,6 +41,7 @@ export function StatusModal({
   }
   return (
     <Modal
+      icon={<FileText />}
       open
       title={t(`contractDrafts.status.${action.action}.title`)}
       onClose={onClose}
@@ -107,6 +109,7 @@ export function SignModal({
 
   return (
     <Modal
+      icon={<FileText />}
       open={open}
       title={t('contractDrafts.sign.title', { version: versionNo })}
       onClose={onClose}
@@ -158,6 +161,7 @@ export function SaveModal({
   }, [open])
   return (
     <Modal
+      icon={<FileText />}
       open={open}
       title={t('contractDrafts.save.title', { version: baseVersionNo + 1 })}
       onClose={onClose}

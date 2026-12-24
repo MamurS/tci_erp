@@ -66,13 +66,16 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
   ]
   return (
     <div
-      className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3"
+      className="flex flex-col gap-3 sm:grid sm:items-center sm:gap-x-4 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto]"
       data-decision-bar
     >
       {rows.map((row) => {
         const width = share[row.key]
         return (
-          <div key={row.key} className="contents">
+          <div
+            key={row.key}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:contents"
+          >
             <span className="flex flex-col">
               <span
                 className={`text-small ${row.key === 'decision' ? 'font-semibold text-slate-900' : 'text-slate-600'}`}
@@ -83,7 +86,7 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
                 <span className="text-caption text-slate-500">{row.note}</span>
               )}
             </span>
-            <div className="h-3 rounded-full bg-slate-100">
+            <div className="order-last col-span-2 h-3 rounded-full bg-slate-100 sm:order-none sm:col-span-1">
               {width !== null && (
                 <div
                   className={`h-3 rounded-full ${BAR[row.key]}`}
