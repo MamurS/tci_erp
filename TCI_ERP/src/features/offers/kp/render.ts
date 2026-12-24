@@ -72,7 +72,7 @@ export function renderOffer(params: OfferParams, data: OfferData, ctx: OfferRend
 /** The document styles: the page box on screen, and the print rules — A4
  * without margins, exact colours, one page per sheet. */
 const DOCUMENT_CSS = `
-html, body { margin: 0; padding: 0; background: #E4EAF0; }
+html, body { margin: 0; padding: 0; background: #E3E6EE; }
 body { display: flex; flex-direction: column; align-items: center; gap: ${OFFER_PAGE_GAP}px; }
 .page { width: ${OFFER_PAGE_WIDTH}px; height: ${OFFER_PAGE_HEIGHT}px; flex-shrink: 0; overflow: hidden; background: #FFFFFF; line-height: normal; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }

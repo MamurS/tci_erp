@@ -97,7 +97,7 @@ export function RequestFormModal({ open, onClose }: { open: boolean; onClose: ()
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+            <span className="text-caption font-semibold text-slate-600">
               {t('requests.buyerPackage')}
             </span>
             <Button

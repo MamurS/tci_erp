@@ -88,7 +88,7 @@ export function CreditPortfolioPage() {
           <AttentionPanel rows={rows} />
 
           <PanelGrid>
-            <TableCard columns={['7.5rem', '4.5rem', '8.5rem', '5rem']}
+            <TableCard yields={[1]} columns={['8.5rem', '5.5rem', '8.5rem', '4.75rem']}
               title={t('portfolio.credit.byBand')}
               hint={t('portfolio.credit.byBandHint')}
               empty={null}
@@ -113,7 +113,7 @@ export function CreditPortfolioPage() {
               ))}
             </TableCard>
 
-            <TableCard columns={[COL.fill, '4.5rem', '8.5rem', '5rem']}
+            <TableCard yields={[1]} fillMin="8.5rem" columns={[COL.fill, '5.5rem', '8.5rem', '4.75rem']}
               title={t('portfolio.credit.byCountry')}
               empty={countries.length ? null : t('portfolio.none')}
               head={
@@ -140,7 +140,7 @@ export function CreditPortfolioPage() {
             </TableCard>
           </PanelGrid>
 
-          <TableCard columns={[COL.fill, '11rem', labelCol('limitBand'), COL.count, COL.count, COL.amount, COL.share]}
+          <TableCard yields={[1, 4]} columns={[COL.fill, '11rem', labelCol('limitBand'), COL.count, COL.count, COL.amount, COL.share]}
             title={t('portfolio.credit.topBuyers')}
             empty={null}
             head={
@@ -187,7 +187,7 @@ export function CreditPortfolioPage() {
           </TableCard>
 
           <PanelGrid>
-            <TableCard columns={[COL.fill, COL.count, COL.amount]}
+            <TableCard fillMin="9rem" columns={[COL.fill, COL.count, COL.amount]}
               title={t('portfolio.credit.byCurrency')}
               hint={t('portfolio.credit.byCurrencyHint')}
               empty={null}

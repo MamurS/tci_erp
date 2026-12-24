@@ -323,6 +323,19 @@
         "stale": "Eskirgan",
         "current": "Dolzarb"
       }
+    },
+    "next": {
+      "title": "Navbatdagi ish",
+      "start": "Boshlash",
+      "clear": "Shoshilinch ish yo‘q: kun tartibi bo‘sh.",
+      "more_one": "va yana {{count}} ta vazifa",
+      "more_other": "va yana {{count}} ta vazifa"
+    },
+    "map": {
+      "title": "Bayer mamlakatlari bo‘yicha amaldagi limitlar",
+      "note": "Bayer mamlakatlari bo‘yicha amaldagi limitlar, UZS. Nuqta rangi — mamlakatdagi eng past reyting.",
+      "missingRates_one": "kursi yo‘q {{count}} ta limit hisobga olinmagan",
+      "missingRates_other": "kursi yo‘q {{count}} ta limit hisobga olinmagan"
     }
   },
   "buyers": {
@@ -1185,7 +1198,7 @@
     }
   },
   "report": {
-    "title": "QALTISLIK HISOBOTI",
+    "title": "Qaltislik hisoboti",
     "generatedBy": "TCI ERP tizimida yaratilgan",
     "reportDate": "Hisobot sanasi",
     "generalInfo": "Umumiy ma’lumotlar",
@@ -1442,7 +1455,7 @@
     "pageOf": "{{page}}-sahifa / {{pages}}",
     "nm": "m/e",
     "pp": "f.p.",
-    "endOfReport": "*** HISOBOT YAKUNI ***",
+    "endOfReport": "Hisobot yakuni",
     "disclaimer": "Ushbu hisobot qat’iy maxfiylik asosida faqat sizning foydalanishingiz uchun tayyorlangan; uning biror qismi uchinchi shaxslarga oshkor etilmasligi kerak. Hisobotni tuzuvchi ushbu hisobot ma’lumotlariga asoslangan qarorlar natijasida yetkazilgan zarar yoki ziyon uchun javobgar emas. Tavsiya etilgan kredit limiti — tasdiqlangan limit emas, balki hisoblash natijasi.",
     "noStatements": "Bu turdagi yillik hisobot mavjud emas — moliyaviy bo‘limlar tushirib qoldirildi.",
     "sections2": {
@@ -2277,7 +2290,8 @@
         "date": "Qaror sanasi",
         "adtLeft": "Hozirgi ADT qoldig‘i",
         "lifecycle": "Limit"
-      }
+      },
+      "stepper": "Qarorlar navbati"
     },
     "information": {
       "title": "Bayer haqida ma’lumot yig‘ilmoqda",
@@ -2949,7 +2963,8 @@
       "currency": "Valyuta",
       "validFrom": "Amal qilish boshlanishi",
       "validTo": "Amal qilish tugashi",
-      "manager": "Rahbar"
+      "manager": "Rahbar",
+      "person": "Xodim yoki mijoz"
     },
     "errors": {
       "amountPositive": "Summa noldan katta bo‘lishi kerak",
@@ -3422,7 +3437,8 @@
       "note": "Izoh",
       "add": "Kun qo‘shish",
       "remove": "Olib tashlash"
-    }
+    },
+    "actionsFor": "Amallar: {{name}}"
   },
   "requests": {
     "subtitle": "Sug‘urta arizalari: so‘rovdan rasmiylashtirilgan polisgacha",
@@ -3575,7 +3591,8 @@
     "package": {
       "hint": "Har bir bayer — alohida qator. Limit — amaldagisi: tijorat tuzatishi bo‘lsa, u, aks holda kredit qarori; ular farq qilsa, ikkalasi ham ostida ko‘rsatiladi.",
       "state": "Holat",
-      "limit": "Limit"
+      "limit": "Limit",
+      "requested": "so‘ralgan {{amount}}"
     },
     "eyebrow": "Sug‘urta arizasi",
     "stages": {
@@ -4184,7 +4201,12 @@
       "endorsement_answered": "Qo‘shimcha kelishuvga javob",
       "endorsement_answered_agreed": "Sug‘urtalanuvchi {{number}}-son qo‘shimcha kelishuvga rozi bo‘ldi",
       "endorsement_answered_declined": "Sug‘urtalanuvchi {{number}}-son qo‘shimcha kelishuvni rad etdi",
-      "policy_renewal_due": "Polisni uzaytirish"
+      "policy_renewal_due": "Polisni uzaytirish",
+      "limit_information_needed": "Bayer bo‘yicha ma’lumot yig‘ish",
+      "oecd_review_due": "IHTT ro‘yxatini tekshirish",
+      "country_downgrade_review": "Mamlakat yomonlashdi — bayerlarni qayta ko‘rib chiqish",
+      "sanctions_match_review": "Ehtimoliy sanksiyaviy moslik",
+      "sanctions_list_due": "Sanksiya ro‘yxatlarini import qilish"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -6076,7 +6098,8 @@
       "partially_approved": "To‘lash",
       "paid": "Bayerdan undirish",
       "declined": "Yopish"
-    }
+    },
+    "stepper": "Ishdagi sug‘urta da’volari"
   },
   "groups": {
     "ultimateParent": "Yakuniy bosh tashkilot",
@@ -6521,6 +6544,7 @@
     "tabs": {
       "policies": "Polislar",
       "submissions": "Arizalar",
+      "drafts": "Shartnoma loyihalari",
       "register": "Tuzilgan shartnomalar"
     },
     "columns": {
@@ -7338,7 +7362,7 @@
     "pdfHint": "Chop etish oynasida «PDF sifatida saqlash»ni tanlang",
     "covers": {
       "white": "Oq",
-      "navy": "To‘q ko‘k",
+      "navy": "To‘q",
       "blue": "Ko‘k"
     }
   },
@@ -7415,7 +7439,10 @@
         "relaxed": "Keng"
       },
       "columns": "Ustunlar",
-      "showAll": "Barcha ustunlarni ko‘rsatish"
+      "showAll": "Barcha ustunlarni ko‘rsatish",
+      "yielded": "Sig‘magan ustunlar: {{columns}}.",
+      "showAllColumns": "Barcha ustunlarni ko‘rsatish",
+      "fitColumns": "Kenglikka moslash"
     },
     "quickView": {
       "label": "Tezkor ko‘rish",
@@ -7434,6 +7461,11 @@
       "message": "Kiritilgan ma’lumotlar saqlanmaydi.",
       "stay": "To‘ldirishni davom ettirish",
       "leave": "Saqlamasdan yopish"
+    },
+    "stepper": {
+      "position": "{{total}} tadan {{index}}",
+      "previous": "Oldingisi",
+      "next": "Keyingisi: {{name}}"
     }
   },
   "search": {

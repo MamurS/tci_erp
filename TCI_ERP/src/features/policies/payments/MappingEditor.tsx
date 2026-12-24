@@ -98,7 +98,7 @@ export function MappingEditor({ rows, mapping, onChange }: Props) {
       {/* Not a Field: a <label> around buttons would press the first one
           when its caption is clicked. */}
       <div className="flex flex-col gap-2 sm:col-span-2">
-        <span className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+        <span className="text-caption font-semibold text-slate-600">
           {t('premium.bank.mapping.amountLayout')}
         </span>
         <Segmented

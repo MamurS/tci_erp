@@ -157,7 +157,7 @@ export function SecurityTab() {
         ) : !activeLockouts.length && !pastLockouts.length ? (
           <EmptyState title={t('admin.security.lockouts.none')} hint={t('admin.security.lockouts.noneHint')} />
         ) : (
-          <Table dense columns={[COL.fill, COL.moment, COL.moment, '8rem', '14rem', actionsCol(['unlock'])]}>
+          <Table dense yields={[1, 4]} columns={[COL.fill, COL.moment, COL.moment, '8rem', '14rem', actionsCol(['unlock'])]}>
             <thead>
               <tr>
                 <th>{t('admin.fields.email')}</th>
@@ -222,7 +222,7 @@ export function SecurityTab() {
         {users.isLoading ? (
           <Spinner label={t('common.loading')} />
         ) : (
-          <Table dense columns={[COL.fill, labelCol('mfaState'), COL.count, COL.count, COL.moment, COL.moment, actionsCol(['revokeSessions'])]}>
+          <Table dense yields={[4, 3, 5]} columns={[COL.fill, labelCol('mfaState'), COL.count, COL.count, COL.moment, COL.moment, actionsCol(['revokeSessions'])]}>
             <thead>
               <tr>
                 <th>{t('admin.fields.email')}</th>
@@ -282,7 +282,7 @@ export function SecurityTab() {
         ) : !sessions.data?.length ? (
           <EmptyState title={t('admin.security.sessions.none')} />
         ) : (
-          <Table dense columns={[COL.fill, COL.moment, COL.moment, '5.5rem', '9rem', COL.fill]}>
+          <Table dense yields={[1, 5]} columns={[COL.fill, COL.moment, COL.moment, '5.5rem', '9rem', COL.fill]}>
             <thead>
               <tr>
                 <th>{t('admin.fields.email')}</th>
@@ -326,7 +326,7 @@ export function SecurityTab() {
         ) : !events.data?.length ? (
           <EmptyState title={t('admin.security.events.none')} hint={t('admin.security.events.noneHint')} />
         ) : (
-          <Table dense columns={[COL.moment, labelCol('securityEvent'), '14rem', '14rem', COL.fill]}>
+          <Table dense yields={[3, 2]} columns={[COL.moment, labelCol('securityEvent'), '14rem', '14rem', COL.fill]}>
             <thead>
               <tr>
                 <th>{t('admin.security.events.at')}</th>
@@ -345,7 +345,7 @@ export function SecurityTab() {
                   </td>
                   <td>{e.email ?? (e.user_id ? e.user_id.slice(0, 8) : '—')}</td>
                   <td>{e.actor_email ?? '—'}</td>
-                  <td className="text-caption text-slate-500">{detailsText(e)}</td>
+                  <td className="text-caption text-slate-500">{detailsText(e, t)}</td>
                 </tr>
               ))}
             </tbody>
@@ -388,10 +388,10 @@ function eventLabel(e: AuthEventRow, t: (k: string, o?: Record<string, unknown>)
   return label === key ? e.event_type : label
 }
 
-function detailsText(e: AuthEventRow): string {
+function detailsText(e: AuthEventRow, t: (k: string) => string): string {
   const d = e.details ?? {}
   const parts: string[] = []
-  if (typeof d.role === 'string') parts.push(d.role)
+  if (typeof d.role === 'string') parts.push(t(`roles.${d.role}`))
   if (typeof d.recent_failures === 'number') parts.push(`×${d.recent_failures}`)
   if (typeof d.sessions === 'number') parts.push(`${d.sessions}`)
   if (typeof d.duration_minutes === 'number') parts.push(`${d.duration_minutes} min`)

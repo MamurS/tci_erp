@@ -128,7 +128,7 @@ export function SectorListView() {
       />
 
       {isLoading ? (
-        <Table id="sectors" columns={columns}>
+        <Table id="sectors" yields={[4, 2, 5, 6, 3]} columns={columns}>
           {head}
           <tbody>
             <SkeletonRows columns={columns.length} />
@@ -161,7 +161,7 @@ export function SectorListView() {
               />
             </Card>
           ) : (
-            <Table id="sectors" columns={columns} stickyHead>
+            <Table id="sectors" yields={[4, 2, 5, 6, 3]} columns={columns} stickyHead>
               {head}
               <tbody>
                 {rows.map((r) => (

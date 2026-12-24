@@ -11,6 +11,7 @@
  * Matching and highlighting: combobox.ts.
  */
 
+import { CONTROL_HEIGHT } from './controlHeight'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -239,7 +240,7 @@ export function Combobox({
           if (!open) setEditing(false)
         }}
         onKeyDown={onKeyDown}
-        className={`h-9 in-data-dialog:h-10 py-2 pr-9 pl-9 ${SEARCH_FIELD_CLASS} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${
+        className={`${CONTROL_HEIGHT} pr-9 pl-9 ${SEARCH_FIELD_CLASS} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${
           selected && !editing ? 'font-medium' : ''
         }`}
       />

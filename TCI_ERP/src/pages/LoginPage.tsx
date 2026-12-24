@@ -8,17 +8,13 @@ import { formatCountdown } from '../auth/loginGate'
 import type { SignInFailure } from '../auth/signInErrors'
 import { isTurnstileEnabled, mountTurnstile, turnstileSiteKey } from '../auth/turnstile'
 import type { TurnstileHandle } from '../auth/turnstile'
-import { LOGIN_MOSAIC_URI } from '../components/ui/heroMosaic'
+import { GradeArc } from '../components/ui/GradeArc'
 import { BrandMark, Button, Field, Input, PasswordInput } from '../components/ui'
 import { LanguageSwitcher } from '../components/layout/LanguageSwitcher'
 import { landingPath } from '../features/portal/navigation'
 import { NewVersionNotice } from '../components/layout/NewVersionNotice'
 import { useNewVersion } from '../lib/useNewVersion'
 import { reloadIntoNewBuild } from '../lib/appVersion'
-
-/** A licensed photograph for the sign-in panel (a path under /public), or
- * null for the trade mosaic. None has been provided yet. */
-const LOGIN_PHOTO: string | null = null
 
 export function LoginPage() {
   const { t } = useTranslation()
@@ -130,30 +126,24 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen bg-white">
-      {/* Brand panel */}
-      {/* Brand panel: deep navy with the brochure's trade mosaic rising from
-          the bottom (our own drawings; LOGIN_PHOTO takes a licensed photograph
-          instead once there is one — DESIGN.md «Sign-in»). */}
-      <div data-brand-surface className="relative hidden w-[55%] max-w-[52rem] flex-col justify-between overflow-hidden bg-accent-900 bg-linear-to-b from-accent-900 via-accent-800 to-accent-900 p-12 text-white lg:flex">
-        <img
-          src={LOGIN_PHOTO ?? LOGIN_MOSAIC_URI}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-70 select-none [mask-image:linear-gradient(to_top,black_35%,transparent_95%)]"
-        />
+      {/* Brand panel: ink lit by the brand's light, and the grade scale —
+          what every decision here is about — rising from the bottom. */}
+      <div data-brand-surface className="relative m-3 hidden w-[52%] max-w-[56rem] flex-col justify-between overflow-hidden rounded-xl bg-frame p-12 text-white lg:flex">
+        <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
+        <GradeArc className="pointer-events-none absolute -bottom-px left-1/2 w-[88%] -translate-x-1/2" />
         <div className="relative">
           <BrandMark size="lg" inverse />
         </div>
         <div className="relative max-w-xl">
-          <div className="mb-4 text-caption font-semibold tracking-wider text-sky-200 uppercase">
+          <div className="mb-4 text-small font-medium text-white/70">
             {t('app.company')}
           </div>
-          <h2 className="font-display text-display leading-[1.05] font-bold text-white">
+          <h2 className="font-display text-display leading-[1.1] font-semibold text-white">
             {t('auth.heroTitle')}
           </h2>
           <p className="mt-4 text-lead leading-relaxed text-accent-100">{t('auth.heroText')}</p>
         </div>
-        <div className="relative h-1/3" aria-hidden="true" />
+        <div className="relative h-2/5" aria-hidden="true" />
       </div>
 
       {/* Form */}

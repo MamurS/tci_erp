@@ -77,8 +77,8 @@ export function Sidebar({
         className={({ isActive }) =>
           `group relative flex items-center gap-3 rounded-md px-3 py-2 text-body transition-colors ${
             isActive
-              ? 'bg-white/12 font-semibold text-white before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-r before:bg-accent-400'
-              : 'text-white/70 hover:bg-white/6 hover:text-white'
+              ? 'bg-white/12 font-semibold text-white'
+              : 'text-white/70 hover:bg-white/8 hover:text-white'
           }`
         }
       >
@@ -106,12 +106,12 @@ export function Sidebar({
   return (
     <aside
       id={id}
-      data-brand-surface
       data-tour="sidebar"
-      className="flex h-full w-[calc(16rem*var(--ui-text,1))] flex-col bg-gradient-to-b from-accent-800 to-accent-900 text-white"
+      data-brand-surface
+      className="flex h-full w-[calc(14.75rem*var(--ui-text,1))] flex-col bg-frame text-white"
       aria-label={t('nav.title')}
     >
-      <div className="flex h-16 shrink-0 items-center gap-2 border-b border-white/10 pr-3 pl-5">
+      <div className="flex h-16 shrink-0 items-center gap-2 pr-3 pl-5">
         {variant === 'drawer' && onToggle ? (
           <SidebarToggle action="hide" tone="inverse" expanded controls={id ?? ''} onClick={onToggle} />
         ) : (
@@ -124,7 +124,7 @@ export function Sidebar({
       </div>
 
       {current && (
-        <div className="shrink-0 border-b border-white/10 px-3 py-3" data-tour="workspace-switcher">
+        <div className="shrink-0 px-3 pt-1 pb-3" data-tour="workspace-switcher">
           <WorkspaceSwitcher workspaces={workspaces} current={current.key} onSwitch={onSwitchWorkspace} />
         </div>
       )}
@@ -139,7 +139,7 @@ export function Sidebar({
           .filter((section) => section.items.length > 0)
           .map((section) => (
             <div key={section.key} className="mb-5 last:mb-0">
-              <div className="mb-2 px-3 text-caption font-semibold tracking-wider text-white/70 uppercase">
+              <div className="mb-2 px-3 text-caption font-medium text-white/60">
                 {section.title}
               </div>
               <div className="flex flex-col gap-0.5">{section.items.map(renderItem)}</div>
@@ -147,10 +147,7 @@ export function Sidebar({
           ))}
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 px-5 py-3 text-caption text-white/65">
-        <div className="mb-1 text-caption font-medium tracking-[0.08em] text-white/70 uppercase">
-          {t('app.company')}
-        </div>
+      <div className="shrink-0 border-t border-white/10 px-5 py-3 text-caption text-white/60">
         {t('nav.shortcutHint')}
       </div>
     </aside>

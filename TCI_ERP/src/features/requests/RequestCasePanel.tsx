@@ -105,7 +105,7 @@ export function RequestCasePanel({
             </p>
           )}
           {onBind && (
-            <Button className="w-full" onClick={onBind}>
+            <Button className="h-auto min-h-10 w-full py-2 text-center !whitespace-normal" onClick={onBind}>
               {t('requests.bind.action')}
             </Button>
           )}
@@ -141,7 +141,7 @@ function Move({
   const ends = move.to === 'withdrawn' || move.to === 'declined'
   return (
     <Button
-      className="w-full"
+      className="h-auto min-h-10 w-full py-2 text-center !whitespace-normal"
       variant={ends ? 'dangerOutline' : primary ? 'primary' : 'secondary'}
       disabled={busy !== null || move.guard !== null}
       loading={busy === move.to}

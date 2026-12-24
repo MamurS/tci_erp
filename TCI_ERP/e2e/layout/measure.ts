@@ -77,6 +77,9 @@ export async function snapshot(page: Page): Promise<Snapshot> {
     const round = (v: number) => Math.round(v * 10) / 10
     const box = (el: Element, dx = 0): [number, number, number, number] => {
       const b = el.getBoundingClientRect()
+      // Not drawn (a column that gave way): no place to compare, or every
+      // scroll of the page would read as a move.
+      if (!b.width && !b.height) return [0, 0, 0, 0]
       return [round(b.left + window.scrollX + dx), round(b.top + window.scrollY), round(b.width), round(b.height)]
     }
     const text = (el: Element) => ((el as HTMLElement).innerText ?? '').replace(/\s+/g, ' ').trim().slice(0, 28)

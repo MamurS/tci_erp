@@ -158,7 +158,7 @@ export function PoliciesPage() {
       />
 
       {isLoading ? (
-        <Table id="policies" columns={COLUMNS}>
+        <Table id="policies" yields={[2]} columns={COLUMNS}>
           {tableHead}
           <tbody>
             <SkeletonRows columns={COLUMNS.length} />
@@ -181,7 +181,7 @@ export function PoliciesPage() {
           <EmptyState pictogram="documents" title={t('policies.empty')} hint={t('policies.emptyHint')} />
         )
       ) : (
-        <Table id="policies" columns={COLUMNS} stickyHead freezeFirst>
+        <Table id="policies" yields={[2]} columns={COLUMNS} stickyHead freezeFirst>
           {tableHead}
           <tbody>
             {filtered.map((p) => (

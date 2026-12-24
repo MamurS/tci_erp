@@ -33,13 +33,19 @@
  * src/design/palette.ts (OKLCH ramps, Prompt 30); only the faces live here.
  */
 @theme {
+  /* The frame round the working sheet: menu, top bar, hero ink. The same in
+     every theme and mode. */
+  --color-frame: #0a0c1c;
   --font-sans:
     'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
-  /* Condensed display face of the brand: page titles and KPI numbers only. */
-  --font-display: 'PT Sans Narrow', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  /* Titles and key figures: the interface face, tightened (the
+     `font-display` look below). Documents (the risk report)
+     have their own variable so paper can differ from the screen. */
+  --font-display: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-document: 'Inter Variable', 'Inter', 'Liberation Sans', Arial, sans-serif;
   /* Body face of the printed report (Arial metrics, like the reference). */
-  --font-report: 'Arimo', 'Liberation Sans', Arial, Helvetica, sans-serif;
+  --font-report: var(--font-sans);
 }
 
 /*
@@ -86,6 +92,16 @@
 }
 
 @layer base {
+  /* A hint longer than its field ends in an ellipsis, never mid-letter. */
+  input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+
+  /* Large type reads better tight; figures keep one width per digit. */
+  .font-display {
+    letter-spacing: -0.022em;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
   /* The browser's own focus outline follows the same rule (elements with no
      focus style of their own); text entry keeps it, as above. */
   :root[data-focus-source='pointer']
@@ -109,13 +125,17 @@
        tables size their columns, `anywhere` would. */
     overflow-wrap: break-word;
   }
-  /* The portal's navy header continues into the reserved scrollbar gutter
+  /* The app's frame continues into the reserved scrollbar gutter. */
+  html {
+    background-color: var(--color-frame);
+  }
+  /* The portal's header continues into the reserved scrollbar gutter
      (PortalShell sets the class and the header's height). */
   html.portal-root {
     background: linear-gradient(
         to bottom,
-        var(--color-accent-800) 0,
-        var(--color-accent-800) var(--portal-header-h, 0px),
+        var(--color-frame) 0,
+        var(--color-frame) var(--portal-header-h, 0px),
         var(--color-canvas) var(--portal-header-h, 0px)
       )
       no-repeat;
@@ -359,5 +379,58 @@
 @media print {
   html {
     font-size: 100% !important;
+  }
+}
+
+/*
+ * The light on a hero band (HeroBand), the sign-in page and the report's
+ * masthead: ink lit by the brand's cobalt from the right and one warm glow
+ * low in the corner. Text sits on the left and on the dark part; the glows
+ * are capped so white still reads at 4.5 : 1 where they are strongest.
+ */
+@utility hero-light {
+  background:
+    radial-gradient(38% 120% at 104% 118%, color-mix(in oklab, var(--color-magenta-600) 78%, transparent), transparent 72%),
+    radial-gradient(62% 170% at 88% -30%, var(--color-accent-600), transparent 74%),
+    radial-gradient(46% 130% at 36% 135%, color-mix(in oklab, var(--color-accent-700) 85%, transparent), transparent 72%),
+    linear-gradient(100deg, #0a0c1c, var(--color-accent-950, #101534) 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+/* The sheet's rounded top corners, cut out of the frame under the top bar. */
+@utility sheet-corner {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+  &::before {
+    left: 0;
+    background: radial-gradient(circle at 100% 100%, transparent 1rem, var(--color-frame) calc(1rem + 0.5px));
+  }
+  &::after {
+    right: 0;
+    background: radial-gradient(circle at 0% 100%, transparent 1rem, var(--color-frame) calc(1rem + 0.5px));
+  }
+}
+
+/* A shipment travelling along its route (TradeMap). */
+@keyframes trade-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@utility trade-flow {
+  animation: trade-flow 4.5s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0;
   }
 }

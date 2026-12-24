@@ -3,7 +3,7 @@
  * COMMERCIAL figure under it when commercial underwriting adjusted it, and
  * its conditions) and its release state. Sourced from
  * tci.v_effective_limits, which already applies the stage precedence
- * (commercial when present, else credit). Four columns, so the table fits
+ * (commercial when present, else credit). Three columns, so the table fits
  * beside the case panel. */
 
 import { useMemo } from 'react'
@@ -70,11 +70,10 @@ export function BuyerPackageTable({
       {buyers.length === 0 ? (
         <EmptyState title={t('requests.noBuyersYet')} hint={t('requests.noBuyersHint')} />
       ) : (
-        <Table columns={[COL.fill, COL.money, labelCol('packageState'), COL.money]}>
+        <Table columns={[COL.fill, labelCol('packageState'), COL.money]} fillMin="9rem">
           <thead>
             <tr>
               <th>{t('limits.fields.buyer')}</th>
-              <th className="num">{t('requests.fields.requestedAmount')}</th>
               <th>{t('requests.package.state')}</th>
               <th className="num">{t('requests.package.limit')}</th>
             </tr>
@@ -89,8 +88,8 @@ export function BuyerPackageTable({
                 <tr key={buyer.id}>
                   {/* The whole name, on two lines when long, its sector and
                       country badges after it (Prompt 31). */}
-                  <td>
-                    <div className="flex min-w-0 items-center gap-2">
+                  <td className="whitespace-normal">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
                       <span className="min-w-0 wrap-anywhere">
                         {buyer.entity_id ? (
                           <Link to={`/entities/${buyer.entity_id}`} className="font-medium text-accent-700 hover:underline">
@@ -102,10 +101,6 @@ export function BuyerPackageTable({
                       </span>
                       <EntityRiskBadges entityId={buyer.entity_id} />
                     </div>
-                  </td>
-                  <td className="num">
-                    {formatAmount(Number(buyer.requested_amount), locale)}
-                    {currency && <span className="ml-1 text-slate-500">{currency}</span>}
                   </td>
                   {/* Where the buyer stands: the decision once there is one,
                       else the open limit request, else how far its
@@ -157,6 +152,11 @@ export function BuyerPackageTable({
                         )}
                       </>
                     )}
+                    <span className="block text-caption font-normal text-slate-500">
+                      {t('requests.package.requested', {
+                        amount: `${formatAmount(Number(buyer.requested_amount), locale)} ${currency}`.trim(),
+                      })}
+                    </span>
                   </td>
                 </tr>
               )

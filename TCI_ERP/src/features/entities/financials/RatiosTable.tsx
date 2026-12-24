@@ -56,7 +56,7 @@ export function RatiosTable({ displayed }: { displayed: StatementBundle[] }) {
                 <tr>
                   <td
                     colSpan={1 + displayed.length}
-                    className="border-b border-slate-100 px-3 pt-3 pb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase"
+                    className="border-b border-slate-100 px-3 pt-3 pb-1 text-caption font-semibold text-slate-500"
                   >
                     {t(`fin.ratioGroups.${group}`)}
                   </td>

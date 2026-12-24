@@ -39,17 +39,17 @@ interface RampSpec {
   role: string
 }
 
-/** The ramps. Class names: `slate` is the warm NEUTRAL (the Tailwind name
- * is kept so the existing classes re-colour), `accent` the navy BRAND,
+/** The ramps. Class names: `slate` is the cool NEUTRAL (the Tailwind name
+ * is kept so the existing classes re-colour), `accent` the cobalt BRAND,
  * `sky` the secondary brand blue of the «TCI» logo. */
 export const RAMP_SPECS = {
-  slate: { hue: 70, chroma: 0.012, role: 'neutral — backgrounds, text, borders' },
-  accent: { hue: 250, chroma: 0.13, role: 'brand navy — primary actions, selection, titles' },
-  sky: { hue: 232, chroma: 0.17, role: 'secondary brand — links, focus, highlights' },
+  slate: { hue: 258, chroma: 0.022, role: 'neutral — backgrounds, text, borders' },
+  accent: { hue: 268, chroma: 0.25, role: 'brand cobalt — primary actions, selection, links' },
+  sky: { hue: 236, chroma: 0.17, role: 'secondary brand — focus, highlights, chart accents' },
   success: { hue: 155, chroma: 0.17, role: 'semantic — success, growth, approved' },
   warning: { hue: 70, chroma: 0.17, role: 'semantic — warning, attention, due soon' },
   danger: { hue: 27, chroma: 0.22, role: 'semantic — error, loss, overdue, declined' },
-  info: { hue: 262, chroma: 0.16, role: 'semantic — information, neutral notice' },
+  info: { hue: 245, chroma: 0.16, role: 'semantic — information, neutral notice' },
   violet: { hue: 300, chroma: 0.17, role: 'data — categorical' },
   teal: { hue: 190, chroma: 0.14, role: 'data — categorical' },
   magenta: { hue: 345, chroma: 0.18, role: 'data — categorical' },
@@ -81,7 +81,7 @@ export const RAMPS: Record<RampName, Ramp> = Object.fromEntries(
   Object.entries(RAMP_SPECS).map(([name, spec]) => [name, buildRamp(spec)]),
 ) as Record<RampName, Ramp>
 
-/** The page canvas: a faint warm grey between neutral 50 and 100, light
+/** The page canvas: a faint cool grey between neutral 50 and 100, light
  * enough that neutral 500 still reads at 4.5 : 1 on it (checked). */
 export const CANVAS = solveStep(0.93, RAMP_SPECS.slate.chroma * 0.2, RAMP_SPECS.slate.hue)
 
@@ -225,12 +225,12 @@ export function textSized(size: string): string {
  * offsets). Tailwind's own spacing unit stays 0.25rem. */
 export const SPACING_STEPS = [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20] as const
 
-export const RADII = { sm: '0.25rem', md: '0.375rem', lg: '0.5rem', xl: '0.75rem' } as const
+export const RADII = { sm: '0.375rem', md: '0.5rem', lg: '0.75rem', xl: '1rem' } as const
 
 /** Fewer shadows: a hairline lift at rest, a soft one for overlays. */
 export const SHADOWS = {
-  card: '0 1px 2px 0 rgb(40 34 26 / 0.04)',
-  pop: '0 10px 28px -8px rgb(24 20 14 / 0.18), 0 3px 8px -4px rgb(24 20 14 / 0.10)',
+  card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 16px -8px rgb(15 23 42 / 0.08)',
+  pop: '0 20px 48px -12px rgb(15 23 42 / 0.22), 0 4px 12px -4px rgb(15 23 42 / 0.10)',
 } as const
 
 /** Motion (IBM Carbon): productive for task work, expressive for rare
@@ -297,6 +297,9 @@ export type ThemeName = keyof typeof THEMES
 export const THEME_NAMES = Object.keys(THEMES) as ThemeName[]
 export const DEFAULT_THEME: ThemeName = 'blue'
 
+/** The veil under a dialog: the frame's ink, in every theme and mode. */
+const SCRIM = '#0a0c1c'
+
 /** Every colour token (the `--color-*` name without the prefix) of a theme
  * in light mode, as hex. `blue` is what the @theme block declares. */
 export function colorTokens(theme: ThemeName): Record<string, string> {
@@ -309,7 +312,7 @@ export function colorTokens(theme: ThemeName): Record<string, string> {
   for (const [name, ramp] of Object.entries(ramps)) for (const step of STEPS) out[`${name}-${step}`] = ramp[step]
   for (const [alias, hex] of Object.entries(ALIASES)) out[alias] = hex
   // The veil under a dialog or a drawer: the theme's navy, in either mode.
-  out.scrim = ramps.accent[900]
+  out.scrim = SCRIM
   out['brand-navy'] = ramps.accent[800]
   out['brand-blue'] = ramps.sky[400]
   for (const [grade, colors] of Object.entries(GRADE_COLORS)) {
@@ -369,28 +372,9 @@ export function darkColorTokens(theme: ThemeName): Record<string, string> {
   for (const [name, hex] of Object.entries(light)) out[name] = darkCounterpart(hex)
   out.black = '#000000'
   out.scrim = light.scrim
-  out.canvas = solveStep(DARK_CANVAS_Y, RAMP_SPECS.slate.chroma * 0.4, RAMP_SPECS.slate.hue)
-  return out
-}
-
-/** How light a colour theme's chrome (the menu, the bands, the name bar) is
- * in light mode (owner, 2026-10-27: «much lighter»): its darkest step, the
- * navy of blue, becomes this luminance — a pale tint of the theme — and the
- * rest of the chrome follows by the same reflection, white text becoming
- * near-black. Blue keeps its navy chrome. */
-export const LIGHT_CHROME_TOP_Y = 0.85
-
-/** The chrome colours of a theme in light mode: the reflection that takes
- * step 900 to LIGHT_CHROME_TOP_Y (k = 1, so every pair keeps its contrast
- * exactly — the darkest step reaches no clamp). */
-export function lightChromeTokens(theme: ThemeName): Record<string, string> {
-  const light = colorTokens(theme)
-  const top = luminance(light['accent-900'])
-  const surfaceY = ((LIGHT_CHROME_TOP_Y + 0.05) * (top + 0.05)) / 1.05 - 0.05
-  const out: Record<string, string> = {}
-  for (const [name, hex] of Object.entries(light)) out[name] = reflectColor(hex, surfaceY, 1)
-  out.black = '#000000'
-  out.scrim = light.scrim
+  // Page and cards are ink, not grey: the frame's hue at their luminance.
+  out.white = solveStep(DARK_SURFACE_Y, RAMP_SPECS.slate.chroma * 1.2, 272)
+  out.canvas = solveStep(DARK_CANVAS_Y, RAMP_SPECS.slate.chroma * 1.2, 272)
   return out
 }
 
@@ -409,7 +393,7 @@ function block(selector: string, entries: [string, string][], extra: string[] = 
  * SCREEN only — paper is always light. A brand surface
  * (`data-brand-surface`: the sidebar, the hero bands, the card's name bar,
  * the sign-in panel, the portal header) keeps the light tokens of its theme
- * in dark mode, so the navy stays navy and its white stays white; so does a
+ * in dark mode: the ink frame is the same in every theme and mode; so does a
  * document shown on screen (`data-paper`: the risk report on the Overview
  * tab, a contract), which looks like the paper it prints as.
  */
@@ -420,19 +404,6 @@ export function renderThemeCss(): string[] {
   for (const theme of THEME_NAMES) {
     if (theme === DEFAULT_THEME) continue
     lines.push(...block(`:root[data-theme='${theme}']`, changed(base, colorTokens(theme))))
-  }
-  lines.push('', '/* Light chrome: in light mode a colour theme\'s menu, bands and name bar are pale tints of it. */')
-  for (const theme of THEME_NAMES) {
-    if (theme === DEFAULT_THEME) continue
-    lines.push(...block(`:root:not([data-mode='dark'])[data-theme='${theme}'] [data-brand-surface]`, Object.entries(lightChromeTokens(theme))))
-    // A band's action buttons, and every badge and counter (data-badge), keep
-    // the theme's ordinary colours: mirrored, a pastel badge turned dark.
-    lines.push(
-      ...block(
-        `:root:not([data-mode='dark'])[data-theme='${theme}'] [data-brand-surface] :is([data-chrome-actions], [data-badge])`,
-        Object.entries(colorTokens(theme)),
-      ),
-    )
   }
   lines.push('', '/* Dark mode: every colour at the same contrast against the dark surface. */', '@media screen {')
   const inner: string[] = []
@@ -476,7 +447,7 @@ export function renderTokensCss(): string {
     '  --color-transparent: transparent;',
     '  --color-current: currentColor;',
     `  --color-canvas: ${CANVAS};`,
-    `  --color-scrim: ${RAMPS.accent[900]};`,
+    `  --color-scrim: ${SCRIM};`,
   ]
   for (const [name, ramp] of Object.entries(RAMPS)) {
     lines.push(`  /* ${name}: ${RAMP_SPECS[name as RampName].role} */`)

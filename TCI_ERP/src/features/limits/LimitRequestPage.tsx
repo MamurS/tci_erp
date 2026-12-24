@@ -54,6 +54,9 @@ import { DecisionBar } from './DecisionBar'
 import { DecisionForm } from './DecisionForm'
 import { SuggestedLimit } from './SuggestedLimit'
 import { useBarFigures } from './useBarFigures'
+import { useLimitQueue } from './workbench/api'
+import { requestsToDecide } from './workbench/queueOrder'
+import { WorkStepper } from '../../components/ui'
 import { GroupChip } from '../groups'
 import { useSystemDecisionMarks } from './adtApi'
 import { AutoDecisionPanel } from './AutoDecisionPanel'
@@ -156,6 +159,26 @@ function RequestHeroFigures({
   )
 }
 
+/** The person's decision queue around this request, closest deadline first. */
+function QueueStepper({ current }: { current: string }) {
+  const { t } = useTranslation()
+  const { data } = useLimitQueue()
+  return (
+    <WorkStepper
+      current={current}
+      label={t('limits.workbench.stepper')}
+      items={
+        data &&
+        requestsToDecide(data).map((r) => ({
+          id: r.request_id,
+          to: `/limits/${r.request_id}?focus=decision`,
+          name: r.buyer_name,
+        }))
+      }
+    />
+  )
+}
+
 export function LimitRequestPage() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
@@ -248,8 +271,10 @@ export function LimitRequestPage() {
 
   return (
     <div>
+      {hasRole(roles, 'credit_underwriter') && <QueueStepper current={request.id} />}
       <HeroBand
-        eyebrow={t('limits.hero.eyebrow')}
+        compact
+        line="detail"
         title={
           <Link to={`/entities/${request.entity_id}`} className="hover:underline">
             {request.legal_entities?.name ?? EM_DASH}

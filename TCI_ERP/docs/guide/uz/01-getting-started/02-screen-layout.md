@@ -12,11 +12,11 @@ Menyu **ish maydonlari** bo‘yicha guruhlangan. Yuqorida — ish maydoni almash
 
 ## Yuqori panel
 
-Chapda — ochiq bo‘lim nomi. O‘rtada — **yagona qidiruv maydoni** ({{link:start-search}} ga qarang). O‘ngda — «?» tugmasi (ochiq sahifa bo‘yicha yordam; <kbd>F1</kbd> ham xuddi shunday), RU / EN / UZ til almashtirgichi va foydalanuvchi menyusi: joriy rol, ko‘rinish sozlamalari, {{ui:account.title}} va chiqish.
+Chapda — **yagona qidiruv maydoni** ({{link:start-search}} ga qarang). O‘ngda — «?» tugmasi (ochiq sahifa bo‘yicha yordam; <kbd>F1</kbd> ham xuddi shunday), RU / EN / UZ til almashtirgichi (kichik ekranda u foydalanuvchi menyusida) va foydalanuvchi menyusi: joriy rol, ko‘rinish sozlamalari, {{ui:account.title}} va chiqish.
 
 ## Boshqaruv paneli
 
-Har bir rolning o‘z dashbordi bor. Yuqorida — bo‘limingiz javob beradigan ko‘rsatkichlar. Quyida — kun boshlanadigan navbat, kun tartibidagi vazifalaringiz va kuzatib borish kerak bo‘lgan narsalar. Har bir qator o‘z obyektini ochadi.
+Har bir rolning o‘z dashbordi bor. Yuqorida — **{{ui:dashboard.next.title}}**: kun tartibingizdagi eng shoshilinch vazifa; **{{ui:dashboard.next.start}}** tugmasi u bajariladigan ekranni ochadi. Yonida — amaldagi limitlari bor bayerlar mamlakatlari xaritasi, ostida esa bo‘limingiz javob beradigan ko‘rsatkichlar. Quyida — kun boshlanadigan navbat, kun tartibidagi vazifalaringiz va kuzatib borish kerak bo‘lgan narsalar. Har bir qator o‘z obyektini ochadi.
 
 - **{{ui:roles.credit_underwriter}}** — qaror kutayotgan so‘rovlar (eng yaqin muddat birinchi), kuzatuvdagi limitlar, eng eski muddati o‘tgan qarzlar, limitiga yaqin guruhlar.
 - **{{ui:roles.credit_analyst}}** — ishlanadigan reytinglar, sanksiyalar bo‘yicha ehtimoliy mosliklar, qayta ko‘riladigan sektorlar, yomonlashgan reytinglar.

@@ -190,7 +190,7 @@ export function LiabilityTerm({
     baseline &&
     (baseline.max_liability_basis !== draft.max_liability_basis || !sameTerm(baseline.max_liability_value, draft.max_liability_value))
   return (
-    <div className="flex min-w-0 flex-col gap-2" data-term="max_liability">
+    <div className="flex min-w-0 flex-col gap-2 md:col-span-2" data-term="max_liability">
       <MaxLiabilityField
         basis={draft.max_liability_basis}
         onBasisChange={(basis: LiabilityBasis) => onChange({ max_liability_basis: basis, max_liability_value: '' })}

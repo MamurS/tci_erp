@@ -149,7 +149,7 @@ export function CompareView({
         <PanelGrid cols="lg:grid-cols-2" gap="gap-4">
           {(['before', 'after'] as const).map((side) => (
             <article key={side} className="cd-sheet" style={{ ...sheetStyle(b.data?.content.attrs?.layout), padding: '10mm' }}>
-              <div className="mb-3 text-caption font-semibold tracking-wide text-slate-500 uppercase">
+              <div className="mb-3 text-caption font-semibold text-slate-500">
                 v{side === 'before' ? older : newer}
               </div>
               <div data-paper className="cdoc">

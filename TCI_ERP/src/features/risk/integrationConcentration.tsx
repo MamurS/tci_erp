@@ -31,7 +31,7 @@ function RowsTable({
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   return (
-    <Table dense columns={[COL.fill, COL.count, COL.amount, COL.share]}>
+    <Table dense fillMin="9rem" columns={[COL.fill, COL.count, COL.amount, COL.share]}>
       <thead>
         <tr>
           <th>{head}</th>

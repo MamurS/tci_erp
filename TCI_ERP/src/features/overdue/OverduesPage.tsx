@@ -109,7 +109,7 @@ export function OverduesPage() {
         {isError ? (
           <EmptyState pictogram="error" title={t('common.loadFailed')} hint={t('common.tryAgain')} />
         ) : isLoading ? (
-          <Table id="overdues" columns={COLUMNS}>
+          <Table id="overdues" yields={[1, 4]} columns={COLUMNS}>
             {tableHead}
             <tbody>
               <SkeletonRows columns={COLUMNS.length} />
@@ -120,7 +120,7 @@ export function OverduesPage() {
         ) : (
           // Two names share what is left; each may narrow to 5.5rem before the
           // table scrolls (the sticky head's scrollbar gutter takes the rest).
-          <Table id="overdues" columns={COLUMNS} fillMin="5.5rem" stickyHead freezeFirst>
+          <Table id="overdues" yields={[1, 4]} columns={COLUMNS} stickyHead freezeFirst>
             {tableHead}
             <tbody>
               {rows.map((n) => (

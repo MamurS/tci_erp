@@ -32,6 +32,7 @@ export function TableCard({
   head,
   columns,
   fillMin,
+  yields,
   children,
 }: {
   title: ReactNode
@@ -40,6 +41,8 @@ export function TableCard({
   columns: readonly ColumnWidth[]
   /** These cards are often half a page wide: the name column may get narrow. */
   fillMin?: string
+  /** Columns that give way when the card is narrow (Table). */
+  yields?: readonly number[]
   /** Shown instead of the table when there are no rows. */
   empty: ReactNode | null
   head: ReactNode
@@ -50,7 +53,7 @@ export function TableCard({
       {empty ? (
         <p className="py-4 text-small text-slate-500">{empty}</p>
       ) : (
-        <Table dense columns={columns} fillMin={fillMin}>
+        <Table dense columns={columns} fillMin={fillMin} yields={yields}>
           <thead>{head}</thead>
           <tbody>{children}</tbody>
         </Table>

@@ -164,7 +164,7 @@ function History({ entityId, who }: { entityId: string; who: (id: string | null)
   if (rows.length === 0) return null
   return (
     <div className="flex flex-col gap-2">
-      <h4 className="text-small font-semibold tracking-wide text-slate-600 uppercase">{t('tiers.history.title')}</h4>
+      <h4 className="text-small font-semibold text-slate-600">{t('tiers.history.title')}</h4>
       <ul className="flex flex-col divide-y divide-slate-100 rounded-lg border border-slate-200">
         {rows.map((o) => (
           <li key={o.id} className="flex flex-col gap-1 px-4 py-3 text-body">

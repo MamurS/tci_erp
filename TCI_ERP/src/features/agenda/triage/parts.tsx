@@ -63,7 +63,7 @@ export function StatusBadge({ tone, children }: { tone?: string; children: React
 export function Section({ title, children, className = '' }: { title: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`mt-6 border-t border-slate-100 pt-5 ${className}`}>
-      <h3 className="mb-3 text-caption font-semibold tracking-[0.08em] text-slate-600 uppercase">{title}</h3>
+      <h3 className="mb-3 text-caption font-semibold text-slate-600">{title}</h3>
       {children}
     </section>
   )
@@ -71,7 +71,7 @@ export function Section({ title, children, className = '' }: { title: ReactNode;
 
 /** The heading alone, for two sections side by side under one divider. */
 export function SubTitle({ children }: { children: ReactNode }) {
-  return <h3 className="mb-3 text-caption font-semibold tracking-[0.08em] text-slate-600 uppercase">{children}</h3>
+  return <h3 className="mb-3 text-caption font-semibold text-slate-600">{children}</h3>
 }
 
 export function BodySkeleton({ strip = true }: { strip?: boolean }) {

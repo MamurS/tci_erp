@@ -48,7 +48,7 @@ for (const lang of ['ru', 'en', 'uz'] as const) {
     expect(srcdoc).toBeTruthy()
     await page.setContent(srcdoc!, { waitUntil: 'load' })
     await page.evaluate(() => document.fonts.ready)
-    expect(await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('PT Sans Narrow') && f.status === 'loaded'))).toBe(true)
+    expect(await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Inter') && f.status === 'loaded'))).toBe(true)
     await page.emulateMedia({ media: 'print' })
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })
     const sheets = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length

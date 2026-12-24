@@ -89,7 +89,7 @@ export function BuyerProposalsSection() {
 
   return (
     <>
-      <Table columns={[COL.fill, COL.regNumber, COL.code, COL.money, COL.moment, actionsCol(['resolveProposal'])]}>
+      <Table yields={[4, 1]} fillMin="14rem" columns={[COL.fill, COL.regNumber, COL.code, COL.money, COL.moment, actionsCol(['resolveProposal'])]}>
         <thead>
           <tr>
             <th>{t('limits.proposals.proposedName')}</th>
@@ -104,8 +104,10 @@ export function BuyerProposalsSection() {
           {proposals.map((proposal) => (
             <tr key={proposal.id}>
               <td className="font-medium text-slate-900">
-                {proposal.proposed_name}
-                <Badge tone="warn">{t('limits.proposals.fromClient')}</Badge>
+                <span className="flex min-w-0 flex-wrap items-center gap-2 whitespace-normal">
+                  {proposal.proposed_name}
+                  <Badge tone="warn">{t('limits.proposals.fromClient')}</Badge>
+                </span>
               </td>
               <td className="num text-slate-500">
                 {proposal.proposed_registration_number ?? EM_DASH}

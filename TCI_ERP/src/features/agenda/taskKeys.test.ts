@@ -76,6 +76,7 @@ describe.each([
   const agenda = (
     locale as {
       agenda: {
+        row: Record<string, unknown>
         taskTypes: Record<string, string>
         tasks: Record<string, string>
         objectTypes: Record<string, string>
@@ -90,6 +91,11 @@ describe.each([
   it('names every task type the app knows and every type a migration opens', () => {
     const types = new Set<string>([...TASK_TYPES, ...openedTypes])
     expect([...types].filter((type) => !agenda.taskTypes[type])).toEqual([])
+  })
+
+  it('has a row text for every task type (a count makes it a plural)', () => {
+    const rows = Object.keys(agenda.row)
+    expect(TASK_TYPES.filter((type) => !rows.some((key) => key === type || key.startsWith(`${type}_`)))).toEqual([])
   })
 
   it('has a title for every title key a migration writes', () => {

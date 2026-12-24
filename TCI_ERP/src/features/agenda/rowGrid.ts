@@ -9,8 +9,9 @@
  * Every track but the title's is fixed. A row without a chevron still takes
  * its slot; a sub-row leaves the chevron and tag slots empty, so its text
  * starts where the parent titles start. The row actions (Решить / Отложить /
- * ⋯) and a sub-row's amount + «Открыть» sit at the END of the title track,
- * revealed by opacity only, so they never move the title.
+ * ⋯) lie OVER the end of the title track, revealed by opacity only, so the
+ * title has the whole track at rest and never moves; a sub-row's amount +
+ * «Открыть» sit at the track's end, always there.
  *
  * Widths, measured in the browser on the app's Inter (October 2026):
  *

@@ -1348,6 +1348,17 @@ itself.
   liability stated as a premium multiple caps NOTHING in
   `calculate_indemnity`, which reads `max_liability_amount` only — the form
   warns. `e2e/shell/commercial.spec.ts`
+- [x] A new application (owner, 2026-12-24: «абсолютно новое приложение»; NO
+  migration): an ink frame around a light sheet, cobalt accent, Inter
+  everywhere, no capitals; the home opens with the NEXT TASK and a map of the
+  insured trade (`pages/TodayHero.tsx`, `components/map`, dots generated from
+  Natural Earth); decisions and claims go one after another through the queue
+  (`WorkStepper`); every object page opens with the band; the risk report, the
+  offer and the brochure redrawn (template `TCI 12/26`, words unchanged). FOUND
+  by the owner and fixed app-wide: names cut in selects, buttons and columns
+  past their cards — held by `controls.test.ts` and
+  `e2e/layout/clipping.spec.ts`. Rules of authority, four eyes and sanctions
+  are untouched. See DESIGN.md
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -2793,8 +2804,9 @@ mirrors each colour's contrast with white as contrast with the dark card
 surface (stretched ^1.02 against 8-bit rounding), so any two colours keep
 their contrast; `contrast.test.ts` audits every class in use in every theme
 and mode. Black stays black and the `scrim` (the veil under dialogs) stays
-the theme's navy. A brand surface (`data-brand-surface`) and a document on
-screen (`data-paper`) keep their light colours; a new navy surface or a
+the theme's own. A brand surface (`data-brand-surface`: the ink frame and the
+bands, the same in every theme since the redesign of 2026-12) and a document on
+screen (`data-paper`) keep their light colours; a new ink surface or a
 document view must carry one of them, and a new hex colour in a screen
 component is a bug (use a token, or `var(--color-…)` for Recharts / SVG).
 

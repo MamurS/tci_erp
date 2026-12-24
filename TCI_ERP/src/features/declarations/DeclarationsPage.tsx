@@ -141,7 +141,7 @@ export function DeclarationsPage() {
         // On its way to the declared period's own page.
         <Spinner label={t('common.loading')} />
       ) : isLoading ? (
-        <Table id="declarations" columns={COLUMNS}>
+        <Table id="declarations" yields={[1]} columns={COLUMNS}>
           {tableHead}
           <tbody>
             <SkeletonRows columns={COLUMNS.length} />
@@ -150,7 +150,7 @@ export function DeclarationsPage() {
       ) : rows.length === 0 ? (
         <EmptyState pictogram="documents" title={t('declarations.empty')} hint={t('declarations.emptyHint')} />
       ) : (
-        <Table id="declarations" columns={COLUMNS} stickyHead freezeFirst>
+        <Table id="declarations" yields={[1]} columns={COLUMNS} stickyHead freezeFirst>
           {tableHead}
           <tbody>
             {rows.map((d) => (

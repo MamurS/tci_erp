@@ -1,12 +1,10 @@
 /**
- * The hero band of a signature screen (Prompt 30, phase 3 — «bold fintech»):
- * a deep-navy band across the top of the page, edge to edge of the content
- * area, with the title in white display type, an eyebrow and a subtitle
- * above and below it, actions on the right, and the screen's key figures on
- * it as inverse KPI tiles. The trade mosaic of the TCI brochure (containers,
- * ships, cranes — our own drawings) fades in from the right edge.
+ * The hero band of a signature screen (v3, 2026-12-24): the one saturated
+ * surface of a page — near-black ink lit by the brand's cobalt and one warm
+ * glow, no pictures — with the title, the actions and the page's key figures on it.
+ * Everything else on the page is quiet, so the eye starts here.
  *
- * Children render on the navy: use `KpiCard tone="inverse"` for figures and
+ * Children render on the band: use `KpiCard tone="inverse"` for figures and
  * light text tokens (`text-white`, `text-accent-100`) for anything else.
  */
 
@@ -15,13 +13,13 @@ import type { ReactNode } from 'react'
 
 import { OnBandContext } from './bandContext'
 import { PageHelpContext } from './pageHelp'
-import { HERO_MOSAIC_URI } from './heroMosaic'
 import { BandFiguresContext } from './bandFigures'
 
 interface HeroBandProps {
   /** The figures (`children`) in one line beside the title instead of tiles:
-   * a working screen, whose list must start high. */
-  line?: boolean
+   * a working screen, whose list must start high; `detail` keeps the small
+   * line under each figure (a deadline, the terms). */
+  line?: boolean | 'detail'
   eyebrow?: ReactNode
   title: ReactNode
   subtitle?: ReactNode
@@ -30,12 +28,11 @@ interface HeroBandProps {
   actions?: ReactNode
   /** The key figures, laid out by the band in an even row. */
   children?: ReactNode
-  /** Drawn without the mosaic (a print-like or very small band). */
+  /** Drawn without the lights (a print-like or very small band). */
   plain?: boolean
   /** Which page frame it sits in: the staff app's (py-6 / lg:py-7) or the
-   * portal's (py-7). It runs up to the top bar, and sideways exactly as wide
-   * as the content under it (owner, 2026-10-27: header and tables one
-   * width), its own padding keeping the title in from the edge. */
+   * portal's (py-7). It is exactly as wide as the content under it (owner,
+   * 2026-10-27: header and tables one width). */
   bleed?: 'app' | 'portal'
   /** A registry's or a queue's header: the same band, shorter, a smaller
    * title, no figure tiles. */
@@ -60,8 +57,8 @@ const DOT = {
 } as const
 
 const BLEED = {
-  app: '-mt-6 rounded-b-xl px-5 sm:px-6 lg:-mt-7',
-  portal: '-mt-7 rounded-b-xl px-5 sm:px-6',
+  app: '-mt-2 rounded-xl px-5 sm:px-7 lg:-mt-3',
+  portal: '-mt-3 rounded-xl px-5 sm:px-7',
 } as const
 
 export function HeroBand({
@@ -82,40 +79,35 @@ export function HeroBand({
     <section
       data-hero
       data-brand-surface
-      className={`relative mb-6 overflow-hidden bg-accent-900 bg-linear-to-br from-accent-900 via-accent-800 to-accent-700 text-white ${compact ? 'pt-6 pb-5' : 'pt-7 pb-6'} ${BLEED[bleed]}`}
+      className={`relative mb-6 overflow-hidden bg-frame text-white shadow-card ${compact ? 'pt-6 pb-5' : 'pt-7 pb-6'} ${BLEED[bleed]}`}
     >
       {!plain && (
-        <img
-          src={HERO_MOSAIC_URI}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-auto max-w-none opacity-30 select-none [mask-image:linear-gradient(to_left,black_10%,transparent_75%)]"
-        />
+        <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
       )}
       <div className="relative flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className={`flex flex-wrap items-end justify-between gap-4 ${line === 'detail' ? 'lg:flex-nowrap' : ''}`}>
           {/* The figures of a compact band sit on the title's row, so the
               band stays one line tall (the Agenda's Triage needs the height). */}
           <div className="flex min-w-0 flex-wrap items-end gap-x-10 gap-y-4">
             <div className="min-w-0">
               {eyebrow && (
-                <div className="mb-2 text-caption font-semibold tracking-wider text-sky-200 uppercase">
+                <div className="mb-2 text-caption font-semibold text-sky-200">
                   {eyebrow}
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-3">
                 <h1
-                  className={`min-w-0 font-display leading-tight font-bold text-white ${compact ? 'text-headline' : 'text-display'}`}
+                  className={`min-w-0 font-display leading-tight font-semibold text-white ${compact ? 'text-headline' : 'text-display'}`}
                 >
                   {title}
                 </h1>
-                {Help && <Help inverse />}
+                {Help && <span className="phone:hidden"><Help inverse /></span>}
                 {status}
               </div>
               {subtitle && <div className="mt-2 text-body text-accent-100">{subtitle}</div>}
             </div>
             {line && children && (
-              <BandFiguresContext.Provider value="line">
+              <BandFiguresContext.Provider value={line === 'detail' ? 'detail' : 'line'}>
                 <div className="flex min-w-0 flex-wrap items-end gap-x-8 gap-y-3">{children}</div>
               </BandFiguresContext.Provider>
             )}
@@ -124,7 +116,7 @@ export function HeroBand({
                 {stats.map((stat) => (
                   <div key={stat.key} className="flex flex-col gap-1">
                     <dt className="text-caption font-medium text-accent-100">{stat.label}</dt>
-                    <dd className="flex items-center gap-2 font-display text-headline leading-none font-bold text-white tabular-nums">
+                    <dd className="flex items-center gap-2 font-display text-headline leading-none font-semibold text-white tabular-nums">
                       {stat.dot && (
                         <span aria-hidden className={`size-2 rounded-full ${DOT[stat.dot]}`} />
                       )}
@@ -137,9 +129,7 @@ export function HeroBand({
           </div>
           {actions && (
             <OnBandContext.Provider value={true}>
-              {/* The actions keep the theme's own colours on a light band
-                  (palette.ts light chrome): white buttons, never inverted. */}
-              <div data-chrome-actions className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {actions}
               </div>
             </OnBandContext.Provider>

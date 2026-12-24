@@ -42,7 +42,7 @@ export function PlaceholderReference() {
           </ul>
           {PLACEHOLDER_GROUPS.map((group) => (
             <div key={group} className="mb-4 last:mb-0">
-              <h3 className="mb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase">
+              <h3 className="mb-1 text-caption font-semibold text-slate-500">
                 {t(`wording.reference.groups.${group}`, WORDING_SYNTAX)}
               </h3>
               <Table dense columns={['50%', COL.fill]}>

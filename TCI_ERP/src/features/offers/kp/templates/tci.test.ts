@@ -23,8 +23,10 @@ import { LETTER_TEXTS } from './letterTexts'
 import { TCI_PAGE_COUNT, tciBrochurePages } from './tci'
 import { TCI_BROCHURE_VERSION, TCI_TEXTS } from './tciTexts'
 
-const PINNED_TEXTS_SHA256 = '750a0629db15543a3c382115fb40a6ec00c0647261b66850d66a47be20969865'
-const PINNED_PAGES_SHA256 = 'b184c3aca87895403634c47db73e9a45b31cd76f0d35d8c8959a4143f10ad41d'
+// TCI 12/26 (2026-12-24): the owner asked for a new design of the whole
+// document. The words are unchanged — their hash moved with the version only.
+const PINNED_TEXTS_SHA256 = '1632664124ad8af1cb709cef54cf141b68c2568e2dc46c6412fb95caaf104a4c'
+const PINNED_PAGES_SHA256 = 'a35ec98028fa4a7337e69902e27c45d0f9a05c38f23a33ceb87feb16df54f003'
 
 async function sha256(value: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
@@ -73,13 +75,13 @@ describe('the approved TCI template', () => {
       }
   })
 
-  it('never sets text in orange — orange is a fill, a rule or a shape', () => {
+  it('never sets text in a grade colour or the glow — those are light and shapes', () => {
     for (const lang of LANGS)
-      for (const cover of OFFER_COVERS) for (const p of pagesFor(lang, cover)) expect(p).not.toMatch(/(^|[;"\s])color: #F7941E/i)
+      for (const cover of OFFER_COVERS) for (const p of pagesFor(lang, cover)) expect(p).not.toMatch(/(^|[;"\s])color: (#009d90|#03a14a|#739700|#a58900|#c37c00|#e46600|#fe4741|#bb3e8e|#ff9ad2)/i)
   })
 
   it('the registry, the module and the parameters agree on the version', () => {
-    expect(TCI_BROCHURE_VERSION).toBe('TCI 10/26')
+    expect(TCI_BROCHURE_VERSION).toBe('TCI 12/26')
     expect(OFFER_TEMPLATES.tci.version).toBe(TCI_BROCHURE_VERSION)
     expect(OFFER_TEMPLATES.tci.languages).toEqual(['ru', 'en', 'uz'])
     expect(OFFER_TEMPLATES.tci.covers).toEqual(['white', 'navy', 'blue'])

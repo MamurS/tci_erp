@@ -102,7 +102,7 @@ export function RiskAdjustmentsCard() {
       ) : settings.isError ? (
         <Callout tone="neg" title={t('admin.risk.adjustments.loadFailed')} />
       ) : (
-        <Table dense columns={[COL.fill, '6.5rem', '7.5rem', '10rem', '7rem', '8rem', '9.5rem']} fillMin="10rem">
+        <Table dense columns={[COL.fill, '5.25rem', '9.5rem', '9.5rem', '6.5rem', '8rem', '8.25rem']} fillMin="9rem">
           <thead>
             <tr>
               <th>{t('admin.risk.adjustments.columns.line')}</th>

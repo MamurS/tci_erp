@@ -12,11 +12,11 @@ The menu is grouped by **workspace**. At the top is the workspace switcher, belo
 
 ## The top bar
 
-On the left, the name of the open section. In the middle, **the one search field** (see {{link:start-search}}). On the right, the «?» button (help for the open page; <kbd>F1</kbd> does the same), the RU / EN / UZ language switcher and the user menu: the acting role, display settings, {{ui:account.title}} and sign-out.
+On the left, **the one search field** (see {{link:start-search}}). On the right, the «?» button (help for the open page; <kbd>F1</kbd> does the same), the RU / EN / UZ language switcher (in the user menu on a smaller screen) and the user menu: the acting role, display settings, {{ui:account.title}} and sign-out.
 
 ## The dashboard
 
-Every role has its own dashboard. At the top are the figures your department answers for. Below them are the queue your day starts with, your Agenda tasks and what you need to keep an eye on. Every row opens its object.
+Every role has its own dashboard. At the top is **{{ui:dashboard.next.title}}**: the most urgent task on your Agenda; **{{ui:dashboard.next.start}}** opens the screen where it is done. Beside it is a map of the buyers' countries with limits in force, and under it the figures your department answers for. Below them are the queue your day starts with, your Agenda tasks and what you need to keep an eye on. Every row opens its object.
 
 - **{{ui:roles.credit_underwriter}}** — requests to decide (closest deadline first), limits to watch, the longest overdue accounts, groups near their limit.
 - **{{ui:roles.credit_analyst}}** — ratings to work, possible sanctions matches, sectors to review, buyers rated worse.

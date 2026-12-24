@@ -166,7 +166,8 @@ export function TriageView(props: TriageProps) {
             return (
               <div key={group}>
                 <div
-                  className={`sticky top-0 z-raised border-b border-slate-100 bg-slate-50 px-4 py-2 text-caption font-semibold tracking-[0.08em] uppercase ${
+                  data-triage-group
+                  className={`sticky top-0 z-raised border-b border-slate-100 bg-slate-50 px-4 py-2 text-caption font-semibold ${
                     kind === 'due' && group === 'overdue' ? 'text-neg-600' : 'text-slate-700'
                   }`}
                 >
@@ -505,7 +506,7 @@ function DetailPanel({
 
       <div data-triage-scroll className="min-h-0 flex-1 p-6 pt-5 lg:overflow-y-auto">
         <section aria-label={t('agenda.comments.title', { count: humanCount })}>
-          <h3 className="mb-3 text-caption font-semibold tracking-[0.08em] text-slate-600 uppercase">
+          <h3 className="mb-3 text-caption font-semibold text-slate-600">
             {t('agenda.comments.title', { count: humanCount })}
           </h3>
           <ol className="flex flex-col gap-3">
@@ -563,7 +564,7 @@ function History({
   if (shown.length === 0) return null
   return (
     <section className="mt-6 border-t border-slate-100 pt-5">
-      <h3 className="mb-3 text-caption font-semibold tracking-[0.08em] text-slate-600 uppercase">{t('agenda.history.title')}</h3>
+      <h3 className="mb-3 text-caption font-semibold text-slate-600">{t('agenda.history.title')}</h3>
       <ol className="flex flex-col gap-2">
         {shown.map((e) => (
           <li key={e.id} className="grid grid-cols-[calc(11rem*var(--ui-text,1))_minmax(0,1fr)] gap-4 text-body">

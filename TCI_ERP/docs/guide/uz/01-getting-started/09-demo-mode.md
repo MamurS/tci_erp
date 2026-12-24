@@ -13,7 +13,7 @@ Demo rejim ishchi ma’lumotlar o‘rniga o‘quv ma’lumotlarini ko‘rsatadi:
 
 1. o‘ng yuqoridagi foydalanuvchi menyusida;
 2. {{ui:account.title}} sahifasida;
-3. bosh sahifada, ko‘k chiziqdagi **{{ui:demo.mode.enter}}** tugmasi sifatida.
+3. bosh sahifada, yuqori banddagi **{{ui:demo.mode.enter}}** tugmasi sifatida.
 
 Rejim yoqilgan ekan, har bir sahifa ustida sariq chiziq, yuqori panelda esa **{{ui:demo.mark}}** belgisi ko‘rinadi. Shu chiziqdagi **{{ui:demo.banner.leave}}** tugmasi ishchi ma’lumotlarga qaytaradi.
 

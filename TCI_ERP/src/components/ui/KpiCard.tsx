@@ -74,24 +74,37 @@ export function KpiCard({
 }: KpiCardProps) {
   const inv = tone === 'inverse'
   const { i18n } = useTranslation()
-  const line = useContext(BandFiguresContext) === 'line' && inv
+  const figures = useContext(BandFiguresContext)
+  const line = inv && (figures === 'line' || figures === 'detail')
   const delta = kpiDelta(current, baseline, good)
   const path = trend ? sparklinePath(trend) : null
   if (line) {
     // One figure of a working screen's band: label over value, the rest on hover.
-    const hint = [title, typeof meta === 'string' ? meta : null].filter(Boolean).join('\n') || undefined
+    const hint =
+      [title, typeof meta === 'string' ? meta : null].filter(Boolean).join('\n') || undefined
     const figure = (
       <>
         <span className="text-caption font-medium whitespace-nowrap text-accent-100">{label}</span>
-        <span className="flex items-baseline gap-2 font-display text-headline leading-none font-bold whitespace-nowrap text-white tabular-nums">
+        <span className="flex items-baseline gap-2 font-display text-title leading-none font-semibold whitespace-nowrap text-white tabular-nums">
           {value}
-          {unit && <span className="font-sans text-caption font-medium text-accent-100">{unit}</span>}
+          {unit && (
+            <span className="font-sans text-caption font-medium text-accent-100">{unit}</span>
+          )}
+          {ribbon && <span aria-hidden className={`size-2.5 self-center rounded-full ${ribbon}`} />}
         </span>
+        {figures === 'detail' && meta && (
+          <span className="text-caption whitespace-nowrap text-accent-100">{meta}</span>
+        )}
       </>
     )
     const cls = 'flex min-h-6 min-w-0 flex-col gap-1 rounded-md text-left'
     return to ? (
-      <Link to={to} data-kpi title={hint} className={`${cls} underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200`}>
+      <Link
+        to={to}
+        data-kpi
+        title={hint}
+        className={`${cls} underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200`}
+      >
         {figure}
       </Link>
     ) : (
@@ -117,53 +130,59 @@ export function KpiCard({
         <span
           // A long figure breaks at its space («≈ 203.2» / «млн») rather
           // than be cut when the text size grows.
-          className={`font-display leading-none font-bold tabular-nums ${inv ? 'text-display text-white phone:text-headline' : 'text-headline text-accent-700'}`}
+          className={`font-display leading-none font-semibold tabular-nums ${inv ? 'text-headline text-white phone:text-title' : 'text-headline text-slate-900'}`}
         >
           {value}
         </span>
         {unit && (
-          <span className={`text-small font-medium whitespace-nowrap ${inv ? 'text-accent-100' : 'text-slate-500'}`}>
+          <span
+            className={`text-small font-medium whitespace-nowrap ${inv ? 'text-accent-100' : 'text-slate-500'}`}
+          >
             {unit}
           </span>
         )}
       </span>
-      {delta && meta && (
-        <span className={`text-caption ${inv ? 'text-accent-100' : 'text-slate-500'}`}>{meta}</span>
-      )}
-      <span className="flex min-h-6 items-end justify-between gap-3">
-        <span className={`min-w-0 text-caption ${inv ? 'text-accent-100' : 'text-slate-500'}`}>
-          {delta ? (
-            <>
-              <span
-                className={`font-semibold tabular-nums ${(inv ? DELTA_TONES_INVERSE : DELTA_TONES)[delta.tone]}`}
-              >
-                {delta.direction === 'up' ? '▲' : delta.direction === 'down' ? '▼' : '•'}{' '}
-                {formatPercent(Math.abs(delta.ratio), i18n.language, 1)}
-              </span>
-              {baselineLabel && <> {baselineLabel}</>}
-            </>
-          ) : (
-            meta
+      <span className="flex min-w-0 flex-col gap-2">
+        {delta && meta && (
+          <span className={`text-caption ${inv ? 'text-accent-100' : 'text-slate-500'}`}>
+            {meta}
+          </span>
+        )}
+        <span className={path ? 'flex min-h-6 items-end justify-between gap-3' : 'flex items-end'}>
+          <span className={`min-w-0 text-caption ${inv ? 'text-accent-100' : 'text-slate-500'}`}>
+            {delta ? (
+              <>
+                <span
+                  className={`font-semibold tabular-nums ${(inv ? DELTA_TONES_INVERSE : DELTA_TONES)[delta.tone]}`}
+                >
+                  {delta.direction === 'up' ? '▲' : delta.direction === 'down' ? '▼' : '•'}{' '}
+                  {formatPercent(Math.abs(delta.ratio), i18n.language, 1)}
+                </span>
+                {baselineLabel && <> {baselineLabel}</>}
+              </>
+            ) : (
+              meta
+            )}
+          </span>
+          {path && (
+            <svg viewBox="0 0 80 24" className="h-6 w-20 shrink-0" aria-hidden="true">
+              <path
+                d={path}
+                fill="none"
+                stroke={inv ? 'var(--color-sky-300)' : 'var(--color-data-1)'}
+                strokeWidth={inv ? 2 : 1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           )}
         </span>
-        {path && (
-          <svg viewBox="0 0 80 24" className="h-6 w-20 shrink-0" aria-hidden="true">
-            <path
-              d={path}
-              fill="none"
-              stroke={inv ? 'var(--color-sky-300)' : 'var(--color-data-1)'}
-              strokeWidth={inv ? 2 : 1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
+        {children}
       </span>
-      {children}
     </>
   )
   const className = inv
-    ? 'relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl bg-white/10 px-4 py-4 text-left ring-1 ring-white/15 backdrop-blur-sm'
+    ? 'relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-lg bg-white/8 px-4 py-4 text-left ring-1 ring-white/12 backdrop-blur-sm'
     : 'relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-lg border border-slate-200 bg-white px-4 py-4 text-left shadow-card'
   return to ? (
     <Link

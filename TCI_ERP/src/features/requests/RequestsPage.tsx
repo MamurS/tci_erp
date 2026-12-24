@@ -128,7 +128,7 @@ export function RequestsPage() {
 
       <div data-tour="requests-queue">
         {isLoading ? (
-          <Table id="requests" columns={COLUMNS}>
+          <Table id="requests" yields={[5, 4]} columns={COLUMNS}>
             {tableHead}
             <tbody>
               <SkeletonRows columns={COLUMNS.length} />
@@ -151,7 +151,7 @@ export function RequestsPage() {
             <EmptyState pictogram="inbox" title={t('requests.queueEmpty')} hint={t('requests.queueEmptyHint')} />
           )
         ) : (
-          <Table id="requests" columns={COLUMNS} stickyHead freezeFirst>
+          <Table id="requests" yields={[5, 4]} columns={COLUMNS} stickyHead freezeFirst>
             {tableHead}
             <tbody>
               {filtered.map((r) => (

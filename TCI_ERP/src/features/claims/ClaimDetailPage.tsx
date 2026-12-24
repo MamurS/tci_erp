@@ -7,7 +7,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { useAuth } from '../../auth/AuthContext'
-import { Badge, Callout, Card, DetailHeader, EmptyState, Spinner, StatusTimeline, Tabs } from '../../components/ui'
+import { Badge, Callout, Card, DetailHeader, EmptyState, Spinner, StatusTimeline, Tabs, WorkStepper } from '../../components/ui'
 import type { TabDef } from '../../components/ui'
 import { todayIso } from '../../components/ui/dateEntry'
 import { GroupChip } from '../groups'
@@ -16,9 +16,24 @@ import { ClaimCasePanel } from './ClaimCasePanel'
 import { ClaimDocumentsTab } from './ClaimDocumentsTab'
 import { ClaimHistoryTab } from './ClaimHistoryTab'
 import { ClaimMoneyTab } from './ClaimMoneyTab'
-import { useClaim, useClaimCoverage, useClaimReadiness, useIndemnity } from './api'
+import { useClaim, useClaimCoverage, useClaimReadiness, useClaims, useIndemnity } from './api'
 import { CLAIM_TABS, claimChecks, claimStages, claimTab } from './assessment'
+import { claimsToWork } from './queueOrder'
 import { CLAIM_STATUS_TONE } from './status'
+import { hasRole } from '../../lib/roles'
+
+/** The claims this desk is working, oldest first, around the open one. */
+function ClaimsStepper({ current }: { current: string }) {
+  const { t } = useTranslation()
+  const { data } = useClaims()
+  return (
+    <WorkStepper
+      current={current}
+      label={t('claims.stepper')}
+      items={data && claimsToWork(data).map((c) => ({ id: c.id, to: `/claims/${c.id}`, name: c.buyer_name }))}
+    />
+  )
+}
 
 export function ClaimDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -49,6 +64,7 @@ export function ClaimDetailPage() {
 
   return (
     <div>
+      {hasRole(roles, 'claims') && <ClaimsStepper current={claim.id} />}
       <DetailHeader
         eyebrow={`${t('claims.eyebrow')} · ${claim.claim_number}`}
         title={claim.buyer_name}

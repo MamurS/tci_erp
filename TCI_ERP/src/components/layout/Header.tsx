@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { DisplaySettings } from '../../features/account/UiScalePicker'
-import { DemoMark, DemoModeSwitch } from '../../features/demo'
+import { DemoModeSwitch } from '../../features/demo'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown, Compass, LogOut, UserRound } from 'lucide-react'
@@ -60,41 +60,42 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
   useDismiss(menuOpen, [menuRef, popupRef], () => setMenuOpen(false))
 
   return (
-    <header className="sticky top-0 z-sticky flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur sm:gap-4 sm:px-6">
+    <header data-brand-surface className="sheet-corner sticky top-0 z-sticky flex h-16 items-center gap-3 bg-frame px-4 text-white sm:gap-4 sm:px-6">
       {/* 20px in and centred 32px down — the toggle's one position. */}
       {toggleSlot === 'spacer' && <span aria-hidden className="-ml-1 size-9 shrink-0" />}
       {toggleSlot === 'button' && (
         <div className="-ml-1">
           <SidebarToggle
             action="show"
-            tone="plain"
+            tone="inverse"
             expanded={false}
             controls={sidebarId}
             onClick={onShowSidebar}
           />
         </div>
       )}
-      {section && SectionIcon && (
+      {/* Beside a pinned menu the section is already named twice: the menu
+          marks it and the page is titled with it. The search gets the room. */}
+      {toggleSlot !== 'none' && section && SectionIcon && (
         <Link
           to={section.path}
           // Shrinks before the search and the menu do: a long section name
           // (uz, at a large text size) is cut with an ellipsis, never pushing
           // the user menu off the screen.
-          className="hidden min-w-0 items-center gap-2 text-body font-semibold text-slate-700 hover:text-slate-900 md:flex xl:shrink-0"
+          className="hidden min-w-0 items-center gap-2 text-body font-semibold text-white/85 hover:text-white md:flex xl:shrink-0"
           title={t(`nav.${section.key}`)}
         >
-          <SectionIcon className="size-[1.125rem] shrink-0 text-slate-500" strokeWidth={2} />
+          <SectionIcon className="size-[1.125rem] shrink-0 text-white/70" strokeWidth={2} />
           <span className="truncate">{t(`nav.${section.key}`)}</span>
         </Link>
       )}
-      <DemoMark />
       <GlobalSearch ref={searchRef} />
 
-      <div className="flex-1" />
       {/* The user guide for this page (F1 does the same). */}
-      <HelpButton />
-      {/* A phone has no room for it here: it is in the user menu below. */}
-      <div className="hidden shrink-0 sm:block">
+      <HelpButton inverse />
+      {/* A setting, not a tool: below a very wide screen it lives in the user
+          menu, and the search keeps the width. */}
+      <div className="hidden shrink-0 2xl:block">
         <LanguageSwitcher />
       </div>
 
@@ -104,17 +105,17 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
           onClick={() => setMenuOpen((v) => !v)}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
-          className="flex items-center gap-3 rounded-md py-1 pr-2 pl-1 transition-colors hover:bg-slate-100"
+          className="flex items-center gap-3 rounded-md py-1 pr-2 pl-1 transition-colors hover:bg-white/10"
         >
           <span className="flex size-8 items-center justify-center rounded-full bg-accent-600 text-caption font-semibold text-white">
             {initials(email)}
           </span>
-          {/* The name and role need the room of a wide screen; below `xl` the
+          {/* The name and role need the room of a wide screen; below `2xl` the
               avatar and the menu carry them (and the size follows the text size). */}
-          <span className="hidden max-w-[13.75rem] flex-col items-start leading-tight xl:flex">
-            <span className="w-full truncate text-small font-semibold text-slate-800">{email}</span>
+          <span className="hidden max-w-[13.75rem] flex-col items-start leading-tight 2xl:flex">
+            <span className="w-full truncate text-small font-semibold text-white">{email}</span>
             {/* The acting role (0063): what the database answers for now. */}
-            <span className="w-full truncate text-caption text-slate-500" data-testid="acting-role">
+            <span className="w-full truncate text-caption text-white/65" data-testid="acting-role">
               {actingRole
                 ? heldRoles.length > 1
                   ? t('roles.actingAs', { role: t(`roles.${actingRole}`) })
@@ -147,7 +148,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
                   </div>
                 )}
               </div>
-              <div className="border-b border-slate-100 px-4 py-3 sm:hidden">
+              <div className="border-b border-slate-100 px-4 py-3 2xl:hidden">
                 <LanguageSwitcher />
               </div>
               {/* Text size (0081) and zoom (0076), one click away. */}

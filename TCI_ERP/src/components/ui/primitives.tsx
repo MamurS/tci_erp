@@ -2,12 +2,12 @@
  * Core UI primitives per DESIGN.md. Screens compose these — no ad-hoc
  * one-off controls.
  *
- * Visual language (Delcreda corporate): navy #005288 for primary actions and
- * structure, process blue #0093D0 for focus, active states and the section
- * marker, condensed PT Sans Narrow for titles / labels / key figures, Inter
- * for running UI text. Crisp 6–10px radii, hairline borders, soft shadows.
+ * Visual language: cobalt for primary actions, selection and focus, cool
+ * neutrals, Inter for everything (set tighter in titles and key figures),
+ * hairline borders, soft shadows. The dark frame belongs to the shell and
+ * the bands (HeroBand).
  */
-import { Suspense, createContext, useContext, useEffect, useId, useRef, useState } from 'react'
+import { Suspense, createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { BADGE_TONES, BadgeSizeContext, badgeClassName } from './badgeStyles'
@@ -26,6 +26,9 @@ import { DENSITY_CELL, TablePrefsContext, hiddenColumnsCss, useDensity, useHidde
 import { Portal } from './Overlay'
 import { useFocusTrap, useLayerZ } from './overlayHooks'
 import type { ColumnWidth } from './columns'
+import { CONTROL_HEIGHT } from './controlHeight'
+import { FILL_MIN, yieldColumns } from './columnFit'
+import { useUiTextScaleValue } from '../../lib/uiScale'
 import type {
   ButtonHTMLAttributes,
   ComponentProps,
@@ -102,7 +105,7 @@ export function Button({
 // ---------------------------------------------------------------------------
 
 const CONTROL_CLASSES =
-  'w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-body text-slate-900 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-500/20 disabled:bg-slate-50 disabled:text-slate-400 in-data-invalid:border-danger-500 in-data-invalid:focus:ring-danger-500/20'
+  'w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 text-body text-slate-900 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-500/20 disabled:bg-slate-50 disabled:text-slate-400 in-data-invalid:border-danger-500 in-data-invalid:focus:ring-danger-500/20'
 
 interface FieldProps {
   label?: string
@@ -178,7 +181,7 @@ export function FormSection({ title, hint, children }: { title: string; hint?: R
 
 /** React 19: `ref` is an ordinary prop and reaches the <input> through rest. */
 export function Input({ className = '', ...rest }: ComponentProps<'input'>) {
-  return <input className={`h-9 in-data-dialog:h-10 ${CONTROL_CLASSES} ${className}`} {...rest} />
+  return <input className={`${CONTROL_HEIGHT} ${CONTROL_CLASSES} ${className}`} {...rest} />
 }
 
 export function Textarea({ className = '', ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -187,7 +190,7 @@ export function Textarea({ className = '', ...rest }: TextareaHTMLAttributes<HTM
 
 export function Select({ className = '', children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={`select-chevron h-9 truncate in-data-dialog:h-10 ${CONTROL_CLASSES} pr-9 ${className}`} {...rest}>
+    <select className={`select-chevron truncate ${CONTROL_HEIGHT} ${CONTROL_CLASSES} pr-9 ${className}`} {...rest}>
       {children}
     </select>
   )
@@ -210,7 +213,7 @@ const FramedContext = createContext(false)
 export function Card({ children, className = '', ...rest }: CardProps) {
   return (
     <FramedContext.Provider value={true}>
-      <div {...rest} className={`rounded-lg border border-slate-200/90 bg-white shadow-card ${className}`}>
+      <div {...rest} className={`rounded-lg border border-slate-200/80 bg-white shadow-card ${className}`}>
         {children}
       </div>
     </FramedContext.Provider>
@@ -510,12 +513,12 @@ export function PageHeader({ title, status, subtitle, actions, eyebrow, band = f
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         {eyebrow && (
-          <div className="mb-1 text-caption font-semibold tracking-wider text-accent-500 uppercase">
+          <div className="mb-1 text-caption font-semibold text-accent-500">
             {eyebrow}
           </div>
         )}
         <div data-badge-row className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="font-display text-headline leading-tight font-bold tracking-wide text-accent-700 uppercase">
+          <h1 className="font-display text-headline leading-tight font-semibold text-slate-900">
             {title}
           </h1>
           <PageHelpSlot />
@@ -535,7 +538,12 @@ export function PageHeader({ title, status, subtitle, actions, eyebrow, band = f
 /** The user guide's «?» for the page, beside its title (pageHelp.ts). */
 function PageHelpSlot({ inverse = false }: { inverse?: boolean }) {
   const Help = useContext(PageHelpContext)
-  return Help ? <Help inverse={inverse} /> : null
+  // On a phone the top bar's «?» opens the same page.
+  return Help ? (
+    <span className="phone:hidden">
+      <Help inverse={inverse} />
+    </span>
+  ) : null
 }
 
 // ---------------------------------------------------------------------------
@@ -995,8 +1003,13 @@ interface TableProps {
    * ellipsis; a cut cell shows its full text on hover.
    */
   columns?: readonly ColumnWidth[]
-  /** The narrowest a fill column may get before the table scrolls sideways (6rem). */
+  /** The narrowest a fill column may get before the table scrolls sideways
+   * (columnFit.ts FILL_MIN: a name stays a name, never «DEMO …»). */
   fillMin?: string
+  /** Columns that give way, first to last, when the table is too narrow for
+   * its names: secondary facts the row's own page shows. They come back by
+   * themselves on a wider screen, or with the line under the table. */
+  yields?: readonly number[]
   /** A registry's name for its remembered column choice (TableSettings with
    * the same id hides and shows the columns). */
   id?: string
@@ -1059,11 +1072,17 @@ function useStackLabels(ref: RefObject<HTMLTableElement | null>, on: boolean) {
 
 /** Scrollable table container. `dense` is the financial variant: tighter
  * rows and a sentence-case head. */
-export function Table({ children, dense = false, className = '', columns, fillMin, id, stickyHead = false, freezeFirst = false }: TableProps) {
+export function Table({ children, dense = false, className = '', columns, fillMin = FILL_MIN, yields, id: registryId, stickyHead = false, freezeFirst = false }: TableProps) {
   // Row density is the person's choice (TableSettings); the financial
   // (dense) variant keeps its own tight rows.
   const [density] = useDensity()
-  const [hidden] = useHiddenColumns(id)
+  const [chosen] = useHiddenColumns(registryId)
+  const autoId = useId()
+  const id = registryId ?? (yields ? autoId : undefined)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [showAll, setShowAll] = useState(false)
+  const yielded = useYieldedColumns(boxRef, columns, fillMin, yields, chosen)
+  const hidden = showAll ? chosen : [...chosen, ...yielded]
   const visibleColumns = columns?.filter((_, i) => !hidden.includes(i))
   // On the page a table is its own card; inside a card it sits flush, its
   // rows on the card's own surface — never a box in a box.
@@ -1083,15 +1102,18 @@ export function Table({ children, dense = false, className = '', columns, fillMi
     ? 'table-fixed [:where(&_td,&_th)]:overflow-hidden [:where(&_td,&_th)]:text-ellipsis [:where(&_td)]:whitespace-nowrap [&_th]:whitespace-normal [&_th]:align-bottom [&_th]:[text-wrap:balance]'
     : '[&_th]:whitespace-nowrap'
   // Navy is the sidebar's: every table head is light (Prompt 30) — the
-  // financial (dense) one in the condensed face, as narrow as its figures, without zebra rows.
+  // financial (dense) one as narrow as its figures, without zebra rows.
   const head = dense
-    ? '[&_thead_th]:bg-slate-50 [&_thead_th]:text-slate-600 [&_thead_th]:font-display [&_thead_th]:text-small [&_thead_th]:font-bold [&_thead_th]:border-slate-200'
-    : '[&_thead_th]:bg-slate-50 [&_thead_th]:text-slate-500 [&_thead_th]:text-caption [&_thead_th]:font-semibold [&_thead_th]:tracking-wide [&_thead_th]:uppercase [&_thead_th]:border-slate-200'
-  return (
+    ? '[&_thead_th]:bg-slate-50 [&_thead_th]:text-slate-600 [&_thead_th]:text-caption [&_thead_th]:font-semibold [&_thead_th]:border-slate-200'
+    : '[&_thead_th]:bg-slate-50 [&_thead_th]:text-slate-500 [&_thead_th]:text-caption [&_thead_th]:font-semibold [&_thead_th]:border-slate-200'
+  const box = (
     <div
+      ref={boxRef}
       data-table={id}
-      className={`scrollbar-thin overflow-x-auto ${stickyHead ? 'max-h-[calc(100dvh-10rem)] overflow-y-auto [scrollbar-gutter:stable]' : ''} ${
-        framed ? 'rounded-md' : 'rounded-lg border border-slate-200/90 bg-white shadow-card'
+      // relative: text for screen readers inside a cell is placed against this
+      // box, so it cannot widen the page.
+      className={`scrollbar-thin relative overflow-x-auto ${stickyHead ? 'max-h-[calc(100dvh-10rem)] overflow-y-auto [scrollbar-gutter:stable]' : ''} ${
+        framed ? 'rounded-md' : 'rounded-lg border border-slate-200/80 bg-white shadow-card'
       } ${stackOnPhone ? `table-stack ${framed ? 'table-stack-flush' : ''}` : ''} ${className}`}
     >
       {id && hidden.length > 0 && <style>{hiddenColumnsCss(id, hidden)}</style>}
@@ -1099,7 +1121,7 @@ export function Table({ children, dense = false, className = '', columns, fillMi
         ref={tableRef}
         style={fixed ? { minWidth: textSizedWidth(tableMinWidth(visibleColumns ?? columns, fillMin)) } : undefined}
         onMouseOver={fixed ? titleIfCut : undefined}
-        className={`w-full border-collapse ${fixedCells} ${dense ? 'text-small' : 'text-body'} [&_th]:border-b [&_td.num]:whitespace-nowrap [:where(&_th)]:text-left [&_td]:border-b [&_td]:border-slate-100 [:where(&_tbody_tr)]:transition-colors [:where(&_tbody_tr:hover)]:bg-accent-50 [&_tbody_tr:last-child_td]:border-b-0 ${head} ${
+        className={`w-full border-collapse ${fixedCells} ${dense ? 'text-small' : 'text-body'} [&_th]:border-b [&_td.num]:whitespace-nowrap [:where(&_th)]:text-left [&_td]:border-b [&_td]:border-slate-100 [:where(&_td)]:align-middle [:where(&_tbody_tr)]:transition-colors [:where(&_tbody_tr:hover)]:bg-accent-50 [&_tbody_tr:last-child_td]:border-b-0 ${head} ${
           dense ? '[&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2' : `[&_th]:px-4 [&_td]:px-4 ${DENSITY_CELL[density]}`
         } ${stickyHead ? '[&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-[2]' : ''} ${
           freezeFirst
@@ -1117,6 +1139,78 @@ export function Table({ children, dense = false, className = '', columns, fillMi
         {children}
       </table>
     </div>
+  )
+  if (!yields) return box
+  // min-w-0: inside a grid the box scrolls, the page does not.
+  return (
+    <div className="min-w-0">
+      {box}
+      <YieldedNote tableRef={tableRef} yielded={yielded} showAll={showAll} onToggle={() => setShowAll((v) => !v)} />
+    </div>
+  )
+}
+
+/** Which of `yields` must give way for every fill column to keep `fillMin`,
+ * measured on the table's own box (a sidebar, a side panel and the text size
+ * all change it). On a phone rows are cards and nothing gives way. */
+function useYieldedColumns(
+  box: RefObject<HTMLDivElement | null>,
+  columns: readonly ColumnWidth[] | undefined,
+  fillMin: string,
+  yields: readonly number[] | undefined,
+  chosen: readonly number[],
+): number[] {
+  const [out, setOut] = useState<number[]>([])
+  const key = JSON.stringify([columns, fillMin, yields, chosen])
+  // The text size changes what fits without changing the box.
+  const textScale = useUiTextScaleValue()
+  useLayoutEffect(() => {
+    const el = box.current
+    const [cols, min, order, gone] = JSON.parse(key) as [ColumnWidth[] | null, string, number[] | null, number[]]
+    if (!el || !cols || !order) return
+    const measure = () => {
+      const root = getComputedStyle(document.documentElement)
+      const rem = parseFloat(root.fontSize) || 16
+      const text = parseFloat(root.getPropertyValue('--ui-text')) || 1
+      const phone = document.body.clientWidth < 40 * rem
+      const next = phone ? [] : yieldColumns(cols, el.clientWidth / (rem * text), min, order, gone)
+      setOut((prev) => (prev.join() === next.join() ? prev : next))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [box, key, textScale])
+  return out
+}
+
+/** Names what gave way, and brings it back (the table then scrolls sideways
+ * with its first column in view). */
+function YieldedNote({
+  tableRef,
+  yielded,
+  showAll,
+  onToggle,
+}: {
+  tableRef: RefObject<HTMLTableElement | null>
+  yielded: readonly number[]
+  showAll: boolean
+  onToggle: () => void
+}) {
+  const { t } = useTranslation()
+  const [names, setNames] = useState('')
+  useEffect(() => {
+    const heads = tableRef.current?.tHead?.rows[0]?.cells
+    setNames([...yielded].sort((a, b) => a - b).map((i) => (heads?.[i]?.textContent ?? '').trim()).filter(Boolean).join(', '))
+  }, [tableRef, yielded])
+  if (!yielded.length) return null
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2 px-1 pt-2 text-caption text-slate-500">
+      {!showAll && <span>{t('ui.table.yielded', { columns: names })}</span>}
+      <button type="button" className="font-medium text-accent-700 hover:underline" onClick={onToggle}>
+        {t(showAll ? 'ui.table.fitColumns' : 'ui.table.showAllColumns')}
+      </button>
+    </p>
   )
 }
 

@@ -38,6 +38,12 @@ export function gradeBadgeTone(grade: string): string {
   return key ? GRADE_BADGE[key] : 'bg-slate-100 text-slate-700'
 }
 
+/** The same solid as a CSS colour, for SVG marks. */
+export function gradeColor(grade: string): string {
+  const key = gradeKey(grade)
+  return key ? `var(--color-grade-${key.toLowerCase()})` : 'var(--color-slate-400)'
+}
+
 export function gradeSolid(grade: string): string {
   const key = gradeKey(grade)
   return key ? GRADE_SOLID[key] : 'bg-slate-400'

@@ -50,9 +50,9 @@ import { useOfferDocument } from './useOfferDocument'
 
 /** The swatch of each cover in the picker (the template's own colours). */
 const COVER_SWATCH: Record<OfferCover, { bg: string; fg: string }> = {
-  white: { bg: '#ffffff', fg: '#005288' },
-  navy: { bg: '#005288', fg: '#fcaf17' },
-  blue: { bg: '#0093d0', fg: '#ffffff' },
+  white: { bg: '#ffffff', fg: '#3b5dff' },
+  navy: { bg: 'linear-gradient(200deg, #2f4ce3, #0a0c1c 60%)', fg: '#ffffff' },
+  blue: { bg: 'linear-gradient(160deg, #3b5dff, #1a2d99)', fg: '#ffffff' },
 }
 
 interface Draft {
@@ -289,7 +289,7 @@ export function OfferPage() {
 
           {/* Not a Field: a <label> would lend its text to the first button. */}
           <div className="flex flex-col gap-2">
-            <span className="text-caption font-semibold tracking-wide text-slate-600 uppercase">{t('offers.fields.language')}</span>
+            <span className="text-caption font-semibold text-slate-600">{t('offers.fields.language')}</span>
             <span>
               <Segmented
                 value={offer.language}
@@ -302,7 +302,7 @@ export function OfferPage() {
           </div>
 
           <fieldset className="flex flex-col gap-2" disabled={!editing}>
-            <legend className="mb-2 text-caption font-semibold tracking-wide text-slate-600 uppercase">{t('offers.fields.cover')}</legend>
+            <legend className="mb-2 text-caption font-semibold text-slate-600">{t('offers.fields.cover')}</legend>
             <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={t('offers.fields.cover')}>
               {OFFER_COVERS.map((c) => (
                 <button
@@ -321,7 +321,7 @@ export function OfferPage() {
                     className="flex h-12 items-end rounded-sm border border-slate-200 p-2"
                     style={{ background: COVER_SWATCH[c].bg }}
                   >
-                    <span className="h-1.5 w-8" style={{ background: COVER_SWATCH[c].fg }} />
+                    <span className="h-1.5 w-8 rounded-full" style={{ background: COVER_SWATCH[c].fg }} />
                   </span>
                   {t(`offers.covers.${c}`)}
                 </button>
