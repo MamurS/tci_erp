@@ -3,7 +3,7 @@
   "assessed_year": 2025,
   "currency": "USD",
   "rating": {
-    "score": 88.0,
+    "score": 92.0,
     "grade": "D",
     "grade_label_key": "grade.unacceptable",
     "factors": [
@@ -73,10 +73,10 @@
       {
         "factor": "debt_to_equity",
         "value": -7.5,
-        "score": 24.0,
+        "score": 99.0,
         "weight": 2.0,
         "status": "scored",
-        "band_label": "negative_or_zero",
+        "band_label": "negative_equity",
         "note": null
       },
       {
@@ -109,10 +109,10 @@
       {
         "factor": "debt_to_ebit",
         "value": -3.658536585365854,
-        "score": 24.0,
+        "score": 95.0,
         "weight": 4.0,
         "status": "scored",
-        "band_label": "negative_or_zero",
+        "band_label": "operating_loss",
         "note": null
       },
       {
@@ -162,7 +162,7 @@
       }
     ],
     "reasons": [
-      "rating 88 is worse than 75"
+      "rating 92 is worse than 75"
     ]
   },
   "ratio_reports": [
@@ -325,13 +325,13 @@
     {
       "code": "factor.debt_to_ebit",
       "section": "factors",
-      "severity": "strength",
+      "severity": "critical",
       "params": {
         "factor": "debt_to_ebit",
         "value": -3.658536585365854,
-        "score": 24.0,
+        "score": 95.0,
         "weight": 4.0,
-        "band": "negative_or_zero"
+        "band": "operating_loss"
       }
     },
     {
@@ -371,18 +371,6 @@
       }
     },
     {
-      "code": "factor.debt_to_equity",
-      "section": "factors",
-      "severity": "strength",
-      "params": {
-        "factor": "debt_to_equity",
-        "value": -7.5,
-        "score": 24.0,
-        "weight": 2.0,
-        "band": "negative_or_zero"
-      }
-    },
-    {
       "code": "factor.interest_coverage_dynamic",
       "section": "factors",
       "severity": "weakness",
@@ -404,6 +392,18 @@
         "score": 79.0,
         "weight": 2.0,
         "band": "very_long"
+      }
+    },
+    {
+      "code": "factor.debt_to_equity",
+      "section": "factors",
+      "severity": "critical",
+      "params": {
+        "factor": "debt_to_equity",
+        "value": -7.5,
+        "score": 99.0,
+        "weight": 2.0,
+        "band": "negative_equity"
       }
     },
     {
@@ -435,15 +435,15 @@
       "section": "limit",
       "severity": "critical",
       "params": {
-        "reasons": "rating 88 is worse than 75"
+        "reasons": "rating 92 is worse than 75"
       }
     }
   ],
   "commentary": {
     "income_statement": "Revenue for 2025 amounted to 30.0M USD and fell sharply by 62.5% year-over-year. Gross profit amounted to -30.0M USD and fell sharply by 250.0%. Selling and administrative expenses totaled 7.0M USD (23.3% of revenue). Gross margin was -100.0%, operating margin -13.3%. Interest expenses amounted to 1.5M USD. The company closed the period with a net loss of 5.0M USD.",
     "balance_sheet": "Total assets stood at 35.0M USD and decreased significantly by 30.0% over the year. Non-current assets make up 57.1% of total assets, current assets 85.7%. Current assets include inventories of 8.0M USD, receivables of 10.0M USD and cash of 5.0M USD. Equity is negative (-2.0M USD): liabilities exceed assets. Total interest-bearing debt was 15.0M USD (42.9% of assets). Accounts payable stood at 6.0M USD. Net working capital is positive at 15.0M USD.",
-    "financial_ratios": "Current ratio is 2.00 (adequate), interest coverage is -2.73x (negative), debt to EBIT is -3.66x (minimal), the cash conversion cycle is 134 days (very long). Return on equity is 250.0%, return on assets -14.3%.",
-    "conclusion": "The credit rating is 88 on a 1-100 scale (lower is better), grade D - Unacceptable. Key strengths: debt to EBIT, financial leverage, company age. Key weaknesses: net profitability, interest coverage, equity ratio. No credit limit is recommended: rating 88 is worse than 75."
+    "financial_ratios": "Current ratio is 2.00 (adequate), interest coverage is -2.73x (negative), debt to EBIT is -3.66x (operating loss), the cash conversion cycle is 134 days (very long). Return on equity is 250.0%, return on assets -14.3%.",
+    "conclusion": "The credit rating is 92 on a 1-100 scale (lower is better), grade D - Unacceptable. Key strengths: company age. Key weaknesses: net profitability, interest coverage, financial leverage. No credit limit is recommended: rating 92 is worse than 75."
   },
   "language": "en"
 }

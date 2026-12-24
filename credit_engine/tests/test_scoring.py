@@ -9,6 +9,9 @@ from credit_engine.ratios import build_ratio_reports
 from credit_engine.scoring.calculator import FactorInputs, calculate_rating
 from credit_engine.scoring.tables import (
     CURRENT_RATIO,
+    DEBT_TO_EBIT,
+    DEBT_TO_EQUITY,
+    DEBT_TO_EQUITY_STRONG_ICR,
     EQUITY_RATIO,
     NET_PROFITABILITY,
     RatingConfig,
@@ -165,6 +168,26 @@ class TestAdjustmentRules:
         rating = calculate_rating(company, inputs_for(company))
         d2e = next(f for f in rating.factors if f.factor == "debt_to_equity")
         assert d2e.weight == pytest.approx(1.0)  # base 2 halved
+
+
+class TestNegativeDenominators:
+    """Debt over a negative EBIT or equity is the worst case, not a small debt."""
+
+    def test_negative_ratio_takes_the_worst_score(self) -> None:
+        for table, band in (
+            (DEBT_TO_EBIT, "operating_loss"),
+            (DEBT_TO_EQUITY, "negative_equity"),
+            (DEBT_TO_EQUITY_STRONG_ICR, "negative_equity"),
+        ):
+            worst = max(score for _, score, _ in table.rows)
+            assert table.score(-0.01) == (worst, band)
+            assert table.score(-50.0) == (worst, band)
+
+    def test_no_debt_keeps_the_best_score(self) -> None:
+        # 0 / a negative EBIT is -0.0: still no debt.
+        for value in (0.0, -0.0):
+            assert DEBT_TO_EBIT.score(value) == (24, "negative_or_zero")
+            assert DEBT_TO_EQUITY.score(value) == (24, "negative_or_zero")
 
 
 class TestMissingDataPolicy:

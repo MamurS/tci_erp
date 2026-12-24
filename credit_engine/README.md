@@ -241,6 +241,10 @@ live limits to preserve):
 10. Concurrency-safe by construction: no module-level mutable state (legacy
     leaked one report's numbers into the next).
 
+11. Debt over a negative EBIT or negative equity takes the worst score of its
+    table (since 0.3.0; legacy read the ratio below zero as "minimal debt",
+    better than any solvent borrower). Without debt nothing changes.
+
 ## FastAPI service (`credit_engine_api`)
 
 The engine ships with a thin HTTP wrapper:

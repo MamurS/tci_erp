@@ -63,8 +63,9 @@ export function isUnchangedDynamic(factor: string, value: number): boolean {
 
 /**
  * A debt ratio below zero is not a small debt: the denominator is negative —
- * an operating loss, or negative equity. The engine's band says «minimal» for
- * it, so the screens name what it is and count it as a weakness.
+ * an operating loss, or negative equity. Engines before 0.3.0 scored
+ * it «minimal», so for those ratings the screens name what it is and count it
+ * as a weakness; since 0.3.0 the engine says the same.
  */
 const NEGATIVE_DENOMINATOR: Record<string, string> = {
   debt_to_ebit: 'operating_loss',
