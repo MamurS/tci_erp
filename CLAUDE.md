@@ -1315,6 +1315,13 @@ is fine for internal test accounts and not fine for customers.
   the five objects it touches verified identical to a local replay first, every
   0105 object identical afterwards, `tests/db/limit_deadline.sql` run with role
   impersonation (forced rollback, counts unchanged)
+- [x] Rating model corrected (credit_engine 0.3.0, 2026-12-24; NO migration):
+  debt over a NEGATIVE EBIT or equity scored 24, better than any solvent
+  borrower; it now takes its table's worst score (95 / 99), and without debt
+  nothing changes. On canonical no current rating changes its grade or limit
+  (one demo company, D before and after); a loss-making buyer moves by up to
+  about 6 points, enough to cross a grade. Ratings already stored keep their
+  numbers and their `engine_version`
 - [x] A dashboard for every role (owner, 2026-12-24; NO migration): the band's
   figures (`pages/RoleKpis.tsx`) and the panels under it (`pages/RoleBoard.tsx`)
   belong to the ACTING role — its own queue first, its Agenda, then what it

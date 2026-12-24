@@ -1,7 +1,8 @@
 """Calibrated scoring tables and weights of the rating model.
 
 These values are the domain knowledge inherited from the legacy Fineye
-grade calculator (grade_calculator.py:40-253) and preserved verbatim.
+grade calculator (grade_calculator.py:40-253) and preserved verbatim, with
+one correction (0.3.0): debt over a NEGATIVE denominator, see below.
 Scale: 1..100, LOWER IS BETTER.
 
 Each table is an ordered sequence of (inclusive_upper_bound, score, band_key)
@@ -141,9 +142,16 @@ DEBT_TO_ASSETS_ASSET_COLLAPSE = ScoreTable(
     ),
 )
 
+#: Below zero a debt ratio is not a small debt: the debt is there and the EBIT
+#: or the equity that should carry it is negative. Legacy scored it 24, better
+#: than any solvent borrower; it takes its table's worst score. Without debt
+#: the ratio is zero and keeps the best one.
+BELOW_ZERO = -1e-9
+
 DEBT_TO_EQUITY = ScoreTable(
     "debt_to_equity",
     (
+        (BELOW_ZERO, 99, "negative_equity"),
         (0.0, 24, "negative_or_zero"),
         (1e-6, 27, "minimal"),
         (0.25, 29, "very_low"),
@@ -162,6 +170,7 @@ DEBT_TO_EQUITY = ScoreTable(
 DEBT_TO_EQUITY_STRONG_ICR = ScoreTable(
     "debt_to_equity",
     (
+        (BELOW_ZERO, 99, "negative_equity"),
         (0.0, 24, "negative_or_zero"),
         (1e-6, 27, "minimal"),
         (0.25, 29, "very_low"),
@@ -228,6 +237,7 @@ REVENUE_DYNAMIC = ScoreTable(
 DEBT_TO_EBIT = ScoreTable(
     "debt_to_ebit",
     (
+        (BELOW_ZERO, 95, "operating_loss"),
         (0.0, 24, "negative_or_zero"),
         (0.5, 39, "very_low"),
         (2.0, 49, "low"),

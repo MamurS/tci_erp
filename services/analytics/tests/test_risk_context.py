@@ -79,8 +79,8 @@ class TestNoContextRegression:
         assert response.content + b"\n" == golden(f"credit_limit_{name}.json")
 
     def test_engine_version_is_the_bumped_one(self) -> None:
-        assert engine_version == "0.2.0"
-        assert client.get("/health").json()["engine_version"] == "0.2.0"
+        assert engine_version == "0.3.0"
+        assert client.get("/health").json()["engine_version"] == "0.3.0"
 
 
 class TestRating:

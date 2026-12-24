@@ -148,6 +148,8 @@ QUALIFIERS: dict[str, dict[str, str]] = {
         "very_high": "very high",
         "extreme": "extreme",
         "negative_or_zero": "minimal",
+        "operating_loss": "operating loss",
+        "negative_equity": "negative equity",
         "very_short": "very short",
         "short": "short",
         "average": "average",

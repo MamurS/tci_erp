@@ -1,6 +1,6 @@
 [project]
 name = "credit-engine"
-version = "0.2.0"
+version = "0.3.0"
 description = "Credit rating, credit limit and financial analysis engine for TCI ERP (Mosaic Insurance Group). Pure domain library: no I/O, no DB, no HTTP."
 requires-python = ">=3.12"
 dependencies = [
