@@ -195,6 +195,7 @@ describe('layout contract', () => {
     // row of cards, and says so.
     const NOT_A_CARD_ROW: Record<string, string> = {
       'LimitRequestPage.tsx': 'a column of stacked sections (request, decision form, …) beside the buyer snapshot',
+      'ClaimDetailPage.tsx': 'the work of the open tab beside the sticky case panel',
       'DraftPage.tsx': 'the contract document beside a stacked, sticky contents / comments column',
       'PortalContractsPage.tsx': 'the contract document beside a stacked comments column',
       'PortalPoliciesPage.tsx': 'a list of policies beside the next-steps aside',

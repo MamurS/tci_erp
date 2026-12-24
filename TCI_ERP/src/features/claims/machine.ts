@@ -97,6 +97,14 @@ export function isDestructive(to: ClaimStatus): boolean {
   return to === 'declined' || to === 'withdrawn'
 }
 
+/** Approval is reached from assessment only: tci.approve_claim ends in
+ * tci.change_claim_status, whose machine has no way from `submitted` or
+ * `info_requested` to an approval. Until 2026-12 the menu offered it there
+ * and the database refused. */
+export function mayApprove(roles: readonly UserRole[], status: ClaimStatus): boolean {
+  return roles.includes('claims') && status === 'under_assessment'
+}
+
 /** The approval step: tci.approve_claim, not a bare transition. */
 export type ClaimStep = ClaimStatus | 'approve'
 

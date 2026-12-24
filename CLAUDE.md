@@ -1327,6 +1327,17 @@ itself.
   rather than typed (`limits/DecisionForm.tsx`, `decisionForm.ts`), roles
   are cards, the one-time password wraps in its row. See DESIGN.md «Forms
   2.0»; `e2e/shell/forms.spec.ts`
+- [x] The claims handler's screen (owner, 2026-12-24; NO migration): a claim
+  is one working screen — its stages, the checks its decision stands on
+  (`claims/assessment.ts`), the invoices with what is covered on each, and a
+  case panel beside EVERY tab with the live figure, how it is derived and the
+  moves open now; the old `?tab=overview|invoices|indemnity` links land on
+  it. A refusal offers the breaches found, a request for information the
+  missing documents, an invoice can be corrected or removed, a recovery shows
+  its split while typed. Fix riding along: approval was offered on a submitted
+  claim and on one waiting for information, where `change_claim_status`
+  refuses it — now from assessment only (`mayApprove`).
+  `e2e/shell/claims.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)

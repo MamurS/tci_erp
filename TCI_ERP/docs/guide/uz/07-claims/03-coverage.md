@@ -27,4 +27,4 @@ Xodim xulosani sabab bilan almashtirishi mumkin; tizim xulosasi yonida saqlanib 
 5. − oldingi da’volardan keyin {{term:afl|agregat franshiza}} qoldig‘i.
 6. {{term:max-liability|Javobgarlikning maksimal limiti}} qoldig‘idan oshmaydi.
 
-Har bir qadam noldan pastga tushmaydi; butun hisob {{ui:claims.tabs.indemnity}} varag‘ida ko‘rsatilgan.
+Har bir qadam noldan pastga tushmaydi; butun hisob o‘ngdagi «{{ui:claims.decide.title}}» blokida ko‘rsatilgan.
