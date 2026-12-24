@@ -111,7 +111,7 @@ A grade a person sets with a required reason, possibly without statements. It ha
 
 ### Maximum liability {#term-max-liability}
 
-The cap on all the insurer's payments under a policy, usually a multiple of the premium.
+The cap on all the insurer's payments under a policy, usually a multiple of the minimum premium.
 
 ### Non-qualifying loss (NQL) {#term-nql}
 

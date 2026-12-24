@@ -55,7 +55,7 @@ Avtomatik qaror chegarasi (auto decision threshold): bayer bo‘yicha limit so�
 
 ### Javobgarlikning maksimal limiti {#term-max-liability}
 
-(maximum liability) Polis bo‘yicha sug‘urtalovchining barcha to‘lovlari chegarasi, odatda mukofotga karrali.
+(maximum liability) Polis bo‘yicha sug‘urtalovchining barcha to‘lovlari chegarasi, odatda minimal mukofotga karrali.
 
 ### Joriy rol {#term-acting-role}
 

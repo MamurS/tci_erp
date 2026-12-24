@@ -24,7 +24,8 @@ import { TCI_PAGE_COUNT, tciBrochurePages } from './tci'
 import { TCI_BROCHURE_VERSION, TCI_TEXTS } from './tciTexts'
 
 // TCI 12/26 (2026-12-24): the owner asked for a new design of the whole
-// document. The words are unchanged — their hash moved with the version only.
+// document. 12/26-2: the letter says a liability multiple counts from the
+// MINIMUM premium (the owner's rule); the brochure's own words are unchanged.
 const PINNED_TEXTS_SHA256 = '1632664124ad8af1cb709cef54cf141b68c2568e2dc46c6412fb95caaf104a4c'
 const PINNED_PAGES_SHA256 = 'a35ec98028fa4a7337e69902e27c45d0f9a05c38f23a33ceb87feb16df54f003'
 
@@ -81,7 +82,7 @@ describe('the approved TCI template', () => {
   })
 
   it('the registry, the module and the parameters agree on the version', () => {
-    expect(TCI_BROCHURE_VERSION).toBe('TCI 12/26')
+    expect(TCI_BROCHURE_VERSION).toBe('TCI 12/26-2')
     expect(OFFER_TEMPLATES.tci.version).toBe(TCI_BROCHURE_VERSION)
     expect(OFFER_TEMPLATES.tci.languages).toEqual(['ru', 'en', 'uz'])
     expect(OFFER_TEMPLATES.tci.covers).toEqual(['white', 'navy', 'blue'])

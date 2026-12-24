@@ -42,7 +42,7 @@ export function TermsReading({
     before?.premiumBase && reading.premiumBase !== null && baseline?.currency_code === ccy
       ? reading.premiumBase / before.premiumBase - 1
       : null
-  const alerts = [...warnings, ...(terms.max_liability_premium_multiple !== null ? [t('policies.studio.multipleWarning')] : [])]
+  const alerts = [...warnings, ...(terms.max_liability_premium_multiple !== null && reading.liability === null ? [t('policies.studio.multipleNeedsMinimum')] : [])]
 
   return (
     <div className="flex min-w-0 flex-col gap-5" data-terms-reading>

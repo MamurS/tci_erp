@@ -202,7 +202,7 @@ you did instead.
 - `credit_limit_request` → `credit_limit_decision` — request/decision pair, full history preserved (decisions are never updated in place; new decision supersedes old)
 - `discretionary_limit` (DL) — amount up to which policyholder self-assesses buyers
 - `insured_percentage` — typically 80–90%
-- `max_liability` — cap on insurer's aggregate liability, usually a multiple of premium
+- `max_liability` — cap on insurer's aggregate liability, usually a multiple of the MINIMUM premium
 - `turnover_declaration` — periodic report of insurable sales per buyer/country
 - `overdue_notification` — policyholder's report of a buyer exceeding the maximum extension period
 - `annulled` (policy status) — policy voided as if never concluded (premium returned); distinct from `cancelled` (расторжение: terminated from a date, prior performance stands)
@@ -1344,10 +1344,15 @@ itself.
   submission is one working screen — stages, tabs and a case panel with what is
   ready and the next step (`requests/caseFile.ts`, `RequestCasePanel.tsx`;
   `?focus=offer` opens the offer tab); an endorsement asks which terms change;
-  «Полис сегодня» beside the terms. FOUND, the owner's decision: a maximum
-  liability stated as a premium multiple caps NOTHING in
-  `calculate_indemnity`, which reads `max_liability_amount` only — the form
-  warns. `e2e/shell/commercial.spec.ts`
+  «Полис сегодня» beside the terms. `e2e/shell/commercial.spec.ts`
+- [x] Maximum liability as a multiple (migration 0106, owner 2026-12-24, as
+  Euler Hermes counts it): multiple × the MINIMUM premium, and it caps the
+  claim payment — before, a multiple was printed and capped nothing. One rule,
+  `tci.max_liability_of(amount, multiple, minimum)`, read by
+  `calculate_indemnity`, `v_claims`, `v_policy_portfolio`,
+  `v_policy_liability` and mirrored by `policies/terms/model.ts`; an amount,
+  where stated, wins; no minimum premium (or zero) ⇒ nothing to count from ⇒
+  no cap, and the form says so. `tests/db/max_liability.sql`
 - [x] A new application (owner, 2026-12-24: «абсолютно новое приложение»; NO
   migration): an ink frame around a light sheet, cobalt accent, Inter
   everywhere, no capitals; the home opens with the NEXT TASK and a map of the
@@ -1629,7 +1634,7 @@ covered debt (effective, i.e. after overrides)
   x insured_percentage
   - deductible_each_loss
   - what is LEFT of aggregate_first_loss after earlier claims
-  capped at max_liability_amount less what earlier claims consumed
+  capped at the maximum liability (tci.max_liability_of, 0106) less what earlier claims consumed
 ```
 
 The two deductions come AFTER the percentage on purpose: the retained

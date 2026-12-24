@@ -1713,9 +1713,9 @@
       "insuredPercentage": "Sug‘urta qoplamasi",
       "maxLiability": "Javobgarlikning maksimal limiti",
       "maxLiabilityAmount": "Javobgarlikning maksimal limiti (summa)",
-      "maxLiabilityMultiple": "Javobgarlikning maksimal limiti (× mukofot)",
-      "premiumMultiple": "{{value}}× mukofot",
-      "timesPremium": "× mukofot",
+      "maxLiabilityMultiple": "Javobgarlikning maksimal limiti (× minimal mukofot)",
+      "premiumMultiple": "{{value}}× min. mukofot",
+      "timesPremium": "× min. mukofot",
       "nql": "Qoplanmaydigan zarar (NQL)",
       "deductibleEachLoss": "Har bir zarar bo‘yicha franshiza",
       "aggregateFirstLoss": "Birinchi zarar bo‘yicha agregat franshiza",
@@ -1732,7 +1732,7 @@
       "liabilityBasis": {
         "label": "Javobgarlikning maksimal limiti asosi",
         "amount": "Summa",
-        "multiple": "× mukofot"
+        "multiple": "× min. mukofot"
       },
       "noaWindow": "To‘lov kechikishi haqida xabarnoma berish muddati"
     },
@@ -1935,7 +1935,7 @@
       },
       "shortcuts": "Tezkor tanlov: {{term}}",
       "ofExpected": "kutilganning {{pct}}",
-      "times": "{{n}}× mukofot",
+      "times": "{{n}}× min. mukofot",
       "before": "Avval:",
       "yearPremium": "Bir yillik mukofot",
       "premiumNeeds": "Hisobni ko‘rish uchun stavka va kutilayotgan aylanmani kiriting.",
@@ -1945,8 +1945,8 @@
       "lessPremium": "{{pct}} kam: avval {{before}} edi.",
       "minimumShare": "Kutilayotgan mukofotning {{pct}} qismi kafolatlangan.",
       "minimumAbove": "Kutilayotgan mukofotdan ko‘p: yil minimal bo‘yicha to‘lanadi.",
-      "liabilityTimes": "yillik mukofotdan {{n}}×",
-      "multipleWarning": "Mukofotga karralik to‘lovni avtomatik cheklamaydi: da’vo hisobi faqat summani biladi. Javobgarlik limitini summa bilan ko‘rsating.",
+      "liabilityTimes": "minimal mukofotdan {{n}}×",
+      "multipleNeedsMinimum": "Karralik minimal mukofotdan hisoblanadi. Minimal mukofotni ko‘rsating, aks holda to‘lov cheklanmaydi.",
       "missing": "To‘ldirilmagan:",
       "example": "Agar bayer to‘lamasa",
       "losses": {
@@ -3513,7 +3513,7 @@
       "premium_rate_pct": "Mukofot stavkasi, %",
       "minimum_premium": "Minimal mukofot",
       "max_liability_amount": "Javobgarlikning maksimal limiti",
-      "max_liability_premium_multiple": "Javobgarlikning maksimal limiti, × mukofot",
+      "max_liability_premium_multiple": "Javobgarlikning maksimal limiti, × minimal mukofot",
       "discretionary_limit": "Diskretsion limit",
       "nql_amount": "Qoplanmaydigan zarar (NQL)",
       "deductible_each_loss": "Har bir zarar bo‘yicha franshiza",
@@ -4671,7 +4671,7 @@
       "subtitle": "Sizdagi sug‘urta qoplamasi va u qanday shartlarda berilgani.",
       "empty": "Sizda hali polis yo‘q",
       "emptyHint": "Ariza qabul qilinib, polis chiqarilgach, u shu yerda paydo bo‘ladi.",
-      "premiumMultiple": "{{value}} × mukofot",
+      "premiumMultiple": "{{value}} × minimal mukofot",
       "terms": "Polis shartlari",
       "period": "Sug‘urta davri",
       "next": {
@@ -6508,7 +6508,7 @@
       "policy_currency": "Shartnoma valyutasi",
       "policy_insured_percentage": "Sug‘urtalangan ulush",
       "policy_max_liability_amount": "Javobgarlikning maksimal limiti",
-      "policy_max_liability_multiple": "Javobgarlikning maksimal limiti, mukofotga karrali",
+      "policy_max_liability_multiple": "Javobgarlikning maksimal limiti, minimal mukofotga karrali",
       "policy_nql_amount": "Qoplanmaydigan zarar (NQL)",
       "policy_deductible": "Har bir zarar bo‘yicha franshiza",
       "policy_aggregate_first_loss": "Agregat franshiza",
