@@ -1309,7 +1309,11 @@ is fine for internal test accounts and not fine for customers.
   term, 3 by default) — in the queue (closest first, late in red), on the
   request page, on the Agenda tasks and the dashboard — and the policyholder
   sees «Ответ до …», the sales window included. See **Limit decision deadline
-  rules** below
+  rules** below. **Canonical: 0105 applied 2026-12-24** before merge
+  (additive) through `apply_migration` (ledger text md5-identical to the file):
+  the five objects it touches verified identical to a local replay first, every
+  0105 object identical afterwards, `tests/db/limit_deadline.sql` run with role
+  impersonation (forced rollback, counts unchanged)
 - [x] A dashboard for every role (owner, 2026-12-24; NO migration): the band's
   figures (`pages/RoleKpis.tsx`) and the panels under it (`pages/RoleBoard.tsx`)
   belong to the ACTING role — its own queue first, its Agenda, then what it
