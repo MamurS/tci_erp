@@ -26,8 +26,8 @@ import { TCI_BROCHURE_VERSION, TCI_TEXTS } from './tciTexts'
 // TCI 12/26 (2026-12-24): the owner asked for a new design of the whole
 // document. 12/26-2: the letter says a liability multiple counts from the
 // MINIMUM premium (the owner's rule); the brochure's own words are unchanged.
-const PINNED_TEXTS_SHA256 = '1632664124ad8af1cb709cef54cf141b68c2568e2dc46c6412fb95caaf104a4c'
-const PINNED_PAGES_SHA256 = 'a35ec98028fa4a7337e69902e27c45d0f9a05c38f23a33ceb87feb16df54f003'
+const PINNED_TEXTS_SHA256 = 'f1b7b540d8a284027257278b063bb197b0cfb7a8e1fe4461c5a0b1e453a79a16'
+const PINNED_PAGES_SHA256 = '2fa71f277237517539e79368c36ba4108c4867245f642d8e2f68a2184865d029'
 
 async function sha256(value: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
