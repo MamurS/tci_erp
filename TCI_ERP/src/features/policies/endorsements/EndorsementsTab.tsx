@@ -1,7 +1,7 @@
 /** The policy's «Аддендумы» tab: every change of the terms, newest first, with
  * who answered and from when it holds. */
 
-import { Ban, Undo2 } from 'lucide-react'
+import { CircleX, FileCheck, Handshake, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -11,13 +11,13 @@ import {
   Button,
   Callout,
   Card,
+  ChoiceCards,
   DateInput,
   EmptyState,
   Field,
   LinkButton,
   Modal,
   SectionTitle,
-  Segmented,
   Spinner,
   Textarea,
 } from '../../../components/ui'
@@ -143,8 +143,7 @@ function AnswerModal({ endorsement, today, onClose }: { endorsement: StaffEndors
   }
   return (
     <Modal
-      icon={<Ban />}
-      tone="danger"
+      icon={<FileCheck />}
       open
       onClose={onClose}
       title={t('policies.endorsements.recordTitle', { number: endorsement.endorsement_number })}
@@ -160,12 +159,13 @@ function AnswerModal({ endorsement, today, onClose }: { endorsement: StaffEndors
       }
     >
       <p className="text-small text-slate-600">{t('policies.endorsements.recordHint')}</p>
-      <Segmented
+      <ChoiceCards
         value={accept ? 'yes' : 'no'}
-        ariaLabel={t('policies.endorsements.recordAnswer')}
+        columns={2}
+        label={t('policies.endorsements.recordAnswer')}
         options={[
-          { key: 'yes', label: t('policies.endorsements.agrees') },
-          { key: 'no', label: t('policies.endorsements.declines') },
+          { key: 'yes', title: t('policies.endorsements.agrees'), icon: <Handshake />, tone: 'success' },
+          { key: 'no', title: t('policies.endorsements.declines'), icon: <CircleX />, tone: 'danger' },
         ]}
         onChange={(key) => setAccept(key === 'yes')}
       />

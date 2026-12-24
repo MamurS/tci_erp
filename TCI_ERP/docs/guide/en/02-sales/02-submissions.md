@@ -18,9 +18,10 @@ A client wants to insure trade receivables, or a client filed a submission in th
 
 2. Add the **buyer package**: each buyer with the limit requested and the payment terms. A buyer not in the registry can be entered by name only: an information manager creates the company, and you {{ui:requests.actions.resolve}} it to the submission.
 3. Submit. From here it moves by itself: {{ui:requests.statuses.entity_resolution}} → {{ui:requests.statuses.underwriting}} (credit underwriting: ratings and limits) → {{ui:requests.statuses.commercial_review}} (policy terms) → {{ui:requests.statuses.sales_confirmation}}.
-4. At {{ui:requests.statuses.sales_confirmation}} check the terms and the limit decisions and send the client an offer — the submission moves to {{ui:requests.statuses.client_review}}.
-5. The client accepts the offer in the portal (or you record their answer). The submission becomes {{ui:requests.statuses.accepted}}.
-6. Bind the policy: enter the number, the inception and expiry dates. The system copies the agreed terms into the policy, adopts the package's limits onto it and moves the submission to {{ui:requests.statuses.bound}}.
+4. The submission page shows its stages at the top and, on the right of every tab, the panel {{ui:requests.case.title}}: the year's premium, what is ready, who has the submission now and which step is open.
+5. At {{ui:requests.statuses.sales_confirmation}} check the terms and the limit decisions and send the client an offer — the submission moves to {{ui:requests.statuses.client_review}}.
+6. The client accepts the offer in the portal (or you record their answer). The submission becomes {{ui:requests.statuses.accepted}}.
+7. {{ui:requests.bind.action}}: enter the number, the inception and expiry dates. The system copies the agreed terms into the policy, adopts the package's limits onto it and moves the submission to {{ui:requests.statuses.bound}}.
 
 ## Result
 

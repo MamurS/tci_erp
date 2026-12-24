@@ -17,8 +17,9 @@ Polisni qo‘lda yaratish, uning shartlari yoki holatini o‘zgartirish, mukofot
 {{shot:commercial-policies}}
 
 2. Yangi polis qoralama sifatida yaratiladi. Odatda u o‘zi paydo bo‘ladi — sotuv arizani rasmiylashtirganda.
-3. Polisni oching: holat bilan sarlavha, asosiy raqamlar, shartlar, limitlar, mukofot va deklaratsiyalar varaqlari.
-4. Holatni faqat tijorat anderrayteri o‘zgartiradi: {{ui:policies.statuses.draft}} → {{ui:policies.statuses.active}} → {{ui:policies.statuses.suspended}} / {{ui:policies.statuses.expired}} / {{ui:policies.statuses.cancelled}} / {{ui:policies.statuses.annulled}}.
+3. Shartlar formasida maydon ostida ko‘p uchraydigan qiymatlar bor: bosing va u kiritiladi. O‘ngda — {{ui:policies.studio.reading}}: yillik mukofot, minimal mukofot ulushi, javobgarlik limiti va zarar bo‘yicha to‘lov misoli.
+4. Polisni oching: shartlar, yonida esa {{ui:policies.now.title}} — tugashiga qancha qolgani, mukofotning to‘langan qismi, zararlar.
+5. Holatni faqat tijorat anderrayteri o‘zgartiradi: {{ui:policies.statuses.draft}} → {{ui:policies.statuses.active}} → {{ui:policies.statuses.suspended}} / {{ui:policies.statuses.expired}} / {{ui:policies.statuses.cancelled}} / {{ui:policies.statuses.annulled}}.
 
 ## Natija
 

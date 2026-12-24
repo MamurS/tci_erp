@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import MIGRATION from '../../../../supabase/migrations/0103_policy_renewal.sql?raw'
-import { RENEWAL_NOTICE_DAYS, daysToExpiry, mayRenew, renewalDates, renewalNumber } from './model'
+import { RENEWAL_NOTICE_DAYS, daysToExpiry, mayRenew, renewalDates, renewalNumber, yearOfCover } from './model'
 
 describe('contract with migration 0103', () => {
   it('asks as early as the Agenda and renews the same statuses', () => {
@@ -44,5 +44,12 @@ describe('the suggested number', () => {
     expect(renewalNumber('TCI-2026-0001', [])).toBe('TCI-2026-0001-R1')
     expect(renewalNumber('TCI-2026-0001', ['TCI-2026-0001-R1'])).toBe('TCI-2026-0001-R2')
     expect(renewalNumber('TCI-2026-0001-R2', [])).toBe('TCI-2026-0001-R3')
+  })
+})
+
+describe('a year of cover', () => {
+  it('ends the day before its anniversary', () => {
+    expect(yearOfCover('2027-01-01')).toBe('2027-12-31')
+    expect(yearOfCover('2027-03-01')).toBe('2028-02-29')
   })
 })

@@ -1777,7 +1777,7 @@
       "change": "Shartlarni o‘zgartirish",
       "new": "Yangi qo‘shimcha kelishuv",
       "newTitle": "{{number}} polisiga qo‘shimcha kelishuv",
-      "newHint": "Kerakli shartlarni o‘zgartiring. Qo‘shimcha kelishuv sug‘urtalanuvchi portalda yoki qog‘ozda rozilik berganda kuchga kiradi.",
+      "newHint": "Kerakli shartlarni bosing. Qo‘shimcha kelishuv sug‘urtalanuvchi portalda yoki qog‘ozda rozi bo‘lganda kuchga kiradi.",
       "title": "{{number}}-son qo‘shimcha kelishuv",
       "documentTitle": "{{policy}} polisiga {{number}}-son qo‘shimcha kelishuv",
       "intro": "Amaldagi polis shartlari faqat qo‘shimcha kelishuv bilan o‘zgaradi. Avvalgi jo‘natmalar va deklaratsiyalar o‘sha paytda amal qilgan shartlarni saqlab qoladi.",
@@ -1846,6 +1846,13 @@
         "commentRequired": "Izoh yoki hujjat raqami kerak.",
         "consentDate": "Rozilik sanasi kelishuv tuzilgan kundan oldin va bugundan keyin bo‘lmasligi kerak.",
         "fourEyes": "Sug‘urtalanuvchi javobini kelishuv muallifi emas, boshqa xodim kiritadi."
+      },
+      "whichTerms": "Nimani o‘zgartiramiz",
+      "newFigures": "Yangi qiymatlar",
+      "afterChange": "O‘zgarishdan keyin",
+      "todo": {
+        "title": "Qoldi:",
+        "change": "kamida bitta shartni o‘zgartirish"
       }
     },
     "renewal": {
@@ -1878,7 +1885,87 @@
         "overlaps": "Yangi polis avvalgisi tugaganidan keyin boshlanadi.",
         "period": "Tugash sanasi boshlanish sanasidan keyin bo‘lishi kerak.",
         "reasonRequired": "Sababni ko‘rsating."
+      },
+      "next": "Keyin nima bo‘ladi",
+      "steps": {
+        "draft": "Hozirgi shartlar bilan yangi polis qoralamasi yaratiladi.",
+        "terms": "Siz shartlarni tekshirasiz: yonida avvalgilari va davr natijalari ko‘rinadi.",
+        "limits": "Faollashtirilganda kredit limitlari unga o‘tadi."
       }
+    },
+    "studio": {
+      "reading": "Bu nimani anglatadi",
+      "sections": {
+        "contract": "Kim, qancha muddatga sug‘urtalanadi va qoplamaga nima kiradi.",
+        "cover": "Zararning qaysi qismini to‘laymiz va sug‘urtalanuvchida nima qoladi.",
+        "premium": "Qoplama bir yilda qancha turadi va qancha summa kafolatlangan.",
+        "operation": "Sug‘urtalanuvchi polis bilan qanday ishlaydi: bayerlar bo‘yicha o‘z qarorlari va muddatlar."
+      },
+      "structures": {
+        "whole_turnover": "Barcha bayerlarga nasiya savdosining hammasi.",
+        "key_buyers": "Faqat nomma-nom ko‘rsatilgan yirik bayerlar.",
+        "single_buyer": "Bitta bayer yoki bitta bitim."
+      },
+      "hints": {
+        "insured_percentage": "Qoplangan zararning biz to‘laydigan ulushi.",
+        "nql_amount": "Bundan kichik zarar qoplanmaydi; teng yoki kattasi to‘liq hisobga olinadi.",
+        "deductible_each_loss": "Har bir to‘lovdan chegiriladi.",
+        "aggregate_first_loss": "Yilning shu summagacha bo‘lgan dastlabki zararlarini sug‘urtalanuvchi ko‘taradi.",
+        "estimated_annual_turnover": "Qoplamaga kiradigan bir yillik nasiya savdosi.",
+        "premium_rate_pct": "Deklaratsiya qilingan aylanmadan foiz.",
+        "minimum_premium": "Aylanma kamroq bo‘lsa ham to‘lanadi.",
+        "max_liability": "Bir yilda bundan ortiq to‘lanmaydi.",
+        "discretionary_limit": "Shu summagacha sug‘urtalanuvchi bayer bo‘yicha o‘zi qaror qiladi.",
+        "max_payment_terms_days": "Biz qoplaydigan eng uzun to‘lov muddati.",
+        "max_extension_period_days": "Sug‘urtalanuvchi to‘lov muddatini bizsiz qanchaga uzaytirishi mumkin.",
+        "waiting_period_days": "Da’vo berishdan oldin to‘lovni qancha kutish kerak."
+      },
+      "shortcuts": "Tezkor tanlov: {{term}}",
+      "ofExpected": "kutilganning {{pct}}",
+      "times": "{{n}}× mukofot",
+      "before": "Avval:",
+      "yearPremium": "Bir yillik mukofot",
+      "premiumNeeds": "Hisobni ko‘rish uchun stavka va kutilayotgan aylanmani kiriting.",
+      "premiumHow": "{{turnover}} aylanmadan {{rate}}; minimaldan kam emas.",
+      "samePremium": "Mukofot o‘zgarmaydi.",
+      "morePremium": "{{pct}} ko‘p: avval {{before}} edi.",
+      "lessPremium": "{{pct}} kam: avval {{before}} edi.",
+      "minimumShare": "Kutilayotgan mukofotning {{pct}} qismi kafolatlangan.",
+      "minimumAbove": "Kutilayotgan mukofotdan ko‘p: yil minimal bo‘yicha to‘lanadi.",
+      "liabilityTimes": "yillik mukofotdan {{n}}×",
+      "multipleWarning": "Mukofotga karralik to‘lovni avtomatik cheklamaydi: da’vo hisobi faqat summani biladi. Javobgarlik limitini summa bilan ko‘rsating.",
+      "missing": "To‘ldirilmagan:",
+      "example": "Agar bayer to‘lamasa",
+      "losses": {
+        "small": "Kichik zarar",
+        "usual": "Odatiy",
+        "large": "Limitdan ortiq"
+      },
+      "lossAmount": "Qoplangan zarar",
+      "belowNql": "NQL chegarasidan kam: bunday zarar qoplanmaydi.",
+      "steps": {
+        "nqlThreshold": "NQL chegarasi",
+        "insuredPercentage": "Sug‘urtalanuvchi ulushi",
+        "deductible": "Franshiza",
+        "aggregateFirstLoss": "Agregat franshiza",
+        "maxLiability": "Javobgarlik limitidan ortiq"
+      },
+      "wePay": "Biz to‘laymiz",
+      "theyBear": "Sug‘urtalanuvchida qoladi",
+      "renewalOf": "{{number}} polisini uzaytirish",
+      "renewalHint": "Shartlar undan ko‘chirilgan. Birortasini o‘zgartirsangiz, avvalgi qiymati maydon ostida qoladi.",
+      "previousYear": "Avvalgi davr qanday o‘tdi"
+    },
+    "now": {
+      "title": "Polis bugun",
+      "period": "Qoplama davri",
+      "ended": "tugagan",
+      "until": "{{date}} gacha",
+      "premiumPaid": "Mukofot to‘lovi",
+      "paidOf": "{{base}} dan {{paid}}",
+      "overdue": "{{amount}} muddati o‘tgan",
+      "daysLeft_one": "{{count}} kun qoldi",
+      "daysLeft_other": "{{count}} kun qoldi"
     }
   },
   "limits": {
@@ -3476,7 +3563,8 @@
         "notAllowed": "Polisni faqat tijorat anderraytingi chiqara oladi.",
         "refused": "Arizani polisga aylantirib bo‘lmaydi: u allaqachon polisga bog‘langan, qabul qilinmagan yoki biror sharti yetishmayapti.",
         "unknown": "Polisni chiqarib bo‘lmadi."
-      }
+      },
+      "useNumber": "Keyingi raqamni olish: {{number}}"
     },
     "buyerPackageHint": "Ushbu arizadagi bayerlar va har biri bo‘yicha limit holati.",
     "resolve": {
@@ -3488,6 +3576,40 @@
       "hint": "Har bir bayer — alohida qator. Limit — amaldagisi: tijorat tuzatishi bo‘lsa, u, aks holda kredit qarori; ular farq qilsa, ikkalasi ham ostida ko‘rsatiladi.",
       "state": "Holat",
       "limit": "Limit"
+    },
+    "eyebrow": "Sug‘urta arizasi",
+    "stages": {
+      "label": "Ariza bosqichlari",
+      "filing": "Topshirish",
+      "credit": "Kredit bahosi",
+      "terms": "Shartlar",
+      "client": "Mijoz qarori",
+      "policy": "Polis"
+    },
+    "sections": {
+      "work": "Bayerlar va shartlar",
+      "offer": "Taklif",
+      "contract": "Shartnoma",
+      "history": "Tarix"
+    },
+    "case": {
+      "title": "Hisob va keyingi qadam",
+      "requested": "So‘ralgan limitlar",
+      "companies": "Reyestrdagi bayerlar",
+      "decisions": "Limitlar bo‘yicha qarorlar",
+      "of": "{{total}} dan {{n}}",
+      "terms": "Shartlar to‘ldirilgan",
+      "termsMissing": "Qoldi: {{terms}}",
+      "offer": "Mijozga taklif",
+      "noOffer": "yo‘q",
+      "with": "Hozir kimda:",
+      "done": "Tayyor",
+      "open": "Tayyor emas"
+    },
+    "termsForm": {
+      "edit": "Shartlarni o‘zgartirish",
+      "title": "{{number}} arizasi shartlari",
+      "save": "Shartlarni saqlash"
     }
   },
   "account": {

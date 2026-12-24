@@ -3,8 +3,8 @@
  * COMMERCIAL figure under it when commercial underwriting adjusted it, and
  * its conditions) and its release state. Sourced from
  * tci.v_effective_limits, which already applies the stage precedence
- * (commercial when present, else credit). Five columns, so the table fits the
- * page at 1280px without scrolling sideways. */
+ * (commercial when present, else credit). Four columns, so the table fits
+ * beside the case panel. */
 
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -18,7 +18,6 @@ import {
   labelCol,
   SectionTitle,
   Table,
-  Truncate,
 } from '../../components/ui'
 import { EM_DASH, formatAmount } from '../../lib/format'
 import { ReleaseBadge } from '../limits/ReleaseBadge'
@@ -71,14 +70,13 @@ export function BuyerPackageTable({
       {buyers.length === 0 ? (
         <EmptyState title={t('requests.noBuyersYet')} hint={t('requests.noBuyersHint')} />
       ) : (
-        <Table dense columns={[COL.fill, COL.money, labelCol('packageState'), COL.money, labelCol('releaseState')]}>
+        <Table columns={[COL.fill, COL.money, labelCol('packageState'), COL.money]}>
           <thead>
             <tr>
               <th>{t('limits.fields.buyer')}</th>
               <th className="num">{t('requests.fields.requestedAmount')}</th>
               <th>{t('requests.package.state')}</th>
               <th className="num">{t('requests.package.limit')}</th>
-              <th>{t('requests.columns.release')}</th>
             </tr>
           </thead>
           <tbody>
@@ -89,11 +87,11 @@ export function BuyerPackageTable({
               const noCover = limit && (limit.outcome === 'revoked' || limit.outcome === 'declined')
               return (
                 <tr key={buyer.id}>
-                  {/* One line per buyer: the name cut with a tooltip when long,
-                      its sector and country badges after it (Prompt 31). */}
+                  {/* The whole name, on two lines when long, its sector and
+                      country badges after it (Prompt 31). */}
                   <td>
                     <div className="flex min-w-0 items-center gap-2">
-                      <Truncate text={name} className="max-w-none min-w-0">
+                      <span className="min-w-0 wrap-anywhere">
                         {buyer.entity_id ? (
                           <Link to={`/entities/${buyer.entity_id}`} className="font-medium text-accent-700 hover:underline">
                             {name ?? EM_DASH}
@@ -101,7 +99,7 @@ export function BuyerPackageTable({
                         ) : (
                           <span className="text-slate-800">{name ?? EM_DASH}</span>
                         )}
-                      </Truncate>
+                      </span>
                       <EntityRiskBadges entityId={buyer.entity_id} />
                     </div>
                   </td>
@@ -114,7 +112,12 @@ export function BuyerPackageTable({
                       identification has got. */}
                   <td>
                     {limit ? (
-                      <Badge tone={outcomeTone(limit.outcome)}>{t(`limits.outcomes.${limit.outcome}`)}</Badge>
+                      // Whether the client has seen it stands under the decision:
+                      // the table shares the page with the case panel.
+                      <span className="flex flex-col items-start gap-1">
+                        <Badge tone={outcomeTone(limit.outcome)}>{t(`limits.outcomes.${limit.outcome}`)}</Badge>
+                        <ReleaseBadge compact facts={limit} salesWindowHours={windowHours ?? 24} nowIso={nowIso} />
+                      </span>
                     ) : openRequest ? (
                       <Link to={`/limits/${openRequest.id}`}>
                         <Badge tone={limitStatusTone(openRequest.status)}>
@@ -153,13 +156,6 @@ export function BuyerPackageTable({
                           </span>
                         )}
                       </>
-                    )}
-                  </td>
-                  <td>
-                    {limit ? (
-                      <ReleaseBadge compact facts={limit} salesWindowHours={windowHours ?? 24} nowIso={nowIso} />
-                    ) : (
-                      <span className="text-slate-500">{EM_DASH}</span>
                     )}
                   </td>
                 </tr>

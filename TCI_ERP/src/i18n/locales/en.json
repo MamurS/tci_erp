@@ -1777,7 +1777,7 @@
       "change": "Change terms",
       "new": "New endorsement",
       "newTitle": "Endorsement to policy {{number}}",
-      "newHint": "Change the terms you need. The endorsement takes effect once the policyholder agrees, in the portal or on paper.",
+      "newHint": "Press the terms you need. The endorsement takes effect when the policyholder agrees, in the portal or on paper.",
       "title": "Endorsement No. {{number}}",
       "documentTitle": "Endorsement No. {{number}} to policy {{policy}}",
       "intro": "The terms of a policy in force change only by an endorsement. Earlier shipments and declarations keep the terms that applied then.",
@@ -1846,6 +1846,13 @@
         "commentRequired": "A comment or a document number is needed.",
         "consentDate": "The consent is dated between the day the endorsement was drawn up and today.",
         "fourEyes": "The policyholder’s answer is recorded by somebody other than the author of the endorsement."
+      },
+      "whichTerms": "What changes",
+      "newFigures": "New figures",
+      "afterChange": "After the change",
+      "todo": {
+        "title": "Still to do:",
+        "change": "change at least one term"
       }
     },
     "renewal": {
@@ -1878,7 +1885,87 @@
         "overlaps": "The new policy starts after the old one has ended.",
         "period": "The expiry date must be after the inception date.",
         "reasonRequired": "Give the reason."
+      },
+      "next": "What happens next",
+      "steps": {
+        "draft": "A draft of the new policy is made with today’s terms.",
+        "terms": "You review the terms beside the previous ones and the results of the period.",
+        "limits": "On activation the credit limits move to it."
       }
+    },
+    "studio": {
+      "reading": "What this means",
+      "sections": {
+        "contract": "Who is insured, for how long and what the cover takes in.",
+        "cover": "How much of a loss we pay and what stays with the policyholder.",
+        "premium": "What the cover costs a year and how much of it is guaranteed.",
+        "operation": "How the policyholder works with the policy: their own decisions on buyers, and time limits."
+      },
+      "structures": {
+        "whole_turnover": "All sales on credit, to every buyer.",
+        "key_buyers": "Only the large buyers that are named.",
+        "single_buyer": "One buyer, or one deal."
+      },
+      "hints": {
+        "insured_percentage": "The share of a covered loss that we pay.",
+        "nql_amount": "A smaller loss is not paid; an equal or larger one counts in full.",
+        "deductible_each_loss": "Taken off every payment.",
+        "aggregate_first_loss": "The policyholder bears the first losses of the year up to this amount.",
+        "estimated_annual_turnover": "The credit sales of a year that the cover takes in.",
+        "premium_rate_pct": "Per cent of the declared turnover.",
+        "minimum_premium": "Paid even if the turnover turns out smaller.",
+        "max_liability": "No more than this is paid in a year.",
+        "discretionary_limit": "Up to this amount the policyholder decides on a buyer alone.",
+        "max_payment_terms_days": "The longest credit period that we cover.",
+        "max_extension_period_days": "How far the policyholder may extend the due date without us.",
+        "waiting_period_days": "How long to wait for payment before a claim is filed."
+      },
+      "shortcuts": "Quick choice: {{term}}",
+      "ofExpected": "{{pct}} of expected",
+      "times": "{{n}}× premium",
+      "before": "Before:",
+      "yearPremium": "Premium for the year",
+      "premiumNeeds": "Enter the rate and the expected turnover to see the figure.",
+      "premiumHow": "{{rate}} of a turnover of {{turnover}}; never below the minimum.",
+      "samePremium": "The premium stays the same.",
+      "morePremium": "{{pct}} more: it was {{before}}.",
+      "lessPremium": "{{pct}} less: it was {{before}}.",
+      "minimumShare": "{{pct}} of the expected premium is guaranteed.",
+      "minimumAbove": "Above the expected premium: the year is charged at the minimum.",
+      "liabilityTimes": "{{n}}× the year’s premium",
+      "multipleWarning": "A premium multiple does not cap a payment automatically: the claim calculation knows an amount only. State the maximum liability as an amount.",
+      "missing": "Still empty:",
+      "example": "If a buyer does not pay",
+      "losses": {
+        "small": "A small loss",
+        "usual": "An ordinary one",
+        "large": "Beyond the limit"
+      },
+      "lossAmount": "Covered loss",
+      "belowNql": "Below the NQL: such a loss is not paid.",
+      "steps": {
+        "nqlThreshold": "NQL threshold",
+        "insuredPercentage": "The policyholder’s share",
+        "deductible": "Deductible",
+        "aggregateFirstLoss": "Aggregate first loss",
+        "maxLiability": "Above the maximum liability"
+      },
+      "wePay": "We pay",
+      "theyBear": "Stays with the policyholder",
+      "renewalOf": "Renewal of policy {{number}}",
+      "renewalHint": "The terms are carried over from it. When you change one, its earlier figure stays under the field.",
+      "previousYear": "How the previous period went"
+    },
+    "now": {
+      "title": "The policy today",
+      "period": "Period of cover",
+      "ended": "ended",
+      "until": "Until {{date}}",
+      "premiumPaid": "Premium paid",
+      "paidOf": "{{paid}} of {{base}}",
+      "overdue": "{{amount}} overdue",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left"
     }
   },
   "limits": {
@@ -3476,7 +3563,8 @@
         "notAllowed": "Only commercial underwriting may issue a policy.",
         "refused": "The submission cannot be bound: it is already bound, is not accepted, or a term is missing.",
         "unknown": "The policy could not be issued."
-      }
+      },
+      "useNumber": "Use the next number: {{number}}"
     },
     "buyerPackageHint": "The buyers this submission covers and where each limit stands.",
     "resolve": {
@@ -3488,6 +3576,40 @@
       "hint": "One row per buyer. The limit is the effective one: the commercial adjustment when there is one, otherwise the credit decision; when the two differ, both are shown under it.",
       "state": "Status",
       "limit": "Limit"
+    },
+    "eyebrow": "Insurance submission",
+    "stages": {
+      "label": "Stages of the submission",
+      "filing": "Filing",
+      "credit": "Credit assessment",
+      "terms": "Terms",
+      "client": "The client’s answer",
+      "policy": "Policy"
+    },
+    "sections": {
+      "work": "Buyers and terms",
+      "offer": "Offer",
+      "contract": "Contract",
+      "history": "History"
+    },
+    "case": {
+      "title": "The figures and the next step",
+      "requested": "Limits requested",
+      "companies": "Buyers in the registry",
+      "decisions": "Limit decisions",
+      "of": "{{n}} of {{total}}",
+      "terms": "Terms filled in",
+      "termsMissing": "Still empty: {{terms}}",
+      "offer": "Offer to the client",
+      "noOffer": "none",
+      "with": "Now with:",
+      "done": "Done",
+      "open": "Not ready"
+    },
+    "termsForm": {
+      "edit": "Edit the terms",
+      "title": "Terms of submission {{number}}",
+      "save": "Save the terms"
     }
   },
   "account": {

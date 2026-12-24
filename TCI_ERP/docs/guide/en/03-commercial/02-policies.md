@@ -17,8 +17,9 @@ To create a policy by hand, change its terms or status, see its premium and limi
 {{shot:commercial-policies}}
 
 2. A new policy starts as a draft. Usually it appears by itself — when sales binds a submission.
-3. Open a policy: the header with the status, the key figures, the tabs for terms, limits, premium and declarations.
-4. Only the commercial underwriter changes the status: {{ui:policies.statuses.draft}} → {{ui:policies.statuses.active}} → {{ui:policies.statuses.suspended}} / {{ui:policies.statuses.expired}} / {{ui:policies.statuses.cancelled}} / {{ui:policies.statuses.annulled}}.
+3. In the terms form the common figures stand under a field: press one to fill it in. On the right, {{ui:policies.studio.reading}}: the year's premium, the share of the minimum premium, the maximum liability and an example payment on a loss.
+4. Open a policy: its terms, and beside them {{ui:policies.now.title}} — how long is left, how much premium is paid, the losses.
+5. Only the commercial underwriter changes the status: {{ui:policies.statuses.draft}} → {{ui:policies.statuses.active}} → {{ui:policies.statuses.suspended}} / {{ui:policies.statuses.expired}} / {{ui:policies.statuses.cancelled}} / {{ui:policies.statuses.annulled}}.
 
 ## Result
 

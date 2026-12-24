@@ -4,7 +4,7 @@
  * decisions — prepare the renewal, or do not renew, with the reason.
  */
 
-import { Ban, FileText } from 'lucide-react'
+import { Ban, CalendarSync } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -97,7 +97,7 @@ export function RenewalPanel({ policy, today, mayWrite }: { policy: PolicyWithRe
 }
 
 /** What the year brought: the figures a renewal is priced on (0052's own). */
-function Experience({ policyId, currency }: { policyId: string; currency: string }) {
+export function Experience({ policyId, currency }: { policyId: string; currency: string }) {
   const { t, i18n } = useTranslation()
   const { data } = usePolicyPortfolio()
   const row = data?.find((r) => r.policy_id === policyId)
@@ -139,9 +139,11 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
   }
   return (
     <Modal
-      icon={<FileText />}
+      icon={<CalendarSync />}
       open
+      wide
       onClose={onClose}
+      description={policy.legal_entities?.name}
       title={t('policies.renewal.title', { number: policy.policy_number })}
       footer={
         <>
@@ -154,11 +156,14 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
         </>
       }
     >
-      <p className="text-small text-slate-600">{t('policies.renewal.hint')}</p>
-      <Field label={t('policies.fields.policyNumber')}>
-        <Input value={number} onChange={(e) => setNumber(e.target.value)} />
-      </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="rounded-xl bg-slate-50 p-4">
+        <h3 className="mb-3 text-small font-semibold text-slate-900">{t('policies.studio.previousYear')}</h3>
+        <Experience policyId={policy.id} currency={policy.currency_code} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label={t('policies.fields.policyNumber')}>
+          <Input value={number} onChange={(e) => setNumber(e.target.value)} />
+        </Field>
         <Field label={t('policies.fields.inceptionDate')}>
           <DateInput value={inception} min={dates.inception} onChange={setInception} />
         </Field>
@@ -166,7 +171,15 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
           <DateInput value={expiry} min={inception} onChange={setExpiry} />
         </Field>
       </div>
-      {inception > dates.inception && <p className="text-small text-slate-700">{t('policies.renewal.gap')}</p>}
+      {inception > dates.inception && <Callout tone="warn" title={t('policies.renewal.gap')} />}
+      <div>
+        <h3 className="mb-2 text-small font-semibold text-slate-900">{t('policies.renewal.next')}</h3>
+        <ol className="flex list-decimal flex-col gap-1 pl-5 text-small text-slate-600">
+          {(['draft', 'terms', 'limits'] as const).map((step) => (
+            <li key={step}>{t(`policies.renewal.steps.${step}`)}</li>
+          ))}
+        </ol>
+      </div>
       {error && (
         <p className="text-small text-neg-500" role="alert">
           {t(error)}

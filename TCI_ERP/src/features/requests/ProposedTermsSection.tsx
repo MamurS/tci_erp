@@ -1,250 +1,141 @@
-/** Proposed policy terms of a submission. Read-only for everyone except
- * commercial underwriting, which shapes them during commercial_review;
- * they become the wording of the policy at bind. */
+/** Proposed policy terms of a submission: read by everyone on staff, worked by
+ * commercial underwriting in the shared terms form beside what they mean in
+ * money. They become the wording of the policy at bind. */
 
-import { useEffect, useState } from 'react'
+import { ClipboardList, Pencil } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AmountInput, Button, Card, Field, Segmented, Select, SectionTitle } from '../../components/ui'
-import { refusalOr } from '../../lib/optimistic'
-import { amountToPlain, parseAmount } from '../../components/ui/amount'
 import { useAuth } from '../../auth/AuthContext'
-import { EM_DASH, formatAmount, formatPercent } from '../../lib/format'
-import { useCurrencies } from '../entities/api'
-import { liabilityBasis, liabilityColumns } from '../policies/maxLiability'
-import type { LiabilityBasis } from '../policies/maxLiability'
-import { ChoiceField, MaxLiabilityField } from '../policies/termInputs'
-import { DECLARATION_FREQUENCIES, PRODUCT_STRUCTURES } from '../policies/types'
+import { Button, Card, Modal, SectionTitle } from '../../components/ui'
+import { refusalOr } from '../../lib/optimistic'
+import { TermsFields } from '../policies/terms/TermsFields'
+import { TermsReading } from '../policies/terms/TermsReading'
+import { TermsSummary } from '../policies/terms/TermsSummary'
+import { draftFromTerms, termsColumns } from '../policies/terms/model'
+import { validatePolicy } from '../policies/validation'
 import { useUpdateProposedTerms } from './api'
+import { missingTerms } from './bind'
 import { canEditTerms } from './machine'
-import { PROPOSED_TERM_FIELDS } from './types'
 import type { InsuranceRequestWithRefs, ProposedTerms } from './types'
 
-/** How each term renders and parses. Money and percentages are numeric;
- * the two enums and the currency are selects; the rest are day counts. */
-const FIELD_KIND: Record<keyof ProposedTerms, 'money' | 'percent' | 'rate' | 'days' | 'enum'> = {
-  product_structure: 'enum',
-  currency_code: 'enum',
-  insured_percentage: 'percent',
-  premium_rate_pct: 'rate',
-  minimum_premium: 'money',
-  max_liability_amount: 'money',
-  max_liability_premium_multiple: 'rate',
-  discretionary_limit: 'money',
-  nql_amount: 'money',
-  deductible_each_loss: 'money',
-  aggregate_first_loss: 'money',
-  waiting_period_days: 'days',
-  max_extension_period_days: 'days',
-  max_payment_terms_days: 'days',
-  declaration_frequency: 'enum',
-  estimated_annual_turnover: 'money',
+export function ProposedTermsSection({ request }: { request: InsuranceRequestWithRefs }) {
+  const { t } = useTranslation()
+  const { roles } = useAuth()
+  const [editing, setEditing] = useState(false)
+  const editable = canEditTerms(request.status, roles)
+
+  return (
+    <Card className="p-5" id="terms">
+      <SectionTitle
+        className="mb-4"
+        hint={editable ? undefined : t('requests.termsReadOnly')}
+        actions={
+          editable && (
+            <Button variant="secondary" size="sm" onClick={() => setEditing(true)}>
+              <Pencil aria-hidden />
+              {t('requests.termsForm.edit')}
+            </Button>
+          )
+        }
+      >
+        {t('requests.proposedTerms')}
+      </SectionTitle>
+      <TermsSummary terms={request} basics />
+      {editing && <TermsStudio request={request} onClose={() => setEditing(false)} />}
+    </Card>
+  )
 }
 
-type Draft = Record<string, string>
-
-/** The draft keeps the liability as ONE figure on one basis (maxLiability.ts). */
-const BASIS = '__liability_basis'
-const LIABILITY = '__liability_value'
-
-export function ProposedTermsSection({ request }: { request: InsuranceRequestWithRefs }) {
-  const { t, i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage ?? 'en'
-  const { roles } = useAuth()
-  const { data: currencies } = useCurrencies()
+function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; onClose: () => void }) {
+  const { t } = useTranslation()
   const update = useUpdateProposedTerms(request.id)
-
-  const editable = canEditTerms(request.status, roles)
-  const [editing, setEditing] = useState(false)
-  const [draft, setDraft] = useState<Draft>({})
+  const [start] = useState(() => draftFromTerms(request))
+  const [draft, setDraft] = useState(start)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!editing) return
-    const next: Draft = {}
-    for (const key of PROPOSED_TERM_FIELDS) {
-      const value = request[key]
-      next[key] = FIELD_KIND[key] === 'enum' ? (value ?? '').toString() : amountToPlain(value)
-    }
-    const basis = liabilityBasis(request.max_liability_amount, request.max_liability_premium_multiple)
-    next[BASIS] = basis
-    next[LIABILITY] = basis === 'amount' ? next.max_liability_amount : next.max_liability_premium_multiple
-    setDraft(next)
-  }, [editing, request])
+  const values: ProposedTerms = {
+    ...termsColumns(draft),
+    product_structure: draft.product_structure || null,
+    currency_code: draft.currency_code || null,
+    declaration_frequency: draft.declaration_frequency || null,
+  }
+  // The policy's own checks; a term may still be empty here, so «required»
+  // is not an error but the list of what is open.
+  const { errors, warnings } = validatePolicy({
+    ...termsColumns(draft),
+    entity_id: request.entity_id,
+    policy_number: '-',
+    status: 'draft',
+    inception_date: '2000-01-01',
+    expiry_date: '2000-12-31',
+  })
+  const wrong = Object.entries(errors).filter(([, key]) => key !== 'required')
+  const missing = missingTerms(values)
+  const changed = JSON.stringify(draft) !== JSON.stringify(start)
 
   const save = async () => {
     setError(null)
-    const patch: Record<string, unknown> = {}
-    for (const key of PROPOSED_TERM_FIELDS) {
-      const raw = (draft[key] ?? '').trim()
-      if (FIELD_KIND[key] === 'enum') {
-        patch[key] = raw || null
-      } else {
-        patch[key] = parseAmount(raw)
-      }
-    }
-    Object.assign(patch, liabilityColumns((draft[BASIS] ?? 'amount') as LiabilityBasis, parseAmount(draft[LIABILITY] ?? '')))
     try {
-      await update.mutateAsync(patch as Partial<ProposedTerms>)
-      setEditing(false)
+      await update.mutateAsync(values)
+      onClose()
     } catch (failure) {
       setError(t(refusalOr(failure, 'common.saveFailed')))
     }
   }
 
-  const currency = request.currency_code ?? ''
-
-  /** Places and unit of a numeric term while it is being edited. */
-  const entry = (key: keyof ProposedTerms): { decimals: number; suffix?: string } => {
-    switch (FIELD_KIND[key]) {
-      case 'money':
-        return { decimals: 2, suffix: draft.currency_code || currency || undefined }
-      case 'percent':
-        return { decimals: 2, suffix: '%' }
-      case 'rate':
-        // numeric(8,5) for the premium rate, numeric(6,2) for the multiple.
-        return key === 'premium_rate_pct' ? { decimals: 5, suffix: '%' } : { decimals: 2 }
-      case 'days':
-        return { decimals: 0, suffix: t('policies.terms.daysSuffix') }
-      case 'enum':
-        return { decimals: 0 }
-    }
-  }
-
-  const display = (key: keyof ProposedTerms): string => {
-    if (key === 'max_liability_amount') {
-      // The basis that is stated, never an empty «× premium —» row beside it.
-      const parts = [
-        request.max_liability_amount !== null
-          ? `${formatAmount(Number(request.max_liability_amount), locale)} ${currency}`.trim()
-          : null,
-        request.max_liability_premium_multiple !== null
-          ? t('policies.terms.premiumMultiple', {
-              value: formatAmount(Number(request.max_liability_premium_multiple), locale, 1),
-            })
-          : null,
-      ].filter(Boolean)
-      return parts.length ? parts.join(' / ') : EM_DASH
-    }
-    const value = request[key]
-    if (value === null || value === undefined || value === '') return EM_DASH
-    switch (FIELD_KIND[key]) {
-      case 'enum':
-        if (key === 'currency_code') return String(value)
-        if (key === 'product_structure') return t(`policies.structures.${String(value)}`)
-        return t(`policies.frequencies.${String(value)}`)
-      case 'percent':
-        return formatPercent(Number(value) / 100, locale)
-      case 'rate':
-        return formatAmount(Number(value), locale, 2)
-      case 'days':
-        return t('policies.terms.days', { count: Number(value) })
-      case 'money':
-        return `${formatAmount(Number(value), locale)} ${currency}`.trim()
-    }
-  }
-
   return (
-    <Card className="p-5">
-      <SectionTitle
-        className="mb-3"
-        actions={
-          editable &&
-          (editing ? (
-            <>
-              <Button variant="secondary" size="sm" onClick={() => setEditing(false)}>
-                {t('common.cancel')}
-              </Button>
-              <Button size="sm" onClick={() => void save()} loading={update.isPending}>
-                {t('common.save')}
-              </Button>
-            </>
-          ) : (
-            <Button variant="secondary" size="sm" onClick={() => setEditing(true)}>
-              {t('common.edit')}
-            </Button>
-          ))
-        }
-      >
-        {t('requests.proposedTerms')}
-      </SectionTitle>
-
-      {!editable && !editing && (
-        <p className="mb-3 text-caption text-slate-500">{t('requests.termsReadOnly')}</p>
-      )}
-
-      {editing ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {PROPOSED_TERM_FIELDS.map((key) =>
-            key === 'max_liability_premium_multiple' ? null : key === 'max_liability_amount' ? (
-              <div key={key} className="sm:col-span-2">
-                <MaxLiabilityField
-                  basis={(draft[BASIS] ?? 'amount') as LiabilityBasis}
-                  onBasisChange={(basis) => setDraft((d) => ({ ...d, [BASIS]: basis }))}
-                  value={draft[LIABILITY] ?? ''}
-                  onChange={(plain) => setDraft((d) => ({ ...d, [LIABILITY]: plain }))}
-                  currency={draft.currency_code || currency || undefined}
-                  label={t('requests.terms.max_liability_amount')}
-                />
-              </div>
-            ) : key === 'product_structure' || key === 'declaration_frequency' ? (
-              // Two or three fixed choices: a switch, not a dropdown.
-              <ChoiceField
-                key={key}
-                label={t(`requests.terms.${key}`)}
-                className={key === 'product_structure' ? 'sm:col-span-2' : ''}
-              >
-                <Segmented
-                  value={draft[key] ?? ''}
-                  ariaLabel={t(`requests.terms.${key}`)}
-                  options={(key === 'product_structure' ? PRODUCT_STRUCTURES : DECLARATION_FREQUENCIES).map((v) => ({
-                    key: v,
-                    label: t(`policies.${key === 'product_structure' ? 'structures' : 'frequencies'}.${v}`),
-                  }))}
-                  onChange={(v) => setDraft((d) => ({ ...d, [key]: v }))}
-                />
-              </ChoiceField>
-            ) : (
-            <Field key={key} label={t(`requests.terms.${key}`)}>
-              {key === 'currency_code' ? (
-                <Select
-                  value={draft[key] ?? ''}
-                  onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
-                >
-                  <option value="">{t('common.notSelected')}</option>
-                  {(currencies ?? []).map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.code}
-                    </option>
-                  ))}
-                </Select>
-              ) : (
-                <AmountInput
-                  {...entry(key)}
-                  value={draft[key] ?? ''}
-                  onChange={(plain) => setDraft((d) => ({ ...d, [key]: plain }))}
-                />
-              )}
-            </Field>
-            ),
-          )}
+    <Modal
+      open
+      size="studio"
+      flush
+      icon={<ClipboardList />}
+      title={t('requests.termsForm.title', { number: request.request_number })}
+      description={request.legal_entities?.name}
+      unsaved={changed}
+      onClose={onClose}
+      status={
+        error && (
+          <span className="font-medium text-danger-700" role="alert">
+            {error}
+          </span>
+        )
+      }
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            {t('common.cancel')}
+          </Button>
+          <Button onClick={() => void save()} loading={update.isPending} disabled={!changed || wrong.length > 0}>
+            {t('requests.termsForm.save')}
+          </Button>
+        </>
+      }
+    >
+      <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(24rem*var(--ui-text,1)))] lg:overflow-hidden">
+        <div className="scrollbar-thin flex min-w-0 flex-col gap-4 bg-canvas p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto">
+          <TermsFields
+            draft={draft}
+            onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))}
+            message={(field) => {
+              const key = errors[field === 'max_liability' ? 'max_liability_amount' : field]
+              return key && key !== 'required' ? (
+                <span className="block text-caption font-medium text-danger-700" role="alert">
+                  {t(`policies.validation.${key}`)}
+                </span>
+              ) : null
+            }}
+          />
         </div>
-      ) : (
-        <dl className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-5 gap-y-2 text-small sm:grid-cols-[auto_minmax(0,1fr)]">
-          {PROPOSED_TERM_FIELDS.filter((key) => key !== 'max_liability_premium_multiple').map((key) => (
-            <div key={key} className="contents">
-              <dt className="text-slate-500">{t(`requests.terms.${key}`)}</dt>
-              <dd className="num text-right text-slate-800">{display(key)}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {error && (
-        <p className="mt-2 text-small text-neg-500" role="alert">
-          {error}
-        </p>
-      )}
-    </Card>
+        <aside className="scrollbar-thin min-w-0 border-t border-slate-200 bg-white p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+          <h3 className="mb-4 text-lead font-semibold text-slate-900">{t('policies.studio.reading')}</h3>
+          <TermsReading
+            draft={draft}
+            warnings={Object.values(warnings).filter((w) => w !== 'minPremiumAboveExpected').map((w) => t(`policies.validation.${w}`))}
+            missing={missing.map((m) => t(`requests.terms.${m}`))}
+          />
+        </aside>
+      </div>
+    </Modal>
   )
 }
