@@ -12,6 +12,7 @@
  *     on its own (a decision has no page), so the params carry what is.
  */
 
+import { itemLink } from '../data/worklist'
 import { formatAmount, formatDate } from '../../lib/format'
 import type { Task, TaskObjectType, TaskPriority, TaskType } from './types'
 
@@ -192,7 +193,7 @@ export function taskLink(
       return `/data/requests/${task.object_id}`
     case 'client_buyer_proposal':
       // A buyer a client proposed from the portal: resolved on the data desk.
-      return '/data?view=proposals'
+      return itemLink(`proposal:${task.object_id}`)
     case 'bank_statement_import':
       // The import's lines are resolved in Полисы › Платежи.
       return `/policies?view=payments&import=${task.object_id}`

@@ -27,6 +27,7 @@ import {
   Select,
   Spinner,
   Textarea,
+  WorkStepper,
 } from '../../components/ui'
 import type { RegistryRecord } from '../../lib/analytics'
 import { formatMoment } from '../../lib/format'
@@ -38,6 +39,7 @@ import { LinkExistingPanel } from './LinkExistingPanel'
 import { RegistryPanel } from './RegistryPanel'
 import { STATUS_TONE, canWorkRequests, isOpen } from './requests'
 import { informationManagers, staffName } from './staff'
+import { useWork } from './useWork'
 
 export function RequestPage() {
   const { id } = useParams<{ id: string }>()
@@ -52,6 +54,7 @@ export function RequestPage() {
   const take = useTakeRequest()
   const assign = useAssignRequest()
   const resolve = useResolveRequest()
+  const work = useWork()
   const [error, setError] = useState<string | null>(null)
   const [creating, setCreating] = useState<RegistryRecord | 'manual' | null>(null)
   const [rejecting, setRejecting] = useState(false)
@@ -92,6 +95,11 @@ export function RequestPage() {
 
   return (
     <div>
+      <WorkStepper
+        items={work.mine.map((i) => ({ id: i.key, to: i.to, name: i.company }))}
+        current={`request:${request.id}`}
+        label={t('data.work.stepper')}
+      />
       <DetailHeader
         eyebrow={`${t('data.request.eyebrow')} · ${request.request_number}`}
         title={request.requested_name ?? '—'}
@@ -187,7 +195,7 @@ export function RequestPage() {
                   <Button variant="secondary" onClick={() => void navigate(`/entities/${request.entity_id}?tab=financials`)}>
                     {t('data.request.openFinancials')}
                   </Button>
-                  <Button variant="secondary" onClick={() => void navigate(`/entities/${request.entity_id}/statements/new`)}>
+                  <Button variant="secondary" onClick={() => void navigate(`/entities/${request.entity_id}/statements/new${mineToWork ? `?request=${request.id}` : ''}`)}>
                     {t('data.request.enterStatement')}
                   </Button>
                 </>

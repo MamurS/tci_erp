@@ -200,6 +200,7 @@ describe('layout contract', () => {
       'PolicyFormPage.tsx': 'the sections of the form beside the sticky reading of the terms',
       'TermsFields.tsx': 'fields inside one section of the form, not cards',
       'EndorsementForm.tsx': 'fields inside one section of the form, not cards',
+      'CompanyDataModal.tsx': 'the fields of the form beside one registry panel, not cards',
       'DraftPage.tsx': 'the contract document beside a stacked, sticky contents / comments column',
       'PortalContractsPage.tsx': 'the contract document beside a stacked comments column',
       'PortalPoliciesPage.tsx': 'a list of policies beside the next-steps aside',

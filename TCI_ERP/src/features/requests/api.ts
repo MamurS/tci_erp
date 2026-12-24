@@ -5,8 +5,9 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { exactly, optimistic, rowAt, rowInList, rowInLists, rowOutOfList, updateRow } from '../../lib/optimistic'
+import { exactly, optimistic, rowAt, rowInList, rowInLists, updateRow } from '../../lib/optimistic'
 import { tci } from '../../lib/supabase'
+import type { PackageChanges } from './packageRows'
 import type {
   InsuranceRequest,
   InsuranceRequestHistoryRow,
@@ -26,7 +27,7 @@ const KEYS = {
 }
 
 const REQUEST_SELECT =
-  '*, legal_entities(name, country_code), insurance_request_buyers(id)'
+  '*, legal_entities(name, country_code), insurance_request_buyers(id, requested_amount, resolution_status)'
 const BUYER_SELECT = '*, legal_entities(name, country_code)'
 
 function invalidateRequest(
@@ -174,35 +175,25 @@ export function useRequestCreditCoverage(requestId: string) {
 
 export interface CreateRequestInput {
   entity_id: string
+  currency_code: string
   notes: string | null
   buyers: RequestBuyerInput[]
 }
 
+/** The submission and its package in one transaction (0107): a buyer the
+ * database refuses leaves no empty draft behind. */
 export function useCreateInsuranceRequest() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (input: CreateRequestInput): Promise<InsuranceRequest> => {
-      const { data, error } = await tci()
-        .from('insurance_requests')
-        .insert({ entity_id: input.entity_id, notes: input.notes })
-        .select()
-        .single()
+      const { data, error } = await tci().rpc('create_insurance_request', {
+        p_entity_id: input.entity_id,
+        p_currency_code: input.currency_code,
+        p_notes: input.notes,
+        p_buyers: input.buyers,
+      })
       if (error) throw error
-      const request = data as InsuranceRequest
-
-      if (input.buyers.length) {
-        const { error: buyersError } = await tci()
-          .from('insurance_request_buyers')
-          .insert(
-            input.buyers.map((b) => ({
-              ...b,
-              request_id: request.id,
-              resolution_status: b.entity_id ? 'ready' : 'pending_entity',
-            })),
-          )
-        if (buyersError) throw buyersError
-      }
-      return request
+      return data as InsuranceRequest
     },
     onSuccess: (request) => invalidateRequest(queryClient, request.id),
   })
@@ -265,37 +256,31 @@ export function useUpdateProposedTerms(requestId: string) {
   })
 }
 
-export function useAddRequestBuyer(requestId: string) {
+/** The package as changed on the screen: what was taken out goes first, so a
+ * company moved from one row to another is not in the package twice. */
+export function useSaveRequestPackage(requestId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (input: RequestBuyerInput) => {
-      const { error } = await tci().from('insurance_request_buyers').insert({
-        ...input,
-        request_id: requestId,
-        resolution_status: input.entity_id ? 'ready' : 'pending_entity',
-      })
-      if (error) throw error
+    mutationFn: async (changes: PackageChanges) => {
+      const table = () => tci().from('insurance_request_buyers')
+      const check = ({ error }: { error: unknown }) => {
+        if (error) throw error
+      }
+      if (changes.removed.length) check(await table().delete().in('id', changes.removed))
+      for (const c of changes.changed) check(await table().update(c.fields).eq('id', c.id))
+      for (const c of changes.identified) check(await tci().rpc('resolve_request_buyer', { p_buyer_row_id: c.id, p_entity_id: c.entityId }))
+      if (changes.added.length)
+        check(
+          await table().insert(
+            changes.added.map((b) => ({ ...b, request_id: requestId, resolution_status: b.entity_id ? 'ready' : 'pending_entity' })),
+          ),
+        )
     },
-    onSuccess: () => invalidateRequest(queryClient, requestId),
-  })
-}
-
-export function useRemoveRequestBuyer(requestId: string) {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationKey: ['insurance-requests', 'remove-buyer'],
-    mutationFn: async (buyerRowId: string) => {
-      const { error } = await tci()
-        .from('insurance_request_buyers')
-        .delete()
-        .eq('id', buyerRowId)
-      if (error) throw error
+    // Settled, not success: part of it may be saved when a later row is refused.
+    onSettled: () => {
+      invalidateRequest(queryClient, requestId)
+      void queryClient.invalidateQueries({ queryKey: ['agenda', 'tasks'] })
     },
-    // The buyer leaves the package at once; a refusal brings it back.
-    ...optimistic<string, void>(queryClient, {
-      patches: () => [rowOutOfList<RequestBuyerWithRefs, string>(KEYS.buyers(requestId), (id) => id)],
-      invalidate: () => [exactly(KEYS.request(requestId)), exactly(KEYS.requests)],
-    }),
   })
 }
 
@@ -309,7 +294,11 @@ export function useResolveRequestBuyer(requestId: string) {
       })
       if (error) throw error
     },
-    onSuccess: () => invalidateRequest(queryClient, requestId),
+    onSuccess: () => {
+      invalidateRequest(queryClient, requestId)
+      void queryClient.invalidateQueries({ queryKey: ['agenda', 'tasks'] })
+      void queryClient.invalidateQueries({ queryKey: ['data'] })
+    },
   })
 }
 

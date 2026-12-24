@@ -677,6 +677,39 @@
       "message": "The {{period}} statement (period end {{end}}) and all its figures will be deleted. This cannot be undone.",
       "confirm": "Delete statement",
       "failed": "The statement could not be deleted. Try again."
+    },
+    "entry": {
+      "paste": "Paste from Excel",
+      "thisPeriod": "This period",
+      "pasteLabel": "Statement rows",
+      "pasteHint": "Copy the whole table. Lines are found by code or caption; a single column of figures is laid in order.",
+      "openFile": "Open an Excel file",
+      "fileFailed": "The file could not be read. Save it as .xlsx or copy the table.",
+      "sheet": "Sheet",
+      "column": "Which column to take",
+      "columnN": "Column {{n}}",
+      "by": {
+        "code": "Lines found by code.",
+        "caption": "Lines found by caption.",
+        "order": "Figures laid in line order — please check."
+      },
+      "preview": "What will be entered",
+      "apply_one": "Enter {{count}} line",
+      "apply_other": "Enter {{count}} lines",
+      "nothingFound": "No lines of this form found",
+      "unmatched_one": "{{count}} row not found on the form",
+      "unmatched_other": "{{count}} rows not found on the form",
+      "filled": "{{n}} of {{total}} filled",
+      "balanced": "Balance agrees",
+      "unbalanced": "Balance differs by {{difference}}",
+      "warnings_one": "{{count}} remark",
+      "warnings_other": "{{count}} remarks",
+      "totals": "Count empty totals",
+      "save": "Save the statement",
+      "answersRequest": "Saving closes the data request and tells whoever asked for it.",
+      "leaveTitle": "Leave without saving?",
+      "leaveBody": "The figures you entered will be lost.",
+      "leave": "Leave"
     }
   },
   "rating": {
@@ -3443,7 +3476,7 @@
   "requests": {
     "subtitle": "Insurance submissions: from request to bound policy",
     "tabs": {
-      "mine": "My drafts",
+      "turn": "Your turn",
       "open": "In progress",
       "withClient": "With the client",
       "closed": "Closed"
@@ -3586,13 +3619,19 @@
     "resolve": {
       "notAllowed": "Only sales, credit underwriting, an information manager or an administrator can link buyers.",
       "pickFirst": "Find the company in the search field, or create it, then link it.",
-      "pickerLabel": "Company for «{{name}}»"
+      "pickerLabel": "Company for «{{name}}»",
+      "same": "In the registry under the same name:",
+      "similar": "Similar companies in the registry:",
+      "linkAll_one": "Link {{count}} match",
+      "linkAll_other": "Link {{count}} matches"
     },
     "package": {
       "hint": "One row per buyer. The limit is the effective one: the commercial adjustment when there is one, otherwise the credit decision; when the two differ, both are shown under it.",
       "state": "Status",
       "limit": "Limit",
-      "requested": "requested {{amount}}"
+      "requested": "requested {{amount}}",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
     },
     "eyebrow": "Insurance submission",
     "stages": {
@@ -3627,6 +3666,57 @@
       "edit": "Edit the terms",
       "title": "Terms of submission {{number}}",
       "save": "Save the terms"
+    },
+    "turnEmpty": "Nothing is waiting for you",
+    "board": {
+      "label": "View",
+      "list": "List",
+      "stages": "By stage",
+      "empty": "Nothing here",
+      "buyers_one": "{{count}} buyer",
+      "buyers_other": "{{count}} buyers",
+      "unidentified_one": "{{count}} buyer without a company",
+      "unidentified_other": "{{count}} buyers without a company",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "errors": {
+      "buyerTwice": "This company is already in the package.",
+      "closed": "The submission is already closed."
+    },
+    "edit": {
+      "open": "Change the package",
+      "title": "Buyer package of {{number}}",
+      "save": "Save the package",
+      "nothingChanged": "Nothing changed",
+      "createHint": "A buyer not in the registry can be typed by name — a company is matched to it later.",
+      "paste": "Paste from Excel",
+      "pasteHint": "Copy the rows of a table: name, amount and, if you have them, registration number and payment terms in days. Column order does not matter.",
+      "pasteAdd_one": "Add {{count}} buyer",
+      "pasteAdd_other": "Add {{count}} buyers",
+      "pasteNone": "No buyers found in this text",
+      "company": "Buyer",
+      "amount": "Limit",
+      "days": "Terms, days",
+      "companyOf": "Buyer, row {{n}}",
+      "amountOf": "Limit, row {{n}}",
+      "daysOf": "Payment terms in days, row {{n}}",
+      "remove": "Remove row {{n}}",
+      "daysForAll": "Terms for all:",
+      "total_one": "{{count}} buyer, total",
+      "total_other": "{{count}} buyers, total",
+      "currency": "Currency of the limits",
+      "locked": "A limit has already been requested for this buyer.",
+      "needApplicant": "Choose the applicant",
+      "needCurrency": "Choose the currency",
+      "needBuyer": "Add at least one buyer",
+      "needAmount": "Give a limit for every buyer",
+      "needName": "Name the buyer in every row"
+    },
+    "window": {
+      "total": "Requested {{asked}} · approved {{approved}}",
+      "confirmAll_one": "Confirm {{count}} decision",
+      "confirmAll_other": "Confirm all {{count}} decisions"
     }
   },
   "account": {
@@ -6666,36 +6756,30 @@
     }
   },
   "data": {
-    "sectionSubtitle": "The information manager’s desk: requests for companies and statements, data that has gone stale, and buyers clients proposed.",
+    "sectionSubtitle": "The information manager’s desk: all the work in one list, and companies with stale data.",
     "views": {
-      "queue": "Requests",
-      "freshness": "Data freshness",
-      "proposals": "Proposed buyers"
+      "queue": "Work",
+      "freshness": "Data freshness"
     },
     "queue": {
-      "hint": "A request goes to the information manager with the fewest open ones. Take one to start on it; hand it over if someone else should.",
-      "scope": "Which requests",
+      "hint": "What holds a limit decision or a policyholder comes first, then the oldest. A row opens the work itself.",
+      "scope": "Which work",
       "mine": "Mine",
-      "open": "All open",
+      "open": "Whole desk",
       "closed": "Closed",
       "empty": {
-        "mine": "Nothing assigned to you",
-        "open": "No open requests",
+        "mine": "All the work is done",
+        "open": "The desk has no work",
         "closed": "No closed requests yet"
       },
-      "emptyHint": "Requests arrive when someone searches for a company that is not in the registry, or asks for fresh statements on a company card.",
-      "buyersTitle": "Buyers in submissions without a company",
-      "buyersHint": "Named in an insurance submission and not yet matched to a company in the registry.",
-      "openSubmission": "Open the submission",
       "emptyHints": {
-        "mine": "New requests assigned to you will appear here.",
-        "open": "Requests arrive when someone searches for a company that is not in the registry, or asks for fresh statements on a company card.",
+        "mine": "New work will appear here.",
+        "open": "It appears when a buyer is named without a company, a limit waits for data, or a colleague asks for a company or statements.",
         "closed": "Completed and declined requests are kept here."
-      },
-      "submissionLink": "Submission {{number}}"
+      }
     },
     "fields": {
-      "kind": "Request",
+      "kind": "What is needed",
       "company": "Company",
       "requestedBy": "Requested by",
       "assignedTo": "Assigned to",
@@ -6706,12 +6790,14 @@
       "registrationNumber": "Registration number",
       "assignedAt": "Assigned on",
       "note": "Note",
-      "reason": "Reason",
-      "number": "No."
+      "reason": "Reason"
     },
     "kinds": {
       "new_company": "New company",
-      "statements_update": "Fresh statements"
+      "statements_update": "Fresh statements",
+      "limit": "Data for a limit",
+      "proposal": "Portal buyer",
+      "buyer": "Submission buyer"
     },
     "statuses": {
       "new": "New",
@@ -6766,7 +6852,7 @@
     },
     "link": {
       "title": "Already in our registry?",
-      "hint": "The company may already be here under another spelling. Pick it to close the request without a duplicate.",
+      "hint": "The company may already be in the registry under another spelling. Choose it to avoid a duplicate.",
       "query": "Search the registry",
       "none": "No similar company in the registry.",
       "use": "This is it"
@@ -6843,6 +6929,25 @@
       "notInformationManager": "A request can only be handed to an information manager.",
       "reasonRequired": "Give a reason the person who asked can act on.",
       "companyRequired": "Choose the company the request was resolved with."
+    },
+    "work": {
+      "waiting": "Who is waiting",
+      "since": "Waiting since",
+      "desk": "The desk",
+      "creditDesk": "Credit underwriting",
+      "noCompany": "No company yet",
+      "stepper": "The desk’s work"
+    },
+    "identify": {
+      "hint": "Which company is this? Check our registry first, then the official ones.",
+      "fromSubmission": "A buyer in submission {{number}} from {{applicant}}, limit asked for: {{amount}}.",
+      "rejectTitle": "Reject “{{name}}”"
+    },
+    "complete": {
+      "title": "Missing data",
+      "fill": "Fill in",
+      "enter": "Enter statements",
+      "statements": "No recent statements"
     }
   },
   "picker": {

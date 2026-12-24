@@ -22,10 +22,20 @@ import {
 } from '../limits/api'
 import { canHold, canRelease } from '../limits/release'
 import type { EffectiveLimit } from '../limits/types'
-import type { InsuranceRequestWithRefs } from './types'
+import type { InsuranceRequestWithRefs, RequestBuyerWithRefs } from './types'
 
-export function SalesWindowPanel({ request }: { request: InsuranceRequestWithRefs }) {
-  const { t } = useTranslation()
+export function SalesWindowPanel({
+  request,
+  buyers,
+}: {
+  request: InsuranceRequestWithRefs
+  buyers: readonly RequestBuyerWithRefs[]
+}) {
+  const { t, i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
+  const releaseAll = useReleaseDecision()
+  const [confirming, setConfirming] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const { roles } = useAuth()
   const { data: limits } = useEffectiveLimits({ insuranceRequestId: request.id })
   const { data: windowHours } = useSalesWindowHours()
@@ -34,6 +44,23 @@ export function SalesWindowPanel({ request }: { request: InsuranceRequestWithRef
 
   const mayAct = hasRole(roles, 'sales')
   const pending = (limits ?? []).filter((l) => !l.client_visible)
+  const requestedOf = new Map(buyers.filter((b) => b.entity_id).map((b) => [b.entity_id!, Number(b.requested_amount)]))
+  const ready = (limits ?? []).filter((l) => canRelease(l))
+  const asked = (limits ?? []).reduce((sum, l) => sum + (requestedOf.get(l.entity_id) ?? 0), 0)
+  const approved = (limits ?? []).reduce((sum, l) => sum + Number(l.outcome === 'approved' || l.outcome === 'partial' ? (l.approved_amount ?? 0) : 0), 0)
+  // One sum only where every limit is in the submission's currency.
+  const oneCurrency = (limits ?? []).every((l) => l.currency_code === request.currency_code)
+  const confirmAll = async () => {
+    setError(null)
+    setConfirming(true)
+    try {
+      for (const l of ready) await releaseAll.mutateAsync({ decisionId: l.decision_id })
+    } catch (failure) {
+      setError(t(refusalOr(failure, 'limits.release.actionFailed')))
+    } finally {
+      setConfirming(false)
+    }
+  }
 
   return (
     <Card className="border-accent-600/30 p-5">
@@ -45,6 +72,28 @@ export function SalesWindowPanel({ request }: { request: InsuranceRequestWithRef
         {t('requests.salesPanel')}
       </SectionTitle>
 
+      {Boolean(limits?.length) && (oneCurrency || ready.length > 1) && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50 px-4 py-3">
+          {oneCurrency && (
+            <p className="text-small text-slate-600" data-window-total>
+              {t('requests.window.total', {
+                asked: `${formatAmount(asked, locale)} ${request.currency_code}`,
+                approved: `${formatAmount(approved, locale)} ${request.currency_code}`,
+              })}
+            </p>
+          )}
+          {mayAct && ready.length > 1 && (
+            <Button size="sm" loading={confirming} onClick={() => void confirmAll()}>
+              {t('requests.window.confirmAll', { count: ready.length })}
+            </Button>
+          )}
+        </div>
+      )}
+      {error && (
+        <p className="mb-3 text-small text-neg-500" role="alert">
+          {error}
+        </p>
+      )}
       {!limits?.length ? (
         <p className="text-small text-slate-500">{t('requests.noDecisionsYet')}</p>
       ) : (
@@ -54,6 +103,7 @@ export function SalesWindowPanel({ request }: { request: InsuranceRequestWithRef
               key={limit.decision_id}
               buyerName={nameOf(limit.entity_id)}
               limit={limit}
+              requested={requestedOf.get(limit.entity_id) ?? null}
               salesWindowHours={windowHours ?? 24}
               mayAct={mayAct}
             />
@@ -71,11 +121,13 @@ export function SalesWindowPanel({ request }: { request: InsuranceRequestWithRef
 function DecisionRow({
   buyerName,
   limit,
+  requested,
   salesWindowHours,
   mayAct,
 }: {
   buyerName: string
   limit: EffectiveLimit
+  requested: number | null
   salesWindowHours: number
   mayAct: boolean
 }) {
@@ -113,6 +165,11 @@ function DecisionRow({
             ? `${formatAmount(Number(limit.approved_amount), locale)} ${limit.currency_code}`
             : EM_DASH}
         </span>
+        {requested !== null && requested !== Number(limit.approved_amount) && (
+          <span className="num text-caption text-slate-500">
+            {t('requests.package.requested', { amount: `${formatAmount(requested, locale)} ${limit.currency_code}` })}
+          </span>
+        )}
         {limit.commercially_adjusted && (
           <span className="num text-caption text-slate-500">
             {t('limits.stagePair', {

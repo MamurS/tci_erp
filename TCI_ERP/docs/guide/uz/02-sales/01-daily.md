@@ -12,7 +12,7 @@ Har kuni ertalab va kun tartibidagi har bir xabardan keyin.
 ## Qadamlar
 
 1. {{ui:nav.workspaces.sales.name}} ish maydonida {{ui:nav.agenda}} ni oching. Odatiy vazifalar: ariza shartlarini tasdiqlash (muddat — sotuv oynasi), mijoz qabul qildi — polisni rasmiylashtirish, mijoz rad etdi, deklaratsiya muddati, taklif muddati tugayapti.
-2. {{ui:nav.requests}} ni oching: {{ui:requests.statuses.sales_confirmation}} holatidagi arizalar sizni kutmoqda. Shartlar va limitlarni tekshiring, taklif tayyorlab mijozga yuboring ({{link:sales-offers}} ga qarang).
+2. {{ui:nav.requests}} bo‘limini oching: {{ui:requests.tabs.turn}} varag‘ida keyingi qadami sizda bo‘lgan arizalar; {{ui:requests.board.stages}} tugmasi barcha arizalarni bosqichlar bo‘yicha ko‘rsatadi. Shartlar va limitlarni tekshiring, taklifni tayyorlab mijozga yuboring (qarang: {{link:sales-offers}}).
 3. {{ui:requests.statuses.accepted}} holatidagi arizalarni polisga aylantiring ({{link:sales-submissions}} ga qarang).
 4. Amaldagi mijozga yangi bayerga limit kerak — {{ui:limits.requestLimit}} ({{link:sales-limit-requests}} ga qarang).
 5. Mijozlaringizning {{ui:nav.declarations}} va {{ui:nav.overdues}} bo‘limlarini tekshiring.

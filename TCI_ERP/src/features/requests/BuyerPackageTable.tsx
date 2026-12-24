@@ -6,12 +6,13 @@
  * (commercial when present, else credit). Three columns, so the table fits
  * beside the case panel. */
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import {
   Badge,
+  Button,
   Card,
   COL,
   EmptyState,
@@ -24,7 +25,9 @@ import { ReleaseBadge } from '../limits/ReleaseBadge'
 import { EntityRiskBadges } from '../risk/integrationBadges'
 import { useEffectiveLimits, useLimitRequests, useSalesWindowHours } from '../limits/api'
 import { outcomeTone, statusTone as limitStatusTone } from '../limits/machine'
-import { resolutionTone } from './machine'
+import { useAuth } from '../../auth/AuthContext'
+import { EditPackageModal } from './EditPackageModal'
+import { canEditPackage, resolutionTone } from './machine'
 import type { InsuranceRequestWithRefs, RequestBuyerWithRefs } from './types'
 
 export function BuyerPackageTable({
@@ -41,6 +44,9 @@ export function BuyerPackageTable({
   const { data: limitRequests } = useLimitRequests()
   const { data: windowHours } = useSalesWindowHours()
   const nowIso = new Date().toISOString()
+  const { roles } = useAuth()
+  const [editing, setEditing] = useState(false)
+  const editable = canEditPackage(request.status, roles)
 
   const limitByEntity = useMemo(
     () => new Map((limits ?? []).map((l) => [l.entity_id, l])),
@@ -63,7 +69,17 @@ export function BuyerPackageTable({
 
   return (
     <Card className="p-5">
-      <SectionTitle className="mb-3" hint={t('requests.package.hint')}>
+      <SectionTitle
+        className="mb-3"
+        hint={t('requests.package.hint')}
+        actions={
+          editable && (
+            <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>
+              {t('requests.edit.open')}
+            </Button>
+          )
+        }
+      >
         {t('requests.buyerPackage')}
       </SectionTitle>
 
@@ -152,10 +168,12 @@ export function BuyerPackageTable({
                         )}
                       </>
                     )}
-                    <span className="block text-caption font-normal text-slate-500">
+                    <span className="block text-caption font-normal whitespace-normal text-slate-500">
                       {t('requests.package.requested', {
                         amount: `${formatAmount(Number(buyer.requested_amount), locale)} ${currency}`.trim(),
                       })}
+                      {buyer.requested_payment_terms_days !== null &&
+                        ` · ${t('requests.package.days', { count: buyer.requested_payment_terms_days })}`}
                     </span>
                   </td>
                 </tr>
@@ -163,6 +181,9 @@ export function BuyerPackageTable({
             })}
           </tbody>
         </Table>
+      )}
+      {editing && (
+        <EditPackageModal request={request} buyers={buyers} withLimitRequest={new Set(openByEntity.keys())} onClose={() => setEditing(false)} />
       )}
     </Card>
   )

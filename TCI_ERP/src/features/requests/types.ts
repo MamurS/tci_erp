@@ -69,7 +69,7 @@ export interface InsuranceRequest extends ProposedTerms {
 
 export interface InsuranceRequestWithRefs extends InsuranceRequest {
   legal_entities: { name: string; country_code: string } | null
-  insurance_request_buyers: { id: string }[]
+  insurance_request_buyers: { id: string; requested_amount: number; resolution_status: BuyerResolutionStatus }[]
 }
 
 export interface InsuranceRequestBuyer {

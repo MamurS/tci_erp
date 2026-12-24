@@ -11,8 +11,11 @@ import { useAuth } from '../../auth/AuthContext'
 import { useEntities } from '../entities/api'
 import { EntityPicker } from '../entities/EntityPicker'
 import { EntityFormModal } from '../entities/EntityFormModal'
+import { matchCompany } from '../entities/matchCompany'
+import type { Candidate } from '../entities/matchCompany'
 import { useResolveRequestBuyer } from './api'
 import { refusalOr } from '../../lib/optimistic'
+import { useCountryName } from '../portfolio/useCountryName'
 import { canResolveBuyers } from './machine'
 import { resolutionSeed } from './resolutionSeed'
 import type { InsuranceRequestWithRefs, RequestBuyerWithRefs } from './types'
@@ -26,30 +29,71 @@ export function EntityResolutionSection({
 }) {
   const { t } = useTranslation()
   const { roles } = useAuth()
+  const { data: entities } = useEntities()
+  const resolve = useResolveRequestBuyer(request.id)
+  const [linking, setLinking] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const unresolved = buyers.filter(
     (b) => b.entity_id === null || b.resolution_status === 'pending_entity',
   )
 
+  // Companies of this package are taken; the rest of the registry is searched.
+  const registry = useMemo(() => {
+    const taken = new Set([request.entity_id, ...buyers.map((b) => b.entity_id)])
+    return (entities ?? []).filter((e) => !taken.has(e.id))
+  }, [entities, buyers, request.entity_id])
+
   // Once everything is resolved the section has nothing to say.
   if (!unresolved.length) return null
+
+  const found = unresolved.map((b) => ({ buyer: b, ...matchCompany(b.proposed_name, null, registry) }))
+  const exact = found.filter((f) => f.exact && found.filter((o) => o.exact?.id === f.exact!.id).length === 1)
+  const mayResolve = canResolveBuyers(roles)
+  const linkAll = async () => {
+    setError(null)
+    setLinking(true)
+    try {
+      for (const f of exact) await resolve.mutateAsync({ buyerRowId: f.buyer.id, entityId: f.exact!.id })
+    } catch (failure) {
+      setError(t(refusalOr(failure, 'requests.resolveFailed')))
+    } finally {
+      setLinking(false)
+    }
+  }
 
   return (
     <Card className="border-warn-500/30 p-5">
       <SectionTitle
         className="mb-3"
         hint={t('requests.entityResolutionHint')}
-        actions={<Badge tone="warn">{unresolved.length}</Badge>}
+        actions={
+          <span className="flex flex-wrap items-center gap-2">
+            {mayResolve && exact.length > 1 && (
+              <Button size="sm" loading={linking} onClick={() => void linkAll()}>
+                {t('requests.resolve.linkAll', { count: exact.length })}
+              </Button>
+            )}
+            <Badge tone="warn">{unresolved.length}</Badge>
+          </span>
+        }
       >
         {t('requests.entityResolution')}
       </SectionTitle>
 
+      {error && (
+        <p className="mb-3 text-small text-neg-500" role="alert">
+          {error}
+        </p>
+      )}
       <div className="flex flex-col gap-2">
-        {unresolved.map((buyer) => (
+        {found.map(({ buyer, exact: same, near }) => (
           <ResolveRow
             key={buyer.id}
             requestId={request.id}
             buyer={buyer}
-            disabled={!canResolveBuyers(roles)}
+            suggestions={same ? [same] : near}
+            certain={same !== null}
+            disabled={!mayResolve}
           />
         ))}
       </div>
@@ -60,13 +104,19 @@ export function EntityResolutionSection({
 function ResolveRow({
   requestId,
   buyer,
+  suggestions,
+  certain,
   disabled,
 }: {
   requestId: string
   buyer: RequestBuyerWithRefs
+  suggestions: readonly Candidate[]
+  /** The first of them is this very name (or number). */
+  certain: boolean
   disabled: boolean
 }) {
   const { t } = useTranslation()
+  const countryName = useCountryName()
   const resolve = useResolveRequestBuyer(requestId)
   const { data: entities } = useEntities()
   // Focusing the picker searches for the given name, trimmed of its legal
@@ -80,11 +130,11 @@ function ResolveRow({
   const [createOpen, setCreateOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const handleResolve = async () => {
-    if (!entityId) return
+  const link = async (id: string | null) => {
+    if (!id) return
     setError(null)
     try {
-      await resolve.mutateAsync({ buyerRowId: buyer.id, entityId })
+      await resolve.mutateAsync({ buyerRowId: buyer.id, entityId: id })
     } catch (failure) {
       // A sanctioned company cannot join a package (0085): said by name.
       setError(t(refusalOr(failure, 'requests.resolveFailed')))
@@ -94,7 +144,7 @@ function ResolveRow({
   // Why «Связать» cannot be pressed yet, said under the row and on hover.
   const blockedReason = disabled
     ? t('requests.resolve.notAllowed')
-    : !entityId
+    : !entityId && !suggestions.length
       ? t('requests.resolve.pickFirst')
       : null
 
@@ -105,6 +155,28 @@ function ResolveRow({
           {buyer.proposed_name ?? t('requests.unnamedBuyer')}
         </span>
       </p>
+      {!disabled && suggestions.length > 0 && (
+        <div className="mb-3 flex flex-col gap-2" data-suggestions>
+          <p className="text-caption text-slate-500">{t(certain ? 'requests.resolve.same' : 'requests.resolve.similar')}</p>
+          {suggestions.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              disabled={resolve.isPending}
+              onClick={() => void link(s.id)}
+              className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-accent-600 hover:bg-accent-50 focus-visible:outline-2 focus-visible:outline-accent-500 disabled:opacity-50"
+            >
+              <span className="min-w-0">
+                <span className="block text-body font-medium wrap-anywhere text-slate-900">{s.name}</span>
+                <span className="block text-caption text-slate-500">
+                  {[countryName(s.country_code), s.registration_number].filter(Boolean).join(' · ')}
+                </span>
+              </span>
+              <span className="text-small font-semibold text-accent-700">{t('data.link.use')}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="grid items-center gap-2 sm:grid-cols-[minmax(0,32rem)_auto]">
         <EntityPicker
           value={entityId}
@@ -119,7 +191,7 @@ function ResolveRow({
           <span title={blockedReason ?? undefined} className="inline-flex">
             <Button
               size="sm"
-              onClick={() => void handleResolve()}
+              onClick={() => void link(entityId)}
               disabled={disabled || !entityId}
               loading={resolve.isPending}
             >

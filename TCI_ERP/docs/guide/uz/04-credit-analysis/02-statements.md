@@ -14,8 +14,8 @@ Bayerning yillik yoki oraliq hisoboti kelib tushdi.
 
 1. Tashkilot kartochkasi › {{ui:entities.tabs.financials}} › hisobot qo‘shish.
 2. Shakl **bayer mamlakatiga** qarab tanlanadi: qator kodlari bilan milliy shakllar (O‘zbekiston, Rossiya, Qozog‘iston, Germaniya va boshqalar) yoki MHXS. Saqlangan hisobot qaysi shaklda kiritilgan bo‘lsa, o‘shanda qoladi.
-3. Davr, valyuta va birliklarni (birlik, ming, million) ko‘rsating. Qatorlarni kiriting; jamlarni shaklning o‘zi hisoblaydi.
-4. Saqlang. Tizim hisobotni MHXS ga o‘tkazadi va solishtirishlarni tekshiradi: mos kelmaydigan jami ogohlantirish sifatida ko‘rsatiladi.
+3. Davr, valyuta va birliklarni (birlik, ming, million) ko‘rsating. Qatorlarni kiriting — yonida o‘tgan davr raqamlari turadi, Enter keyingi qatorga o‘tkazadi — yoki {{ui:fin.entry.paste}} tugmasini bosing: jadval yoki Excel fayli qator kodi va nomi bo‘yicha joylashtiriladi, kiritishdan oldin tekshirasiz. {{ui:fin.entry.totals}} kiritilmagan jamlarni to‘ldiradi.
+4. Pastda nechta qator to‘ldirilgani va balans mosligi doim ko‘rinadi. Saqlang: tizim hisobotni MHXS ga o‘tkazadi va solishtiradi, mos kelmagan jami ogohlantirish sifatida ko‘rsatiladi.
 5. Tahlil o‘sha varaqda: vertikal va gorizontal tahlil, koeffitsiyentlar, pul oqimi, Altman Z-hisobi.
 
 ## Natija

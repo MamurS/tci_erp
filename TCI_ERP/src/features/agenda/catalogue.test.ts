@@ -293,7 +293,7 @@ describe('completion rules', () => {
     expect(
       taskLink({ object_type: 'entity_request', object_id: 'r1', params: { entity_id: null }, task_type: 'entity_request_resolved' }),
     ).toBeNull()
-    expect(taskLink({ object_type: 'client_buyer_proposal', object_id: 'p1', params: {} })).toBe('/data?view=proposals')
+    expect(taskLink({ object_type: 'client_buyer_proposal', object_id: 'p1', params: {} })).toBe('/data?view=queue&item=proposal:p1')
   })
 
   it('deep-links the Phase 4 object kinds', () => {

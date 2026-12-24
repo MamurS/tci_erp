@@ -12,11 +12,11 @@ A client wants to insure trade receivables, or a client filed a submission in th
 
 ## Steps
 
-1. {{ui:nav.requests}} › {{ui:requests.actions.create}}. Pick the policyholder or create the company, enter the expected turnover, the currency and the terms wanted.
+1. {{ui:nav.requests}} › {{ui:requests.actions.create}}. Choose the applicant (or ask for the company if it is not there) and the currency of the limits.
 
 {{shot:sales-submissions}}
 
-2. Add the **buyer package**: each buyer with the limit requested and the payment terms. A buyer not in the registry can be entered by name only: an information manager creates the company, and you {{ui:requests.actions.resolve}} it to the submission.
+2. Put together the **buyer package**: a limit and payment terms for each. {{ui:requests.edit.paste}} takes a ready list: copy the rows of a table and buyers in the registry are matched by themselves. Type a buyer who is not in the registry by name. Until underwriting the package is changed with {{ui:requests.edit.open}}, and names are linked to companies with one press — by you or the information manager.
 3. Submit. From here it moves by itself: {{ui:requests.statuses.entity_resolution}} → {{ui:requests.statuses.underwriting}} (credit underwriting: ratings and limits) → {{ui:requests.statuses.commercial_review}} (policy terms) → {{ui:requests.statuses.sales_confirmation}}.
 4. The submission page shows its stages at the top and, on the right of every tab, the panel {{ui:requests.case.title}}: the year's premium, what is ready, who has the submission now and which step is open.
 5. At {{ui:requests.statuses.sales_confirmation}} check the terms and the limit decisions and send the client an offer — the submission moves to {{ui:requests.statuses.client_review}}.

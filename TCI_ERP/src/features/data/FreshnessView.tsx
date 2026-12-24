@@ -10,12 +10,16 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import {
+  actionsCol,
   Badge,
+  Button,
   Card,
   COL,
   EmptyState,
   labelCol,
+  LinkButton,
   LinkRow,
+  RowActions,
   Segmented,
   Spinner,
   Table,
@@ -25,8 +29,9 @@ import {
 import { formatDate } from '../../lib/format'
 import { useCountryName } from '../portfolio/useCountryName'
 import { useDataFreshness } from './api'
+import { CompanyDataModal } from './CompanyDataModal'
 import { FRESHNESS_REASONS } from './types'
-import type { FreshnessReason } from './types'
+import type { FreshnessReason, FreshnessRow } from './types'
 
 const REASON_TONE: Record<FreshnessReason, 'neg' | 'warn' | 'neutral'> = {
   no_statements: 'neg',
@@ -46,6 +51,7 @@ export function FreshnessView() {
   const locale = i18n.resolvedLanguage ?? 'en'
   const countryName = useCountryName()
   const { data, isLoading } = useDataFreshness()
+  const [filling, setFilling] = useState<FreshnessRow | null>(null)
   const [reason, setReason] = useState<'all' | FreshnessReason>('all')
 
   const all = useMemo(() => data ?? [], [data])
@@ -81,7 +87,7 @@ export function FreshnessView() {
           <EmptyState title={t('data.freshness.empty')} hint={t('data.freshness.emptyHint')} />
         </Card>
       ) : (
-        <Table dense yields={[4, 1, 3]} columns={[COL.fill, '8.5rem', labelCol('freshnessReason'), COL.date, '8rem', labelCol('openDataRequest')]}>
+        <Table dense yields={[4, 1, 3]} columns={[COL.fill, '8.5rem', labelCol('freshnessReason'), COL.date, '8rem', labelCol('openDataRequest'), actionsCol(['fillCompany'])]}>
           <thead>
             <tr>
               <th>{t('data.fields.company')}</th>
@@ -89,6 +95,7 @@ export function FreshnessView() {
               <th>{t('data.freshness.reason')}</th>
               <th>{t('data.freshness.latestPeriod')}</th>
               <th>{t('data.freshness.gaps')}</th>
+              <th />
               <th />
             </tr>
           </thead>
@@ -131,12 +138,24 @@ export function FreshnessView() {
                       </Link>
                     )}
                   </td>
+                  <RowActions>
+                    {r.reason === 'missing_registry' ? (
+                      <Button size="sm" variant="secondary" onClick={() => setFilling(r)}>
+                        {t('data.complete.fill')}
+                      </Button>
+                    ) : (
+                      <LinkButton size="sm" variant="secondary" to={`/entities/${r.entity_id}/statements/new`}>
+                        {t('data.complete.enter')}
+                      </LinkButton>
+                    )}
+                  </RowActions>
                 </LinkRow>
               )
             })}
           </tbody>
         </Table>
       )}
+      {filling && <CompanyDataModal entityId={filling.entity_id} onClose={() => setFilling(null)} />}
     </div>
   )
 }

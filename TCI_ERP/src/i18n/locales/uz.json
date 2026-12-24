@@ -677,6 +677,39 @@
       "message": "{{period}} davri hisoboti (davr oxiri {{end}}) barcha ko‘rsatkichlari bilan o‘chiriladi. Bu amal qaytarilmas.",
       "confirm": "Hisobotni o‘chirish",
       "failed": "Hisobotni o‘chirib bo‘lmadi. Qayta urinib ko‘ring."
+    },
+    "entry": {
+      "paste": "Exceldan qo‘yish",
+      "thisPeriod": "Shu davr",
+      "pasteLabel": "Hisobot qatorlari",
+      "pasteHint": "Jadvalni to‘liq nusxalang. Qatorlar kodi yoki nomi bo‘yicha topiladi; bitta ustun raqamlar tartib bilan joylashadi.",
+      "openFile": "Excel faylini ochish",
+      "fileFailed": "Faylni o‘qib bo‘lmadi. Uni .xlsx sifatida saqlang yoki jadvalni nusxalang.",
+      "sheet": "Varaq",
+      "column": "Qaysi ustun olinsin",
+      "columnN": "{{n}}-ustun",
+      "by": {
+        "code": "Qatorlar kod bo‘yicha topildi.",
+        "caption": "Qatorlar nomi bo‘yicha topildi.",
+        "order": "Raqamlar qatorlar tartibida joylashtirildi — tekshiring."
+      },
+      "preview": "Nima kiritiladi",
+      "apply_one": "{{count}} ta qatorni kiritish",
+      "apply_other": "{{count}} ta qatorni kiritish",
+      "nothingFound": "Bu shaklning qatorlari topilmadi",
+      "unmatched_one": "{{count}} ta qator shaklda topilmadi",
+      "unmatched_other": "{{count}} ta qator shaklda topilmadi",
+      "filled": "{{total}} tadan {{n}} tasi to‘ldirilgan",
+      "balanced": "Balans mos",
+      "unbalanced": "Balans farqi {{difference}}",
+      "warnings_one": "{{count}} ta eslatma",
+      "warnings_other": "{{count}} ta eslatma",
+      "totals": "Bo‘sh jamlarni hisoblash",
+      "save": "Hisobotni saqlash",
+      "answersRequest": "Saqlangach, ma’lumot so‘rovi yopiladi va so‘ragan xodim xabardor qilinadi.",
+      "leaveTitle": "Saqlamasdan chiqasizmi?",
+      "leaveBody": "Kiritilgan raqamlar yo‘qoladi.",
+      "leave": "Chiqish"
     }
   },
   "rating": {
@@ -3443,7 +3476,7 @@
   "requests": {
     "subtitle": "Sug‘urta arizalari: so‘rovdan rasmiylashtirilgan polisgacha",
     "tabs": {
-      "mine": "Mening qoralamalarim",
+      "turn": "Sizning navbatingiz",
       "open": "Ishda",
       "withClient": "Mijozda",
       "closed": "Yopilgan"
@@ -3586,13 +3619,19 @@
     "resolve": {
       "notAllowed": "Bayerlarni faqat sotuv, kredit anderrayteri, axborot menejeri yoki administrator bog‘lay oladi.",
       "pickFirst": "Tashkilotni qidiruv maydonidan toping yoki yangisini yarating, so‘ng bog‘lang.",
-      "pickerLabel": "«{{name}}» uchun tashkilot"
+      "pickerLabel": "«{{name}}» uchun tashkilot",
+      "same": "Reyestrda aynan shu nom bilan bor:",
+      "similar": "Reyestrdagi o‘xshash tashkilotlar:",
+      "linkAll_one": "{{count}} ta moslikni bog‘lash",
+      "linkAll_other": "{{count}} ta moslikni bog‘lash"
     },
     "package": {
       "hint": "Har bir bayer — alohida qator. Limit — amaldagisi: tijorat tuzatishi bo‘lsa, u, aks holda kredit qarori; ular farq qilsa, ikkalasi ham ostida ko‘rsatiladi.",
       "state": "Holat",
       "limit": "Limit",
-      "requested": "so‘ralgan {{amount}}"
+      "requested": "so‘ralgan {{amount}}",
+      "days_one": "{{count}} kun",
+      "days_other": "{{count}} kun"
     },
     "eyebrow": "Sug‘urta arizasi",
     "stages": {
@@ -3627,6 +3666,57 @@
       "edit": "Shartlarni o‘zgartirish",
       "title": "{{number}} arizasi shartlari",
       "save": "Shartlarni saqlash"
+    },
+    "turnEmpty": "Hozir sizdan hech narsa kutilmayapti",
+    "board": {
+      "label": "Ro‘yxat ko‘rinishi",
+      "list": "Ro‘yxat",
+      "stages": "Bosqichlar bo‘yicha",
+      "empty": "Bo‘sh",
+      "buyers_one": "{{count}} ta bayer",
+      "buyers_other": "{{count}} ta bayer",
+      "unidentified_one": "{{count}} ta bayer tashkilotsiz",
+      "unidentified_other": "{{count}} ta bayer tashkilotsiz",
+      "days_one": "{{count}} kun",
+      "days_other": "{{count}} kun"
+    },
+    "errors": {
+      "buyerTwice": "Bu tashkilot to‘plamda allaqachon bor.",
+      "closed": "Ariza allaqachon yopilgan."
+    },
+    "edit": {
+      "open": "To‘plamni o‘zgartirish",
+      "title": "{{number}} arizasining bayerlar to‘plami",
+      "save": "To‘plamni saqlash",
+      "nothingChanged": "O‘zgarish yo‘q",
+      "createHint": "Reyestrda yo‘q bayerni nomi bilan yozing — tashkilot keyinroq bog‘lanadi.",
+      "paste": "Exceldan qo‘yish",
+      "pasteHint": "Jadval qatorlarini nusxalang: nomi, summasi, bo‘lsa — ro‘yxat raqami va to‘lov muddati (kun). Ustunlar tartibi muhim emas.",
+      "pasteAdd_one": "{{count}} ta bayerni qo‘shish",
+      "pasteAdd_other": "{{count}} ta bayerni qo‘shish",
+      "pasteNone": "Bu matnda bayerlar topilmadi",
+      "company": "Bayer",
+      "amount": "Limit",
+      "days": "Muddat, kun",
+      "companyOf": "Bayer, {{n}}-qator",
+      "amountOf": "Limit, {{n}}-qator",
+      "daysOf": "To‘lov muddati kunlarda, {{n}}-qator",
+      "remove": "{{n}}-qatorni olib tashlash",
+      "daysForAll": "Hammasi uchun muddat:",
+      "total_one": "{{count}} ta bayer, jami",
+      "total_other": "{{count}} ta bayer, jami",
+      "currency": "Limitlar valyutasi",
+      "locked": "Bu bayer bo‘yicha limit so‘rovi allaqachon berilgan.",
+      "needApplicant": "Arizachini tanlang",
+      "needCurrency": "Valyutani tanlang",
+      "needBuyer": "Kamida bitta bayer qo‘shing",
+      "needAmount": "Har bir bayer uchun limitni kiriting",
+      "needName": "Har bir qatorda bayerni ko‘rsating"
+    },
+    "window": {
+      "total": "So‘ralgan {{asked}} · tasdiqlangan {{approved}}",
+      "confirmAll_one": "{{count}} ta qarorni tasdiqlash",
+      "confirmAll_other": "Barcha {{count}} ta qarorni tasdiqlash"
     }
   },
   "account": {
@@ -6666,36 +6756,30 @@
     }
   },
   "data": {
-    "sectionSubtitle": "Axborot menejerining ish joyi: tashkilot va hisobot so‘rovlari, eskirgan ma’lumotlar hamda mijozlar taklif qilgan bayerlar.",
+    "sectionSubtitle": "Axborot menejerining ish joyi: barcha ishlar bitta ro‘yxatda va ma’lumotlari eskirgan tashkilotlar.",
     "views": {
-      "queue": "So‘rovlar",
-      "freshness": "Ma’lumotlar dolzarbligi",
-      "proposals": "Taklif qilingan bayerlar"
+      "queue": "Ishlar",
+      "freshness": "Ma’lumotlar dolzarbligi"
     },
     "queue": {
-      "hint": "So‘rov eng kam ochiq so‘rovi bo‘lgan axborot menejeriga tushadi. So‘rovni ishga oling yoki hamkasbga topshiring.",
-      "scope": "Qaysi so‘rovlar",
+      "hint": "Avval limit qarorini yoki sug‘urtalanuvchini kutdirayotgan ishlar, so‘ng eng eskilari. Qator ishning o‘zini ochadi.",
+      "scope": "Qaysi ishlar",
       "mine": "Meniki",
-      "open": "Barcha ochiqlar",
+      "open": "Butun bo‘lim",
       "closed": "Yopilganlar",
       "empty": {
-        "mine": "Sizga so‘rov biriktirilmagan",
-        "open": "Ochiq so‘rovlar yo‘q",
+        "mine": "Barcha ishlar bajarilgan",
+        "open": "Bo‘limda ish yo‘q",
         "closed": "Yopilgan so‘rovlar hali yo‘q"
       },
-      "emptyHint": "So‘rovlar kimdir reyestrda yo‘q tashkilotni qidirganda yoki tashkilot kartochkasida yangi hisobot so‘raganda paydo bo‘ladi.",
-      "buyersTitle": "Arizalardagi tashkilotsiz bayerlar",
-      "buyersHint": "Sug‘urta arizasida ko‘rsatilgan, ammo reyestrdagi tashkilot bilan hali bog‘lanmagan.",
-      "openSubmission": "Arizani ochish",
       "emptyHints": {
-        "mine": "Sizga biriktirilgan yangi so‘rovlar shu yerda paydo bo‘ladi.",
-        "open": "So‘rovlar kimdir reyestrda yo‘q tashkilotni qidirganda yoki tashkilot kartochkasida yangi hisobot so‘raganda paydo bo‘ladi.",
+        "mine": "Yangi ishlar shu yerda paydo bo‘ladi.",
+        "open": "Ish bayer tashkilotsiz ko‘rsatilganda, limit ma’lumot kutganda yoki hamkasb tashkilot yoxud hisobot so‘raganda paydo bo‘ladi.",
         "closed": "Bajarilgan va rad etilgan so‘rovlar shu yerda saqlanadi."
-      },
-      "submissionLink": "Ariza {{number}}"
+      }
     },
     "fields": {
-      "kind": "So‘rov",
+      "kind": "Nima kerak",
       "company": "Tashkilot",
       "requestedBy": "So‘ragan",
       "assignedTo": "Ijrochi",
@@ -6706,12 +6790,14 @@
       "registrationNumber": "Ro‘yxatdan o‘tish raqami",
       "assignedAt": "Biriktirilgan",
       "note": "Izoh",
-      "reason": "Sabab",
-      "number": "№"
+      "reason": "Sabab"
     },
     "kinds": {
       "new_company": "Yangi tashkilot",
-      "statements_update": "Yangi hisobot"
+      "statements_update": "Yangi hisobot",
+      "limit": "Limit ma’lumotlari",
+      "proposal": "Portaldagi bayer",
+      "buyer": "Arizadagi bayer"
     },
     "statuses": {
       "new": "Yangi",
@@ -6766,7 +6852,7 @@
     },
     "link": {
       "title": "Reyestrimizda bormi?",
-      "hint": "Tashkilot reyestrda boshqa yozilishda bo‘lishi mumkin. Uni tanlang — so‘rov dublikatsiz yopiladi.",
+      "hint": "Tashkilot reyestrda boshqa yozilishda bo‘lishi mumkin. Dublikat yaratmaslik uchun uni tanlang.",
       "query": "Reyestrdan qidirish",
       "none": "Reyestrda o‘xshash tashkilot yo‘q.",
       "use": "Aynan shu"
@@ -6843,6 +6929,25 @@
       "notInformationManager": "So‘rovni faqat axborot menejeriga topshirish mumkin.",
       "reasonRequired": "Sababni ko‘rsating — uni so‘rovni yaratgan xodim o‘qiydi.",
       "companyRequired": "So‘rov qaysi tashkilot bilan yopilishini tanlang."
+    },
+    "work": {
+      "waiting": "Kim kutmoqda",
+      "since": "Kutish boshi",
+      "desk": "Bo‘lim",
+      "creditDesk": "Kredit anderraytingi",
+      "noCompany": "Tashkilot ko‘rsatilmagan",
+      "stepper": "Bo‘lim ishlari"
+    },
+    "identify": {
+      "hint": "Bu qaysi tashkilot? Avval reyestrimizni, so‘ng rasmiy reyestrlarni tekshiring.",
+      "fromSubmission": "{{applicant}} arizasidagi bayer ({{number}}), so‘ralgan limit: {{amount}}.",
+      "rejectTitle": "«{{name}}»ni rad etish"
+    },
+    "complete": {
+      "title": "Yetishmayotgan ma’lumotlar",
+      "fill": "To‘ldirish",
+      "enter": "Hisobot kiritish",
+      "statements": "Yangi hisobot yo‘q"
     }
   },
   "picker": {

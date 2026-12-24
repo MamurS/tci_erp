@@ -22,6 +22,7 @@
  * screen the work is done on, which is often more precise.
  */
 
+import { itemLink } from '../data/worklist'
 import type { AgendaRow } from './board'
 import type { Task, TaskType } from './types'
 
@@ -295,8 +296,11 @@ const policyWork =
 export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
   buyer_needs_entity: (row, lead, names) =>
     lead.object_type === 'client_buyer_proposal'
-      ? { path: '/data?view=proposals', action: 'resolve', crumbs: [{ key: 'nav.data' }, { key: 'agenda.dest.place.proposals' }] }
-      : submission('resolve', 'buyers')(row, lead, names),
+      ? { path: itemLink(`proposal:${lead.object_id}`), action: 'resolve', crumbs: [{ key: 'nav.data' }, { key: 'agenda.dest.place.proposals' }] }
+      : // The desk identifies the buyer in its own list: it may not open the submission.
+        lead.target_role === 'information_manager' && str(lead.params?.buyer_row_id)
+        ? { path: itemLink(`buyer:${str(lead.params?.buyer_row_id)}`), action: 'resolve', crumbs: [{ key: 'nav.data' }, { key: 'data.kinds.buyer' }] }
+        : submission('resolve', 'buyers')(row, lead, names),
   buyer_needs_rating: rating,
   rating_stale: rating,
   rating_new_statements: rating,

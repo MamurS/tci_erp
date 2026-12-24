@@ -19,24 +19,39 @@ interface Candidate {
   registration_number: string | null
 }
 
-export function LinkExistingPanel({ initialQuery, onLink }: { initialQuery: string; onLink: (entityId: string) => void }) {
+export function LinkExistingPanel({
+  initialQuery,
+  registrationNumber = null,
+  busy = false,
+  onLink,
+}: {
+  initialQuery: string
+  /** Given with the name: a company holding it is the answer, whatever its name. */
+  registrationNumber?: string | null
+  busy?: boolean
+  onLink: (entityId: string) => void
+}) {
   const { t } = useTranslation()
   const countryName = useCountryName()
   const [query, setQuery] = useState(initialQuery)
   const q = query.trim()
   const candidates = useQuery({
-    queryKey: ['entities', 'link-candidates', q],
+    queryKey: ['entities', 'link-candidates', q, registrationNumber ?? ''],
     enabled: q.length >= 2,
     queryFn: async (): Promise<Candidate[]> => {
       // the fuzzy match catches a different spelling, the plain one a fragment
-      const [similar, plain] = await Promise.all([
+      const [similar, plain, number] = await Promise.all([
         tci().rpc('similar_entities', { p_name: q }),
         tci().from('legal_entities').select('id, name, country_code, registration_number').ilike('name', `%${q}%`).limit(8),
+        registrationNumber
+          ? tci().from('legal_entities').select('id, name, country_code, registration_number').eq('registration_number', registrationNumber).limit(3)
+          : null,
       ])
       if (similar.error) throw similar.error
       if (plain.error) throw plain.error
+      if (number?.error) throw number.error
       const seen = new Set<string>()
-      return [...((similar.data ?? []) as Candidate[]), ...((plain.data ?? []) as Candidate[])].filter((c) =>
+      return [...((number?.data ?? []) as Candidate[]), ...((similar.data ?? []) as Candidate[]), ...((plain.data ?? []) as Candidate[])].filter((c) =>
         seen.has(c.id) ? false : (seen.add(c.id), true),
       )
     },
@@ -62,7 +77,7 @@ export function LinkExistingPanel({ initialQuery, onLink }: { initialQuery: stri
                   {[countryName(c.country_code), c.registration_number].filter(Boolean).join(' · ')}
                 </p>
               </div>
-              <Button size="sm" variant="secondary" onClick={() => onLink(c.id)}>
+              <Button size="sm" variant="secondary" disabled={busy} onClick={() => onLink(c.id)}>
                 {t('data.link.use')}
               </Button>
             </li>

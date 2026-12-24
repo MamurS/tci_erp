@@ -160,7 +160,7 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
         hint={t('fin.noStatementsHint')}
         action={
           mayEnter ? (
-            <LinkButton to={`/buyers/${entityId}/statements/new`}>
+            <LinkButton to={`/entities/${entityId}/statements/new`}>
               <Plus />
               {t('fin.addStatement')}
             </LinkButton>
@@ -266,7 +266,7 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
               {t('fin.manageStatements')} ({all.length})
             </Button>
             {mayEnter && (
-              <LinkButton size="sm" to={`/buyers/${entityId}/statements/new`}>
+              <LinkButton size="sm" to={`/entities/${entityId}/statements/new`}>
                 <Plus />
                 {t('fin.addStatement')}
               </LinkButton>
@@ -597,7 +597,7 @@ function ManageStatementsModal({
                 <RowActions>
                   {mayEdit && (
                     <>
-                      <LinkButton variant="secondary" size="sm" to={`/buyers/${entityId}/statements/${s.id}/edit`}>
+                      <LinkButton variant="secondary" size="sm" to={`/entities/${entityId}/statements/${s.id}/edit`}>
                         {t('common.edit')}
                       </LinkButton>
                       <Button variant="dangerOutline" size="sm" onClick={() => setConfirming(s)}>

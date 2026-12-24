@@ -29,7 +29,7 @@ import { useAdminUsers } from '../features/admin/api'
 import { useSecurityAlerts, useUserSecurity } from '../features/admin/securityApi'
 import { useClaims } from '../features/claims'
 import { isOpen as claimIsOpen } from '../features/claims/machine'
-import { useDataFreshness, useEntityRequests, usePendingProposalCount } from '../features/data/api'
+import { useDataFreshness, useEntityRequests, useBuyerProposals } from '../features/data/api'
 import { useUzsRates } from '../features/declarations/api'
 import { premiumAccrualUzs } from '../features/declarations/summary'
 import { latestUzsRate } from '../features/limits/authority'
@@ -191,7 +191,7 @@ function DataKpis() {
   const { session } = useAuth()
   const requests = useEntityRequests()
   const freshness = useDataFreshness()
-  const proposals = usePendingProposalCount()
+  const proposals = useBuyerProposals()
   const f = requests.data && freshness.data ? dataFigures(requests.data, freshness.data, session?.user.id) : null
   return (
     <>
@@ -202,7 +202,7 @@ function DataKpis() {
         value={f?.open}
         note={f?.mine ? t('dashboard.role.mine', { count: f.mine }) : null}
       />
-      <Tile to="/data?view=proposals" icon={UserRoundSearch} k="proposals" value={proposals.data?.length} />
+      <Tile to="/data?view=queue" icon={UserRoundSearch} k="proposals" value={proposals.data?.length} />
       <Tile to="/data?view=freshness" icon={FileQuestion} k="noStatements" value={f?.noStatements} />
       <Tile to="/data?view=freshness" icon={FileClock} k="staleStatements" value={f?.stale} />
       <Tile to="/data?view=freshness" icon={FileWarning} k="missingRegistry" value={f?.registry} />

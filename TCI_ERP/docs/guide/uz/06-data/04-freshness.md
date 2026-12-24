@@ -12,7 +12,7 @@ Limit so‘rovi ma’lumot kutmoqda yoki dolzarblik ro‘yxatida tashkilot paydo
 ## Qadamlar
 
 1. «Limit so‘rovi uchun ma’lumot kerak» vazifasi nima yetishmasligini aytadi: ro‘yxatdan o‘tish raqami, manzil, tarmoq, hisobot yoki 18 oydan eski bo‘lmagan hisobot.
-2. Yetishmayotganini kiriting. Hamma narsa yetarli bo‘lishi bilan so‘rov kredit anderraytingi navbatiga **o‘zi** qaytadi.
+2. {{ui:data.complete.fill}} tugmasi bilan yetishmayotgan rekvizitlarni ro‘yxatdan chiqmasdan kiriting yoki {{ui:data.complete.enter}}. Hamma narsa yetarli bo‘lishi bilan so‘rov kredit anderraytingi navbatiga **o‘zi** qaytadi.
 3. {{ui:data.views.freshness}}: jonli ishlari bor tashkilotlar — ochiq so‘rov, amaldagi limit, arizadagi bayer, amaldagi polis — va ularning birinchi muammosi.
 
 ## Natija
