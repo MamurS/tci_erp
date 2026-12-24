@@ -122,7 +122,8 @@ export function validatePolicy(values: PolicyFormValues): PolicyValidation {
     values.premium_rate_pct !== null &&
     values.estimated_annual_turnover !== null &&
     values.estimated_annual_turnover > 0 &&
-    values.minimum_premium > (values.premium_rate_pct / 100) * values.estimated_annual_turnover
+    // To the cent: a turnover typed from the premium («33,333,333.33») is not below it.
+    values.minimum_premium > Math.round(values.premium_rate_pct * values.estimated_annual_turnover) / 100
   ) {
     warnings.minimum_premium = 'minPremiumAboveExpected'
   }

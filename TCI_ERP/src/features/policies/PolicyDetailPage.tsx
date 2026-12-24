@@ -5,7 +5,7 @@
  * the compact status history timeline.
  */
 
-import { Ban, FileText } from 'lucide-react'
+import { Ban, FileText, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -32,7 +32,7 @@ import { offerToday as tashkentToday } from '../offers/machine'
 import type { MenuAction } from '../../components/ui'
 import type { TabDef } from '../../components/ui'
 import { ClaimsSection } from '../claims'
-import { EM_DASH, formatAmount, formatMoment, formatPercent, formatRate, formatDate } from '../../lib/format'
+import { EM_DASH, formatMoment, formatDate } from '../../lib/format'
 import { PolicyLimitsSection } from '../limits/PolicyLimitsSection'
 import { usePolicyOriginRequest } from '../requests/api'
 import { DraftContractSection } from '../wording'
@@ -40,6 +40,8 @@ import { EndorsementForm } from './endorsements/EndorsementForm'
 import { EndorsementsTab } from './endorsements/EndorsementsTab'
 import { mayEndorse } from './endorsements/model'
 import { RenewalPanel } from './renewal/RenewalPanel'
+import { PolicyNow } from './PolicyNow'
+import { TermsSummary } from './terms/TermsSummary'
 import { PolicyPremiumTab } from './PolicyPremiumTab'
 import { ConcentrationPanel } from '../risk/integrationConcentration'
 import { useAuth } from '../../auth/AuthContext'
@@ -188,8 +190,17 @@ function PolicyBody({
         // two thirds broke every name over four lines.
         <div className="flex flex-col gap-6">
           <PanelGrid cols="xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <TermsCard policy={policy} />
-            <HistoryTimeline policyId={policyId} />
+            <Card className="p-5">
+              <SectionTitle className="mb-4">{t('policies.termsTitle')}</SectionTitle>
+              <TermsSummary terms={policy} />
+              {policy.notes && (
+                <p className="mt-4 border-t border-slate-100 pt-3 text-small text-slate-500">{policy.notes}</p>
+              )}
+            </Card>
+            <Card className="flex flex-col gap-5 p-5">
+              <PolicyNow policy={policy} today={today} />
+              <HistoryTimeline policyId={policyId} />
+            </Card>
           </PanelGrid>
           <PolicyLimitsSection policy={policy} />
           {/* Prompt 31: the book by sector grade and country category. */}
@@ -314,8 +325,8 @@ function StatusActions({
 
       {pending && (
         <Modal
-          icon={<Ban />}
-          tone="danger"
+          icon={destructive(pending) ? <Ban /> : <RefreshCw />}
+          tone={destructive(pending) ? 'danger' : 'default'}
           open
           onClose={() => setPending(null)}
           title={t(`policies.transitions.${pending}`)}
@@ -402,143 +413,6 @@ function NoteModal({ policy, onClose }: { policy: PolicyWithRefs; onClose: () =>
 }
 
 // ---------------------------------------------------------------------------
-// Terms card (Cover | Premium | Operation), dense per DESIGN.md
-// ---------------------------------------------------------------------------
-
-function TermsCard({ policy }: { policy: PolicyWithRefs }) {
-  const { t, i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage ?? 'en'
-  const ccy = policy.currency_code
-
-  const amount = (v: number | null): React.ReactNode =>
-    v === null ? (
-      <span className="text-slate-500">{EM_DASH}</span>
-    ) : (
-      <span className="num">{formatAmount(Number(v), locale)} {ccy}</span>
-    )
-
-  // One basis is stated (the form saves the other as NULL); a policy that
-  // still carries both from before shows both, rather than hide a term.
-  const maxLiability = [
-    policy.max_liability_amount !== null
-      ? `${formatAmount(Number(policy.max_liability_amount), locale)} ${ccy}`
-      : null,
-    policy.max_liability_premium_multiple !== null
-      ? t('policies.terms.premiumMultiple', {
-          value: formatAmount(Number(policy.max_liability_premium_multiple), locale, 1),
-        })
-      : null,
-  ]
-    .filter(Boolean)
-    .join(' / ')
-
-  const groups: { titleKey: string; rows: { labelKey: string; value: React.ReactNode }[] }[] = [
-    {
-      titleKey: 'policies.termGroups.cover',
-      rows: [
-        {
-          labelKey: 'policies.terms.insuredPercentage',
-          value: (
-            <span className="num">
-              {formatPercent(Number(policy.insured_percentage) / 100, locale)}
-            </span>
-          ),
-        },
-        {
-          labelKey: 'policies.terms.maxLiability',
-          value: maxLiability || <span className="text-slate-500">{EM_DASH}</span>,
-        },
-        { labelKey: 'policies.terms.nql', value: amount(policy.nql_amount) },
-        {
-          labelKey: 'policies.terms.deductibleEachLoss',
-          value: amount(policy.deductible_each_loss),
-        },
-        {
-          labelKey: 'policies.terms.aggregateFirstLoss',
-          value: amount(policy.aggregate_first_loss),
-        },
-      ],
-    },
-    {
-      titleKey: 'policies.termGroups.premium',
-      rows: [
-        {
-          labelKey: 'policies.terms.premiumRate',
-          value: (
-            <span className="num">
-              {formatRate(policy.premium_rate_pct, locale)}
-            </span>
-          ),
-        },
-        { labelKey: 'policies.terms.minimumPremium', value: amount(policy.minimum_premium) },
-        {
-          labelKey: 'policies.terms.estimatedTurnover',
-          value: amount(policy.estimated_annual_turnover),
-        },
-      ],
-    },
-    {
-      titleKey: 'policies.termGroups.operation',
-      rows: [
-        {
-          labelKey: 'policies.terms.discretionaryLimit',
-          value: amount(policy.discretionary_limit),
-        },
-        {
-          labelKey: 'policies.terms.waitingPeriod',
-          value: <span className="num">{t('policies.terms.days', { count: policy.waiting_period_days })}</span>,
-        },
-        {
-          labelKey: 'policies.terms.maxExtensionPeriod',
-          value: <span className="num">{t('policies.terms.days', { count: policy.max_extension_period_days })}</span>,
-        },
-        {
-          labelKey: 'policies.terms.maxPaymentTerms',
-          value: <span className="num">{t('policies.terms.days', { count: policy.max_payment_terms_days })}</span>,
-        },
-        {
-          labelKey: 'policies.terms.declarationFrequency',
-          value: t(`policies.frequencies.${policy.declaration_frequency}`),
-        },
-      ],
-    },
-  ]
-
-  return (
-    <Card className="p-5">
-      <SectionTitle className="mb-4">{t('policies.termsTitle')}</SectionTitle>
-      <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
-        {groups.map((group) => (
-          <div key={group.titleKey}>
-            <h3 className="mb-2 text-caption font-semibold tracking-wide text-slate-500 uppercase">
-              {t(group.titleKey)}
-            </h3>
-            <dl className="flex flex-col text-small">
-              {group.rows.map((row) => (
-                // A long label wraps in its own column; the value stays on one
-                // line at the right, never pushed under the label.
-                <div
-                  key={row.labelKey}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-slate-100 py-2 last:border-b-0"
-                >
-                  <dt className="text-slate-500">{t(row.labelKey)}</dt>
-                  <dd className="text-right font-medium whitespace-nowrap text-slate-800">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-      {policy.notes && (
-        <p className="mt-4 border-t border-slate-100 pt-3 text-small text-slate-500">
-          {policy.notes}
-        </p>
-      )}
-    </Card>
-  )
-}
-
-// ---------------------------------------------------------------------------
 // Status history timeline (compact)
 // ---------------------------------------------------------------------------
 
@@ -547,7 +421,7 @@ function HistoryTimeline({ policyId }: { policyId: string }) {
   const { data: history } = usePolicyStatusHistory(policyId)
 
   return (
-    <Card className="p-5">
+    <section className="border-t border-slate-100 pt-4">
       <SectionTitle className="mb-3">{t('policies.historyTitle')}</SectionTitle>
       {!history?.length ? (
         <p className="text-small text-slate-500">{t('policies.historyEmpty')}</p>
@@ -573,6 +447,6 @@ function HistoryTimeline({ policyId }: { policyId: string }) {
           ))}
         </ol>
       )}
-    </Card>
+    </section>
   )
 }

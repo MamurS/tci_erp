@@ -48,26 +48,6 @@ export interface ProposedTerms {
   estimated_annual_turnover: number | null
 }
 
-/** The term fields commercial underwriting may edit, in display order. */
-export const PROPOSED_TERM_FIELDS = [
-  'product_structure',
-  'currency_code',
-  'insured_percentage',
-  'premium_rate_pct',
-  'minimum_premium',
-  'max_liability_amount',
-  'max_liability_premium_multiple',
-  'discretionary_limit',
-  'nql_amount',
-  'deductible_each_loss',
-  'aggregate_first_loss',
-  'waiting_period_days',
-  'max_extension_period_days',
-  'max_payment_terms_days',
-  'declaration_frequency',
-  'estimated_annual_turnover',
-] as const satisfies readonly (keyof ProposedTerms)[]
-
 export interface InsuranceRequest extends ProposedTerms {
   id: string
   entity_id: string

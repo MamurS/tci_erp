@@ -10,11 +10,15 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Button, DateInput, Field, Input, Modal } from '../../components/ui'
+import { Button, Callout, DateInput, Field, Input, KeyFigures, Modal } from '../../components/ui'
+import { EM_DASH, formatAmount } from '../../lib/format'
+import { usePolicies } from '../policies/api'
+import { draftFromTerms, readTerms, termsColumns } from '../policies/terms/model'
 import { useBindInsuranceRequest } from './api'
 import { staffCoverRefusal } from '../risk/integration'
 import { defaultBindDates, missingTerms, validateBind } from './bind'
 import type { BindFormValues } from './bind'
+import { suggestPolicyNumber } from './caseFile'
 import type { InsuranceRequest } from './types'
 
 interface Props {
@@ -24,14 +28,18 @@ interface Props {
 }
 
 export function BindPolicyModal({ request, open, onClose }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const bind = useBindInsuranceRequest(request.id)
 
+  const { data: policies } = usePolicies()
   const [form, setForm] = useState<BindFormValues>(() => ({
     policy_number: '',
     ...defaultBindDates(new Date()),
   }))
+  const suggested = suggestPolicyNumber((policies ?? []).map((p) => p.policy_number), Number(form.inception_date.slice(0, 4)))
+  const reading = readTerms(termsColumns(draftFromTerms(request)))
+  const money = (v: number | null) => (v === null ? EM_DASH : `${formatAmount(v, i18n.language)} ${request.currency_code ?? ''}`)
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
 
@@ -79,6 +87,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
   return (
     <Modal
       icon={<FileText />}
+      wide
       open={open}
       onClose={onClose}
       title={t('requests.bind.title')}
@@ -93,24 +102,31 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
         </>
       }
     >
-      <p className="mb-4 text-body text-slate-600">
+      <p className="text-body text-slate-600">
         {t('requests.bind.intro', { number: request.request_number })}
       </p>
 
       {missing.length > 0 && (
-        <div className="mb-4 rounded-md border border-warn-500/30 bg-warn-50 px-4 py-3 text-small text-warn-500">
-          {t('requests.bind.missingTerms', {
+        <Callout
+          tone="warn"
+          title={t('requests.bind.missingTerms', {
             terms: missing.map((term) => t(`requests.terms.${term}`)).join(', '),
           })}
-        </div>
+        />
       )}
 
+      <KeyFigures
+        className="mb-0"
+        items={[
+          { label: t('policies.studio.yearPremium'), value: money(reading.premiumBase) },
+          { label: t('policies.terms.minimumPremium'), value: money(reading.minimumPremium) },
+          { label: t('policies.terms.maxLiability'), value: money(reading.liability) },
+        ]}
+      />
+
       {serverError && (
-        <div
-          className="mb-4 rounded-md border border-neg-500/30 bg-neg-50 px-4 py-3 text-small text-neg-500"
-          role="alert"
-        >
-          {serverError}
+        <div role="alert">
+          <Callout tone="neg" title={serverError} />
         </div>
       )}
 
@@ -121,6 +137,15 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
             onChange={(e) => set({ policy_number: e.target.value })}
           />
           {message('policy_number')}
+          {suggested && form.policy_number !== suggested && (
+            <button
+              type="button"
+              className="min-h-6 self-start text-small text-accent-700 hover:underline"
+              onClick={() => set({ policy_number: suggested })}
+            >
+              {t('requests.bind.useNumber', { number: suggested })}
+            </button>
+          )}
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('policies.fields.inceptionDate')}>
@@ -138,7 +163,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
         </div>
       </div>
 
-      <p className="mt-4 text-small text-slate-500">{t('requests.bind.note')}</p>
+      <p className="text-small text-slate-600">{t('requests.bind.note')}</p>
     </Modal>
   )
 }

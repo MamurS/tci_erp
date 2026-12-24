@@ -41,3 +41,9 @@ export function renewalNumber(number: string, taken: readonly string[]): string 
     if (!used.has(next)) return next
   }
 }
+
+/** A year of cover from its first day: 1 March to 28 (29) February. */
+export function yearOfCover(inception: string): string {
+  const from = new Date(at(inception))
+  return iso(Date.UTC(from.getUTCFullYear() + 1, from.getUTCMonth(), from.getUTCDate()) - DAY)
+}

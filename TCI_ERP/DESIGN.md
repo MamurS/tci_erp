@@ -205,7 +205,17 @@ figure the case comes to, how it is derived and the moves open now — never a
 second set of actions in the header. The checks the decision rests on are a
 list of sentences with a state each, and what they find is offered as text in
 the refusal and in the request for information. On a phone the panel comes
-first.
+first. The submission page (`RequestCasePanel`) follows it: the year's premium,
+what is ready, the next step.
+
+**Terms are read in money** (`policies/terms`, 2026-12-24). A policy draft, a
+submission, a renewal and an endorsement edit the terms with ONE form:
+`TermsFields` (sections, one line on what a term means, the common figures to
+press, «Было» when it differs from the policy it follows) beside `TermsReading`
+(premium of the year, the minimum's share, the liability, an example loss step
+by step). An endorsement shows only the terms pressed to be changed. Never add
+a second terms form or a second calculation: `terms/model.ts` runs the claim's
+own `calculateIndemnity`.
 
 ### Motion
 

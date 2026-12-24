@@ -1338,6 +1338,16 @@ itself.
   claim and on one waiting for information, where `change_claim_status`
   refuses it — now from assessment only (`mayApprove`).
   `e2e/shell/claims.spec.ts`
+- [x] The commercial underwriter's tools (owner, 2026-12-24; NO migration): one
+  terms form for the policy draft, the submission, the renewal and the
+  endorsement, with the terms read in money beside it (`policies/terms`); the
+  submission is one working screen — stages, tabs and a case panel with what is
+  ready and the next step (`requests/caseFile.ts`, `RequestCasePanel.tsx`;
+  `?focus=offer` opens the offer tab); an endorsement asks which terms change;
+  «Полис сегодня» beside the terms. FOUND, the owner's decision: a maximum
+  liability stated as a premium multiple caps NOTHING in
+  `calculate_indemnity`, which reads `max_liability_amount` only — the form
+  warns. `e2e/shell/commercial.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)

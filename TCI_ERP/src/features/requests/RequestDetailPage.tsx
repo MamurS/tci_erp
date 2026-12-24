@@ -1,13 +1,13 @@
-/** Submission page: status + allowed transitions, entity resolution, the
- * proposed terms, the buyer package with its credit/commercial/effective
- * columns, the sales window panel, and the transition history. */
+/** Submission page: its stages, the work in tabs (buyers and terms, the offer,
+ * the contract, the history) and, beside every tab, one case panel with the
+ * year's premium, what is ready and the moves open now. */
 
 import { Ban } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Badge, Button, Callout, EmptyState, Field, LinkButton, Modal, PageHeader, PanelGrid, Spinner, Textarea } from '../../components/ui'
+import { Badge, Button, Callout, Card, DetailHeader, EmptyState, Field, LinkButton, Modal, Spinner, StatusTimeline, Tabs, Textarea } from '../../components/ui'
 import { refusalOr } from '../../lib/optimistic'
 import { useAuth } from '../../auth/AuthContext'
 import { EM_DASH } from '../../lib/format'
@@ -25,6 +25,8 @@ import { ConcentrationPanel } from '../risk/integrationConcentration'
 import { EntityResolutionSection } from './EntityResolutionSection'
 import { ProposedTermsSection } from './ProposedTermsSection'
 import { RequestHistoryTimeline } from './RequestHistoryTimeline'
+import { REQUEST_STAGES, REQUEST_TABS, readiness, requestTab, stageIndex } from './caseFile'
+import { RequestCasePanel } from './RequestCasePanel'
 import { SalesWindowPanel } from './SalesWindowPanel'
 import { DraftContractSection } from '../wording'
 import { OfferSection } from '../offers/OfferSection'
@@ -32,7 +34,6 @@ import { bindBlocker, canBindAs } from './bind'
 import {
   creditComplete,
   entitiesResolved,
-  owningRole,
   statusTone,
   transitionOffers,
 } from './machine'
@@ -61,11 +62,12 @@ export function RequestDetailPage() {
   // would otherwise push the target down after the scroll. With
   // &decision=<id> the sales window is scrolled to and that decision's row is
   // the one ringed; nothing is opened (holding stays a deliberate click).
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const named = pickParam(searchParams.get('focus'), REQUEST_FOCUS_TARGETS)
   const decisionId = named !== 'buyers' ? searchParams.get('decision') : null
   // A decision lives in the sales window, so naming one implies it.
   const focus = named ?? (decisionId ? 'sales-window' : null)
+  const tab = requestTab(searchParams.get('tab'), focus)
   useDeepLinkFocus(focus, { ready: buyers !== undefined, highlight: !decisionId })
   useDeepLinkFocus(decisionId ? `decision-${decisionId}` : null, {
     ready: buyers !== undefined,
@@ -95,16 +97,7 @@ export function RequestDetailPage() {
   }
 
   const isCreator = request.created_by === session?.user.id
-  const offers = transitionOffers(request.status, roles, isCreator, facts)
-  const visibleOffers = offers.filter((o) => o.allowedByRole)
-  // Moves first, the destructive ones (decline, withdraw) last and in red.
-  const isDestructive = (to: InsuranceRequestStatus) => to === 'withdrawn' || to === 'declined'
-  const orderedOffers = [
-    ...visibleOffers.filter((o) => !isDestructive(o.to)),
-    ...visibleOffers.filter((o) => isDestructive(o.to)),
-  ]
-  // Why a move cannot be made yet — said right under its button.
-  const guardReasons = [...new Set(visibleOffers.flatMap((o) => (o.guard ? [o.guard] : [])))]
+  const moves = transitionOffers(request.status, roles, isCreator, facts).filter((o) => o.allowedByRole)
   // A decline always needs its reason, so it opens the comment modal too.
   const needsComment = (to: InsuranceRequestStatus) => to === 'declined' || to === 'withdrawn'
 
@@ -122,80 +115,35 @@ export function RequestDetailPage() {
     }
   }
 
-  const owner = owningRole(request.status)
+  const stage = stageIndex(request.status)
 
   return (
     <div>
-      <PageHeader
-        title={<span className="num">{request.request_number}</span>}
+      <DetailHeader
+        eyebrow={t('requests.eyebrow')}
+        title={request.request_number}
         status={<Badge tone={statusTone(request.status)}>{t(`requests.statuses.${request.status}`)}</Badge>}
-        subtitle={
-          <span>
-            <Link to="/requests" className="text-accent-700 hover:underline">
-              {t('nav.requests')}
+        meta={[
+          <Link key="a" to={`/entities/${request.entity_id}`} className="text-accent-600 hover:underline">
+            {request.legal_entities?.name ?? EM_DASH}
+          </Link>,
+          request.bound_policy_id && (
+            <Link key="p" to={`/policies/${request.bound_policy_id}`} className="text-accent-600 hover:underline">
+              {t('requests.bind.boundPolicyLink')}
             </Link>
-            {' / '}
-            <Link to={`/entities/${request.entity_id}`} className="text-accent-700 hover:underline">
-              {request.legal_entities?.name ?? EM_DASH}
-            </Link>
-            {request.bound_policy_id && (
-              <>
-                {' · '}
-                <Link
-                  to={`/policies/${request.bound_policy_id}`}
-                  className="text-accent-700 hover:underline"
-                >
-                  {t('requests.bind.boundPolicyLink')}
-                </Link>
-              </>
-            )}
-            {owner && (
-              <>
-                {' · '}
-                {t('requests.waitingOn', { role: t(`roles.${owner}`) })}
-              </>
-            )}
-          </span>
-        }
-        actions={
-          <div className="flex max-w-md flex-col items-end gap-2">
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              {canBindAs(roles) && bindBlocker(request) === null && (
-                <Button onClick={() => setBinding(true)}>{t('requests.bind.action')}</Button>
-              )}
-              {orderedOffers.map((offer) => (
-                // A disabled button shows no tooltip of its own; the wrapper does.
-                <span
-                  key={offer.to}
-                  className="inline-flex"
-                  title={offer.guard ? t(`requests.guards.${offer.guard}`) : undefined}
-                >
-                  <Button
-                    variant={isDestructive(offer.to) ? 'dangerOutline' : 'primary'}
-                    disabled={advance.isPending || offer.guard !== null}
-                    loading={advance.isPending && advance.variables?.to === offer.to}
-                    onClick={() => {
-                      if (needsComment(offer.to)) {
-                        setPending(offer.to)
-                        setComment('')
-                      } else {
-                        void runTransition(offer.to, null)
-                      }
-                    }}
-                  >
-                    {t(`requests.transitions.${offer.to}`)}
-                  </Button>
-                </span>
-              ))}
-            </div>
-            {guardReasons.map((guard) => (
-              <p key={guard} className="text-right text-caption leading-snug text-warn-500">
-                {t(`requests.guards.${guard}`)}
-              </p>
-            ))}
-          </div>
-        }
+          ),
+        ]}
       />
+
+      {stage !== null && (
+        <Card className="mb-5 px-3 py-4">
+          <StatusTimeline
+            label={t('requests.stages.label')}
+            steps={REQUEST_STAGES.map((k) => t(`requests.stages.${k}`))}
+            current={stage}
+          />
+        </Card>
+      )}
 
       {(actionError || request.decline_reason) && (
         <div className="mb-5 flex flex-col gap-3">
@@ -208,46 +156,75 @@ export function RequestDetailPage() {
         </div>
       )}
 
-      {/* The buyers and their limits are what a submission is about: they
-          take the page's full width (five columns never fit in a side
-          column). The terms, the contract and the history follow, side by
-          side. */}
-      <div className="flex flex-col gap-5">
-        <EntityResolutionSection request={request} buyers={buyers ?? []} />
-        {/* The wrappers carry the ?focus= targets and have no look of their own. */}
-        <div id="buyers" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
-          <BuyerPackageTable request={request} buyers={buyers ?? []} />
-        </div>
-        {/* Prompt 31: the package by sector grade and country category. */}
-        <ConcentrationPanel scope="submission" id={request.id} />
-        {request.status === 'sales_confirmation' && (
-          <div id="sales-window" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
-            <SalesWindowPanel request={request} />
-          </div>
-        )}
-        <PanelGrid cols="xl:grid-cols-2">
-          <ProposedTermsSection request={request} />
-          <RequestHistoryTimeline requestId={request.id} notes={request.notes} />
-        </PanelGrid>
-        {/* The commercial offer published to the client (0058). */}
-        <div id="offer" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
-          <OfferSection
-            requestId={request.id}
-            requestStatus={request.status}
-            entityId={request.entity_id}
-            termsReady={Boolean(
-              request.product_structure && request.currency_code && request.premium_rate_pct !== null &&
-                request.minimum_premium !== null,
-            )}
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        {/* On a phone what is ready and the next step come first. */}
+        <aside className="order-1 min-w-0 xl:sticky xl:top-20 xl:order-3 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
+          <RequestCasePanel
+            request={request}
+            buyers={buyers ?? []}
+            ready={readiness(request, buyers ?? [], creditCoverage ?? new Set<string>())}
+            moves={moves}
+            onMove={(to) => {
+              if (needsComment(to)) {
+                setPending(to)
+                setComment('')
+              } else {
+                void runTransition(to, null)
+              }
+            }}
+            onBind={canBindAs(roles) && bindBlocker(request) === null ? () => setBinding(true) : null}
+            busy={advance.isPending ? (advance.variables?.to ?? null) : null}
+          />
+        </aside>
+        <div className="order-2 min-w-0 xl:order-1 xl:col-span-2">
+          <Tabs
+            tabs={REQUEST_TABS.map((key) => ({ key, label: t(`requests.sections.${key}`) }))}
+            active={tab}
+            onChange={(key) => setSearchParams(key === 'work' ? {} : { tab: key }, { replace: true })}
           />
         </div>
-        {/* The contract draft's versions table needs the full width (0057). */}
-        <DraftContractSection
-          target={{ requestId: request.id }}
-          reference={request.request_number}
-          countryCode={request.legal_entities?.country_code ?? null}
-          product={request.product_structure}
-        />
+        {/* The wrappers carry the ?focus= targets and have no look of their own. */}
+        <div className="order-3 flex min-w-0 flex-col gap-5 xl:order-2">
+          {tab === 'work' && (
+            <>
+              <EntityResolutionSection request={request} buyers={buyers ?? []} />
+              {request.status === 'sales_confirmation' && (
+                <div id="sales-window" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
+                  <SalesWindowPanel request={request} />
+                </div>
+              )}
+              <div id="buyers" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
+                <BuyerPackageTable request={request} buyers={buyers ?? []} />
+              </div>
+              <ProposedTermsSection request={request} />
+              {/* Prompt 31: the package by sector grade and country category. */}
+              <ConcentrationPanel scope="submission" id={request.id} />
+            </>
+          )}
+          {/* The commercial offer published to the client (0058). */}
+          {tab === 'offer' && (
+            <div id="offer" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
+              <OfferSection
+                requestId={request.id}
+                requestStatus={request.status}
+                entityId={request.entity_id}
+                termsReady={Boolean(
+                  request.product_structure && request.currency_code && request.premium_rate_pct !== null &&
+                    request.minimum_premium !== null,
+                )}
+              />
+            </div>
+          )}
+          {tab === 'contract' && (
+            <DraftContractSection
+              target={{ requestId: request.id }}
+              reference={request.request_number}
+              countryCode={request.legal_entities?.country_code ?? null}
+              product={request.product_structure}
+            />
+          )}
+          {tab === 'history' && <RequestHistoryTimeline requestId={request.id} notes={request.notes} />}
+        </div>
       </div>
 
       {binding && (

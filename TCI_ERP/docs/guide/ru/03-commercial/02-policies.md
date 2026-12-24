@@ -17,8 +17,9 @@ order: 2
 {{shot:commercial-policies}}
 
 2. Новый полис создаётся как черновик. Обычно он появляется сам — при оформлении заявки продажами.
-3. Откройте полис: заголовок со статусом, ключевые цифры, вкладки условий, лимитов, премии и деклараций.
-4. Смена статуса — только коммерческим андеррайтером: {{ui:policies.statuses.draft}} → {{ui:policies.statuses.active}} → {{ui:policies.statuses.suspended}} / {{ui:policies.statuses.expired}} / {{ui:policies.statuses.cancelled}} / {{ui:policies.statuses.annulled}}.
+3. В форме условий под полем есть частые значения: нажмите, чтобы подставить. Справа — {{ui:policies.studio.reading}}: премия за год, доля минимальной премии, лимит ответственности и пример выплаты по убытку.
+4. Откройте полис: условия, а рядом {{ui:policies.now.title}} — сколько осталось до окончания, сколько премии оплачено, убытки.
+5. Смена статуса — только коммерческим андеррайтером: {{ui:policies.statuses.draft}} → {{ui:policies.statuses.active}} → {{ui:policies.statuses.suspended}} / {{ui:policies.statuses.expired}} / {{ui:policies.statuses.cancelled}} / {{ui:policies.statuses.annulled}}.
 
 ## Результат
 

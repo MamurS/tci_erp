@@ -31,6 +31,7 @@ export function usePolicies() {
 export function usePolicy(id: string) {
   return useQuery({
     queryKey: KEYS.policy(id),
+    enabled: Boolean(id),
     queryFn: async (): Promise<PolicyWithRefs | null> => {
       const { data, error } = await tci().from('policies').select(SELECT).eq('id', id).maybeSingle()
       if (error) throw error
