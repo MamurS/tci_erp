@@ -1352,7 +1352,11 @@ itself.
   `calculate_indemnity`, `v_claims`, `v_policy_portfolio`,
   `v_policy_liability` and mirrored by `policies/terms/model.ts`; an amount,
   where stated, wins; no minimum premium (or zero) ⇒ nothing to count from ⇒
-  no cap, and the form says so. `tests/db/max_liability.sql`
+  no cap, and the form says so. `tests/db/max_liability.sql`. **Canonical: 0106 applied 2026-12-24** before merge
+  through `apply_migration` (ledger text md5-identical to the file): the four
+  objects it rebuilds verified identical to a local replay of 0105 first and of
+  0106 afterwards, the test's three policies run with role impersonation
+  (forced rollback, counts unchanged)
 - [x] A new application (owner, 2026-12-24: «абсолютно новое приложение»; NO
   migration): an ink frame around a light sheet, cobalt accent, Inter
   everywhere, no capitals; the home opens with the NEXT TASK and a map of the
