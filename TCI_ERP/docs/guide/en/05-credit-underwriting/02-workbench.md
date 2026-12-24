@@ -19,3 +19,7 @@ order: 2
 | {{ui:limits.views.auto}} | Auto decisions under ADT. |
 
 The views depend on the role: sales and commercial underwriting see the queue and the register; a credit analyst sees the analysis views without the decision queue.
+
+## Decision deadline
+
+The {{ui:limits.deadline.decideBy}} column in the queue is the day by which the request must be decided. The closest deadline stands first and a late one is red. It is counted in working days from the moment the request can be decided: it does not run while the buyer's data are being gathered, and a new amount or new payment terms start it again. The Agenda task carries the same date.

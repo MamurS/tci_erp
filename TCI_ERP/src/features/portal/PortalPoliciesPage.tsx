@@ -25,7 +25,8 @@ import {
 import type { Fact } from '../../components/ui'
 import { EM_DASH, formatAmount, formatDate, formatPercent, formatRate } from '../../lib/format'
 import { useMyClaims, useMyEntity, useMyLimitRequests, useMyLimits, useMyPolicies, useMySubmissions } from './api'
-import { TIMELINE_STEPS, timelineStep, waitsOnYou } from './timelines'
+import { AnswerBy } from './AnswerBy'
+import { awaitsAnswer, TIMELINE_STEPS, timelineStep, waitsOnYou } from './timelines'
 import type { TimelineKind } from './timelines'
 import type { DeclarationFrequency } from '../policies/types'
 import type { ClientPolicy } from './types'
@@ -265,6 +266,7 @@ interface Followed {
   title: string
   sub: string
   status: string
+  answerBy?: string | null
   to: string
 }
 
@@ -290,7 +292,8 @@ function InProgress() {
       kind: 'limit' as const,
       title: r.buyer_name ?? r.proposed_name ?? EM_DASH,
       sub: t('portal.timeline.kinds.limit', { policy: r.policy_number }),
-      status: r.status,
+      status: awaitsAnswer(r) ? 'answering' : r.status,
+      answerBy: r.answer_by,
       to: '/portal/limits',
     })),
     ...(claims ?? []).map((c) => ({
@@ -320,6 +323,7 @@ function InProgress() {
               <div className="min-w-0">
                 <p className="truncate text-body font-semibold text-slate-900">{item.title}</p>
                 <p className="truncate text-small text-slate-500">{item.sub}</p>
+                {item.kind === 'limit' && <AnswerBy status={item.status} answerBy={item.answerBy} />}
                 {mine && (
                   <Badge tone="warn" size="sm">
                     {t('portal.timeline.yourTurn')}

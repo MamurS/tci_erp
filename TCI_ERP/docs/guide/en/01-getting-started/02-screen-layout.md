@@ -16,7 +16,17 @@ On the left, the name of the open section. In the middle, **the one search field
 
 ## The dashboard
 
-The dashboard shows work, not a showcase: a strip of key figures (each leads to its screen), your Agenda tasks — the most urgent first — and the signals that are not zero right now.
+Every role has its own dashboard. At the top are the figures your department answers for. Below them are the queue your day starts with, your Agenda tasks and what you need to keep an eye on. Every row opens its object.
+
+- **{{ui:roles.credit_underwriter}}** — requests to decide (closest deadline first), limits to watch, the longest overdue accounts, groups near their limit.
+- **{{ui:roles.credit_analyst}}** — ratings to work, possible sanctions matches, sectors to review, buyers rated worse.
+- **{{ui:roles.commercial_underwriter}}** — submissions at commercial review, loss ratios, policies to renew, declarations, overdue premium.
+- **{{ui:roles.sales}}** — submissions waiting on you, submissions by stage, offers with clients, renewals.
+- **{{ui:roles.claims}}** — claims to assess or pay, claims by stage, the longest overdue accounts.
+- **{{ui:roles.information_manager}}** — data requests, limits waiting for data, companies with gaps.
+- **{{ui:roles.admin}}** — how current the outside data is (exchange rates, sanctions lists, OECD), users and security.
+
+If you hold several roles, the dashboard changes with the workspace.
 
 > [!TIP]
 > Next to the title of almost every page there is a small «?» — it opens the help topic about that very page.

@@ -12,6 +12,7 @@ import type { ClientOffer, OfferLang, OfferRow, OfferVersion } from './model'
 
 export const OFFER_KEYS = {
   all: ['offers'] as const,
+  open: ['offers', 'open'] as const,
   forRequest: (requestId: string) => ['offers', 'request', requestId] as const,
   forEntity: (entityId: string) => ['offers', 'entity', entityId] as const,
   offer: (offerId: string) => ['offers', 'offer', offerId] as const,
@@ -34,6 +35,22 @@ export function useRequestOffers(requestId: string | undefined) {
         .select('*')
         .eq('insurance_request_id', requestId!)
         .order('created_at', { ascending: false })
+      if (error) throw error
+      return (data ?? []) as unknown as OfferRow[]
+    },
+  })
+}
+
+/** Every offer a client may still answer, or whose time has run out. */
+export function useOpenOffers() {
+  return useQuery({
+    queryKey: OFFER_KEYS.open,
+    queryFn: async (): Promise<OfferRow[]> => {
+      const { data, error } = await tci()
+        .from('v_commercial_offers')
+        .select('*')
+        .in('effective_status', ['published', 'viewed', 'expired', 'changes_requested'])
+        .order('valid_until')
       if (error) throw error
       return (data ?? []) as unknown as OfferRow[]
     },

@@ -20,7 +20,7 @@ You need a limit on a new buyer, or a different limit on a known one.
 
 ## Result
 
-Every change is kept and visible to the insurer.
+Every change is kept and visible to the insurer. The answer date stands under the request's status. While we are still gathering the buyer's data there is no date yet; it appears once we have them.
 
 ## Common mistakes
 

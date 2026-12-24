@@ -289,9 +289,14 @@ delays content.
 
 ## Dashboard
 
-Work first, not a wall of cards: one KPI strip (each figure links to its
-screen), the caller's own Agenda worst-first ("Требует вашего внимания"),
-and a signals column listing only what is not zero (`pages/dashboard.ts`).
+Every role has its own (`pages/RoleKpis.tsx`, `pages/RoleBoard.tsx`; the acting
+role decides). The band carries the figures the desk answers for; under it, pairs
+of panels of one height: the desk's queue first, then its Agenda, then what it
+watches. A panel is a `ListPanel` (five rows, each leading to its object, one
+badge at the right) or a `BarsPanel` (counts that share ONE axis: stages of a
+pipeline, users per role; never policies next to limits). Row order is pure and
+tested (`pages/roleBoards.ts`); a panel still loading or failed says so and never
+reads «nothing to do». A figure of another department's work has no place here.
 
 ## Core components (`src/components/ui`)
 

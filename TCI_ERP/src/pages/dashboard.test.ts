@@ -1,32 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildSignals, dayPart, gradeExposure, gradeMix } from './dashboard'
-
-describe('buildSignals', () => {
-  it('keeps only non-zero signals, worst first', () => {
-    const signals = buildSignals({
-      overduesLate: 0,
-      escalatedLimits: 2,
-      declarationsDisputed: null,
-      claimsAwaitingInfo: 1,
-      declarationsAwaiting: 4,
-    })
-    expect(signals.map((s) => s.key)).toEqual(['escalatedLimits', 'claimsAwaitingInfo', 'declarationsAwaiting'])
-    expect(signals[0]).toMatchObject({ tone: 'neg', count: 2, to: '/limits?tab=escalated' })
-  })
-
-  it('is empty when nothing needs attention', () => {
-    expect(
-      buildSignals({
-        overduesLate: 0,
-        escalatedLimits: null,
-        declarationsDisputed: 0,
-        claimsAwaitingInfo: null,
-        declarationsAwaiting: 0,
-      }),
-    ).toEqual([])
-  })
-})
+import { dayPart, gradeExposure, gradeMix } from './dashboard'
 
 describe('dayPart', () => {
   it('reads the hour in Tashkent (UTC+5)', () => {

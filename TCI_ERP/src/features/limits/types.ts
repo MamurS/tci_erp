@@ -40,6 +40,8 @@ export interface CreditLimitRequest {
   insurance_request_id: string | null
   requested_by: string
   submitted_at: string | null
+  /** 0105: decide by this day; null while nobody can decide yet. */
+  decision_due_on?: string | null
   decided_at: string | null
   withdrawn_at: string | null
   withdraw_comment: string | null

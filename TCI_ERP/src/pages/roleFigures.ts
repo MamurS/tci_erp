@@ -5,7 +5,9 @@
 import type { EntityRequest, FreshnessRow } from '../features/data/types'
 import { reviewsDueOrOverdue, ratingDeteriorated, REVIEW_WINDOW_DAYS, uzsTotal } from '../features/limits/workbench/model'
 import type { QueueRow } from '../features/limits/workbench/types'
+import { deadlineOn } from '../features/limits/deadline'
 import { requestAgeDays } from '../features/limits/machine'
+import { todayIso } from '../components/ui/dateEntry'
 import { inForce, num } from '../features/portfolio/aggregate'
 import type { CreditPortfolioRow, PolicyPortfolioRow } from '../features/portfolio/aggregate'
 import { isTerminal, owningRole } from '../features/requests/machine'
@@ -21,6 +23,7 @@ export function creditQueueFigures(rows: readonly QueueRow[], nowIso: string) {
     waiting: waiting.length,
     uzs,
     missingRates: missing,
+    late: waiting.filter((r) => deadlineOn(r.decision_due_on, todayIso(new Date(nowIso)))?.state === 'overdue').length,
     oldestDays: ages.length > 0 ? Math.max(...ages) : null,
     gathering: rows.filter((r) => r.status === 'information_gathering').length,
   }

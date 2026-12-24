@@ -48,6 +48,8 @@ import {
 import { ChangeLimitRequestModal } from './ChangeLimitRequestModal'
 import { PortalNoMatches, PortalSearch } from './PortalSearch'
 import { RequestLimitModal } from './RequestLimitModal'
+import { AnswerBy } from './AnswerBy'
+import { awaitsAnswer } from './timelines'
 import { changeMode, clientRequestOpen } from './requestChanges'
 import type { ClientLimit, ClientLimitHistoryRow, ClientLimitRequest } from './types'
 
@@ -110,7 +112,7 @@ export function PortalLimitsPage() {
 
   const activePolicies = (policies ?? []).filter((p) => p.status === 'active')
   // What still waits on the insurer (0075's open statuses, plus a draft).
-  const allPending = (requests ?? []).filter((r) => r.status === 'draft' || clientRequestOpen(r.status))
+  const allPending = (requests ?? []).filter((r) => r.status === 'draft' || clientRequestOpen(r.status) || awaitsAnswer(r))
   const policyOf = (id: string) => (policies ?? []).find((p) => p.id === id)
   const pending = searchRows(allPending, query, (r) => [
     r.buyer_name,
@@ -198,8 +200,9 @@ export function PortalLimitsPage() {
                       {formatAmount(r.requested_amount, locale)} {r.currency_code}
                     </td>
                     <td>
-                      <span className="flex flex-col items-start gap-0.5">
+                      <span className="flex flex-col items-start gap-0.5 phone:max-w-56 phone:items-end">
                         <Badge tone="warn">{t(`portal.limits.requestStatuses.${r.status}`)}</Badge>
+                        <AnswerBy status={r.status} answerBy={r.answer_by} />
                         {r.amended_at && (
                           <span className="text-caption text-slate-500">
                             {t('portal.limits.change.changedOn', { date: formatDate(r.amended_at, locale) })}

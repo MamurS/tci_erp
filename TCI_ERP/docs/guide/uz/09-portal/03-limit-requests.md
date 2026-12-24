@@ -20,7 +20,7 @@ Yangi bayerga limit yoki avvalgi bayerga boshqa limit kerak.
 
 ## Natija
 
-Har bir o‘zgarish saqlanadi va sug‘urtalovchiga ko‘rinadi.
+Har bir o‘zgarish saqlanadi va sug‘urtalovchiga ko‘rinadi. So‘rov holati ostida javob muddati ko‘rinadi. Bayer haqida ma’lumot hali yig‘ilayotgan bo‘lsa, muddat ma’lumot yig‘ilgach paydo bo‘ladi.
 
 ## Ko‘p uchraydigan xatolar
 

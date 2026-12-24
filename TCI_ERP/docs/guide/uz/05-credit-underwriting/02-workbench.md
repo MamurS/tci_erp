@@ -19,3 +19,7 @@ order: 2
 | {{ui:limits.views.auto}} | ADT bo‘yicha avtoqarorlar. |
 
 Ko‘rinishlar to‘plami rolga bog‘liq: sotuv va tijorat anderraytingi navbat va reyestrni ko‘radi; kredit tahlilchi — qarorlar navbatisiz tahliliy ko‘rinishlarni.
+
+## Qaror muddati
+
+Navbatdagi {{ui:limits.deadline.decideBy}} ustuni — so‘rov bo‘yicha qaror qabul qilinishi kerak bo‘lgan kun. Muddati eng yaqin so‘rov birinchi turadi, kechikkani qizil rangda ajratiladi. Muddat so‘rov bo‘yicha qaror qabul qilish mumkin bo‘lgan paytdan ish kunlarida hisoblanadi: bayer haqida ma’lumot yig‘ilayotganda hisoblanmaydi, yangi summa yoki to‘lov muddati esa uni qaytadan boshlaydi. Kun tartibidagi vazifada ham shu sana turadi.
