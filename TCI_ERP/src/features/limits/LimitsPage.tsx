@@ -53,10 +53,11 @@ const QUEUE_TABS: readonly QueueTab[] = ['drafts', 'information', 'review', 'esc
 // narrow columns hold their longest header word in en / ru / uz.
 const QUEUE_COLUMNS = [
   COL.fill,
-  '10rem',
-  '9.5rem',
+  '10.75rem',
+  '9.25rem',
   labelCol('limitStatus'),
-  COL.date,
+  // «Решить до» and the date; COL.date would push the table past 1280px
+  '7.25rem',
   '6rem',
   // 0091: the buyer's sanctions screening state, one shield
   SANCTIONS_COLUMN,
