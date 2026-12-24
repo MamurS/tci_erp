@@ -81,7 +81,7 @@ export function FreshnessView() {
           <EmptyState title={t('data.freshness.empty')} hint={t('data.freshness.emptyHint')} />
         </Card>
       ) : (
-        <Table dense columns={[COL.fill, '8.5rem', labelCol('freshnessReason'), COL.date, '8rem', labelCol('openDataRequest')]}>
+        <Table dense yields={[4, 1, 3]} columns={[COL.fill, '8.5rem', labelCol('freshnessReason'), COL.date, '8rem', labelCol('openDataRequest')]}>
           <thead>
             <tr>
               <th>{t('data.fields.company')}</th>

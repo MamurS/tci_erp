@@ -83,8 +83,6 @@ export function render(role: Role, b: HelpBundle, lang: Lang, locale: Record<str
   const font = (p: string) => fileUrl(path.join(root, 'node_modules', p))
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
 <link rel="stylesheet" href="${font('@fontsource-variable/inter/index.css')}">
-<link rel="stylesheet" href="${font('@fontsource/pt-sans-narrow/400.css')}">
-<link rel="stylesheet" href="${font('@fontsource/pt-sans-narrow/700.css')}">
 <style>
 @page { size: A4; margin: 20mm 16mm 18mm 18mm;
   @top-left { content: ${cssString(title)}; font: 8pt 'Inter Variable', sans-serif; color: #666; }
@@ -92,16 +90,16 @@ export function render(role: Role, b: HelpBundle, lang: Lang, locale: Record<str
   @bottom-right { content: ${pageCss}; font: 8pt 'Inter Variable', sans-serif; color: #666; }
 }
 @page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } }
-:root { --brand: #124f84; --ink: #23211e; --muted: #635d58; --line: #e5e2de; }
+:root { --brand: #253cbf; --ink: #16181f; --muted: #575d6b; --line: #dfe3ec; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font: 10pt/1.5 'Inter Variable', Inter, sans-serif; color: var(--ink); }
-.cover { page: cover; height: 297mm; padding: 60mm 22mm 25mm; display: flex; flex-direction: column; background: linear-gradient(160deg, #e9f3ff, #ffffff 60%); break-after: page; }
-.logo { width: 22mm; height: 22mm; border-radius: 4mm; background: #0a3c68; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 14pt 'PT Sans Narrow', sans-serif; }
-.cover .app { margin-top: 14mm; font: 700 30pt/1.1 'PT Sans Narrow', sans-serif; }
-.cover .sub { margin-top: 2mm; font-size: 12pt; color: var(--muted); }
-.cover .title { margin-top: 6mm; font: 600 20pt/1.2 'Inter Variable', sans-serif; color: var(--brand); }
-.cover .meta { margin-top: auto; font-size: 10pt; color: var(--muted); line-height: 1.8; }
+.cover { page: cover; height: 297mm; padding: 60mm 22mm 25mm; display: flex; flex-direction: column; color: #fff; background: radial-gradient(90mm 80mm at 100% 0%, #2f4ce3, transparent), radial-gradient(90mm 70mm at 100% 100%, #6b2a63, transparent), #0a0c1c; break-after: page; }
+.logo { width: 22mm; height: 22mm; border-radius: 4mm; background: #2f4ce3; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13pt 'Inter Variable', sans-serif; }
+.cover .app { margin-top: 14mm; font: 700 28pt/1.1 'Inter Variable', sans-serif; letter-spacing: -0.02em; }
+.cover .sub { margin-top: 2mm; font-size: 12pt; color: #c9d2ff; }
+.cover .title { margin-top: 6mm; font: 600 20pt/1.2 'Inter Variable', sans-serif; color: #fff; }
+.cover .meta { margin-top: auto; font-size: 10pt; color: #c9d2ff; line-height: 1.8; }
 .topic { margin-top: 8mm; }
 .topic.intro { break-before: page; margin-top: 0; }
 .topic:first-of-type { margin-top: 0; }

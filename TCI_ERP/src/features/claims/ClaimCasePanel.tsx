@@ -77,7 +77,7 @@ export function ClaimCasePanel({
         {t(frozen ? 'claims.fields.indemnity' : 'claims.indemnity.payableEstimate')}
       </p>
       <p
-        className={`font-display text-display leading-tight font-bold wrap-anywhere tabular-nums ${
+        className={`font-display leading-tight font-semibold tabular-nums ${trace === null ? 'text-title' : 'text-display wrap-anywhere'} ${
           trace === null ? 'text-slate-500' : payable > 0 ? 'text-accent-700' : 'text-danger-700'
         }`}
       >

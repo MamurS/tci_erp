@@ -100,7 +100,7 @@ export function UploadTemplateModal({ open, onClose }: { open: boolean; onClose:
             («Choose File · No file chosen» in a Russian interface): it stays
             hidden, and a button in ours opens it. */}
         <div role="group" aria-labelledby={fileLabelId} className="flex flex-col gap-2">
-          <span id={fileLabelId} className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+          <span id={fileLabelId} className="text-caption font-semibold text-slate-600">
             {t('wording.upload.file')}
           </span>
           <input

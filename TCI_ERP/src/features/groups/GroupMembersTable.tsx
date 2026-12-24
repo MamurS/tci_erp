@@ -49,7 +49,7 @@ export function GroupMembersTable({
   }
 
   return (
-    <Table dense columns={[COL.fill, COL.count, COL.grade, COL.count, COL.amount, COL.count]}>
+    <Table dense columns={[COL.fill, '6.75rem', COL.grade, COL.count, COL.amount, '7.5rem']}>
       <thead>
         <tr>
           <th>{t('groups.members.company')}</th>

@@ -56,7 +56,7 @@ export function LocalSourceModal({ open, onClose, statement }: LocalSourceModalP
                           <tr>
                             <td
                               colSpan={3}
-                              className="px-2 pt-3 pb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase"
+                              className="px-2 pt-3 pb-1 text-caption font-semibold text-slate-500"
                             >
                               {t(`fin.localSections.${line.section}`)}
                             </td>

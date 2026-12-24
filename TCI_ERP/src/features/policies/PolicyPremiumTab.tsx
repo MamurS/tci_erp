@@ -63,18 +63,19 @@ const STATUS_TONE: Record<DerivedStatus, 'neutral' | 'accent' | 'pos' | 'warn' |
 
 /** № · Due · Amount · Paid · Outstanding · Status · Actions (fixed). */
 const SCHEDULE_COLUMNS = [
-  '3.5rem',
+  '2.75rem',
   COL.date,
-  COL.money,
-  COL.money,
-  COL.money,
+  // Bare figures: the currency is said once, in the card's title.
+  '7rem',
+  '7rem',
+  '7rem',
   labelCol('instalmentStatus'),
   actionsCol(['premiumAction'], 1),
 ] as const
 const SCHEDULE_COLUMNS_READONLY = SCHEDULE_COLUMNS.slice(0, 6)
 
 /** Date · Amount · Reference / source · ⋯ */
-const PAYMENT_COLUMNS = [COL.date, COL.money, COL.fill, COL.icon] as const
+const PAYMENT_COLUMNS = [COL.date, COL.moneyShort, COL.fill, COL.icon] as const
 
 type Dialog =
   | { kind: 'invoice'; instalment: PremiumInstalment }
@@ -109,6 +110,7 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
   if (!premium) return <EmptyState title={t('premium.none')} />
 
   const cur = premium.currency_code
+  const figure = (v: number | string) => formatAmount(Number(v), locale)
   const money = (v: number | string) => `${formatAmount(Number(v), locale)} ${cur}`
   const belowMinimum = isBelowMinimum(Number(premium.earned_premium), Number(premium.minimum_premium))
   const owed = outstandingTotal(instalments ?? [])
@@ -163,7 +165,7 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
       />
 
       <Panel
-        title={t('premium.instalments')}
+        title={`${t('premium.instalments')}, ${cur}`}
         hint={premium.period_closed ? t('premium.periodClosed') : t('premium.periodOpen')}
         actions={
           canWrite &&
@@ -206,7 +208,7 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
                 }
               />
             )}
-            <Table dense columns={canWrite ? SCHEDULE_COLUMNS : SCHEDULE_COLUMNS_READONLY}>
+            <Table dense yields={[3]} columns={canWrite ? SCHEDULE_COLUMNS : SCHEDULE_COLUMNS_READONLY}>
               <thead>
                 <tr>
                   <th>{t('premium.fields.sequence')}</th>
@@ -226,11 +228,14 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
                     the sum of the rows shown; it returns with «Show all». */}
                 {!shown.filtered && (
                   <tr className="!bg-accent-50 font-semibold [&>td]:border-t [&>td]:border-accent-200">
-                    <td colSpan={2}>{t('premium.fields.scheduleTotal')}</td>
-                    <td className="num">{money(premium.instalments_total)}</td>
-                    <td className="num">{money(premium.instalments_paid)}</td>
-                    <td className="num">{money(premium.instalments_outstanding)}</td>
-                    <td colSpan={canWrite ? 2 : 1} />
+                    {/* One cell per column, so «Paid» can give way with its head. */}
+                    <td />
+                    <td className="!overflow-visible">{t('premium.fields.scheduleTotal')}</td>
+                    <td className="num">{figure(premium.instalments_total)}</td>
+                    <td className="num">{figure(premium.instalments_paid)}</td>
+                    <td className="num">{figure(premium.instalments_outstanding)}</td>
+                    <td />
+                    {canWrite && <td />}
                   </tr>
                 )}
               </tbody>
@@ -239,12 +244,12 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
         )}
       </Panel>
 
-      <PanelGrid cols="xl:grid-cols-2" className="mt-6">
+      <PanelGrid cols="2xl:grid-cols-2" className="mt-6">
         <Panel title={t('premium.payments.title')} hint={t('premium.payments.hint')}>
           {!payments?.length ? (
             <EmptyState title={t('premium.payments.empty')} hint={t('premium.payments.emptyHint')} />
           ) : (
-            <Table dense columns={canWrite ? PAYMENT_COLUMNS : PAYMENT_COLUMNS.slice(0, 3)}>
+            <Table dense fillMin="8rem" columns={canWrite ? PAYMENT_COLUMNS : PAYMENT_COLUMNS.slice(0, 3)}>
               <thead>
                 <tr>
                   <th>{t('premium.fields.date')}</th>
@@ -275,7 +280,7 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
           {!entries?.length ? (
             <EmptyState title={t('premium.noAccrual')} hint={t('premium.noAccrualHint')} />
           ) : (
-            <Table dense columns={[COL.date, COL.fill, COL.pct, COL.money]}>
+            <Table dense fillMin="7rem" columns={[COL.date, COL.fill, '7rem', COL.moneyShort]}>
               <thead>
                 <tr>
                   <th>{t('premium.fields.computedAt')}</th>
@@ -366,10 +371,10 @@ function ScheduleRow({
     <tr>
       <td className="text-slate-500 tabular-nums">{i.sequence}</td>
       <td className={overdue ? 'font-medium text-neg-600' : ''}>{formatDate(i.due_date, locale)}</td>
-      <td className="num">{money(i.amount)}</td>
-      <td className="num">{Number(i.paid_amount) > 0 ? money(i.paid_amount) : EM_DASH}</td>
+      <td className="num">{formatAmount(Number(i.amount), locale)}</td>
+      <td className="num">{Number(i.paid_amount) > 0 ? formatAmount(Number(i.paid_amount), locale) : EM_DASH}</td>
       <td className={`num ${overdue ? 'font-semibold text-neg-600' : ''}`}>
-        {Number(i.outstanding) > 0 ? money(i.outstanding) : EM_DASH}
+        {Number(i.outstanding) > 0 ? formatAmount(Number(i.outstanding), locale) : EM_DASH}
       </td>
       <td title={statusTitle}>
         <Badge tone={STATUS_TONE[i.derived_status]}>{t(`premium.instalmentStatuses.${i.derived_status}`)}</Badge>

@@ -146,7 +146,7 @@ function HelpContents({
         {(['mine', 'shared', 'other'] as const).map((group) =>
           groups[group].length ? (
             <div key={group} className="grid gap-1">
-              <div className="px-2 text-caption font-semibold tracking-wide text-slate-500 uppercase">{labels[group]}</div>
+              <div className="px-2 text-caption font-semibold text-slate-500">{labels[group]}</div>
               {groups[group].map((s) => (
                 <div key={s.id}>
                   <Link to={`${base}/${s.id}`} className={`${linkClass(topicId === s.id)} font-medium`}>
@@ -313,7 +313,7 @@ function TopicView({ bundle, id, role, base, q }: { bundle: HelpBundle; id: stri
           <div className="sticky top-24 grid gap-6">
             {h2.length > 1 && (
               <div>
-                <div className="mb-2 text-caption font-semibold tracking-wide text-slate-500 uppercase">{t('help.inThisTopic')}</div>
+                <div className="mb-2 text-caption font-semibold text-slate-500">{t('help.inThisTopic')}</div>
                 <ul className="grid gap-1 border-l border-slate-200 pl-3">
                   {h2.map((h) => (
                     <li key={h.id}>
@@ -327,7 +327,7 @@ function TopicView({ bundle, id, role, base, q }: { bundle: HelpBundle; id: stri
             )}
             {related.length > 0 && (
               <div data-testid="help-related">
-                <div className="mb-2 text-caption font-semibold tracking-wide text-slate-500 uppercase">{t('help.onThisPage')}</div>
+                <div className="mb-2 text-caption font-semibold text-slate-500">{t('help.onThisPage')}</div>
                 <ul className="grid gap-1 border-l border-slate-200 pl-3">
                   {related.slice(0, 12).map((rid) => (
                     <li key={rid}>

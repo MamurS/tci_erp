@@ -128,7 +128,7 @@ export function RatingLegend({ t: tProp, score, className = '' }: RatingLegendPr
       : placement.lower === point || placement.upper === point)
   return (
     <div className={className}>
-      <div className="mb-1 font-display text-caption font-bold tracking-wide text-accent-600 uppercase">
+      <div className="mb-1 font-display text-caption font-bold text-accent-600">
         {t('rating.legendTitle')}
       </div>
       <div className="grid grid-cols-10 gap-px">

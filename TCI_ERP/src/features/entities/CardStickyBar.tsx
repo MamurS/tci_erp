@@ -65,13 +65,13 @@ export function CardStickyBar({
         <div
           aria-hidden={!stuck}
           data-brand-surface
-          className={`${BLEED} flex h-12 items-center gap-3 bg-accent-900 text-white transition-opacity duration-[var(--duration-fast-02)] ${
+          className={`${BLEED} flex h-12 items-center gap-3 bg-frame text-white transition-opacity duration-[var(--duration-fast-02)] ${
             stuck ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >
           {name}
         </div>
-        <div className={`${BLEED} bg-canvas`}>{children}</div>
+        <div className="bg-canvas">{children}</div>
       </div>
     </>
   )

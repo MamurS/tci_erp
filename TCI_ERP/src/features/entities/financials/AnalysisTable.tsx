@@ -106,7 +106,7 @@ export function AnalysisTable<K extends string>({
                   <tr>
                     <td
                       colSpan={1 + columns.reduce((n, c) => n + (c.deltaBaseLabel ? 3 : 2), 0)}
-                      className="border-b border-slate-100 bg-white px-3 pt-3 pb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase"
+                      className="border-b border-slate-100 bg-white px-3 pt-3 pb-1 text-caption font-semibold text-slate-500"
                     >
                       {t(`fin.sections.${section.sectionKey}`)}
                     </td>

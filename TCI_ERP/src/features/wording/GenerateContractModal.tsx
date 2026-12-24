@@ -299,7 +299,7 @@ export function GenerateContractModal(props: GenerateContractModalProps) {
           // One template: nothing to choose, so it is stated, not offered in a
           // dropdown that cut its name short.
           <div className="flex flex-col gap-2">
-            <span className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+            <span className="text-caption font-semibold text-slate-600">
               {t('wording.generate.template')}
             </span>
             <div className="rounded-md border border-slate-200 bg-slate-50/70 px-3 py-3">
@@ -309,7 +309,7 @@ export function GenerateContractModal(props: GenerateContractModalProps) {
           </div>
         ) : (
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-caption font-semibold tracking-wide text-slate-600 uppercase">
+            <legend className="mb-2 text-caption font-semibold text-slate-600">
               {t('wording.generate.template')}
             </legend>
             <p className="mb-1 text-caption text-slate-500">{t('wording.generate.templateHint')}</p>

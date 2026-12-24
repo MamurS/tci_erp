@@ -80,7 +80,7 @@ export function PolicyLimitsSection({ policy }: { policy: PolicyWithRefs }) {
           }
         />
       ) : (
-        <Table dense columns={[COL.fill, COL.pair, labelCol('limitOutcome'), '13rem', labelCol('releaseState')]}>
+        <Table dense yields={[4]} columns={[COL.fill, COL.pair, labelCol('limitOutcome'), '13rem', labelCol('releaseState')]}>
           <thead>
             <tr>
               {/* The name takes what the figures leave and cuts with an

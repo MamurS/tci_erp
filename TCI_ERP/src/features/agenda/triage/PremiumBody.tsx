@@ -34,7 +34,7 @@ export function PremiumBody({ row, now, subjects }: { row: AgendaRow; now: Date;
           would scroll sideways. */}
       <div className="overflow-hidden rounded-md border border-slate-200">
         <table className="w-full text-small">
-          <thead className="bg-slate-50 text-caption font-semibold tracking-wide text-slate-600 uppercase">
+          <thead className="bg-slate-50 text-caption font-semibold text-slate-600">
             <tr className="border-b border-slate-200">
               <th className="px-3 py-2 text-left">
                 {t('agenda.triage.premium.policy')} · {t('agenda.triage.premium.policyholder')}

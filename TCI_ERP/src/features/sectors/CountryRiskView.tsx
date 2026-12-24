@@ -208,7 +208,7 @@ export function CountryRiskView() {
         )}
 
         {countries.isLoading ? (
-          <Table id="country-risk" columns={columns}>
+          <Table id="country-risk" yields={[6, 1, 2]} columns={columns}>
             {tableHead}
             <tbody>
               <SkeletonRows columns={columns.length} />
@@ -230,7 +230,7 @@ export function CountryRiskView() {
             />
           </Card>
         ) : (
-          <Table id="country-risk" columns={columns} stickyHead>
+          <Table id="country-risk" yields={[6, 1, 2]} columns={columns} stickyHead>
             {tableHead}
             <tbody>
               {rows.map((r) => {

@@ -171,7 +171,7 @@ export function DeclarationDetailPage() {
         {!lines?.length ? (
           <EmptyState title={t('declarations.noLines')} hint={t('declarations.noLinesHint')} />
         ) : (
-          <Table dense columns={[COL.fill, '8.5rem', labelCol('coverageBasis'), '8.5rem', '8.5rem', '8.5rem']}>
+          <Table dense yields={[2, 5]} columns={[COL.fill, '8.5rem', labelCol('coverageBasis'), '8.5rem', '8.5rem', '8.5rem']}>
             <thead>
               <tr>
                 <th>{t('limits.fields.buyer')}</th>

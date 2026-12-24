@@ -54,7 +54,7 @@ export function GroupsView() {
           <EmptyState title={t('limits.workbench.groups.empty')} hint={t('limits.workbench.groups.emptyHint')} />
         </Card>
       ) : (
-        <Table dense columns={[COL.fill, COL.count, COL.count, '8.5rem', '10rem', '8rem', labelCol('groupState')]}>
+        <Table dense yields={[2, 1, 5]} columns={[COL.fill, COL.count, COL.count, '8.5rem', '10rem', '8rem', labelCol('groupState')]}>
           <thead>
             <tr>
               {/* No cell-fill on the header: «Группа (материнская компания)» is

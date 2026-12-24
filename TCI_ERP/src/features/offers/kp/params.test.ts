@@ -43,7 +43,7 @@ describe('parseOfferParams', () => {
       cover: 'white',
       note: '',
     })
-    expect(TCI_BROCHURE_VERSION).toBe('TCI 10/26')
+    expect(TCI_BROCHURE_VERSION).toBe('TCI 12/26')
   })
 })
 

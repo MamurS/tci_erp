@@ -214,7 +214,7 @@ export function ContractsPage() {
               <EmptyState title={t('contracts.empty.policies')} hint={t('contracts.empty.policiesHint')} />
             )
           ) : (
-            <Table dense columns={[COL.code, COL.fill, COL.period, labelCol('policyStatus'), COL.count]}>
+            <Table dense yields={[4]} columns={[COL.code, COL.fill, COL.period, labelCol('policyStatus'), COL.count]}>
               <thead>
                 <tr>
                   <th>{t('policies.fields.policyNumber')}</th>

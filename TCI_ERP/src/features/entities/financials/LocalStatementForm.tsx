@@ -130,7 +130,7 @@ export function LocalStatementForm({ frameworkCode, existing, onStateChange }: L
               return (
                 <Fragment key={line.id}>
                   {showSection && (
-                    <div className="bg-white px-4 pt-3 pb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase">
+                    <div className="bg-white px-4 pt-3 pb-1 text-caption font-semibold text-slate-500">
                       {t(`fin.localSections.${line.section}`)}
                     </div>
                   )}

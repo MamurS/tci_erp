@@ -224,7 +224,7 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
   // the help, language and user buttons, down to 8 rem, so the top bar never
   // scrolls the page sideways.
   return (
-    <div ref={fieldRef} className="relative flex h-11 min-w-32 shrink sm:w-full sm:max-w-3xl" data-tour="search">
+    <div ref={fieldRef} className="relative mr-auto flex h-11 min-w-32 flex-1 sm:max-w-3xl" data-tour="search">
       <Search
         aria-hidden
         className="pointer-events-none absolute top-1/2 left-4 size-[1.125rem] -translate-y-1/2 text-slate-500"
@@ -315,7 +315,7 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
           {hits.map((hit, i) => (
             <li key={hit.id} role="option" aria-selected={i === cursor}>
               {hit.group !== hits[i - 1]?.group && (
-                <div className="px-3 pt-2 pb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase">
+                <div className="px-3 pt-2 pb-1 text-caption font-semibold text-slate-500">
                   {t(`palette.groups.${hit.group}`)}
                 </div>
               )}

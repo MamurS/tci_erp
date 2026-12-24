@@ -33,7 +33,6 @@ import {
   THEME_NAMES,
   colorTokens,
   darkColorTokens,
-  lightChromeTokens,
   worstContrastAt,
 } from './palette'
 
@@ -85,22 +84,18 @@ function classStrings(source: string): string[] {
 }
 
 /** The dark surface a light colour with no background of its own sits on:
- * the sidebar, the navy header bars, else a primary button. */
+ * the frame, a dark header bar, else a primary button. */
 function darkSurface(file: string): string {
-  if (/layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher)\.tsx$/.test(file)) return TOKENS['accent-800']
-  if (/(PortalShell|PrintPage|ReportPage|LoginPage)\.tsx$/.test(file)) return TOKENS['accent-800']
+  // The dark frame of the application (--color-frame), the same in every theme.
+  if (/(layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher|Header)|PortalShell)\.tsx$/.test(file)) return '#0a0c1c'
+  if (/(PrintPage|ReportPage|LoginPage)\.tsx$/.test(file)) return TOKENS['accent-800']
   return TOKENS['accent-600']
 }
-
-/** The brand surfaces (data-brand-surface): in light mode a colour theme
- * draws them in its light chrome (palette.ts lightChromeTokens). */
-const BRAND_SURFACE =
-  /(layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher)|PortalShell|LoginPage|HeroBand|CardStickyBar)\.tsx$/
 
 /** Drawn in the light colours of their theme in every mode: the brand
  * surfaces (data-brand-surface) and paper (data-paper, the print routes). */
 const LIGHT_ALWAYS =
-  /((layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher)|PortalShell|PrintPage|ReportPage|LoginPage|HeroBand|CardStickyBar|DocRenderer|CompareView)\.tsx|entities[\\/]report[\\/][^\\/]+\.tsx)$/
+  /((layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher|Header)|TodayHero|PortalShell|PrintPage|ReportPage|LoginPage|HeroBand|CardStickyBar|DocRenderer|CompareView)\.tsx|entities[\\/]report[\\/][^\\/]+\.tsx)$/
 
 interface Finding {
   file: string
@@ -131,12 +126,11 @@ const pairsOwnBackground = (prefix: string) => prefix.startsWith('[') || prefix 
 function audit(
   light: Record<string, string> = TOKENS,
   dark?: Record<string, string>,
-  chrome?: Record<string, string>,
 ): Finding[] {
   const findings: Finding[] = []
   for (const file of files(SRC)) {
     const source = readFileSync(file, 'utf8')
-    TOKENS = dark && !LIGHT_ALWAYS.test(file) ? dark : chrome && BRAND_SURFACE.test(file) ? chrome : light
+    TOKENS = dark && !LIGHT_ALWAYS.test(file) ? dark : light
     for (const raw of classStrings(source)) {
       const tokens = raw.split(/\s+/).filter(Boolean)
       // The background a colour sits on: the one with the same structural
@@ -222,9 +216,7 @@ describe('every colour theme, light and dark, passes too (0082)', () => {
       if (theme === DEFAULT_THEME && mode === 'light') continue
       it(`${theme} · ${mode}`, () => {
         const findings =
-          mode === 'light'
-            ? audit(light, undefined, theme === DEFAULT_THEME ? undefined : lightChromeTokens(theme))
-            : audit(light, darkColorTokens(theme))
+          mode === 'light' ? audit(light) : audit(light, darkColorTokens(theme))
         expect(
           findings.map((f) => `${f.file}: ${f.pair} = ${f.ratio.toFixed(2)} < ${f.need} — "${f.classes}"`),
         ).toEqual([])

@@ -213,15 +213,14 @@ export function AppShell() {
 
   return (
     <PageSearchProvider>
-      <div className="flex min-h-screen">
+      <div className="flex min-h-screen bg-frame">
         {isDesktop && (
           // The one toggle. It comes BEFORE the panel in the document, so Tab
           // goes from it straight into the menu while the panel is shown.
           <div
             ref={toggleRef}
-            // Over the menu it is part of the brand surface (dark mode keeps it light on navy).
-            data-brand-surface={pinned || showPeek ? '' : undefined}
             // Above the panel it opens (the drawer layer), below any dialog.
+            data-brand-surface=""
             className="fixed top-4 left-5 z-[calc(var(--z-drawer)_+_1)]"
             onMouseEnter={schedulePeek}
             onMouseLeave={collapsed ? scheduleUnpeek : undefined}
@@ -229,7 +228,7 @@ export function AppShell() {
             <LayerScope layer="drawer">
               <SidebarToggle
                 action={pinned ? 'hide' : 'show'}
-                tone={pinned || showPeek ? 'inverse' : 'plain'}
+                tone="inverse"
                 expanded={pinned || showPeek}
                 controls={SIDEBAR_ID}
                 onClick={() => dock(pinned ? 'closed' : 'open')}
@@ -259,7 +258,7 @@ export function AppShell() {
           // top bar and the content, which do not move.
           <div
             ref={peekRef}
-            className="fixed inset-y-0 left-0 z-drawer shadow-2xl shadow-accent-900/40"
+            className="fixed inset-y-0 left-0 z-drawer shadow-pop"
             onMouseEnter={schedulePeek}
             onMouseLeave={scheduleUnpeek}
             onBlur={(e) => {
@@ -286,7 +285,7 @@ export function AppShell() {
             />
             <div
               data-overlay="drawer"
-              className="fixed inset-y-0 left-0 z-drawer shadow-2xl shadow-accent-900/40"
+              className="fixed inset-y-0 left-0 z-drawer shadow-pop"
             >
               <Sidebar
                 id={SIDEBAR_ID}
@@ -308,7 +307,7 @@ export function AppShell() {
             onShowSidebar={() => setDrawerOpen(true)}
             sidebarId={SIDEBAR_ID}
           />
-          <main className="mx-auto w-full max-w-[160rem] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+          <main className="mx-auto w-full max-w-[160rem] flex-1 bg-canvas px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
             <SignInNotice accountPath="/account" />
             <TablePrefsContext.Provider value={tablePrefs}>
               <PageHelpContext.Provider value={PageHelpLink}>

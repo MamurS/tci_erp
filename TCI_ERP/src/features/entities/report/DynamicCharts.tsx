@@ -87,7 +87,7 @@ function DynamicsLineChart({
   const axis = {
     fontSize: `${0.625 * (variant === 'screen' ? textScale : 1)}rem`,
     fill: 'var(--color-slate-500)',
-    fontFamily: 'PT Sans Narrow, Arial Narrow, sans-serif',
+    fontFamily: 'var(--font-sans)',
   }
   const tick = (v: number) => (days ? formatAmount(v, locale, 0) : formatCompact(v, locale, 0))
   const chart = (width?: number, height?: number) => (

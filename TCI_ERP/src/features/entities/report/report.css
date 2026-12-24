@@ -10,22 +10,23 @@
 
 .rpt {
   --rpt-navy: var(--color-brand-navy);
-  --rpt-blue: var(--color-brand-blue);
+  --rpt-blue: var(--color-accent-500);
   --rpt-orange: var(--color-brand-orange);
   --rpt-ink: var(--color-ink);
   --rpt-muted: var(--color-ink-muted);
-  --rpt-hl: #dceff8;
-  --rpt-zebra: #f2f8fc;
-  --rpt-line: #c9dde9;
-  --rpt-rule: #e3ecf2;
+  --rpt-hl: var(--color-accent-50);
+  --rpt-zebra: var(--color-slate-50);
+  --rpt-line: var(--color-slate-200);
+  --rpt-rule: var(--color-slate-100);
   --rpt-pos: #2e8b3e;
   --rpt-neg: #d62828;
   --rpt-amber: #c27c00;
+  --font-display: var(--font-document);
   font-family: var(--font-report);
   font-size: calc(0.6562rem * var(--rpt-text, 1));
   line-height: 1.45;
   color: var(--rpt-ink);
-  background: #e9eef3;
+  background: var(--color-canvas);
 }
 
 /* ---------- Screen: the document as a sheet ---------- */
@@ -38,7 +39,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.625rem 1.25rem;
-  background: linear-gradient(90deg, #00446f, #005288);
+  background: #0a0c1c;
   color: #fff;
   font-family: var(--font-sans);
 }
@@ -70,20 +71,19 @@
 
 /* ---------- Running header ---------- */
 
-/* The masthead (Prompt 30, «bold fintech»): a navy band with the brochure's
-   trade mosaic fading in from the right, white type on it. It is the running
-   header too, so it stays compact — the page count does not change. */
+/* The masthead: ink lit by the brand's cobalt (a plain gradient — it must
+   print), white type on it. It is the running header too, so it is compact. */
 .rpt-head {
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.625rem 0.875rem;
+  padding: 0.6875rem 1rem;
   margin-bottom: 0.625rem;
-  border-radius: 0.1875rem;
-  background: linear-gradient(120deg, var(--color-accent-900), var(--color-accent-800) 55%, var(--color-accent-700));
+  border-radius: 0.5rem;
+  background: linear-gradient(100deg, #0a0c1c 35%, var(--color-accent-900) 65%, var(--color-accent-600));
   color: #fff;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -91,28 +91,17 @@
 .rpt-head > * {
   position: relative;
 }
-.rpt-head > .rpt-head-mosaic {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;
-  width: auto;
-  opacity: 0.22;
-  mask-image: linear-gradient(to left, black 5%, transparent 45%);
-  pointer-events: none;
-}
 .rpt-head-title {
-  font-family: var(--font-display);
+  font-family: var(--font-document);
   font-weight: 700;
-  font-size: calc(1.1875rem * var(--rpt-text, 1));
+  font-size: calc(1.045rem * var(--rpt-text, 1));
   line-height: 1;
   color: #fff;
-  text-transform: uppercase;
 }
 .rpt-head-meta {
   margin-top: 0.1875rem;
-  font-family: var(--font-display);
-  font-size: calc(0.6562rem * var(--rpt-text, 1));
+  font-family: var(--font-document);
+  font-size: calc(0.5775rem * var(--rpt-text, 1));
   color: var(--color-accent-100);
   text-align: right;
 }
@@ -122,6 +111,11 @@
 .rpt-head-meta .sep {
   margin: 0 0.375rem;
   color: var(--color-accent-300);
+}
+
+/* On the company card the page's own band already says all this. */
+.rpt-embedded .rpt-head {
+  display: none;
 }
 
 /* ---------- Sections ---------- */
@@ -134,26 +128,26 @@
   align-items: center;
   gap: 0.4375rem;
   margin: 0 0 0.4375rem;
-  padding-bottom: 0.1875rem;
-  border-bottom: 1px solid var(--rpt-blue);
-  font-family: var(--font-display);
+
+  font-family: var(--font-document);
   font-weight: 700;
-  font-size: calc(0.9375rem * var(--rpt-text, 1));
+  font-size: calc(0.825rem * var(--rpt-text, 1));
   line-height: 1.2;
-  color: var(--rpt-navy);
-  text-transform: uppercase;
+  color: var(--color-slate-900);
+  letter-spacing: -0.015em;
 }
 .rpt-h2::before {
   content: '';
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.1875rem;
+  height: 0.875rem;
+  border-radius: 1rem;
   background: var(--rpt-blue);
 }
 .rpt-caption {
   margin: 0.5625rem 0 0.1875rem;
-  font-family: var(--font-display);
-  font-size: calc(0.7188rem * var(--rpt-text, 1));
+  font-family: var(--font-document);
+  font-size: calc(0.6325rem * var(--rpt-text, 1));
   color: var(--rpt-ink);
 }
 .rpt-note {
@@ -171,11 +165,11 @@
 }
 .rpt-table th {
   padding: 0.1875rem 0.3125rem;
-  background: var(--rpt-navy);
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(0.625rem * var(--rpt-text, 1));
+  background: var(--color-slate-100);
+  color: var(--color-slate-700);
+  font-family: var(--font-document);
+  font-weight: 600;
+  font-size: calc(0.495rem * var(--rpt-text, 1));
   line-height: 1.15;
   text-align: right;
   vertical-align: bottom;
@@ -189,7 +183,7 @@
   vertical-align: top;
 }
 .rpt-table tbody tr:nth-child(even) > td {
-  background: #fafcfe;
+  background: transparent;
 }
 .rpt-table tr.is-subtotal > td {
   font-weight: 700;
@@ -201,7 +195,6 @@
 }
 .rpt-table tr.is-subtotal > td:first-child,
 .rpt-table tr.is-grand > td:first-child {
-  text-transform: uppercase;
   font-size: calc(0.5625rem * var(--rpt-text, 1));
 }
 .rpt-pl tr.is-subtotal > td:first-child,
@@ -253,10 +246,9 @@
 }
 .rpt-kv td:first-child {
   width: 43%;
-  font-family: var(--font-display);
-  font-size: calc(0.6562rem * var(--rpt-text, 1));
-  color: #3d3d3d;
-  text-transform: uppercase;
+  font-family: var(--font-document);
+  font-size: calc(0.5775rem * var(--rpt-text, 1));
+  color: var(--color-slate-500);
 }
 .rpt-kv tr.is-sub td:first-child {
   padding-left: 1rem;
@@ -274,7 +266,7 @@
   color: var(--rpt-navy);
 }
 .rpt-kv tr.is-limit-first td {
-  border-top: 2px solid var(--rpt-navy);
+  border-top: 1px solid var(--rpt-blue);
 }
 .rpt-kv .rpt-big {
   font-weight: 700;
@@ -287,7 +279,9 @@
 }
 
 .rpt-gauge-card {
+  overflow: hidden;
   border: 1px solid var(--rpt-line);
+  border-radius: 0.5rem;
   background: #fff;
 }
 .rpt-gauge-card > .rpt-gauge {
@@ -356,7 +350,7 @@
   margin-top: 0.375rem;
   padding: 0.3125rem 0.5625rem;
   background: #fdecec;
-  border-left: 3px solid var(--rpt-neg);
+  border-radius: 0.5rem;
 }
 .rpt-freshness strong {
   color: var(--rpt-neg);
@@ -365,29 +359,28 @@
   margin-top: 0.625rem;
   padding: 0.4375rem 0.6875rem 0.5rem;
   background: var(--rpt-hl);
-  border-left: 4px solid var(--rpt-navy);
+  border-radius: 0.5rem;
 }
 .rpt-overall-title {
   margin-bottom: 0.125rem;
-  font-family: var(--font-display);
+  font-family: var(--font-document);
   font-weight: 700;
-  font-size: calc(0.6875rem * var(--rpt-text, 1));
+  font-size: calc(0.605rem * var(--rpt-text, 1));
   color: var(--rpt-navy);
-  text-transform: uppercase;
 }
 .rpt-disclaimer {
   margin-top: 0.875rem;
   padding: 0.5rem 0.6875rem;
   background: var(--rpt-zebra);
-  border-left: 3px solid var(--rpt-blue);
+  border-radius: 0.5rem;
   color: var(--rpt-muted);
   font-size: calc(0.5938rem * var(--rpt-text, 1));
 }
 .rpt-end {
   margin: 0.75rem 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-document);
   font-weight: 700;
-  font-size: calc(0.6875rem * var(--rpt-text, 1));
+  font-size: calc(0.605rem * var(--rpt-text, 1));
   color: var(--rpt-navy);
   text-align: center;
 }
@@ -400,26 +393,28 @@
   gap: 0.9449rem;
 }
 .rpt-kf > div {
-  padding: 0.3125rem 0.5625rem 0.375rem;
+  padding: 0.4375rem 0.625rem;
   background: var(--rpt-zebra);
-  border-top: 3px solid var(--rpt-blue);
+  border: 1px solid var(--rpt-line);
+  border-radius: 0.5rem;
 }
 .rpt-kf-label {
-  font-family: var(--font-display);
-  font-size: calc(0.6562rem * var(--rpt-text, 1));
-  color: #3d3d3d;
+  font-family: var(--font-document);
+  font-size: calc(0.5775rem * var(--rpt-text, 1));
+  color: var(--color-slate-500);
 }
 .rpt-kf-value {
-  font-family: var(--font-display);
+  font-family: var(--font-document);
   font-weight: 700;
-  font-size: calc(1.25rem * var(--rpt-text, 1));
+  font-size: calc(0.9375rem * var(--rpt-text, 1));
   line-height: 1.15;
   color: var(--rpt-navy);
   white-space: nowrap;
+  letter-spacing: -0.02em;
 }
 .rpt-kf-sub {
-  font-family: var(--font-display);
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
+  font-family: var(--font-document);
+  font-size: calc(0.5225rem * var(--rpt-text, 1));
   color: var(--rpt-muted);
 }
 .rpt-kf-sub b,
@@ -443,12 +438,12 @@
   gap: 0.9449rem;
 }
 .rpt-sum > div {
-  padding: 0.4375rem 0.6875rem 0.5rem;
+  padding: 0.5rem 0.75rem;
   background: var(--rpt-hl);
-  border-top: 3px solid var(--rpt-navy);
+  border-radius: 0.5rem;
 }
 .rpt-sum .rpt-kf-value {
-  font-size: calc(1.5rem * var(--rpt-text, 1));
+  font-size: calc(1.25rem * var(--rpt-text, 1));
 }
 .rpt-sum .rpt-kf-value small {
   font-size: calc(0.75rem * var(--rpt-text, 1));
@@ -506,7 +501,7 @@
   font-size: calc(0.5938rem * var(--rpt-text, 1));
 }
 .rpt-glossary dt {
-  font-family: var(--font-display);
+  font-family: var(--font-document);
   font-weight: 700;
   color: var(--rpt-navy);
 }
@@ -525,8 +520,8 @@
 }
 .rpt-legal strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: calc(0.6562rem * var(--rpt-text, 1));
+  font-family: var(--font-document);
+  font-size: calc(0.5775rem * var(--rpt-text, 1));
   color: var(--rpt-navy);
 }
 
@@ -537,8 +532,8 @@
   margin-top: 0.875rem;
   padding-top: 0.25rem;
   border-top: 1px solid var(--rpt-line);
-  font-family: var(--font-display);
-  font-size: calc(0.5625rem * var(--rpt-text, 1));
+  font-family: var(--font-document);
+  font-size: calc(0.495rem * var(--rpt-text, 1));
   color: var(--rpt-muted);
 }
 .rpt-footer .mid {
@@ -699,7 +694,7 @@
   font-size: calc(0.8125rem * var(--rpt-text, 1));
 }
 .rpt-embedded .rpt-kf-value {
-  font-size: calc(1.75rem * var(--rpt-text, 1));
+  font-size: calc(1.5rem * var(--rpt-text, 1));
 }
 .rpt-embedded .rpt-kf-sub {
   font-size: calc(0.75rem * var(--rpt-text, 1));

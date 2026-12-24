@@ -109,7 +109,7 @@ export function QueueView() {
       />
 
       {isLoading ? (
-        <Table id="data-queue" columns={COLUMNS}>
+        <Table id="data-queue" yields={[3, 1, 5, 4]} columns={COLUMNS}>
           {tableHead}
           <tbody>
             <SkeletonRows columns={COLUMNS.length} />
@@ -125,7 +125,7 @@ export function QueueView() {
       ) : (
         // A registry (Table v2): the person's row density and columns, a head
         // that stays in view, the number column frozen.
-        <Table id="data-queue" columns={COLUMNS} stickyHead freezeFirst>
+        <Table id="data-queue" yields={[3, 1, 5, 4]} columns={COLUMNS} stickyHead freezeFirst>
           {tableHead}
           <tbody>
             {rows.map((r) => (

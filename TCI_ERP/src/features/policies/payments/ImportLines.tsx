@@ -400,7 +400,7 @@ function AssignModal({
         <dd className="min-w-0 break-words">{line.purpose ?? EM_DASH}</dd>
       </dl>
       <div className="flex flex-col gap-2">
-        <span className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+        <span className="text-caption font-semibold text-slate-600">
           {t('premium.bank.fields.policy')}
         </span>
         <Combobox
@@ -487,7 +487,7 @@ function IgnoreModal({
     >
       <p className="text-small text-slate-600">{t('premium.bank.ignore.hint')}</p>
       <label className="flex flex-col gap-2">
-        <span className="text-caption font-semibold tracking-wide text-slate-600 uppercase">
+        <span className="text-caption font-semibold text-slate-600">
           {t('premium.bank.ignore.reason')}
         </span>
         <Textarea

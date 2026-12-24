@@ -2,7 +2,7 @@
  * a queue are this desk's, and which come first. The queries and the panels
  * are in RoleBoard.tsx; the counts above them in roleFigures.ts. */
 
-import { deadlineOn, byDeadline } from '../features/limits/deadline'
+import { deadlineOn } from '../features/limits/deadline'
 import type { DeadlineState } from '../features/limits/deadline'
 import { REVIEW_WINDOW_DAYS } from '../features/limits/workbench/model'
 import { ratingDeteriorated, reviewsDueOrOverdue } from '../features/limits/workbench/model'
@@ -26,12 +26,7 @@ const byDate = (a: string | null, b: string | null) =>
 
 // Credit underwriting -------------------------------------------------------
 
-/** Requests this underwriter may decide now, closest deadline first. */
-export function requestsToDecide(rows: readonly QueueRow[]): QueueRow[] {
-  return rows
-    .filter((r) => r.status !== 'information_gathering' && !r.own_request)
-    .sort((a, b) => byDeadline(a, b) || byDate(a.submitted_at, b.submitted_at))
-}
+export { requestsToDecide } from '../features/limits/workbench/queueOrder'
 
 export function requestDeadline(row: QueueRow, today: string): DeadlineState | null {
   return deadlineOn(row.decision_due_on, today)?.state ?? null
@@ -145,13 +140,7 @@ export function claimStages(rows: readonly { status: ClaimStatus }[]): StageRow<
   }))
 }
 
-/** What waits for the claims desk itself: to assess or to pay. A draft and a
- * claim waiting for information are the policyholder's to move. */
-export function claimsToWork<T extends { status: ClaimStatus; filed_at: string | null }>(rows: readonly T[]): T[] {
-  return rows
-    .filter((c) => ['submitted', 'under_assessment', 'approved', 'partially_approved'].includes(c.status))
-    .sort((a, b) => byDate(a.filed_at, b.filed_at))
-}
+export { claimsToWork } from '../features/claims/queueOrder'
 
 /** Unpaid overdue accounts, the longest past due first: the next claims. */
 export function overduesLongest<T extends { status: string; days_past_due: number }>(rows: readonly T[]): T[] {

@@ -115,7 +115,7 @@ function GroupSection({ group, ctx }: { group: RowGroup; ctx: ListContext }) {
             group.kind === 'due' ? DOT[group.key as Bucket] : 'bg-slate-400'
           }`}
         />
-        <span className={`text-caption font-semibold tracking-[0.08em] uppercase ${tone}`}>{label}</span>
+        <span className={`text-caption font-semibold ${tone}`}>{label}</span>
         <span
           className="text-small text-slate-600 tabular-nums"
           title={money.uzs !== null ? `${formatAmount(money.uzs, i18n.language)} UZS` : undefined}
@@ -204,7 +204,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
             groupLimit={row.lead.task_type === 'limit_escalated' && row.lead.params?.reason === 'group_limit'}
           />
         </span>
-        <div className={`${TRACK.main} flex min-w-0 items-center gap-3 phone:flex-wrap phone:gap-y-0`}>
+        <div className={`${TRACK.main} relative flex min-w-0 items-center gap-3 phone:flex-wrap phone:gap-y-0`}>
           <div className="min-w-0 flex-1 py-2 phone:basis-full">
             <div className="flex min-w-0 items-center gap-2">
               <Link
@@ -242,7 +242,9 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
           {/* Revealed by OPACITY, never display: the buttons' space is always
               taken, so hovering a row never moves its title, due date or owner. */}
           <div
-            className={`relative z-[1] flex shrink-0 items-center gap-2 transition-opacity phone:pointer-events-auto phone:pb-3 phone:opacity-100 ${
+            // Laid OVER the end of the text on hover or focus: the title has the
+            // whole width at rest, and nothing moves when they appear.
+            className={`absolute inset-y-0 right-0 z-[1] flex items-center gap-2 bg-linear-to-r from-transparent via-white via-[2.5rem] to-white pl-12 transition-opacity phone:relative phone:inset-auto phone:bg-none phone:pl-0 phone:pointer-events-auto phone:pb-3 phone:opacity-100 ${
               focused || commenting
                 ? ''
                 : 'pointer-events-none opacity-0 group-focus-within/row:pointer-events-auto group-focus-within/row:opacity-100 group-hover/row:pointer-events-auto group-hover/row:opacity-100'

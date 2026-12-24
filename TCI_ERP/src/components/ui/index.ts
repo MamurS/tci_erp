@@ -1,3 +1,4 @@
+export { Avatar } from './Avatar'
 export {
   Badge,
   Segmented,
@@ -91,3 +92,5 @@ export { LayerScope, Portal } from './Overlay'
 export { anchoredStyle, remToPx, useAnchoredPlacement, useDismiss, useFocusTrap, useLayerZ } from './overlayHooks'
 export { LAYERS, Z_VALUES, placeAnchored, zIndexFor } from './layers'
 export type { Layer, OverlayLayer } from './layers'
+export { WorkStepper } from './WorkStepper'
+export type { WorkItem } from './WorkStepper'

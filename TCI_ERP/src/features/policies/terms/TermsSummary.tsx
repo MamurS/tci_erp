@@ -55,7 +55,7 @@ export function TermsSummary({ terms, basics = false }: { terms: TermsRow; /** S
         .filter((g) => sections.includes(g.section))
         .map((group) => (
           <div key={group.section}>
-            <h3 className="mb-2 text-caption font-semibold tracking-wide text-slate-500 uppercase">
+            <h3 className="mb-2 text-caption font-semibold text-slate-500">
               {t(`policies.termGroups.${group.section}`)}
             </h3>
             <dl className="flex flex-col text-small">

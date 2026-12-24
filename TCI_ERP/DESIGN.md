@@ -1,13 +1,14 @@
 # TCI ERP Design System
 
-Light theme, calm by default and vivid where meaning lives (Prompt 30,
-`docs/design-research-2026-10.md`): warm neutrals, a navy brand with a sky
-secondary, semantic colour only for status, the grade scale as the signature
-colour, a condensed display face for page titles and key figures. Implemented
-with Tailwind CSS v4; tokens are generated from `src/design/palette.ts` into
-`src/design/tokens.css`.
+An INK FRAME around a light sheet of work (redesign of 2026-12, the owner:
+«абсолютно новое приложение»): the menu, the top bar and the band of each
+screen are near-black ink (`--color-frame`) with cobalt light in it; the work
+lies on a light sheet with rounded top corners. Cool neutrals, one cobalt
+accent, semantic colour only for status, the grade scale as the signature
+colour, one face (Inter) for everything. Implemented with Tailwind CSS v4;
+tokens are generated from `src/design/palette.ts` into `src/design/tokens.css`.
 
-**The look is Delcreda's, the name is neutral.** The wordmark, the copyright
+**The name is neutral.** The wordmark, the copyright
 line and the (optional, currently empty) legal block come from
 `src/lib/brand.ts` — "TCI ERP". No insurer's or vendor's name appears on a
 screen, a report, the page title or a placeholder; re-brand by editing that
@@ -37,14 +38,14 @@ construction and a pair needs no case-by-case check:
 
 | Ramp (class name) | Role |
 |---|---|
-| `slate` | **neutral**, a warm crisp grey (the Tailwind name is kept so the classes re-colour) |
-| `accent` | **brand navy** — primary actions, selection, page titles, key figures, links in running text |
+| `slate` | **neutral**, a cool grey (the Tailwind name is kept so the classes re-colour) |
+| `accent` | **cobalt** — primary actions, selection, page titles, key figures, links in running text |
 | `sky` | **secondary brand** from the «TCI» logo — focus rings, the one call-to-action (`Button variant="accent"`), highlights |
 | `success` / `warning` / `danger` / `info` | **semantic** only — never decorative. `pos` / `warn` / `neg` are aliases of their 500 (and 50) steps |
 | `violet`, `teal`, `magenta` | data series only |
 
 Page canvas `canvas` (between neutral 50 and 100, neutral 500 reads at
-≥ 4.5 : 1 on it); cards white. Navy is the sidebar's: table heads are light.
+≥ 4.5 : 1 on it); cards white. The frame's ink is the menu's and the bands': table heads are light.
 
 **The grade scale A1 → D** is the signature colour: a diverging teal → green →
 yellow → amber → red, each grade with a **tint** (badge background), a
@@ -94,9 +95,11 @@ Canvas: #f8f6f5 (oklch(97.4% 0.003 48.7)). Categorical: #4690d7, #c37c00, #009c9
 ### Typography
 
 * `font-sans` — Inter Variable: everything on screen except what follows.
-* `font-display` — PT Sans Narrow, bold: **page titles and key figures only**
+* `font-display` — Inter too, set tighter: **page titles and key figures only**
   (KPI numbers, the grade), never section titles, table heads or labels.
-* `font-report` — Arimo: the printed risk report.
+* `font-document` / `font-report` — Inter: the risk report on screen and paper.
+* No capitals set by style anywhere (no `uppercase`, no wide tracking):
+  labels, eyebrows and table heads are sentence case.
 
 **The scale** (rem; the interface text size multiplies it): `text-caption`
 12 · `text-small` 13 · `text-body` 14 · `text-lead` 16 · `text-title` 20 ·
@@ -241,7 +244,7 @@ delays content.
     `SidebarToggle` in a fixed layer above everything (`AppShell`), 20px
     in and centred in the 64px top row, in every state — pinned, hidden,
     peeking. Only its colours follow what is behind it (light icon on the
-    navy panel, navy icon on the white top bar); same icon, hit area and
+    menu and the top bar alike); same icon, hit area and
     position. The panel's top row reads `[toggle] [TCI ERP]` and keeps a
     blank of the toggle's size where the fixed button sits; hidden, the top
     bar keeps the same blank.
@@ -332,6 +335,19 @@ delays content.
 
 ## Dashboard
 
+The first screen of a day (`pages/TodayHero.tsx`): a greeting, the NEXT TASK —
+the one that is due first, with «Приступить» straight to the screen where it is
+done — and the map of the trade the book insures (`components/map`): a point
+per buyers' country, sized by the limits in force and coloured by the worst
+grade there, an arc from the policyholder's country, labels for the largest
+that have room (`flows.ts`, tested), each leading to that country's limits. The
+dots are generated from Natural Earth (public domain); nothing is fetched.
+
+**Work goes one item after another.** A decision and a claim carry a
+`WorkStepper` above the band: the place in the queue, back and next, in the
+order the dashboard shows (`limits/workbench/queueOrder.ts`,
+`claims/queueOrder.ts`). After a decision «next» is what moved into its place.
+
 Every role has its own (`pages/RoleKpis.tsx`, `pages/RoleBoard.tsx`; the acting
 role decides). The band carries the figures the desk answers for; under it, pairs
 of panels of one height: the desk's queue first, then its Agenda, then what it
@@ -343,7 +359,7 @@ reads «nothing to do». A figure of another department's work has no place here
 
 ## Core components (`src/components/ui`)
 
-Button (primary navy / accent sky / secondary / ghost / danger, sizes
+Button (primary cobalt / secondary / ghost / danger, sizes
 md·sm), Input, Textarea, Select, Field (sentence-case label above + hint or
 error), FormSection, Segmented,
 Card, Table (light head; dense financial variant: tighter rows), Tabs (with
@@ -438,20 +454,29 @@ a bare `type="password"` anywhere else.
 
 ### Signature screens — «bold fintech» (Prompt 30, phase 3, owner-chosen)
 
-The owner chose the bold direction (2026-10-26). The dashboard, the Agenda,
-the company card, the credit decision page and the portal home open with a
-`HeroBand`: a deep-navy band (accent 900 → 700) edge to edge of the content
-area, the title in white display type, an eyebrow in sky 200, and the
-screen's key figures as `KpiCard tone="inverse"` tiles (glass: white 10 %,
-a white 15 % ring), with a colour `ribbon` where a figure has one (a grade's
-own colour; red for overdue, amber for today, green for done). The brochure's
-trade mosaic (`heroMosaic.ts`, our own drawings re-coloured in the navy ramp)
-fades in from the right; the sign-in panel shows it full size (`LOGIN_PHOTO`
-takes a licensed photograph instead, when there is one). The printed risk
-report's running header is the same band, compact, so its page count holds.
-Light text on the band uses only white, accent 100 and sky 200 — the contrast
-guard checks them against the band. The rest of each screen stays calm:
-the band is the one loud element.
+Every screen of an object, a queue or a section opens with a `HeroBand`: an ink
+band with cobalt light and a magenta corner (`hero-light` in `index.css`, a
+gradient, no picture), the title in white, an eyebrow in sky 200, the figures
+as glass tiles (`KpiCard tone="inverse"`) or in one line (`line`; `line="detail"`
+keeps the small text under them, for a decision). `DetailHeader` IS this band,
+compact, so every object page has one. A tile's colour `ribbon` is a status or a
+grade, never decoration. Light text on the band uses only white, accent 100 and
+sky 200. The band is the one loud element of a screen; the rest stays calm. The
+sign-in panel and the brochure share its light and the A1 → D dial (`GradeArc`).
+
+### Nothing is cut (owner, 2026-12-24)
+
+* A control's height follows the text (`controlHeight.ts`) and it has no
+  vertical padding: padding inside a fixed height had cut the names in selects
+  in half (`controls.test.ts`).
+* A table narrower than it needs lets SECONDARY columns go, in the order the
+  screen declares (`yields`), before a name shrinks below 13 rem; a line under
+  it names them and shows them all (`columnFit.ts`).
+* A list row's actions lie over the end of its text and appear on hover; at
+  rest the title has the whole width.
+* `e2e/layout/clipping.spec.ts` opens every recorded screen in Russian at
+  1366 px: no field, button or column head smaller than its text, no page that
+  scrolls sideways.
 
 ### Structure (Prompt 30, phase 4)
 
@@ -474,12 +499,12 @@ the band is the one loud element.
   in the same place, and the sheet area is never shorter than the screen,
   so a short sheet does not pull the page back.
 * **An object card keeps its name.** On the company card the section tabs
-  stick, and once the hero has scrolled away a slim navy bar above them
+  stick, and once the hero has scrolled away a slim ink bar above them
   names the company — flag, name, grade (`CardStickyBar`); it lies over the
   hero's foot, so nothing moves when it appears. Its height is
   `--card-sticky-h`, under which the financial rows stick.
 * **A section's book is on its band.** «Кредитные лимиты» (credit desk) and
-  «Полисы» (commercial desk) carry their book's key figures on the navy
+  «Полисы» (commercial desk) carry their book's key figures on the
   band, in ONE line beside the title (`HeroBand line`; tiles until the audit
   of 2026-12, when they pushed the list off the first screen) — exposure, active limits, buyers, policies; active policies,
   open claims, credit limits, overdue premium — on EVERY view of the section
@@ -916,12 +941,13 @@ template's, the facts the database's (`tci.offer_merge_data`).
   dynamic value is escaped where it enters the markup (`kp/format.ts
   escapeHtml`); numbers and dates are formatted only from typed values
   (`formatDocumentAmount`, `formatLongDate`) in the DOCUMENT's language.
-* **Fonts and colours are the app's.** PT Sans Narrow (display) and Inter
-  (text), OFL, served from `public/kp/tci/` and loaded through `<base
-  href="/kp/tci/">` — same origin, no CSP change. Palette = the brand tokens:
-  navy, process blue, orange and amber as FILLS, rules and shapes; text is
-  ink or navy on white and the light tints, white (or amber at a large size)
-  on navy. Orange is never a text colour (a test refuses it).
+* **Fonts and colours are the app's.** Inter, OFL, served from
+  `public/kp/tci/` and loaded through `<base href="/kp/tci/">` — same origin,
+  no CSP change. Three covers: light with the A1 → D dial, dark with a dotted
+  globe and trade routes, blue with flow lines (`templates/art.ts`, our own
+  drawings; the stored keys `white` / `navy` / `blue` are unchanged). Colours of
+  the grade scale and the glow are FILLS and shapes, never text (a test
+  refuses it).
 * **Fixed pages, nothing overflows.** Every page is a 794 × 1123 px box.
   The letter is packed from blocks with conservative height estimates; the
   buyer table continues on further letter pages («продолжение», heads
@@ -1028,20 +1054,14 @@ and `data-mode` on `<html>`:
   with white (a reflection in contrast space, `darkCounterpart`), slightly
   stretched (ratio^1.02) against 8-bit rounding. Every pair that passes in
   light passes in dark; the page is a little darker than the cards; black
-  stays black and the veil under a dialog (`scrim`) stays the theme's navy.
-  «Auto» follows the device and changes with it.
-* **Light chrome** (owner, 2026-10-27: «much lighter»): in light mode a
-  colour theme other than blue draws its menu, bands and name bar as pale
-  tints of itself with near-black text — the same contrast-space reflection,
-  taking step 900 to luminance 0.85 (`lightChromeTokens`), so every pair
-  keeps its contrast exactly. A band's action buttons
-  (`data-chrome-actions`) keep the theme's ordinary colours, white. Blue
-  keeps its navy chrome; dark mode keeps dark chrome in every theme.
-  Translucent text on chrome is at least 70 % opacity (blending does not
-  reflect; the audit checks it).
+  stays black and the veil under a dialog (`scrim`) stays the theme's own.
+  Page and cards are ink, not grey. «Auto» follows the device and changes with it.
+* **One frame.** The ink frame, the bands and the sign-in panel are the same in
+  every theme and in both modes; a theme shows in the accent and in the band's
+  light. (The pale «light chrome» of October went with the redesign.)
 * **What stays light**: brand surfaces (`data-brand-surface` — the sidebar,
   hero bands, the card's name bar, the sign-in panel, the portal header, the
-  menu toggle over the menu) keep their navy and their white; documents
+  menu toggle over the menu) keep their ink and their white; documents
   shown on screen (`data-paper` — the risk report on the Overview tab, a
   contract) look like paper. Print routes show the house colours (blue,
   light) whoever prints, and `@media print` is always light.

@@ -12,7 +12,7 @@ export function GenericBody({ row, subjects }: { row: AgendaRow; now: Date; subj
   if (facts.length === 0) return null
   return (
     <section className="mt-6 border-t border-slate-100 pt-5">
-      <h3 className="mb-2 text-caption font-semibold tracking-[0.08em] text-slate-600 uppercase">{t('agenda.triage.facts')}</h3>
+      <h3 className="mb-2 text-caption font-semibold text-slate-600">{t('agenda.triage.facts')}</h3>
       <ul className="flex flex-wrap gap-x-5 gap-y-1 text-body text-slate-800 tabular-nums">
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>

@@ -129,7 +129,7 @@ export function EntitiesPage() {
     COL.fill,
     '9rem',
     '8.75rem',
-    '13.5rem',
+    '12rem',
     COL.date,
     COL.grade,
     // 0091: the sanctions screening state, one shield
@@ -237,7 +237,7 @@ export function EntitiesPage() {
 
       <div data-tour="entities-registry">
         {isLoading ? (
-          <Table id="entities" columns={tableColumns}>
+          <Table id="entities" fillMin="14rem" yields={[4, 2, 3]} columns={tableColumns}>
             {tableHead}
             <tbody>
               <SkeletonRows columns={tableColumns.length} />
@@ -294,7 +294,7 @@ export function EntitiesPage() {
             hint={t('entities.emptyHint')}
           />
         ) : (
-          <Table id="entities" columns={tableColumns} stickyHead freezeFirst>
+          <Table id="entities" fillMin="14rem" yields={[4, 2, 3]} columns={tableColumns} stickyHead freezeFirst>
             {tableHead}
             <tbody>
               {filtered.map((entity) => {

@@ -35,11 +35,11 @@ export function WorkspaceSwitcher({ workspaces, current, onSwitch }: WorkspaceSw
 
   const label = (
     <>
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-white">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent-600 text-white">
         <Icon className="size-[1.125rem]" strokeWidth={1.8} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start text-left leading-tight">
-        <span className="text-caption font-medium tracking-[0.12em] text-white/70 uppercase">
+        <span className="text-caption text-white/60">
           {t('nav.workspace')}
         </span>
         <span className="mt-0.5 line-clamp-2 w-full text-small font-semibold text-white">
@@ -50,7 +50,7 @@ export function WorkspaceSwitcher({ workspaces, current, onSwitch }: WorkspaceSw
   )
 
   if (!several) {
-    return <div className="flex items-center gap-3 rounded-lg px-2 py-2">{label}</div>
+    return <div className="flex items-center gap-3 rounded-lg bg-white/6 px-2 py-2 ring-1 ring-white/10">{label}</div>
   }
 
   return (
@@ -60,10 +60,10 @@ export function WorkspaceSwitcher({ workspaces, current, onSwitch }: WorkspaceSw
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex w-full items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/8"
+        className="flex w-full items-center gap-3 rounded-lg bg-white/6 px-2 py-2 ring-1 ring-white/10 transition-colors hover:bg-white/10"
       >
         {label}
-        <ChevronsUpDown className="size-4 shrink-0 text-white/50" />
+        <ChevronsUpDown className="size-4 shrink-0 text-white/60" />
       </button>
       {open && place && (
         <Portal layer="dropdown">
@@ -72,9 +72,8 @@ export function WorkspaceSwitcher({ workspaces, current, onSwitch }: WorkspaceSw
             role="listbox"
             aria-label={t('nav.workspace')}
             data-overlay="listbox"
-            data-brand-surface
             style={anchoredStyle(place, zIndex)}
-            className="animate-fade-in scrollbar-thin overflow-y-auto rounded-lg border border-white/10 bg-accent-900 py-1 shadow-2xl shadow-black/40"
+            className="animate-fade-in scrollbar-thin overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-pop"
           >
             {workspaces.map((w) => {
               const ItemIcon = workspaceIcon(w.key)
@@ -89,20 +88,20 @@ export function WorkspaceSwitcher({ workspaces, current, onSwitch }: WorkspaceSw
                     setOpen(false)
                     if (!selected) onSwitch(w.key)
                   }}
-                  className={`flex w-full items-start gap-3 px-3 py-2 text-left transition-colors hover:bg-white/8 ${
-                    selected ? 'bg-white/6' : ''
+                  className={`flex w-full items-start gap-3 px-3 py-2 text-left transition-colors hover:bg-slate-100 ${
+                    selected ? 'bg-accent-50' : ''
                   }`}
                 >
-                  <ItemIcon className="mt-0.5 size-4 shrink-0 text-white/70" strokeWidth={1.8} />
+                  <ItemIcon className="mt-0.5 size-4 shrink-0 text-slate-500" strokeWidth={1.8} />
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-small font-semibold text-white">
+                    <span className="text-small font-semibold text-slate-900">
                       {t(`nav.workspaces.${w.key}.name`)}
                     </span>
-                    <span className="text-caption leading-snug text-white/70">
+                    <span className="text-caption leading-snug text-slate-500">
                       {t(`nav.workspaces.${w.key}.hint`)}
                     </span>
                   </span>
-                  {selected && <Check className="mt-0.5 size-4 shrink-0 text-accent-300" />}
+                  {selected && <Check className="mt-0.5 size-4 shrink-0 text-accent-600" />}
                 </button>
               )
             })}

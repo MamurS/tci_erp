@@ -13,7 +13,7 @@ The **{{ui:demo.mode.label}}** switch is in three places:
 
 1. the user menu, top right;
 2. the {{ui:account.title}} page;
-3. the dashboard, as the **{{ui:demo.mode.enter}}** button on the blue band.
+3. the dashboard, as the **{{ui:demo.mode.enter}}** button on the top band.
 
 While it is on, a yellow bar runs above every page and the top bar shows a **{{ui:demo.mark}}** mark. **{{ui:demo.banner.leave}}** on that bar takes you back to the working data.
 

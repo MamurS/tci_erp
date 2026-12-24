@@ -247,7 +247,7 @@ export function LimitsPage() {
       {tab === 'proposals' ? (
         <BuyerProposalsSection />
       ) : isLoading ? (
-        <Table id="limits-queue" columns={QUEUE_COLUMNS}>
+        <Table id="limits-queue" yields={[1, 6]} columns={QUEUE_COLUMNS}>
           {tableHead}
           <tbody>
             <SkeletonRows columns={QUEUE_COLUMNS.length} />
@@ -264,7 +264,7 @@ export function LimitsPage() {
         // with an ellipsis, so the queue fits a 1280px screen with the
         // sidebar docked instead of scrolling sideways. A registry (Table v2):
         // the person's row density, columns, a head that stays in view.
-        <Table id="limits-queue" columns={QUEUE_COLUMNS} stickyHead freezeFirst>
+        <Table id="limits-queue" yields={[1, 6]} columns={QUEUE_COLUMNS} stickyHead freezeFirst>
           {tableHead}
           <tbody>
             {filtered.map((r) => (

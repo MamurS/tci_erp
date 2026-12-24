@@ -105,7 +105,7 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
   const badgeInk = useUiBadgeInkValue()
   const saveInk = useSaveUiBadgeInk()
   const heading = compact
-    ? 'mb-2 text-caption font-medium tracking-wide text-slate-500 uppercase'
+    ? 'mb-2 text-caption font-medium text-slate-500'
     : 'text-body font-medium text-slate-800'
 
   return (

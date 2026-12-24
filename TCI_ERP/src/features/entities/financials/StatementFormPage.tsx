@@ -384,7 +384,7 @@ function StatementSectionGrid<K extends string>({
         {sections.map((section) => (
           <div key={section.sectionKey}>
             {sections.length > 1 && (
-              <div className="bg-white px-4 pt-3 pb-1 text-caption font-semibold tracking-wide text-slate-500 uppercase">
+              <div className="bg-white px-4 pt-3 pb-1 text-caption font-semibold text-slate-500">
                 {t(`fin.sections.${section.sectionKey}`)}
               </div>
             )}

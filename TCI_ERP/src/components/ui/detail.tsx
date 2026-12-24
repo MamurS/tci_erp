@@ -6,12 +6,11 @@
  * from these is what keeps them looking like one application.
  */
 import { AlertTriangle, CheckCircle2, Info, OctagonAlert } from 'lucide-react'
-import { useContext } from 'react'
 import type { ReactNode } from 'react'
 
 import { BadgeSizeContext } from './badgeStyles'
 import { Card } from './primitives'
-import { PageHelpContext } from './pageHelp'
+import { HeroBand } from './HeroBand'
 
 // ---------------------------------------------------------------------------
 // DetailHeader
@@ -31,41 +30,28 @@ interface DetailHeaderProps {
 
 export function DetailHeader({ eyebrow, title, status, meta, actions }: DetailHeaderProps) {
   const parts = (meta ?? []).filter((m) => m !== null && m !== undefined && m !== false && m !== '')
-  const Help = useContext(PageHelpContext)
   return (
-    <header className="mb-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-      <div className="min-w-0">
-        {eyebrow && (
-          <div className="mb-1 text-caption font-semibold tracking-wider text-accent-500 uppercase">
-            {eyebrow}
-          </div>
-        )}
-        <div data-badge-row className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="font-display text-headline leading-tight font-bold tracking-wide text-accent-700 uppercase">
-            {title}
-          </h1>
-          {Help && <Help />}
-          {status && (
-            // Header badges are `md` (DESIGN.md «Badges»).
-            <BadgeSizeContext.Provider value="md">
-              <span className="inline-flex flex-wrap items-center gap-2">{status}</span>
-            </BadgeSizeContext.Provider>
-          )}
-        </div>
-        {parts.length > 0 && (
+    <HeroBand
+      compact
+      eyebrow={eyebrow}
+      title={title}
+      // Header badges are `md` (DESIGN.md «Badges»).
+      status={status && <BadgeSizeContext.Provider value="md">{status}</BadgeSizeContext.Provider>}
+      actions={actions}
+      subtitle={
+        parts.length > 0 && (
           // A part that renders nothing (a chip with no group) leaves an empty
           // span: it is hidden, and the dot is drawn only between visible ones.
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-slate-500 [&>span:empty]:hidden [&>span:not(:empty)~span:not(:empty)]:before:mr-2 [&>span:not(:empty)~span:not(:empty)]:before:text-slate-500 [&>span:not(:empty)~span:not(:empty)]:before:content-['·']">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 [&_a]:text-white [&_a]:underline [&_a]:decoration-white/35 [&_a]:underline-offset-4 [&_a:hover]:decoration-white [&>span:empty]:hidden [&>span:not(:empty)~span:not(:empty)]:before:mr-2 [&>span:not(:empty)~span:not(:empty)]:before:text-white/85 [&>span:not(:empty)~span:not(:empty)]:before:content-['·']">
             {parts.map((part, i) => (
               <span key={i} className="inline-flex items-center">
                 {part}
               </span>
             ))}
-          </p>
-        )}
-      </div>
-      {actions && <div className="flex flex-wrap items-center gap-2 pt-1">{actions}</div>}
-    </header>
+          </span>
+        )
+      }
+    />
   )
 }
 

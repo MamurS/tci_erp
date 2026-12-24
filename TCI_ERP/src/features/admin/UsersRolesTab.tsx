@@ -8,7 +8,9 @@ import { useTranslation } from 'react-i18next'
 import { Plus, UserCog } from 'lucide-react'
 
 import {
+  ActionsMenu,
   actionsCol,
+  Avatar,
   Badge,
   Button,
   COL,
@@ -142,10 +144,10 @@ export function UsersRolesTab({
       {!users?.length ? (
         <EmptyState title={t('admin.noUsers')} />
       ) : (
-      <Table columns={[COL.fill, '22rem', COL.person, COL.moment, actionsCol(['editRoles', 'resetPassword', 'disableEnable'])]}>
+      <Table yields={[3, 2]} columns={[COL.fill, '18rem', COL.person, COL.moment, actionsCol([], 1)]} fillMin="16rem">
         <thead>
           <tr>
-            <th>{t('admin.fields.email')}</th>
+            <th>{t('admin.fields.person')}</th>
             <th>{t('admin.fields.roles')}</th>
             <th>{t('admin.fields.manager')}</th>
             <th>{t('admin.fields.lastSignIn')}</th>
@@ -161,13 +163,16 @@ export function UsersRolesTab({
                 u.user_id === selectedUserId ? 'bg-accent-50/60' : ''
               }`}
             >
-              <td className="font-medium text-slate-800">
-                {u.email}
-                {u.full_name && (
-                  <span className="block text-caption font-normal text-slate-500">{u.full_name}</span>
-                )}
-              </td>
               <td>
+                <div className="flex min-w-0 items-center gap-3">
+                  <Avatar name={u.full_name?.trim() || u.email} />
+                  <div className="min-w-0">
+                    <span className="block truncate font-semibold text-slate-900">{u.full_name?.trim() || u.email}</span>
+                    {u.full_name?.trim() && <span className="block truncate text-caption text-slate-500">{u.email}</span>}
+                  </div>
+                </div>
+              </td>
+              <td className="whitespace-normal">
                 <RoleChips roles={u.roles} />
                 {/* A credit analyst may be marked senior: they set group
                     ratings (0074). Admin's flag, toggled here. */}
@@ -218,48 +223,36 @@ export function UsersRolesTab({
                 {u.last_sign_in_at ? formatMoment(u.last_sign_in_at, i18n.language) : EM_DASH}
               </td>
               <RowActions>
-                <span className="inline-flex flex-wrap justify-end gap-2">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setEditing(u)
-                    }}
-                  >
-                    {t('admin.editRoles')}
-                  </Button>
-                  {canManageUser(callerRoles, u.roles) && (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      disabled={provisioningUp === false || resetPassword.isPending}
-                      loading={resetPassword.isPending && resetPassword.variables === u.user_id}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        void runReset(u)
-                      }}
-                    >
-                      {t('provisioning.resetPassword')}
-                    </Button>
-                  )}
-                  {/* Hidden rather than disabled for your own row: the
-                      service refuses it, so a dead button would only puzzle. */}
-                  {canDisableUser(callerRoles, u.user_id, session?.user.id) && (
-                    <Button
-                      variant={u.disabled ? 'secondary' : 'ghost'}
-                      size="sm"
-                      disabled={provisioningUp === false || setDisabled.isPending}
-                      loading={setDisabled.isPending && setDisabled.variables?.userId === u.user_id}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        void toggleDisabled(u)
-                      }}
-                    >
-                      {u.disabled ? t('provisioning.enable') : t('provisioning.disable')}
-                    </Button>
-                  )}
-                </span>
+                <ActionsMenu
+                  trigger="icon"
+                  label={t('admin.actionsFor', { name: u.full_name?.trim() || u.email })}
+                  actions={[
+                    { key: 'roles', label: t('admin.editRoles'), onSelect: () => setEditing(u) },
+                    ...(canManageUser(callerRoles, u.roles)
+                      ? [
+                          {
+                            key: 'reset',
+                            label: t('provisioning.resetPassword'),
+                            disabled: provisioningUp === false || resetPassword.isPending,
+                            onSelect: () => void runReset(u),
+                          },
+                        ]
+                      : []),
+                    // Hidden rather than disabled for your own row: the
+                    // service refuses it, so a dead entry would only puzzle.
+                    ...(canDisableUser(callerRoles, u.user_id, session?.user.id)
+                      ? [
+                          {
+                            key: 'disable',
+                            label: u.disabled ? t('provisioning.enable') : t('provisioning.disable'),
+                            danger: !u.disabled,
+                            disabled: provisioningUp === false || setDisabled.isPending,
+                            onSelect: () => void toggleDisabled(u),
+                          },
+                        ]
+                      : []),
+                  ]}
+                />
               </RowActions>
             </tr>
           ))}

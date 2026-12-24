@@ -189,7 +189,7 @@ export function ClaimsPage() {
 
       <div data-tour="claims-queue">
         {isLoading ? (
-          <Table id="claims" columns={COLUMNS}>
+          <Table id="claims" yields={[3]} columns={COLUMNS}>
             {tableHead}
             <tbody>
               <SkeletonRows columns={COLUMNS.length} />
@@ -202,7 +202,7 @@ export function ClaimsPage() {
             hint={t('claims.empty.hint')}
           />
         ) : (
-          <Table id="claims" columns={COLUMNS} stickyHead freezeFirst>
+          <Table id="claims" yields={[3]} columns={COLUMNS} stickyHead freezeFirst>
             {tableHead}
             <tbody>
               {rows.map((c) => (

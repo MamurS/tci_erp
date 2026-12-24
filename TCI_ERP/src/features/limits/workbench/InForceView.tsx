@@ -116,7 +116,7 @@ export function InForceView() {
 
       {isLoading ? (
         // Rows in their place while the register loads, never a spinner.
-        <Table id="limits-inforce" columns={columns}>
+        <Table id="limits-inforce" yields={[3, 1, 6]} columns={columns}>
           {tableHead}
           <tbody>
             <SkeletonRows columns={columns.length} />
@@ -135,7 +135,7 @@ export function InForceView() {
           ) : (
             // A registry (Table v2): the person's row density and columns, a
             // head that stays in view, the buyer column frozen.
-            <Table id="limits-inforce" columns={columns} stickyHead freezeFirst>
+            <Table id="limits-inforce" yields={[3, 1, 6]} columns={columns} stickyHead freezeFirst>
               {tableHead}
               <tbody>
                 {rows.map((r) => (

@@ -276,7 +276,7 @@ export function OfferSection({ requestId, requestStatus, entityId, termsReady }:
 
       {earlier.length > 0 && (
         <div className="mt-4">
-          <p className="mb-2 text-caption font-semibold tracking-wide text-slate-500 uppercase">{t('offers.earlier')}</p>
+          <p className="mb-2 text-caption font-semibold text-slate-500">{t('offers.earlier')}</p>
           <ul className="flex flex-col gap-1 text-small">
             {earlier.map((o) => (
               <li key={o.id} className="flex items-center gap-2">
