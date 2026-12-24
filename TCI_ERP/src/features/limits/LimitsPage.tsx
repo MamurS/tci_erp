@@ -33,7 +33,9 @@ import { hasRole } from '../../lib/roles'
 import { EM_DASH, formatAmount, formatMoment } from '../../lib/format'
 import { useLatestGrades } from '../entities/api'
 import { useLimitRequests } from './api'
-import { REQUEST_AGE_WARN_DAYS, requestAgeDays, statusTone } from './machine'
+import { byDeadline } from './deadline'
+import { DeadlineCell } from './DeadlineCell'
+import { requestAgeDays, statusTone } from './machine'
 import { BuyerProposalsSection } from './BuyerProposalsSection'
 import { useLimitQueue } from './workbench/api'
 import { EntityLink } from './workbench/parts'
@@ -54,7 +56,7 @@ const QUEUE_COLUMNS = [
   '10.75rem',
   '9.5rem',
   labelCol('limitStatus'),
-  COL.days,
+  COL.date,
   '6rem',
   // 0091: the buyer's sanctions screening state, one shield
   SANCTIONS_COLUMN,
@@ -109,7 +111,9 @@ export function LimitsPage() {
     const mine = inTab.filter(
       (r) => !mineOnly || (annotated.get(r.id)?.decide_alone && !annotated.get(r.id)?.own_request),
     )
-    return searchRows(mine, search, (r) => [
+    // What is owed first stands first (0105).
+    const ordered = tab === 'review' || tab === 'escalated' ? [...mine].sort(byDeadline) : mine
+    return searchRows(ordered, search, (r) => [
       r.legal_entities?.name,
       r.policies?.policy_number,
       r.policies?.legal_entities?.name,
@@ -160,7 +164,7 @@ export function LimitsPage() {
     t('limits.fields.policyAndPolicyholder'),
     t('portfolio.credit.amount'),
     t('limits.fields.status'),
-    t('limits.fields.ageDaysUnit'),
+    t('limits.deadline.decideBy'),
     t('limits.fields.grade'),
     t('sanctions.column'),
     '',
@@ -172,9 +176,7 @@ export function LimitsPage() {
         <th>{columnLabels[1]}</th>
         <th className="num">{columnLabels[2]}</th>
         <th>{columnLabels[3]}</th>
-        <th className="num" title={t('limits.ageHint', { days: REQUEST_AGE_WARN_DAYS })}>
-          {columnLabels[4]}
-        </th>
+        <th title={t('limits.deadline.hint')}>{columnLabels[4]}</th>
         <th>{columnLabels[5]}</th>
         <th className={SANCTIONS_CELL}>
           <SanctionsColumnHeader />
@@ -295,8 +297,8 @@ export function LimitsPage() {
                     </span>
                   )}
                 </td>
-                <td className="num">
-                  <AgeCell days={requestAgeDays(r.submitted_at, nowIso)} />
+                <td>
+                  <DeadlineCell due={r.decision_due_on} decidedOn={r.decided_at ?? r.withdrawn_at} />
                 </td>
                 <td>
                   <GradeCell grade={grades.data?.get(r.entity_id)} />
@@ -355,8 +357,12 @@ export function LimitsPage() {
                   value: <ScopeLine request={peek} />,
                 },
                 {
+                  label: t('limits.deadline.decideBy'),
+                  value: <DeadlineCell due={peek.decision_due_on} decidedOn={peek.decided_at ?? peek.withdrawn_at} />,
+                },
+                {
                   label: t('limits.fields.ageDaysUnit'),
-                  value: <AgeCell days={requestAgeDays(peek.submitted_at, nowIso)} />,
+                  value: requestAgeDays(peek.submitted_at, nowIso) ?? EM_DASH,
                 },
                 // The authority answer is the database's (v_limit_request_queue),
                 // known only for open requests on the credit desk.
@@ -456,19 +462,6 @@ function ScopeCell({ request }: { request: LimitRequestWithRefs }) {
   return <span className="text-slate-500">{EM_DASH}</span>
 }
 
-function AgeCell({ days }: { days: number | null }) {
-  const { t } = useTranslation()
-  if (days === null) return <span className="text-slate-500">{EM_DASH}</span>
-  const late = days > REQUEST_AGE_WARN_DAYS
-  return (
-    <span
-      className={late ? 'font-medium text-warn-500' : ''}
-      title={late ? t('limits.ageHint', { days: REQUEST_AGE_WARN_DAYS }) : undefined}
-    >
-      {days}
-    </span>
-  )
-}
 
 /** Only the exception is shown: a request the caller cannot decide alone
  * (it would escalate, or wait for a colleague with more authority in its

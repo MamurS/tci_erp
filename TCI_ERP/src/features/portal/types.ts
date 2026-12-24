@@ -100,6 +100,8 @@ export interface ClientLimitRequest {
   may_withdraw: boolean
   amended_at: string | null
   replaces_request_id: string | null
+  /** 0105: the day the answer is owed by, the sales window included. */
+  answer_by?: string | null
 }
 
 /** Terms are null until the submission reaches client_review — the database

@@ -80,6 +80,8 @@ function CreditKpis() {
         k="oldest"
         value={q ? q.oldestDays : undefined}
         unit={q?.oldestDays !== null && q ? t('limits.hero.days', { count: q.oldestDays }) : undefined}
+        note={q?.late ? t('dashboard.role.pastDeadline', { count: q.late }) : null}
+        bad
       />
       <Tile
         to="/limits?view=monitoring"

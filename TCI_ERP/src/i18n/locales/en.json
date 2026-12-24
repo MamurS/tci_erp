@@ -245,7 +245,8 @@
       "proposals": "Proposed buyers",
       "noStatements": "No statements",
       "staleStatements": "Statements out of date",
-      "missingRegistry": "Registry details missing"
+      "missingRegistry": "Registry details missing",
+      "pastDeadline": "past the deadline: {{count}}"
     }
   },
   "buyers": {
@@ -2102,7 +2103,6 @@
     "sectionSubtitle": "The credit underwriter's workbench: portfolio, decisions, active limits, monitoring, ratings, groups and your own authority.",
     "preBindScope": "Before a policy (submission)",
     "noReviewDate": "No review date set",
-    "ageHint": "Days since the request was submitted. Over {{days}} days it is highlighted: it has waited longer than a decision usually takes.",
     "withdrawTitle": "Withdraw the limit request",
     "suggestedConverted": "≈ {{converted}} ({{original}})",
     "suggestedNoRate": "— no rate to convert it into {{currency}}",
@@ -2579,6 +2579,18 @@
       "read": "Read by {{name}}, {{date}}",
       "unread": "Not read yet",
       "nobody": "The policyholder has no portal access: inform them another way"
+    },
+    "deadline": {
+      "decideBy": "Decide by",
+      "hint": "The decision term in working days. It does not run while the buyer's data are being gathered.",
+      "today": "today",
+      "late_one": "{{count}} day late",
+      "late_other": "{{count}} days late",
+      "errors": {
+        "days": "Enter {{min}} to {{max}} working days",
+        "daysServer": "The decision term is 1 to 30 working days.",
+        "dayRequired": "Name the day and whether it is a working day or a day off."
+      }
     }
   },
   "entities": {
@@ -3171,6 +3183,21 @@
         "loadFailed": "Could not load the sectors.",
         "saveFailed": "The analyst could not be assigned. Try again."
       }
+    },
+    "limitDeadline": {
+      "title": "Limit decision term",
+      "hint": "How many working days underwriting has for a limit request. The policyholder sees this date in the portal, the sales window included. Dates already given do not change.",
+      "days": "Working days to decide",
+      "saved": "Saved",
+      "loadFailed": "The term settings could not be loaded",
+      "calendar": "Working calendar",
+      "calendarHint": "Saturdays, Sundays and national holidays with a fixed date are already counted. Add Ramadan Hayit, Kurban Hayit and moved days off here.",
+      "day": "Day",
+      "off": "Day off",
+      "working": "Working day",
+      "note": "Note",
+      "add": "Add day",
+      "remove": "Remove"
     }
   },
   "requests": {
@@ -4417,7 +4444,8 @@
         "submitted": "Submitted",
         "information_gathering": "Gathering data",
         "under_review": "Under review",
-        "escalated": "Under review"
+        "escalated": "Under review",
+        "decided": "Preparing the answer"
       },
       "searchPlaceholder": "Company name or registration number",
       "searchMin": "Type at least 3 characters",
@@ -4468,6 +4496,12 @@
           "unchanged": "Nothing was changed.",
           "termsInvalid": "Payment terms cannot be negative."
         }
+      },
+      "answer": {
+        "by": "Answer by {{date}}",
+        "late": "The answer is late, the decision is still being prepared",
+        "gathering": "You will see an answer date once we have the buyer's data",
+        "identifying": "You will see an answer date once we have identified the company"
       }
     },
     "submissions": {

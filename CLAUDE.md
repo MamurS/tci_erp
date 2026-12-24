@@ -1304,6 +1304,12 @@ is fine for internal test accounts and not fine for customers.
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
   0104 waits for the owner (`docs/deploy/canonical-apply-0104.sql`)
+- [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
+  limit request carries the day its decision is due (working days, admin's
+  term, 3 by default) — in the queue (closest first, late in red), on the
+  request page, on the Agenda tasks and the dashboard — and the policyholder
+  sees «Ответ до …», the sales window included. See **Limit decision deadline
+  rules** below
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3455,6 +3461,29 @@ A critical notice is answered by its own button; the rest are recorded by
 opening the page. The UI is not optimistic here. `limit_notice_receipts`
 (staff) shows it on the limit request, and says when the policyholder has no
 portal user at all.
+
+### Limit decision deadline rules (migration 0105)
+
+**The trigger sets the day, nobody else.** `credit_limit_requests.decision_due_on`
+is written by `set_limit_decision_due` (BEFORE INSERT/UPDATE) whatever a write
+says: `workflow_settings.limit_decision_days` working days from the day the
+request can be decided. No deadline while information is gathered (0067) — it
+starts anew afterwards; a changed amount or payment terms restarts it, a
+reworded justification does not. A day once given is a promise: changing the
+term or the calendar moves only later requests.
+
+**Working days** = `tci.is_working_day`: Monday–Friday less Uzbekistan's
+fixed-date holidays, overridden by `tci.calendar_exceptions` (admin, Admin ›
+Полномочия): the religious holidays and days moved by decree are entered every
+year. An exception is switched off (`active`), never removed.
+
+**One date, two readers.** Staff see `decision_due_on`; the policyholder sees
+`client_answer_by` = that day plus the sales window, rounded up to working
+days, until the decision actually reaches them (`answer_by` stays on a decided
+but unreleased request, «Готовим ответ»). `open_task` takes the due date of
+`limit_needs_decision`, `limit_escalated` and `limit_validation` from
+`limit_task_due`. The deadline is information: nothing is refused, approved or
+escalated because it passed.
 
 ### The analytics service in production (Phase 3d)
 

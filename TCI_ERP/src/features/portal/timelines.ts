@@ -23,7 +23,7 @@ export function timelineStep(kind: TimelineKind, status: string): number | null 
   switch (kind) {
     case 'limit':
       if (['submitted', 'pending_entity', 'information_gathering'].includes(status)) return 0
-      if (['under_review', 'escalated'].includes(status)) return 1
+      if (['under_review', 'escalated', 'answering'].includes(status)) return 1
       return null
     case 'submission':
       if (status === 'submitted') return 0
@@ -37,6 +37,12 @@ export function timelineStep(kind: TimelineKind, status: string): number | null 
       if (['approved', 'partially_approved'].includes(status)) return 2
       return null
   }
+}
+
+/** Decided, but the answer has not reached the policyholder yet (0105 keeps
+ * `answer_by` until it does): still in progress for them. */
+export function awaitsAnswer(r: { status: string; answer_by?: string | null }): boolean {
+  return r.status === 'decided' && Boolean(r.answer_by)
 }
 
 /** Is it waiting on the POLICYHOLDER (their answer, the information asked)? */

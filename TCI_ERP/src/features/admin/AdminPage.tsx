@@ -11,6 +11,7 @@ import { LinkButton, PageHeader, Tabs } from '../../components/ui'
 import { AuthoritiesTab } from './AuthoritiesTab'
 import { AutoDecisionSettingsCard } from './AutoDecisionSettingsCard'
 import { CreditAnalysisModeCard } from './CreditAnalysisModeCard'
+import { LimitDeadlineCard } from './LimitDeadlineCard'
 import { RatingWeightsCard } from './RatingWeightsCard'
 import { TierThresholdsCard } from '../tiers'
 import { AuthorityLevelsCard } from './AuthorityLevelsCard'
@@ -82,6 +83,8 @@ export function AdminPage() {
             {/* Auto decisions (0061) are bounded by the same authority: an
                 ADT is never set above its setter's band authority. */}
             <AutoDecisionSettingsCard />
+            {/* Working days for a limit decision, and the calendar (0105). */}
+            <LimitDeadlineCard />
             {/* Who rates and who decides (0069). */}
             <CreditAnalysisModeCard />
             {/* The rating scorecard's default pillar weights (0079). */}

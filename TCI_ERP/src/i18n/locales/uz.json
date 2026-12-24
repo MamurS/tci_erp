@@ -245,7 +245,8 @@
       "proposals": "Taklif qilingan bayerlar",
       "noStatements": "Hisobot yo‘q",
       "staleStatements": "Hisobot eskirgan",
-      "missingRegistry": "Rekvizitlar yetishmaydi"
+      "missingRegistry": "Rekvizitlar yetishmaydi",
+      "pastDeadline": "muddati o‘tgan: {{count}}"
     }
   },
   "buyers": {
@@ -2102,7 +2103,6 @@
     "sectionSubtitle": "Kredit anderrayterining ish joyi: portfel, qarorlar, amaldagi limitlar, monitoring, reytinglar, guruhlar va sizning vakolatlaringiz.",
     "preBindScope": "Polis chiqarilgunga qadar (ariza)",
     "noReviewDate": "Qayta ko‘rib chiqish sanasi belgilanmagan",
-    "ageHint": "So‘rov yuborilganidan beri o‘tgan kunlar. {{days}} kundan oshsa, ajratib ko‘rsatiladi: so‘rov qaror odatda talab qiladigan muddatdan uzoq kutmoqda.",
     "withdrawTitle": "Limit so‘rovini qaytarib olish",
     "suggestedConverted": "≈ {{converted}} ({{original}})",
     "suggestedNoRate": "— {{currency}} ga o‘tkazish uchun kurs yo‘q",
@@ -2579,6 +2579,18 @@
       "read": "O‘qidi: {{name}}, {{date}}",
       "unread": "Hali o‘qilmagan",
       "nobody": "Sug‘urtalanuvchining portalga kirishi yo‘q — unga boshqa yo‘l bilan xabar bering"
+    },
+    "deadline": {
+      "decideBy": "Qaror muddati",
+      "hint": "Ish kunlarida hisoblangan qaror muddati. Bayer haqida ma’lumot yig‘ilayotganda muddat hisoblanmaydi.",
+      "today": "bugun",
+      "late_one": "{{count}} kun kechikdi",
+      "late_other": "{{count}} kun kechikdi",
+      "errors": {
+        "days": "{{min}} dan {{max}} gacha ish kunini kiriting",
+        "daysServer": "Qaror muddati — 1 dan 30 gacha ish kuni.",
+        "dayRequired": "Kunni va u ish kuni yoki dam olish kuni ekanini ko‘rsating."
+      }
     }
   },
   "entities": {
@@ -3171,6 +3183,21 @@
         "loadFailed": "Sektorlarni yuklab bo‘lmadi.",
         "saveFailed": "Tahlilchini tayinlab bo‘lmadi. Qayta urinib ko‘ring."
       }
+    },
+    "limitDeadline": {
+      "title": "Limit bo‘yicha qaror muddati",
+      "hint": "Anderraytingda limit so‘rovi uchun necha ish kuni bor. Sug‘urtalanuvchi bu muddatni portalda sotuv oynasi bilan birga ko‘radi. Belgilangan muddatlar o‘zgarmaydi.",
+      "days": "Qaror uchun ish kunlari",
+      "saved": "Saqlandi",
+      "loadFailed": "Muddat sozlamalarini yuklab bo‘lmadi",
+      "calendar": "Ish kalendari",
+      "calendarHint": "Shanba, yakshanba va sanasi o‘zgarmas davlat bayramlari hisobga olingan. Ramazon hayiti, Qurbon hayiti va ko‘chirilgan dam olish kunlarini shu yerda qo‘shing.",
+      "day": "Kun",
+      "off": "Dam olish kuni",
+      "working": "Ish kuni",
+      "note": "Izoh",
+      "add": "Kun qo‘shish",
+      "remove": "Olib tashlash"
     }
   },
   "requests": {
@@ -4417,7 +4444,8 @@
         "submitted": "Yuborilgan",
         "information_gathering": "Ma’lumot yig‘ilmoqda",
         "under_review": "Ko‘rib chiqilmoqda",
-        "escalated": "Ko‘rib chiqilmoqda"
+        "escalated": "Ko‘rib chiqilmoqda",
+        "decided": "Javob tayyorlanmoqda"
       },
       "searchPlaceholder": "Nomi yoki STIR",
       "searchMin": "Kamida 3 ta belgi kiriting",
@@ -4468,6 +4496,12 @@
           "unchanged": "Hech narsa o‘zgartirilmadi.",
           "termsInvalid": "To‘lov muddati manfiy bo‘lishi mumkin emas."
         }
+      },
+      "answer": {
+        "by": "Javob muddati: {{date}}",
+        "late": "Javob muddati o‘tdi, qaror hali tayyorlanmoqda",
+        "gathering": "Bayer haqida ma’lumot yig‘ilgach, javob muddati ko‘rinadi",
+        "identifying": "Tashkilot aniqlangach, javob muddati ko‘rinadi"
       }
     },
     "submissions": {

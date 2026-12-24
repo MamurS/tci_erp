@@ -17,6 +17,7 @@ A new underwriter, a change in the authority structure, switching auto decisions
 4. **Credit analysis mode**: "combined" or "separate".
 5. The default **rating scorecard weights**.
 6. **Auto decisions (ADT)**: the global switch. Switch it on only once the model is calibrated and the analytics service is hosted.
+7. **{{ui:admin.limitDeadline.title}}**: the working days for a decision and the working calendar. National holidays with a fixed date are already counted; add Ramadan Hayit, Kurban Hayit and moved days off every year.
 
 ## Result
 

@@ -17,6 +17,7 @@ Yangi anderrayter, vakolatlar tuzilmasining o‘zgarishi, avtoqarorlarni yoqish.
 4. **Kredit tahlili rejimi**: «birgalikdagi» yoki «alohida».
 5. Standart **reyting baholash kartasi vaznlari**.
 6. **Avtoqarorlar (ADT)**: umumiy o‘chirgich. Uni faqat model kalibrlangandan va tahliliy xizmat joylashtirilgandan keyin yoqing.
+7. **{{ui:admin.limitDeadline.title}}**: qaror uchun ish kunlari soni va ish kalendari. Sanasi o‘zgarmas davlat bayramlari hisobga olingan; Ramazon hayiti, Qurbon hayiti va ko‘chirilgan dam olish kunlarini har yili qo‘shing.
 
 ## Natija
 

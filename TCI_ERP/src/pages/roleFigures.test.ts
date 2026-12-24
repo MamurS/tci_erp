@@ -11,14 +11,14 @@ describe('creditQueueFigures', () => {
   it('counts what may be decided, not data gathering nor own requests', () => {
     const f = creditQueueFigures(
       [
-        queue({}),
-        queue({ status: 'escalated', submitted_at: '2026-12-10T00:00:00Z', amount_uzs: null }),
+        queue({ decision_due_on: '2026-12-22' }),
+        queue({ status: 'escalated', submitted_at: '2026-12-10T00:00:00Z', amount_uzs: null, decision_due_on: '2026-12-23' }),
         queue({ status: 'information_gathering', submitted_at: '2026-01-01T00:00:00Z' }),
         queue({ own_request: true, submitted_at: '2026-01-01T00:00:00Z' }),
       ],
       '2026-12-23T00:00:00Z',
     )
-    expect(f).toEqual({ waiting: 2, uzs: 100, missingRates: 1, oldestDays: 13, gathering: 1 })
+    expect(f).toEqual({ waiting: 2, uzs: 100, missingRates: 1, late: 1, oldestDays: 13, gathering: 1 })
   })
   it('has no oldest request in an empty queue', () => {
     expect(creditQueueFigures([], '2026-12-23T00:00:00Z').oldestDays).toBeNull()

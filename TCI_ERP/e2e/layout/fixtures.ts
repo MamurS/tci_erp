@@ -82,6 +82,9 @@ const SINCE_RECORDED: Record<string, unknown> = {
   // tci.client_notices / limit_notice_receipts (0100): nothing to tell.
   'POST rpc/client_notices?': [],
   'POST rpc/limit_notice_receipts?': [],
+  // the working calendar and the decision term (0105).
+  'GET calendar_exceptions?': [],
+  'GET workflow_settings?select=limit_decision_days': [{ limit_decision_days: 3 }],
   // policy endorsements (0102): none on the recorded policies.
   'GET policy_endorsements?': [],
   'GET v_client_endorsements?': [],

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CLAIM_STATUSES } from '../claims/types'
 import { INSURANCE_REQUEST_STATUSES } from '../requests/types'
-import { TIMELINE_STEPS, timelineStep, waitsOnYou } from './timelines'
+import { awaitsAnswer, TIMELINE_STEPS, timelineStep, waitsOnYou } from './timelines'
 
 describe('portal timelines', () => {
   it('a limit request is sent, then reviewed; decided ones have no timeline', () => {
@@ -11,6 +11,10 @@ describe('portal timelines', () => {
     expect(timelineStep('limit', 'escalated')).toBe(1)
     expect(timelineStep('limit', 'decided')).toBeNull()
     expect(timelineStep('limit', 'draft')).toBeNull()
+    // decided, not yet with the policyholder (0105)
+    expect(awaitsAnswer({ status: 'decided', answer_by: '2026-12-29' })).toBe(true)
+    expect(awaitsAnswer({ status: 'decided', answer_by: null })).toBe(false)
+    expect(timelineStep('limit', 'answering')).toBe(1)
   })
 
   it('every open submission status sits on a step inside the range', () => {

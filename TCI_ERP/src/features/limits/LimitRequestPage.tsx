@@ -107,6 +107,8 @@ import {
   requestAgeDays,
 } from './machine'
 import type { ConditionInput, LimitRequestWithRefs } from './types'
+import { todayIso } from '../../components/ui/dateEntry'
+import { deadlineOn } from './deadline'
 import { fourEyesNoticeKey, fourEyesRefusal } from './fourEyes'
 import { CONDITION_TYPES, requestScopeFilter } from './types'
 import { SanctionsMark } from '../sanctions/components'
@@ -127,6 +129,8 @@ function RequestHeroFigures({
   const grades = useLatestGrades()
   const grade = grades.data?.get(request.entity_id)
   const age = requestAgeDays(request.submitted_at, new Date().toISOString())
+  // Once decided or withdrawn there is no deadline left to keep (0105).
+  const due = isOpen(request.status) ? deadlineOn(request.decision_due_on, todayIso()) : null
   return (
     <>
       <KpiCard
@@ -150,13 +154,19 @@ function RequestHeroFigures({
       />
       <KpiCard
         tone="inverse"
-        label={t('limits.hero.waiting')}
-        value={age === null ? EM_DASH : formatAmount(age, locale, 0)}
-        unit={age === null ? undefined : t('limits.hero.days', { count: age })}
+        label={t(due ? 'limits.deadline.decideBy' : 'limits.hero.waiting')}
+        value={due ? formatDate(request.decision_due_on, locale) : age === null ? EM_DASH : formatAmount(age, locale, 0)}
+        unit={due || age === null ? undefined : t('limits.hero.days', { count: age })}
         meta={
-          request.submitted_at
-            ? t('limits.hero.since', { date: formatDate(request.submitted_at, locale) })
-            : t('limits.hero.notSubmitted')
+          due?.state === 'overdue' ? (
+            <span className="font-semibold text-danger-200">{t('limits.deadline.late', { count: due.days })}</span>
+          ) : due?.state === 'today' ? (
+            <span className="font-semibold">{t('limits.deadline.today')}</span>
+          ) : request.submitted_at ? (
+            t('limits.hero.since', { date: formatDate(request.submitted_at, locale) })
+          ) : (
+            t('limits.hero.notSubmitted')
+          )
         }
       />
     </>

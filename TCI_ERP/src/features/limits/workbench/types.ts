@@ -26,6 +26,8 @@ export interface QueueRow {
   own_request: boolean
   /** What the buyer still lacks, while the request gathers information (0067). */
   information_gaps: string[] | null
+  /** Decide by this day (0105). */
+  decision_due_on?: string | null
 }
 
 /** In the order the view tests them; 'unconfirmed' (0069) only in separate mode. */
