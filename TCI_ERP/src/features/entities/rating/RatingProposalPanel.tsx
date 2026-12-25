@@ -17,6 +17,7 @@
 import { PencilLine } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 
 import {
   Badge,
@@ -37,6 +38,7 @@ import { DEEP_LINK_SCROLL_MARGIN } from '../../../lib/useDeepLinkFocus'
 import { levelName } from '../../limits/levelName'
 import { closeNeedsComment, committeeOutcome, voteNeedsComment } from '../../limits/validation'
 import type { CommitteeVote } from '../../limits/validation'
+import { RATE_ACTION } from '../../ratings/views'
 import type { StatementBundle } from '../types'
 import type { AssessmentRow } from './assessmentsApi'
 import { GradePicker } from './GradePicker'
@@ -83,6 +85,9 @@ export function RatingProposalPanel({
   const state = useRatingProposals(entityId, onDesk)
   const scorecards = useProposalScorecards(entityId, onDesk)
   const inForce = useScorecardOf(entityId, current?.id ?? null, onDesk)
+  // ?action=rate («Кредитные рейтинги») opens the form at once, one time.
+  const [params, setParams] = useSearchParams()
+  const [asked, setAsked] = useState(params.get('action') === RATE_ACTION)
   const [proposing, setProposing] = useState<'manual' | 'engine' | null>(null)
 
   if (!onDesk || !state.data) return null
@@ -94,6 +99,19 @@ export function RatingProposalPanel({
   // A grade for the engine rating is offered while it waits for a confirmation.
   const engineOpen = current !== null && current.source === 'engine' && current.confirmed_at === null
   if (!pending && history.length === 0 && !can_propose) return null
+  const form = proposing ?? (asked && can_propose ? (engineOpen ? 'engine' : 'manual') : null)
+  const close = () => {
+    setProposing(null)
+    setAsked(false)
+    setParams(
+      (now) => {
+        const next = new URLSearchParams(now)
+        next.delete('action')
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   return (
     <div id={RATING_PROPOSAL_ANCHOR} className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
@@ -144,15 +162,15 @@ export function RatingProposalPanel({
         {history.length > 0 && <HistoryList state={state.data} locale={locale} scorecards={scorecards.data ?? {}} />}
       </Card>
 
-      {proposing && (
+      {form && (
         <RatingStudio
           entityId={entityId}
-          kind={proposing}
+          kind={form}
           current={current}
           statements={statements}
           bands={bands}
           locale={locale}
-          onClose={() => setProposing(null)}
+          onClose={close}
         />
       )}
     </div>

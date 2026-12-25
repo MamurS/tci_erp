@@ -4,6 +4,8 @@
  * screen asks the database with the terms being typed.
  */
 
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 import type { BadgeTone } from '../../components/ui'
 import type { TermsColumns, TermsDraft } from '../policies/terms/model'
@@ -12,7 +14,7 @@ export type TariffScope = 'submission' | 'policy'
 
 /** Who sees what the cover should cost; who keeps a calculation. */
 export const TARIFF_READERS: readonly UserRole[] = ['commercial_underwriter', 'sales', 'admin']
-export const mayKeepTariff = (role: UserRole | null) => role === 'commercial_underwriter'
+export const mayKeepTariff = (acting: Acting) => actsAs(acting, 'commercial_underwriter')
 
 export const VERDICTS = ['enough', 'thin', 'short'] as const
 export type Verdict = (typeof VERDICTS)[number]

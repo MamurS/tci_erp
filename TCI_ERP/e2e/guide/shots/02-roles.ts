@@ -34,12 +34,12 @@ export default [
     id: 'analysis-ratings',
     role: 'credit_analyst',
     fixture: 'credit',
-    path: '/limits?view=ratings',
+    path: '/ratings',
     crop: 'page',
     alt: {
-      ru: 'Кредитные лимиты › Рейтинги: байеры, которым нужен рейтинг, с причиной',
-      en: 'Credit limits › Ratings: the buyers that need a rating, with the reason',
-      uz: 'Kredit limitlari › Reytinglar: reyting kerak bo‘lgan bayerlar va sababi',
+      ru: 'Кредитные рейтинги › К оценке: байеры, которым нужен рейтинг, с причиной',
+      en: 'Credit ratings › To rate: the buyers that need a rating, with the reason',
+      uz: 'Kredit reytinglari › Baholash kerak: reyting kerak bo‘lgan bayerlar va sababi',
     },
   },
   {

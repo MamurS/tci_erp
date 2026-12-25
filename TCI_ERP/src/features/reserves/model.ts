@@ -6,6 +6,8 @@
  * (contract-tested against the migration text).
  */
 
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 
 export const RESERVE_VIEWS = ['overview', 'claims', 'policies', 'valuations'] as const
@@ -30,8 +32,8 @@ export const RESERVE_READERS: readonly UserRole[] = [
   'credit_underwriter',
   'claims',
 ]
-export const mayFixReserves = (role: UserRole | null) => role === 'commercial_underwriter'
-export const mayEstimate = (role: UserRole | null) => role === 'claims'
+export const mayFixReserves = (acting: Acting) => actsAs(acting, 'commercial_underwriter')
+export const mayEstimate = (acting: Acting) => actsAs(acting, 'claims')
 
 export interface ReserveLine {
   component: Component | 'recovery'

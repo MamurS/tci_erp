@@ -13,20 +13,25 @@ import { parseAuthStatus } from './mfaGate'
 import type { AuthStatus } from './mfaGate'
 import { ACTING_ROLE_KEY, chooseActingRole } from './actingRole'
 import { WORKSPACE_KEY } from '../components/layout/workspaces'
+import { effectiveRoles, isRoleGrouping } from '../lib/roleGrouping'
+import type { RoleGrouping } from '../lib/roleGrouping'
 
 interface AuthContextValue {
   session: Session | null
-  /** The role the user ACTS in now, as a one-element list (empty when not
-   * signed in or none assigned yet). Every permission check in the screens
-   * reads this: since 0063 the database answers for the acting role only, so
-   * a person with several roles is, in each workspace, exactly a single-role
-   * user of that workspace's role. */
-  roles: UserRole[]
+  /** What the user acts as now (empty when not signed in or none assigned):
+   * the acting role, or — where admin joined underwriting jobs (0122) —
+   * every held role of that group. Every permission check in the screens
+   * reads this, as tci.has_role answers. */
+  roles: readonly UserRole[]
   /** Every role the user holds (tci.user_roles has one row per role): what
    * the workspace switcher offers. Never a permission. */
   heldRoles: UserRole[]
   /** The acting role itself (null: none). */
   actingRole: UserRole | null
+  /** Which underwriting jobs admin joined (0122). */
+  grouping: RoleGrouping
+  /** Re-read the roles held and the grouping, after admin changed them. */
+  refreshRoles: () => Promise<void>
   /** Act in another held role: the screen switches at once, the server is
    * told (tci.set_acting_role), and every query is refetched for the new
    * role. Reverts and rethrows when the server refuses. */
@@ -78,6 +83,13 @@ async function fetchActingRole(): Promise<unknown> {
   return data
 }
 
+/** Which underwriting jobs are joined (0122); apart when it cannot be read. */
+async function fetchGrouping(): Promise<RoleGrouping> {
+  const { data, error } = await tci().rpc('role_grouping')
+  if (error) console.error('Failed to load the role grouping', error)
+  return isRoleGrouping(data) ? data : 'separate'
+}
+
 async function fetchRoles(userId: string): Promise<UserRole[]> {
   const { data, error } = await tci().from('user_roles').select('role').eq('user_id', userId)
   if (error) {
@@ -124,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [actingRole, setActingRole] = useState<UserRole | null>(null)
   const actingRef = useRef<UserRole | null>(null)
   actingRef.current = actingRole
+  const [grouping, setGrouping] = useState<RoleGrouping>('separate')
   const [mustChangePassword, setMustChangePassword] = useState(false)
   const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null)
   const [loading, setLoading] = useState(true)
@@ -165,11 +178,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!userId) return
 
     setLoading(true)
-    Promise.all([fetchRoles(userId), fetchMustChangePassword(userId), fetchAuthStatus(), fetchActingRole()]).then(
-      async ([nextRoles, mustChange, status, serverRole]) => {
+    Promise.all([fetchRoles(userId), fetchMustChangePassword(userId), fetchAuthStatus(), fetchActingRole(), fetchGrouping()]).then(
+      async ([nextRoles, mustChange, status, serverRole, nextGrouping]) => {
         // The acting role is settled BEFORE the screens load: with several
         // roles and none chosen, every gate is closed (0063).
-        const choice = chooseActingRole(nextRoles, serverRole, readStorage(WORKSPACE_KEY))
+        const choice = chooseActingRole(nextRoles, serverRole, readStorage(WORKSPACE_KEY), nextGrouping)
         let acting = choice.role
         if (choice.mustSet && acting) {
           const { error } = await tci().rpc('set_acting_role', { p_role: acting })
@@ -181,6 +194,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (cancelled) return
         setHeldRoles(nextRoles)
         setActingRole(acting)
+        setGrouping(nextGrouping)
         setMustChangePassword(mustChange)
         setAuthStatus(status)
         setLoading(false)
@@ -279,13 +293,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAuthStatus(await fetchAuthStatus())
   }, [])
 
-  const roles = useMemo(() => (actingRole ? [actingRole] : []), [actingRole])
+  const refreshRoles = useCallback(async () => {
+    if (!userId) return
+    const [nextRoles, nextGrouping] = await Promise.all([fetchRoles(userId), fetchGrouping()])
+    setHeldRoles(nextRoles)
+    setGrouping(nextGrouping)
+  }, [userId])
+
+  const roles = useMemo(() => effectiveRoles(heldRoles, actingRole, grouping), [heldRoles, actingRole, grouping])
   const value = useMemo(
     () => ({
       session,
       roles,
       heldRoles,
       actingRole,
+      grouping,
+      refreshRoles,
       switchActingRole,
       loading,
       mustChangePassword,
@@ -300,6 +323,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       roles,
       heldRoles,
       actingRole,
+      grouping,
+      refreshRoles,
       switchActingRole,
       loading,
       mustChangePassword,

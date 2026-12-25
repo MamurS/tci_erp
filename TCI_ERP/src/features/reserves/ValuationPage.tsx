@@ -32,7 +32,7 @@ export function ValuationPage() {
   const { valuationId = '' } = useParams()
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const { data, isLoading } = useValuations()
   const { data: lines } = useValuationLines(valuationId)
   const { data: runOff } = useRunOff()
@@ -117,7 +117,7 @@ export function ValuationPage() {
               <Download />
               Excel
             </Button>
-            {v.may_cancel && mayFixReserves(actingRole) && (
+            {v.may_cancel && mayFixReserves(roles) && (
               <Button variant="danger" onClick={() => setCancelling(true)}>
                 {t('reserves.actions.cancel')}
               </Button>

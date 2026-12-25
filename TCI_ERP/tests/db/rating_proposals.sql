@@ -164,7 +164,7 @@ begin
     'insert into tci.rating_proposals (entity_id, proposed_grade, reason, proposed_by) values (%L, ''A1'', ''x'', %L)',
     c_man, c_a1), '42501', 'a proposal inserted directly');
 
-  -- 2. Manual grade to a colleague (combined mode: analysts and underwriters).
+  -- 2. Manual grade to a colleague: whoever rates, so analysts only (0122).
   perform pg_temp.refused(format('select tci.propose_rating(%L, ''E5'', ''x'')', c_man), 'P0001',
     'a grade off the scale', 'rating_grade_invalid');
   perform pg_temp.sc('B1');
@@ -180,8 +180,8 @@ begin
   v_step := (v_state -> 'pending' ->> 'step_id')::uuid;
   if exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x where (x ->> 'user_id')::uuid = c_a1)
      or not exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x where (x ->> 'user_id')::uuid = c_a2)
-     or not exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x where (x ->> 'user_id')::uuid = c_cr) then
-    raise exception 'rating_proposals: the colleagues of a combined-mode proposal are wrong: %', v_state -> 'pending' -> 'answerers';
+     or exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x where (x ->> 'user_id')::uuid = c_cr) then
+    raise exception 'rating_proposals: the colleagues of a proposal are wrong: %', v_state -> 'pending' -> 'answerers';
   end if;
   perform pg_temp.sc('B2');
   perform pg_temp.refused(format('select tci.propose_rating(%L, ''B2'', ''again'')', c_man), 'P0001',
@@ -191,7 +191,7 @@ begin
   perform pg_temp.owner();
   select count(*) into v_n from tci.tasks
    where task_type = 'rating_proposal' and object_id = v_step and status = 'open';
-  if v_n < 2 or exists (select 1 from tci.tasks where task_type = 'rating_proposal' and object_id = v_step and target_user = c_a1) then
+  if v_n < 1 or exists (select 1 from tci.tasks where task_type = 'rating_proposal' and object_id = v_step and target_user = c_a1) then
     raise exception 'rating_proposals: the colleagues'' tasks are wrong (% open)', v_n;
   end if;
 
@@ -228,6 +228,10 @@ begin
   perform tci.complete_task(v_task);
 
   -- 3. A grade for an engine rating, escalated: rank 1, forwarded, committee.
+  -- 0122: c_cr does both credit jobs, which are joined from here on
+  perform pg_temp.owner();
+  insert into tci.user_roles (user_id, role) values (c_cr, 'credit_analyst');
+  update tci.workflow_settings set role_grouping = 'credit' where id;
   perform pg_temp.act(c_cr);
   v_eng := pg_temp.rate('A2');
   perform pg_temp.act(c_a1);

@@ -48,10 +48,10 @@ export function DemoBanner() {
       ref={ref}
       role="status"
       data-testid="demo-banner"
-      className="flex min-h-9 items-center justify-center gap-3 border-b border-warning-300 bg-warning-100 px-4 py-2 text-small text-slate-800"
+      className="flex min-h-9 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-warning-300 bg-warning-100 px-4 py-2 text-small text-slate-800"
     >
       <FlaskConical className="size-4 shrink-0 text-warning-700" aria-hidden />
-      <span className="min-w-0">
+      <span className="min-w-0 max-sm:flex-[1_1_14rem]">
         <span className="font-semibold">{t('demo.banner.title')}</span>{' '}
         <span className="text-slate-700">{t('demo.banner.body')}</span>
       </span>

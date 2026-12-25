@@ -47,10 +47,10 @@ import { LIST_DOWNLOADS, mayImportLists } from './model'
 export function ListsView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const lists = useSanctionsLists()
   const listName = useListName()
-  const writer = mayImportLists(actingRole)
+  const writer = mayImportLists(roles)
   const [importing, setImporting] = useState(false)
   const rows = lists.data ?? []
 

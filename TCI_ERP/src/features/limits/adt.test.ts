@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest'
 
 import M28 from '../../../supabase/migrations/0028_overdue_notifications.sql?raw'
 import M34 from '../../../supabase/migrations/0034_indemnity_recoveries.sql?raw'
+import { RATING_VIEWS } from '../ratings/views'
 import M61 from '../../../supabase/migrations/0061_auto_decisions.sql?raw'
 import M63 from '../../../supabase/migrations/0063_acting_role.sql?raw'
 import M73 from '../../../supabase/migrations/0073_rating_proposals.sql?raw'
@@ -186,7 +187,7 @@ describe('the auto decision itself', () => {
 })
 
 describe('who (the gates the screens assume)', () => {
-  it('credit analysts set, disable and ban too, and read (0073)', () => {
+  it('credit analysts set, disable and ban, and read (0073, theirs alone since 0122)', () => {
     for (const f of ['set_buyer_adt', 'disable_buyer_adt', 'set_buyer_adt_block'])
       expect(M73).toContain(`'tci.${f}(`)
     expect(M73).toContain(
@@ -201,7 +202,7 @@ describe('who (the gates the screens assume)', () => {
       )
     expect(canSetAdt(['credit_analyst'])).toBe(true)
     expect(canSeeAdt(['credit_analyst'])).toBe(true)
-    expect(limitViewsFor(['credit_analyst'])).toContain('auto')
+    expect(RATING_VIEWS).toContain('auto')
   })
 
   it('credit underwriting sets, disables and bans; admin reads and alone switches (0063)', () => {
@@ -210,7 +211,7 @@ describe('who (the gates the screens assume)', () => {
     const desk = "perform tci.require_role('admin', 'credit_underwriter');"
     for (const f of ['auto_decision_settings', 'buyer_adt_state']) expect(fn(f), f).toContain(desk)
     expect(fn('set_auto_decision_settings')).toContain("perform tci.require_role('admin');")
-    expect(canSetAdt(['credit_underwriter'])).toBe(true)
+    expect(canSetAdt(['credit_underwriter'])).toBe(false)
     expect(canSetAdt(['admin'])).toBe(false)
     expect(canSeeAdt(['credit_underwriter'])).toBe(true)
     expect(canSeeAdt(['admin'])).toBe(true)
@@ -229,7 +230,6 @@ describe('who (the gates the screens assume)', () => {
 
   it('the report is a credit-desk view of the workbench', () => {
     expect(limitViewsFor(['credit_underwriter'])).toContain('auto')
-    expect(limitViewsFor(['admin'])).toContain('auto')
     expect(limitViewsFor(['sales'])).not.toContain('auto')
     expect(limitViewsFor(['commercial_underwriter'])).not.toContain('auto')
   })

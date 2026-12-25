@@ -2,8 +2,9 @@
  * The views of «Кредитные лимиты» and their ?view= values. The section is the
  * credit underwriter's workbench; everyone else who may open /limits (sales,
  * commercial underwriting) gets the decision queue and the in-force register
- * only — the rest is credit underwriting's own work. The credit analyst gets
- * the analysis views (ratings first).
+ * only — the rest is credit underwriting's own work. The credit analyst
+ * watches the book their ratings stand behind; rating itself and the ADTs are
+ * a section of their own since 0122 (features/ratings).
  */
 
 import { hasRole } from '../../../lib/roles'
@@ -14,7 +15,6 @@ export const LIMIT_VIEWS = [
   'queue',
   'inforce',
   'monitoring',
-  'ratings',
   'groups',
   // Auto decisions (0061): the report of every ADT decision — the credit
   // desk's own, like everything but the queue and the register.
@@ -25,10 +25,7 @@ export type LimitView = (typeof LIMIT_VIEWS)[number]
 
 const SHARED_VIEWS: readonly LimitView[] = ['queue', 'inforce']
 
-/** The credit analyst (0069) works the ratings and watches the book, and
- * since 0073 sets ADTs (the auto decisions report); the decision queue and
- * authority are credit underwriting's. */
-const ANALYST_VIEWS: readonly LimitView[] = ['ratings', 'monitoring', 'inforce', 'groups', 'auto']
+const ANALYST_VIEWS: readonly LimitView[] = ['monitoring', 'inforce', 'groups']
 
 /** Credit underwriting and admin see the whole workbench. */
 export function isCreditDesk(roles: readonly UserRole[]): boolean {
@@ -36,7 +33,10 @@ export function isCreditDesk(roles: readonly UserRole[]): boolean {
 }
 
 export function limitViewsFor(roles: readonly UserRole[]): readonly LimitView[] {
-  if (isCreditDesk(roles)) return LIMIT_VIEWS
+  // Whoever has «Кредитные рейтинги» reads the auto decisions there.
+  if (isCreditDesk(roles)) {
+    return hasRole(roles, 'admin', 'credit_analyst') ? LIMIT_VIEWS.filter((k) => k !== 'auto') : LIMIT_VIEWS
+  }
   if (hasRole(roles, 'credit_analyst')) return ANALYST_VIEWS
   return SHARED_VIEWS
 }
@@ -56,6 +56,12 @@ export function parseLimitView(
   if ((available as readonly string[]).includes(view ?? '')) return view as LimitView
   if (tab && available.includes('queue')) return 'queue'
   return available[0]
+}
+
+/** Views that moved to «Кредитные рейтинги» (0122): an old link still lands. */
+export function movedToRatings(view: string | null, roles: readonly UserRole[]): string | null {
+  if (!hasRole(roles, 'admin', 'credit_analyst')) return null
+  return view === 'ratings' ? '/ratings' : view === 'auto' ? '/ratings?view=auto' : null
 }
 
 /** Where the old «Портфель лимитов» address now lives. */

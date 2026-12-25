@@ -29,6 +29,7 @@ const StatementFormPage = lazyPage(entities, 'StatementFormPage')
 const ReportPage = lazyPage(() => import('./features/entities/report/ReportPage'), 'ReportPage')
 const limits = () => import('./features/limits')
 const LimitsSection = lazyPage(limits, 'LimitsSection')
+const RatingsSection = lazyPage(() => import('./features/ratings'), 'RatingsSection')
 const dataDesk = () => import('./features/data')
 const DataSection = lazyPage(dataDesk, 'DataSection')
 const DataRequestPage = lazyPage(dataDesk, 'RequestPage')
@@ -197,6 +198,7 @@ export default function App() {
                 <Route path="requests" element={<RequestsPage />} />
                 <Route path="requests/:id" element={<RequestDetailPage />} />
                 <Route path="requests/offers/:offerId/edit" element={<OfferPage />} />
+                <Route path="ratings" element={<RatingsSection />} />
                 <Route path="limits" element={<LimitsSection />} />
                 <Route path="limits/:id" element={<LimitRequestPage />} />
                 {/* «Кредитный анализ › Сектора» (0085): sector grades and country risk. */}

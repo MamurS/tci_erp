@@ -1,13 +1,13 @@
 /**
  * «Кредитные лимиты» — the credit underwriter's workbench: the portfolio
- * overview, the decision queue, the in-force register, monitoring, the rating
- * worklist, corporate groups against their caps, and the caller's own
+ * overview, the decision queue, the in-force register, monitoring,
+ * corporate groups against their caps, and the caller's own
  * authority, as views of one section (?view=). Sales and commercial
  * underwriting see the queue and the register only (views.ts).
  */
 
 import { lazy } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { SectionPage } from '../../../components/ui'
@@ -16,9 +16,9 @@ import { useCreditPortfolio } from '../../portfolio/api'
 import { CreditBookFigures } from '../../portfolio/BookFigures'
 import { useOverdueNotifications } from '../../overdue/api'
 import { LimitsPage } from '../LimitsPage'
-import { useGroupLimitStatus, useLimitQueue, useRatingWorklist } from './api'
+import { useGroupLimitStatus, useLimitQueue } from './api'
 import { REVIEW_WINDOW_DAYS, groupsAtRisk, ratingDeteriorated, reviewsDueOrOverdue } from './model'
-import { isCreditDesk, limitViewsFor, parseLimitView } from './views'
+import { isCreditDesk, limitViewsFor, movedToRatings, parseLimitView } from './views'
 import type { LimitView } from './views'
 
 const CreditPortfolioPage = lazy(() =>
@@ -26,7 +26,6 @@ const CreditPortfolioPage = lazy(() =>
 )
 const InForceView = lazy(() => import('./InForceView').then((m) => ({ default: m.InForceView })))
 const MonitoringView = lazy(() => import('./MonitoringView').then((m) => ({ default: m.MonitoringView })))
-const RatingsView = lazy(() => import('./RatingsView').then((m) => ({ default: m.RatingsView })))
 const GroupsView = lazy(() => import('./GroupsView').then((m) => ({ default: m.GroupsView })))
 const AutoDecisionsView = lazy(() =>
   import('./AutoDecisionsView').then((m) => ({ default: m.AutoDecisionsView })),
@@ -43,7 +42,6 @@ export function LimitsSection() {
   // The counts on the tabs. React Query shares these with the views.
   const queue = useLimitQueue(desk)
   const portfolio = useCreditPortfolio()
-  const ratings = useRatingWorklist(desk)
   const groups = useGroupLimitStatus(desk)
   const noas = useOverdueNotifications()
 
@@ -59,7 +57,6 @@ export function LimitsSection() {
     queue: desk ? queue.data?.length : undefined,
     inforce: portfolio.data?.length,
     monitoring: desk && (portfolio.data || noas.data) ? monitoringCount : undefined,
-    ratings: ratings.data?.length,
   }
 
   const select = (next: LimitView) =>
@@ -89,8 +86,6 @@ export function LimitsSection() {
         return <InForceView />
       case 'monitoring':
         return <MonitoringView />
-      case 'ratings':
-        return <RatingsView />
       case 'groups':
         return <GroupsView />
       case 'auto':
@@ -101,6 +96,9 @@ export function LimitsSection() {
         return <LimitsPage />
     }
   })()
+
+  const moved = movedToRatings(params.get('view'), roles)
+  if (moved) return <Navigate to={moved} replace />
 
   return (
     <SectionPage

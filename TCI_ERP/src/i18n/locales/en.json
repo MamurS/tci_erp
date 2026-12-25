@@ -60,13 +60,22 @@
       },
       "analysis": {
         "name": "Credit analysis",
-        "hint": "Ratings to work, monitoring, the limit register and groups"
+        "hint": "Ratings, ADTs, sectors and countries"
+      },
+      "creditDesk": {
+        "name": "Credit analysis & underwriting",
+        "hint": "Ratings, ADTs and limit decisions in one place"
+      },
+      "underwriting": {
+        "name": "Underwriting",
+        "hint": "Ratings, limits and policy terms in one place"
       }
     },
     "data": "Data management",
     "sectors": "Sectors & Country Risk Categories",
     "sanctions": "Sanctions",
-    "help": "Help"
+    "help": "Help",
+    "ratings": "Credit ratings"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -337,7 +346,8 @@
       "note": "Active limits by buyer country, UZS. A dot’s colour is the worst grade there.",
       "missingRates_one": "{{count}} limit without a rate is not counted",
       "missingRates_other": "{{count}} limits without a rate are not counted"
-    }
+    },
+    "gradeMixTotal": "{{amount}} UZS in total"
   },
   "buyers": {
     "subtitle": "Register of buyers (debtors) under credit assessment",
@@ -2207,7 +2217,6 @@
       "queue": "Decision queue",
       "inforce": "Active limits",
       "monitoring": "Monitoring",
-      "ratings": "Ratings",
       "groups": "Groups",
       "authority": "My authority",
       "auto": "Auto decisions"
@@ -3126,27 +3135,6 @@
     },
     "clientAloneHint": "A portal client holds no other role: the client role and the staff roles exclude each other.",
     "adminDecidesNothing": "Administrators make no limit decisions: the role is technical. Someone who also decides limits does so in their credit or commercial underwriting role, within the grants below.",
-    "creditAnalysis": {
-      "title": "Credit analysis",
-      "hint": "Who rates buyers and who decides limits",
-      "modes": {
-        "combined": "Combined",
-        "separate": "Separate"
-      },
-      "body": {
-        "combined": "Credit underwriters rate buyers, confirm ratings and decide limits; credit analysts, if there are any, rate and confirm too. A rating is confirmed by someone other than the one who calculated it.",
-        "separate": "Only credit analysts rate buyers and confirm ratings; credit underwriters decide limits — and never on a rating they calculated or confirmed. Rating tasks go to the credit analysts."
-      },
-      "confirmTitle": "Change the credit analysis mode?",
-      "confirm": {
-        "combined": "Credit underwriters will rate and confirm again, and the open rating tasks move to them.",
-        "separate": "Only credit analysts will rate and confirm, and the open rating tasks move to them. Make sure someone holds the credit analyst role."
-      },
-      "switch": "Switch",
-      "errors": {
-        "modeInvalid": "The mode must be combined or separate."
-      }
-    },
     "levels": {
       "title": "Authority levels",
       "hint": "Five ranks per stream: ranks 1–4 with authority by rating band, rank 5 the committee. A person sits at one rank per stream and may also sit on the committee.",
@@ -3472,7 +3460,51 @@
       "add": "Add day",
       "remove": "Remove"
     },
-    "actionsFor": "Actions: {{name}}"
+    "actionsFor": "Actions: {{name}}",
+    "roleGrouping": {
+      "title": "Division of roles",
+      "hint": "Who rates buyers, who decides limits and who keeps the policy terms. A small team can join these roles: a person then works in all the roles they hold at once, in one workspace.",
+      "jobs": {
+        "analyst": "Credit analyst: ratings, their confirmation and ADTs",
+        "credit": "Credit underwriter: credit limits",
+        "commercial": "Commercial underwriter: submissions, policies and terms"
+      },
+      "options": {
+        "separate": {
+          "title": "Roles apart",
+          "body": "Three separate jobs. A person with several roles switches between them.",
+          "action": "Separate the roles",
+          "effect": "Each role works in its own workspace again.",
+          "noteTitle": "People keep their roles",
+          "note": "Nobody loses a role: whoever holds several switches between them. Whoever calculated or confirmed a rating does not decide that buyer’s limit."
+        },
+        "credit": {
+          "title": "Credit joined",
+          "body": "Credit analyst and credit underwriter are one job. Commercial underwriting stays apart.",
+          "action": "Join",
+          "effect": "Ratings, ADTs and limits in one workspace.",
+          "noteTitle": "One person may handle both the rating and the limit",
+          "note": "A person will be able to decide a limit on a rating they set themselves. The other rules stay: nobody decides their own request, and authority amounts apply."
+        },
+        "underwriting": {
+          "title": "All underwriting joined",
+          "body": "Credit analyst, credit underwriter and commercial underwriter are one job.",
+          "action": "Join",
+          "effect": "Ratings, ADTs, limits, submissions and policies in one workspace.",
+          "noteTitle": "One person may handle the rating, the limit and the terms",
+          "note": "A person will be able to decide a limit on a rating they set themselves. The other rules stay: nobody decides their own request, the commercial adjustment is not made by whoever took the credit decision, and authority amounts apply."
+        }
+      },
+      "confirmTitle": "{{name}}: change?",
+      "giveTitle": "Missing roles",
+      "give": "Give the roles",
+      "whoLacks": "These people lack roles for the whole job. Tick who should get them:",
+      "saved": "Saved. People see the change the next time they open the application.",
+      "errors": {
+        "invalid": "Choose one of the three options."
+      },
+      "giveRoles": "Give missing roles ({{n}})"
+    }
   },
   "requests": {
     "subtitle": "Insurance submissions: from request to bound policy",
@@ -9657,6 +9689,50 @@
         "minimum_rate_pct": "Never recommended below it",
         "minimum_share_pct": "Share of the expected premium"
       }
+    }
+  },
+  "ratings": {
+    "subtitle": "Whom to rate, the buyers’ grades in force and the auto decision thresholds",
+    "setRating": "Set a rating",
+    "pickHint": "Pick the buyer — the rating form opens beside its figures.",
+    "pickAdtHint": "Pick the buyer — the threshold rests on its grade in force.",
+    "goOn": "Continue",
+    "views": {
+      "work": "To rate",
+      "register": "All ratings",
+      "adt": "ADT",
+      "auto": "Auto decisions"
+    },
+    "figures": {
+      "work": "To rate",
+      "unconfirmed": "Not confirmed",
+      "rated": "Rated buyers",
+      "adt": "Live ADTs",
+      "adtStopped_one": "{{count}} needs a review",
+      "adtStopped_other": "{{count}} need a review"
+    },
+    "register": {
+      "hint": "Every rated buyer. A row opens the rating on the company card.",
+      "empty": "No ratings yet",
+      "emptyHint": "Set the first one with the button above.",
+      "engine": "Recommended",
+      "engineFull": "Recommended grade",
+      "source": "Source",
+      "state": "Confirmation"
+    },
+    "sources": {
+      "engine": "Calculated",
+      "manual": "Manual",
+      "group": "Group rating"
+    },
+    "states": {
+      "confirmed": "Confirmed",
+      "unconfirmed": "Not confirmed"
+    },
+    "adt": {
+      "hint": "The largest limit the system may approve for a buyer by itself, and how many times. Thresholds that are suspended or used up come first.",
+      "empty": "No buyer has an ADT",
+      "emptyHint": "Set one with the button above: it lets small requests be decided at once."
     }
   }
 }

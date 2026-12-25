@@ -14,7 +14,7 @@ export function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       <TodayHero />
-      <RoleBoard role={roles[0]} />
+      <RoleBoard roles={roles} />
     </div>
   )
 }

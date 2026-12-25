@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
 import { useAuth } from '../../auth/AuthContext'
+import { actsAs } from '../../lib/roleGrouping'
 import { tci } from '../../lib/supabase'
 import { termsColumns } from '../policies/terms/model'
 import type { TermsDraft } from '../policies/terms/model'
@@ -14,8 +15,8 @@ const ALL = ['tariff'] as const
 const PAUSE_MS = 300
 
 function useReader(): boolean {
-  const { actingRole } = useAuth()
-  return actingRole !== null && TARIFF_READERS.includes(actingRole)
+  const { roles } = useAuth()
+  return actsAs(roles, ...TARIFF_READERS)
 }
 
 /** The value once typing pauses. */

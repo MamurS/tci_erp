@@ -7,6 +7,8 @@
  */
 
 import { isUserRole } from '../lib/roles'
+import { actsAs } from '../lib/roleGrouping'
+import type { Acting, RoleGrouping } from '../lib/roleGrouping'
 import type { UserRole } from '../lib/roles'
 import { canAccessPath } from '../components/layout/navigation'
 import { initialActingRole } from '../components/layout/workspaces'
@@ -32,11 +34,12 @@ export function chooseActingRole(
   heldRoles: readonly UserRole[],
   serverRole: unknown,
   storedWorkspace: string | null | undefined,
+  grouping: RoleGrouping = 'separate',
 ): ActingRoleChoice {
   if (heldRoles.length === 0) return { role: null, mustSet: false }
   if (isUserRole(serverRole) && heldRoles.includes(serverRole)) return { role: serverRole, mustSet: false }
   if (heldRoles.length === 1) return { role: heldRoles[0], mustSet: false }
-  const role = initialActingRole(heldRoles, storedWorkspace)
+  const role = initialActingRole(heldRoles, storedWorkspace, grouping)
   return { role, mustSet: role !== null }
 }
 
@@ -45,8 +48,8 @@ export function chooseActingRole(
  * colleague, may lead to a section of another workspace). */
 export function rolesOpening(
   heldRoles: readonly UserRole[],
-  actingRole: UserRole | null,
+  acting: Acting,
   pathname: string,
 ): UserRole[] {
-  return heldRoles.filter((role) => role !== actingRole && canAccessPath([role], pathname))
+  return heldRoles.filter((role) => !actsAs(acting, role) && canAccessPath([role], pathname))
 }

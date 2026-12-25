@@ -9,7 +9,7 @@ order: 5
 
 - Limit so‘rovini yuborgan xodim uni ko‘rib chiqishga olmaydi, hal qilmaydi, qaror taklif qilmaydi, tasdiqlamaydi va tuzatmaydi.
 - Kredit qarorini qabul qilgan xodim uning tijorat bosqichini olib bormaydi.
-- Kredit tahlilining alohida rejimida bayerning joriy reytingini hisoblagan yoki tasdiqlagan xodim u bo‘yicha limitni hal qilmaydi.
+- Rollar alohida bo‘lganda, bayerning joriy reytingini hisoblagan yoki tasdiqlagan xodim u bo‘yicha limitni hal qilmaydi. Rollar birlashtirilganda bunga ruxsat beriladi.
 
 ## Qoplash matritsasi
 

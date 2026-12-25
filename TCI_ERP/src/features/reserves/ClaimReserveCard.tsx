@@ -18,7 +18,7 @@ import { lossRows, mayEstimate, takesLossEstimate } from './model'
 export function ClaimReserveCard({ claim }: { claim: Claim }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const { data } = useReservePosition(todayIso())
   const { data: estimates } = useClaimEstimates(claim.id)
   const paid = Number(useClaimPosition(claim.id).data?.paid_total ?? 0)
@@ -27,7 +27,7 @@ export function ClaimReserveCard({ claim }: { claim: Claim }) {
   const row = lossRows(data.filter((l) => l.claim_id === claim.id))[0]
   const money = (v: number) => `${formatAmount(v, locale, 2)} ${claim.currency_code}`
   const latest = estimates?.[0]
-  const editable = mayEstimate(actingRole) && (takesLossEstimate(claim.status) || (paid > 0 && claim.status !== 'closed'))
+  const editable = mayEstimate(roles) && (takesLossEstimate(claim.status) || (paid > 0 && claim.status !== 'closed'))
   if (!row && !latest && !editable) return null
   return (
     <Card className="p-5" data-claim-reserve>

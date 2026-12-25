@@ -11,7 +11,8 @@
  * may enter ratings, and the reader of a list pasted from the publication.
  */
 
-import type { UserRole } from '../../lib/roles'
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
 import { ALPHA3_TO_ALPHA2 } from '../admin/risk/iso3166'
 
 export const REFERENCE_SOURCES = ['allianz_trade'] as const
@@ -63,8 +64,8 @@ export function referenceTone(level: number | null): 'neutral' | 'warn' | 'neg' 
 }
 
 /** Who enters reference ratings: admin (reference data) and credit analysts. */
-export function mayEnterReferenceRatings(actingRole: UserRole | null | undefined): boolean {
-  return actingRole === 'admin' || actingRole === 'credit_analyst'
+export function mayEnterReferenceRatings(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'admin', 'credit_analyst')
 }
 
 export type ReferenceListError =

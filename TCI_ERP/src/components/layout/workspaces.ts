@@ -12,11 +12,13 @@
  * navigation.ts (the route guard) and, behind it, the database.
  */
 
+import { effectiveRoles } from '../../lib/roleGrouping'
+import type { RoleGrouping } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 import { navItemsForRoles } from './navigation'
 import type { NavItem } from './navigation'
 
-export type WorkspaceKey = 'commercial' | 'credit' | 'analysis' | 'sales' | 'claims' | 'data' | 'admin'
+export type WorkspaceKey = 'creditDesk' | 'underwriting' | 'commercial' | 'credit' | 'analysis' | 'sales' | 'claims' | 'data' | 'admin'
 
 export interface Workspace {
   key: WorkspaceKey
@@ -24,6 +26,18 @@ export interface Workspace {
   role: UserRole
   /** Navigation keys in display order; the first allowed one is its home. */
   items: readonly string[]
+}
+
+/** The one workspace of people who do several underwriting jobs (0122). */
+const JOINED: Record<Exclude<RoleGrouping, 'separate'>, Omit<Workspace, 'role'>> = {
+  credit: {
+    key: 'creditDesk',
+    items: ['ratings', 'limits', 'sectors', 'requests', 'overdues', 'declarations', 'claims', 'reinsurance', 'reserves'],
+  },
+  underwriting: {
+    key: 'underwriting',
+    items: ['requests', 'ratings', 'limits', 'policies', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
+  },
 }
 
 /** In every workspace, above its own tools. Sanctions (0091): every role
@@ -41,10 +55,10 @@ export const WORKSPACES: readonly Workspace[] = [
     role: 'credit_underwriter',
     items: ['limits', 'sectors', 'requests', 'overdues', 'declarations', 'claims', 'reinsurance', 'reserves'],
   },
-  // «Кредитный анализ» (0069): rating buyers and confirming ratings — the
-  // analysis views of «Кредитные лимиты», never the decision queue.
-  // «Сектора» (0085): sector grades and country risk, beside the limits.
-  { key: 'analysis', role: 'credit_analyst', items: ['limits', 'sectors'] },
+  // «Кредитный анализ»: the ratings and the ADTs first (0122), sector grades
+  // and country risk, then the book of limits they stand behind — never the
+  // decision queue.
+  { key: 'analysis', role: 'credit_analyst', items: ['ratings', 'sectors', 'limits'] },
   {
     key: 'sales',
     role: 'sales',
@@ -57,7 +71,7 @@ export const WORKSPACES: readonly Workspace[] = [
   {
     key: 'admin',
     role: 'admin',
-    items: ['admin', 'policies', 'requests', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves', 'data'],
+    items: ['admin', 'policies', 'requests', 'ratings', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves', 'data'],
   },
 ]
 
@@ -73,16 +87,29 @@ export function rememberWorkspace(key: WorkspaceKey): void {
   }
 }
 
-/** The workspaces a person can switch between — one per role held — in
- * display order. Admin no longer opens every workspace: it is a technical
- * role with a workspace of its own. */
-export function availableWorkspaces(heldRoles: readonly UserRole[]): readonly Workspace[] {
-  return WORKSPACES.filter((w) => heldRoles.includes(w.role))
+/** The workspaces a person can switch between — one per role held, the roles
+ * of a joined group sharing one (0122) — in display order. */
+export function availableWorkspaces(
+  heldRoles: readonly UserRole[],
+  grouping: RoleGrouping = 'separate',
+): readonly Workspace[] {
+  const own = WORKSPACES.filter((w) => heldRoles.includes(w.role))
+  if (grouping === 'separate') return own
+  const inGroup = own.filter((w) => effectiveRoles(heldRoles, w.role, grouping).length > 1)
+  if (!inGroup.length) return own
+  const joined = { ...JOINED[grouping], role: inGroup[0].role }
+  return own.flatMap((w) => (w === inGroup[0] ? [joined] : inGroup.includes(w) ? [] : [w]))
 }
 
 /** The workspace of an acting role (null for a client, or no role). */
-export function workspaceForRole(role: UserRole | null): Workspace | null {
-  return WORKSPACES.find((w) => w.role === role) ?? null
+export function currentWorkspace(
+  heldRoles: readonly UserRole[],
+  actingRole: UserRole | null,
+  grouping: RoleGrouping = 'separate',
+): Workspace | null {
+  if (!actingRole) return null
+  const acting = effectiveRoles(heldRoles, actingRole, grouping)
+  return availableWorkspaces(heldRoles, grouping).find((w) => acting.includes(w.role)) ?? null
 }
 
 /** The shared items and the workspace's own, each limited to what the roles may open. */
@@ -110,8 +137,9 @@ export function workspaceHome(roles: readonly UserRole[], workspace: Workspace):
 export function initialActingRole(
   heldRoles: readonly UserRole[],
   storedWorkspace: string | null | undefined,
+  grouping: RoleGrouping = 'separate',
 ): UserRole | null {
-  const available = availableWorkspaces(heldRoles)
+  const available = availableWorkspaces(heldRoles, grouping)
   const remembered = available.find((w) => w.key === storedWorkspace)
   return (remembered ?? available[0])?.role ?? heldRoles[0] ?? null
 }

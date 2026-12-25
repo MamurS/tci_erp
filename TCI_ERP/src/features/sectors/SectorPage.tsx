@@ -69,7 +69,7 @@ export function SectorPage() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const lang = uiLang(locale)
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const demoState = useDemoState()
   const sectors = useSectorGrades()
   const sector = sectors.data?.find((s) => s.sector_id === sectorId)
@@ -105,7 +105,7 @@ export function SectorPage() {
 
   const name = industryName(sector, lang)
   const weak = isWeakGrade(sector.grade)
-  const writer = mayWriteReview(actingRole)
+  const writer = mayWriteReview(roles)
   // sector grades are shared with real data (0096): never written from the demo world
   const inDemo = inDemoWorld(demoState.data)
   const fourEyes = settings.data?.sector_review_four_eyes ?? false
@@ -295,12 +295,12 @@ function ReviewMeta({ review }: { review: SectorReview }) {
 function PendingReview({ review, sectorName }: { review: SectorReview; sectorName: string }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole, session } = useAuth()
+  const { roles, session } = useAuth()
   const staff = useStaffDirectory()
   const decide = useDecideSectorReview()
   const [rejecting, setRejecting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const state = reviewDecisionState({ actingRole, userId: session?.user.id, review })
+  const state = reviewDecisionState({ actingRole: roles, userId: session?.user.id, review })
   const inDemo = inDemoWorld(useDemoState().data)
 
   const approve = () => {

@@ -32,13 +32,13 @@ const COLUMNS = [COL.fill, COL.fill, COL.moneyShort, COL.moneyShort, labelCol('t
 export function TreatiesView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const navigate = useNavigate()
   const termsLine = useTermsLine()
   const { data, isLoading } = useTreaties()
   const [creating, setCreating] = useState(false)
   const { query } = usePageSearch('reinsurance')
-  const writer = mayWriteReinsurance(actingRole)
+  const writer = mayWriteReinsurance(roles)
 
   const rows = useMemo(
     () =>

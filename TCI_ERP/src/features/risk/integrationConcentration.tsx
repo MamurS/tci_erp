@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../auth/AuthContext'
+import { actsAs } from '../../lib/roleGrouping'
 import { Callout, Card, COL, SectionTitle, Table } from '../../components/ui'
 import { EM_DASH, formatAmount, formatPercent } from '../../lib/format'
 import { useEntities } from '../entities/api'
@@ -59,8 +60,8 @@ function RowsTable({
 export function ConcentrationPanel({ scope, id }: { scope: 'policy' | 'submission'; id: string }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
-  const staff = useIsStaffReader() && CONCENTRATION_ROLES.some((r) => r === actingRole)
+  const { roles } = useAuth()
+  const staff = useIsStaffReader() && actsAs(roles, ...CONCENTRATION_ROLES)
   const query = useCoverConcentration(scope, id)
   const countries = useCountryRisk()
   const settings = useRiskSettings()

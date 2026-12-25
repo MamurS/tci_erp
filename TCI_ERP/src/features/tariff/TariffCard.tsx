@@ -22,7 +22,7 @@ import { RateParts, RateScale } from './parts'
 export function TariffCard({ scope, id, terms, version }: { scope: TariffScope; id: string; terms: TermsRow; version: string }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const { data } = useTariff(scope, id, draftFromTerms(terms))
   const { data: kept } = useKeptTariffs(scope, id, version)
   const [open, setOpen] = useState(false)
@@ -35,7 +35,7 @@ export function TariffCard({ scope, id, terms, version }: { scope: TariffScope; 
         className="mb-4"
         hint={t('tariff.hint')}
         actions={
-          mayKeepTariff(actingRole) &&
+          mayKeepTariff(roles) &&
           data.technical_rate !== null && (
             <Button variant="secondary" size="sm" onClick={() => setKeeping(true)}>
               <BookmarkPlus aria-hidden />

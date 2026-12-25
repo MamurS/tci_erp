@@ -10,6 +10,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useAuth } from '../../auth/AuthContext'
+import { isStaff } from '../../lib/roles'
 import { tci } from '../../lib/supabase'
 import type {
   BuyerRiskContext,
@@ -41,8 +42,8 @@ export const RISK_KEYS = {
 
 /** Staff only: a client never asks (the tables answer nothing to them anyway). */
 export function useIsStaffReader(): boolean {
-  const { actingRole } = useAuth()
-  return actingRole !== null && actingRole !== 'client'
+  const { roles } = useAuth()
+  return isStaff(roles)
 }
 
 function invalidateRisk(queryClient: ReturnType<typeof useQueryClient>) {

@@ -60,13 +60,22 @@
       },
       "analysis": {
         "name": "Kredit tahlili",
-        "hint": "Ishlanadigan reytinglar, monitoring, limitlar reyestri va guruhlar"
+        "hint": "Reytinglar, ADT, tarmoqlar va mamlakatlar"
+      },
+      "creditDesk": {
+        "name": "Kredit tahlili va anderraytingi",
+        "hint": "Reytinglar, ADT va limitlar bo‘yicha qarorlar bir joyda"
+      },
+      "underwriting": {
+        "name": "Anderrayting",
+        "hint": "Reytinglar, limitlar va polis shartlari bir joyda"
       }
     },
     "data": "Ma’lumotlarni boshqarish",
     "sectors": "Sektorlar va mamlakat riski toifalari",
     "sanctions": "Sanksiyalar",
-    "help": "Yordam"
+    "help": "Yordam",
+    "ratings": "Kredit reytinglari"
   },
   "auth": {
     "signInTitle": "Tizimga kirish",
@@ -337,7 +346,8 @@
       "note": "Bayer mamlakatlari bo‘yicha amaldagi limitlar, UZS. Nuqta rangi — mamlakatdagi eng past reyting.",
       "missingRates_one": "kursi yo‘q {{count}} ta limit hisobga olinmagan",
       "missingRates_other": "kursi yo‘q {{count}} ta limit hisobga olinmagan"
-    }
+    },
+    "gradeMixTotal": "jami {{amount}} UZS"
   },
   "buyers": {
     "subtitle": "Kredit bahosidagi bayerlar (debitorlar) reyestri",
@@ -2207,7 +2217,6 @@
       "queue": "Qarorlar navbati",
       "inforce": "Amaldagi limitlar",
       "monitoring": "Monitoring",
-      "ratings": "Reytinglar",
       "groups": "Guruhlar",
       "authority": "Mening vakolatlarim",
       "auto": "Avtoqarorlar"
@@ -3126,27 +3135,6 @@
     },
     "clientAloneHint": "Portal mijozi boshqa rolga ega bo‘la olmaydi: «Mijoz» roli va xodim rollari bir-birini istisno qiladi.",
     "adminDecidesNothing": "Administrator limitlar bo‘yicha qaror qabul qilmaydi: bu texnik rol. Limitlar bo‘yicha ham qaror qabul qiladigan xodim buni kredit yoki tijorat anderrayteri rolida, quyidagi vakolatlar doirasida qiladi.",
-    "creditAnalysis": {
-      "title": "Kredit tahlili",
-      "hint": "Bayerlarni kim baholaydi va limitlar bo‘yicha kim qaror qabul qiladi",
-      "modes": {
-        "combined": "Birlashgan",
-        "separate": "Alohida"
-      },
-      "body": {
-        "combined": "Kredit anderrayterlari bayerlarni baholaydi, reytinglarni tasdiqlaydi va limitlar bo‘yicha qaror qabul qiladi; kredit tahlilchilari, agar bo‘lsa, ham baholaydi va tasdiqlaydi. Reytingni uni hisoblagan xodim emas, boshqasi tasdiqlaydi.",
-        "separate": "Faqat kredit tahlilchilari bayerlarni baholaydi va reytinglarni tasdiqlaydi; kredit anderrayterlari limitlar bo‘yicha qaror qabul qiladi — o‘zlari hisoblagan yoki tasdiqlagan reyting bo‘yicha hech qachon. Reyting vazifalari kredit tahlilchilariga beriladi."
-      },
-      "confirmTitle": "Kredit tahlili rejimini o‘zgartirasizmi?",
-      "confirm": {
-        "combined": "Kredit anderrayterlari yana baholaydi va tasdiqlaydi, ochiq reyting vazifalari ularga o‘tadi.",
-        "separate": "Faqat kredit tahlilchilari baholaydi va tasdiqlaydi, ochiq reyting vazifalari ularga o‘tadi. Kredit tahlilchi roli kimdadir borligiga ishonch hosil qiling."
-      },
-      "switch": "Almashtirish",
-      "errors": {
-        "modeInvalid": "Rejim birlashgan yoki alohida bo‘lishi kerak."
-      }
-    },
     "levels": {
       "title": "Vakolat darajalari",
       "hint": "Har bir yo‘nalishda beshta daraja: 1–4-darajalar reyting diapazonlari bo‘yicha vakolatga ega, 5-daraja — qo‘mita. Xodim yo‘nalishda bitta darajada bo‘ladi va qo‘mitaga ham kirishi mumkin.",
@@ -3472,7 +3460,51 @@
       "add": "Kun qo‘shish",
       "remove": "Olib tashlash"
     },
-    "actionsFor": "Amallar: {{name}}"
+    "actionsFor": "Amallar: {{name}}",
+    "roleGrouping": {
+      "title": "Rollarni taqsimlash",
+      "hint": "Bayerlarni kim baholaydi, limitlar bo‘yicha kim qaror qiladi va polis shartlarini kim yuritadi. Kichik jamoada bu rollarni birlashtirish mumkin: xodim o‘zining barcha rollarida birdaniga, bitta ish maydonida ishlaydi.",
+      "jobs": {
+        "analyst": "Kredit tahlilchi: reytinglar, ularni tasdiqlash va ADT",
+        "credit": "Kredit anderrayteri: kredit limitlari",
+        "commercial": "Tijorat anderrayteri: arizalar, polislar va shartlar"
+      },
+      "options": {
+        "separate": {
+          "title": "Rollar alohida",
+          "body": "Uchta alohida ish. Bir nechta roli bor xodim ular orasida almashadi.",
+          "action": "Rollarni ajratish",
+          "effect": "Har bir rol yana o‘z ish maydonida ishlaydi.",
+          "noteTitle": "Xodimlarning rollari saqlanadi",
+          "note": "Hech kim rolidan mahrum bo‘lmaydi: bir nechta roli borlar ular orasida almashadi. Reytingni hisoblagan yoki tasdiqlagan kishi shu bayer limiti bo‘yicha qaror qilmaydi."
+        },
+        "credit": {
+          "title": "Kredit bloki birlashtirilgan",
+          "body": "Kredit tahlilchi va kredit anderrayteri — bitta ish. Tijorat anderraytingi alohida.",
+          "action": "Birlashtirish",
+          "effect": "Reytinglar, ADT va limitlar bitta ish maydonida.",
+          "noteTitle": "Reyting va limitni bir kishi yuritishi mumkin",
+          "note": "Xodim o‘zi belgilagan reyting asosida limit bo‘yicha qaror qila oladi. Boshqa qoidalar saqlanadi: o‘z so‘rovi bo‘yicha hech kim qaror qilmaydi, summalar bo‘yicha vakolatlar amal qiladi."
+        },
+        "underwriting": {
+          "title": "Butun anderrayting birlashtirilgan",
+          "body": "Kredit tahlilchi, kredit anderrayteri va tijorat anderrayteri — bitta ish.",
+          "action": "Birlashtirish",
+          "effect": "Reytinglar, ADT, limitlar, arizalar va polislar bitta ish maydonida.",
+          "noteTitle": "Reyting, limit va shartlarni bir kishi yuritishi mumkin",
+          "note": "Xodim o‘zi belgilagan reyting asosida limit bo‘yicha qaror qila oladi. Boshqa qoidalar saqlanadi: o‘z so‘rovi bo‘yicha hech kim qaror qilmaydi, tijorat tuzatishini kredit qarorini qabul qilgan kishi kiritmaydi, summalar bo‘yicha vakolatlar amal qiladi."
+        }
+      },
+      "confirmTitle": "{{name}}: o‘zgartirilsinmi?",
+      "giveTitle": "Yetishmayotgan rollar",
+      "give": "Rollarni berish",
+      "whoLacks": "Bu xodimlarga to‘liq ish uchun rollar yetishmaydi. Kimga berishni belgilang:",
+      "saved": "Saqlandi. Xodimlar o‘zgarishni ilovani keyingi ochganda ko‘radi.",
+      "errors": {
+        "invalid": "Uchta variantdan birini tanlang."
+      },
+      "giveRoles": "Yetishmayotgan rollarni berish ({{n}})"
+    }
   },
   "requests": {
     "subtitle": "Sug‘urta arizalari: so‘rovdan rasmiylashtirilgan polisgacha",
@@ -9657,6 +9689,50 @@
         "minimum_rate_pct": "Bundan past tavsiya etmaymiz",
         "minimum_share_pct": "Kutilayotgan mukofotning ulushi"
       }
+    }
+  },
+  "ratings": {
+    "subtitle": "Kimni baholash kerak, bayerlarning reytinglari va avtoqarorlar chegaralari",
+    "setRating": "Reyting belgilash",
+    "pickHint": "Bayerni tanlang — reyting shakli uning ko‘rsatkichlari yonida ochiladi.",
+    "pickAdtHint": "Bayerni tanlang — chegara uning reytingi asosida belgilanadi.",
+    "goOn": "Davom etish",
+    "views": {
+      "work": "Baholash kerak",
+      "register": "Barcha reytinglar",
+      "adt": "ADT",
+      "auto": "Avtoqarorlar"
+    },
+    "figures": {
+      "work": "Baholash kerak",
+      "unconfirmed": "Tasdiqlanmagan",
+      "rated": "Reytingi bor bayerlar",
+      "adt": "Amaldagi ADT",
+      "adtStopped_one": "{{count}} tasini qayta ko‘rish kerak",
+      "adtStopped_other": "{{count}} tasini qayta ko‘rish kerak"
+    },
+    "register": {
+      "hint": "Reytingi bor har bir bayer. Qator tashkilot kartasidagi reytingni ochadi.",
+      "empty": "Hozircha reytinglar yo‘q",
+      "emptyHint": "Birinchi reytingni yuqoridagi tugma bilan belgilang.",
+      "engine": "Tavsiya etilgan",
+      "engineFull": "Tavsiya etilgan reyting",
+      "source": "Manba",
+      "state": "Tasdiqlash"
+    },
+    "sources": {
+      "engine": "Hisoblangan",
+      "manual": "Qo‘lda",
+      "group": "Guruh reytingi"
+    },
+    "states": {
+      "confirmed": "Tasdiqlangan",
+      "unconfirmed": "Tasdiqlanmagan"
+    },
+    "adt": {
+      "hint": "Tizim bayer uchun o‘zi tasdiqlashi mumkin bo‘lgan eng katta limit va necha marta. To‘xtatilgan yoki ishlatib bo‘lingan chegaralar birinchi turadi.",
+      "empty": "Hech bir bayerda ADT yo‘q",
+      "emptyHint": "Chegarani yuqoridagi tugma bilan belgilang: u kichik so‘rovlar darhol hal qilinishi uchun kerak."
     }
   }
 }

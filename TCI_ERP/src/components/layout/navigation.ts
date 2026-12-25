@@ -55,6 +55,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/requests',
     roles: ['admin', 'sales', 'commercial_underwriter', 'credit_underwriter', 'client'],
   },
+  // «Кредитные рейтинги» (0122): the credit analyst's tool — ratings, ADTs.
+  { key: 'ratings', path: '/ratings', roles: ['admin', 'credit_analyst'] },
   {
     key: 'limits',
     path: '/limits',

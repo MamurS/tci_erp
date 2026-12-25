@@ -12,14 +12,15 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { useAuth } from '../../auth/AuthContext'
+import { actsAs } from '../../lib/roleGrouping'
 import { tci } from '../../lib/supabase'
 import type { BookLimit } from './model'
 
 export function useIsHeadAnalyst(): boolean {
-  const { actingRole, session } = useAuth()
-  const enabled = actingRole === 'credit_analyst'
+  const { roles, session } = useAuth()
+  const enabled = actsAs(roles, 'credit_analyst')
   const { data } = useQuery({
-    queryKey: ['risk', 'head-analyst', session?.user.id ?? '', actingRole ?? ''],
+    queryKey: ['risk', 'head-analyst', session?.user.id ?? '', roles.join()],
     enabled,
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<boolean> => {

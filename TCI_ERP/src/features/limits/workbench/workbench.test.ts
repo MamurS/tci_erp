@@ -15,7 +15,7 @@ import {
 } from './model'
 import type { GroupLimitRow, RatingWorkRow } from './types'
 import { RATING_REASONS } from './types'
-import { LEGACY_LIMIT_VIEW_PATHS, LIMIT_VIEWS, limitViewsFor, parseLimitView } from './views'
+import { LEGACY_LIMIT_VIEW_PATHS, LIMIT_VIEWS, limitViewsFor, movedToRatings, parseLimitView } from './views'
 
 function limit(over: Partial<CreditPortfolioRow>): CreditPortfolioRow {
   return {
@@ -90,24 +90,29 @@ function work(over: Partial<RatingWorkRow>): RatingWorkRow {
 describe('limit views', () => {
   it('gives the credit desk the whole workbench and everyone else the queue and the register', () => {
     expect(limitViewsFor(['credit_underwriter'])).toEqual(LIMIT_VIEWS)
-    expect(limitViewsFor(['admin'])).toEqual(LIMIT_VIEWS)
+    // the auto decisions stand with the ratings for whoever has that section
+    expect(limitViewsFor(['admin'])).toEqual(LIMIT_VIEWS.filter((v) => v !== 'auto'))
+    expect(limitViewsFor(['credit_analyst', 'credit_underwriter'])).toEqual(limitViewsFor(['admin']))
     expect(limitViewsFor(['sales'])).toEqual(['queue', 'inforce'])
     expect(limitViewsFor(['commercial_underwriter', 'sales'])).toEqual(['queue', 'inforce'])
     // the credit analyst (0069): the analysis views, never the decision queue
-    expect(limitViewsFor(['credit_analyst'])).toEqual(['ratings', 'monitoring', 'inforce', 'groups', 'auto'])
+    expect(limitViewsFor(['credit_analyst'])).toEqual(['monitoring', 'inforce', 'groups'])
   })
 
   it('opens the requested view, an old ?tab= link on the queue, otherwise the first view', () => {
-    expect(parseLimitView('ratings', null, ['credit_underwriter'])).toBe('ratings')
+    expect(parseLimitView('monitoring', null, ['credit_underwriter'])).toBe('monitoring')
     expect(parseLimitView(null, null, ['credit_underwriter'])).toBe('overview')
     expect(parseLimitView(null, 'escalated', ['credit_underwriter'])).toBe('queue')
     expect(parseLimitView(null, null, ['sales'])).toBe('queue')
     // a view the roles may not see falls back rather than leaking
     expect(parseLimitView('authority', null, ['sales'])).toBe('queue')
     expect(parseLimitView('nonsense', null, ['admin'])).toBe('overview')
-    expect(parseLimitView(null, null, ['credit_analyst'])).toBe('ratings')
+    expect(parseLimitView(null, null, ['credit_analyst'])).toBe('monitoring')
+    expect(movedToRatings('ratings', ['credit_analyst'])).toBe('/ratings')
+    expect(movedToRatings('auto', ['admin'])).toBe('/ratings?view=auto')
+    expect(movedToRatings('ratings', ['credit_underwriter'])).toBeNull()
     // an old ?tab= link does not open a queue the analyst does not have
-    expect(parseLimitView(null, 'escalated', ['credit_analyst'])).toBe('ratings')
+    expect(parseLimitView(null, 'escalated', ['credit_analyst'])).toBe('monitoring')
   })
 
   it('keeps the old portfolio address working', () => {

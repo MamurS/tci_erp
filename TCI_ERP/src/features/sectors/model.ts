@@ -9,7 +9,8 @@
  */
 
 import { gradeKey } from '../../components/ui/gradeTone'
-import type { UserRole } from '../../lib/roles'
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
 import { FACTOR_SCORES, SECTOR_FACTORS, factorsComplete, quarterStart } from '../risk/rules'
 import type { FactorScore, Outlook, ReviewKind, SectorFactor, SectorFactors, SectorGrade } from '../risk/rules'
 
@@ -101,13 +102,13 @@ export function industryName(
 // ---------------------------------------------------------------------------
 
 /** assign_sector_analyst: admin only. */
-export function mayAssignAnalyst(actingRole: UserRole | null): boolean {
-  return actingRole === 'admin'
+export function mayAssignAnalyst(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'admin')
 }
 
 /** submit_sector_review: a credit analyst, acting in that role. */
-export function mayWriteReview(actingRole: UserRole | null): boolean {
-  return actingRole === 'credit_analyst'
+export function mayWriteReview(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'credit_analyst')
 }
 
 /**
@@ -116,19 +117,19 @@ export function mayWriteReview(actingRole: UserRole | null): boolean {
  * only sees that it waits.
  */
 export function reviewDecisionState(input: {
-  actingRole: UserRole | null
+  actingRole: Acting
   userId: string | null | undefined
   review: { status: string; created_by: string } | null | undefined
 }): 'decide' | 'own' | 'readonly' | 'none' {
   const { actingRole, userId, review } = input
   if (!review || review.status !== 'pending') return 'none'
-  if (actingRole !== 'credit_analyst') return 'readonly'
+  if (!actsAs(actingRole, 'credit_analyst')) return 'readonly'
   return review.created_by === userId ? 'own' : 'decide'
 }
 
 /** propose_country_override: a credit analyst. */
-export function mayProposeOverride(actingRole: UserRole | null): boolean {
-  return actingRole === 'credit_analyst'
+export function mayProposeOverride(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'credit_analyst')
 }
 
 /**
@@ -137,25 +138,25 @@ export function mayProposeOverride(actingRole: UserRole | null): boolean {
  * the person who proposed it.
  */
 export function overrideDecisionState(input: {
-  actingRole: UserRole | null
+  actingRole: Acting
   senior: boolean
   userId: string | null | undefined
   override: { status: string; proposed_by: string } | null | undefined
 }): 'decide' | 'own' | 'notHead' | 'readonly' | 'none' {
   const { actingRole, senior, userId, override } = input
   if (!override || override.status !== 'pending') return 'none'
-  if (actingRole !== 'credit_analyst') return 'readonly'
+  if (!actsAs(actingRole, 'credit_analyst')) return 'readonly'
   if (!senior) return 'notHead'
   return override.proposed_by === userId ? 'own' : 'decide'
 }
 
 /** end_country_override: the head of credit analysis, on a live one. */
 export function mayEndOverride(input: {
-  actingRole: UserRole | null
+  actingRole: Acting
   senior: boolean
   override: { status: string } | null | undefined
 }): boolean {
-  return input.actingRole === 'credit_analyst' && input.senior && input.override?.status === 'approved'
+  return actsAs(input.actingRole, 'credit_analyst') && input.senior && input.override?.status === 'approved'
 }
 
 /** The colleagues a sector can be given to: staff holding credit_analyst

@@ -2,14 +2,15 @@
 
 import { describe, expect, it } from 'vitest'
 
+import { effectiveRoles } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 import { NAV_ITEMS, navItemsForRoles } from './navigation'
 import {
   COMMON_ITEMS,
   WORKSPACES,
   availableWorkspaces,
+  currentWorkspace,
   initialActingRole,
-  workspaceForRole,
   workspaceHome,
   workspaceNav,
 } from './workspaces'
@@ -66,17 +67,34 @@ describe('workspaces', () => {
     expect(workspaceHome(['sales'], byKey.sales)).toBe('/requests')
     expect(workspaceHome(['admin'], byKey.admin)).toBe('/admin')
     expect(workspaceHome(['information_manager'], byKey.data)).toBe('/data')
-    expect(workspaceHome(['credit_analyst'], byKey.analysis)).toBe('/limits')
-    expect(workspaceNav(['credit_analyst'], byKey.analysis).own.map((i) => i.key)).toEqual(['limits', 'sectors'])
+    expect(workspaceHome(['credit_analyst'], byKey.analysis)).toBe('/ratings')
+    expect(workspaceNav(['credit_analyst'], byKey.analysis).own.map((i) => i.key)).toEqual(['ratings', 'sectors', 'limits'])
     expect(workspaceNav(['credit_underwriter'], byKey.credit).own.map((i) => i.key)).toContain('sectors')
   })
 
   it('each workspace is exactly one role to act in', () => {
     const roles = WORKSPACES.map((w) => w.role)
     expect(new Set(roles).size).toBe(roles.length)
-    for (const w of WORKSPACES) expect(workspaceForRole(w.role)).toBe(w)
-    expect(workspaceForRole('client')).toBeNull()
-    expect(workspaceForRole(null)).toBeNull()
+    for (const w of WORKSPACES) expect(currentWorkspace([w.role], w.role)).toBe(w)
+    expect(currentWorkspace(['client'], 'client')).toBeNull()
+    expect(currentWorkspace([], null)).toBeNull()
+  })
+
+  it('joins the jobs admin joined into one workspace that opens every screen of each (0122)', () => {
+    const held: UserRole[] = ['sales', 'commercial_underwriter', 'credit_underwriter', 'credit_analyst']
+    expect(availableWorkspaces(held, 'credit').map((w) => w.key)).toEqual(['commercial', 'creditDesk', 'sales'])
+    expect(availableWorkspaces(held, 'underwriting').map((w) => w.key)).toEqual(['underwriting', 'sales'])
+    // one role of the group alone keeps its own workspace
+    expect(availableWorkspaces(['credit_underwriter'], 'credit').map((w) => w.key)).toEqual(['credit'])
+    for (const role of ['credit_analyst', 'credit_underwriter', 'commercial_underwriter'] as const) {
+      expect(currentWorkspace(held, role, 'underwriting')?.key).toBe('underwriting')
+    }
+    for (const grouping of ['credit', 'underwriting'] as const) {
+      const w = availableWorkspaces(held, grouping).find((x) => x.key === 'creditDesk' || x.key === 'underwriting')!
+      const roles = effectiveRoles(held, w.role, grouping)
+      const nav = workspaceNav(roles, w)
+      expect([...nav.common, ...nav.own].map((i) => i.key).sort()).toEqual(navItemsForRoles(roles).map((i) => i.key).sort())
+    }
   })
 
   it('starts a session in the remembered workspace while its role is held', () => {

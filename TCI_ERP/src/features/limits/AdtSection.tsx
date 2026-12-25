@@ -2,7 +2,7 @@
  * «Порог автоматических решений (ADT)» on the buyer card (migration 0061):
  * the global switch, the buyer's live ADT (amount, used / total, what is
  * left, the band it was set at, suspended and why), the manual ban, and every
- * ADT the buyer ever had. Credit underwriting sets, replaces and disables it
+ * ADT the buyer ever had. The credit analyst sets, replaces and disables it
  * and bans auto decisions (`canSetAdt`); admin reads the block without the
  * actions (since 0063 admin decides nothing); nobody else sees the block or
  * even asks for it (`canSeeAdt`) — the database would refuse them.
@@ -14,6 +14,7 @@
 import { Ban, Gauge } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 
 import {
   AmountInput,
@@ -42,6 +43,7 @@ import { bandForGrade } from '../../lib/roles'
 import { DEEP_LINK_SCROLL_MARGIN } from '../../lib/useDeepLinkFocus'
 import { useCurrencies } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
+import { ADT_ACTION } from '../ratings/views'
 import {
   ADT_COUNT_BOUNDS,
   ADT_COUNT_CHOICES,
@@ -78,7 +80,9 @@ function AdtCard({ entityId, canAct }: { entityId: string; canAct: boolean }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const { data: state, isLoading, isError } = useBuyerAdtState(entityId, true)
-  const [dialog, setDialog] = useState<Dialog>(null)
+  // ?action=adt («Кредитные рейтинги») opens the form at once.
+  const [params] = useSearchParams()
+  const [dialog, setDialog] = useState<Dialog>(canAct && params.get('action') === ADT_ACTION ? 'set' : null)
   const [error, setError] = useState<string | null>(null)
 
   const live = state?.live ?? null

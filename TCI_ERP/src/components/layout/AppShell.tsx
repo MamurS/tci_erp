@@ -23,6 +23,7 @@ import { useNewVersion } from '../../lib/useNewVersion'
 import { DemoBanner, useDemoModeTabSync } from '../../features/demo'
 import { useUiScaleValue } from '../../lib/uiScale'
 import { useAuth } from '../../auth/AuthContext'
+import { effectiveRoles } from '../../lib/roleGrouping'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
 import { LayerScope, Portal } from '../ui/Overlay'
 import { TablePrefsContext } from '../ui/tablePrefs'
@@ -32,7 +33,7 @@ import { useHelpHotkey } from '../../features/help/useHelpHotkey'
 import {
   availableWorkspaces,
   rememberWorkspace,
-  workspaceForRole,
+  currentWorkspace,
   workspaceHome,
 } from './workspaces'
 import type { WorkspaceKey } from './workspaces'
@@ -60,21 +61,21 @@ function readSidebar(): SidebarState {
  * server is told, every query refetched) and lands on its first tool.
  */
 function useWorkspace() {
-  const { heldRoles, actingRole, switchActingRole } = useAuth()
+  const { heldRoles, actingRole, grouping, switchActingRole } = useAuth()
   const navigate = useNavigate()
-  const workspace = workspaceForRole(actingRole)?.key ?? null
+  const workspace = currentWorkspace(heldRoles, actingRole, grouping)?.key ?? null
 
   const switchTo = useCallback(
     (key: WorkspaceKey) => {
-      const target = availableWorkspaces(heldRoles).find((w) => w.key === key)
+      const target = availableWorkspaces(heldRoles, grouping).find((w) => w.key === key)
       if (!target) return
       rememberWorkspace(key)
-      navigate(workspaceHome([target.role], target))
+      navigate(workspaceHome(effectiveRoles(heldRoles, target.role, grouping), target))
       switchActingRole(target.role).catch((error: unknown) => {
         console.error('Failed to switch the acting role', error)
       })
     },
-    [heldRoles, navigate, switchActingRole],
+    [heldRoles, grouping, navigate, switchActingRole],
   )
 
   return { workspace, switchTo }

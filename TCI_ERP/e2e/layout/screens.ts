@@ -61,6 +61,7 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/entities/:id/statements/:statementId/edit': { skip: FORM },
   '/requests': { role: 'sales' },
   '/requests/:id': { role: 'sales' },
+  '/ratings': { skip: 'PENDING (0122): the recorded fixtures come from canonical; e2e/shell/ratings.spec.ts opens every view at 1440 and 390 px' },
   '/limits': { role: 'credit' },
   '/limits/:id': { role: 'credit' },
   '/policies': { role: 'commercial' },

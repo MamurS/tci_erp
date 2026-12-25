@@ -101,6 +101,8 @@ export const LABEL_SETS = {
   /** A step of a limit-decision validation chain (0060). */
   validationStatus: { keys: ['limits.validation.statuses.*'], chars: 24, kind: 'badge' },
   /** A buyer's auto decision threshold (0061): active / suspended / replaced / disabled. */
+  ratingSource: { keys: ['ratings.sources.*'], chars: 16, kind: 'text' },
+  ratingState: { keys: ['ratings.states.*'], chars: 16, kind: 'badge' },
   adtStatus: { keys: ['limits.adt.statuses.*'], chars: 14, kind: 'badge' },
   requestStatus: { keys: ['requests.statuses.*'], chars: 25, kind: 'badge' },
   treatyState: { keys: ['reinsurance.states.*'], chars: 17, kind: 'badge' },

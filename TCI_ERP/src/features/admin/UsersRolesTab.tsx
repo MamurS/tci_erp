@@ -97,7 +97,7 @@ export function UsersRolesTab({
 
   return (
     <>
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <span className="text-small text-slate-500">
           {t('admin.usersCount', { count: users?.length ?? 0 })}
         </span>

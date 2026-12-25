@@ -18,12 +18,12 @@ export function ValuationsView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const navigate = useNavigate()
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const { data, isLoading } = useValuations()
   const { data: runOff } = useRunOff()
   const [fixing, setFixing] = useState(false)
   const money = (v: number) => formatAmount(v, locale, 0)
-  const fix = mayFixReserves(actingRole) && (
+  const fix = mayFixReserves(roles) && (
     <Button onClick={() => setFixing(true)}>
       <CalendarCheck2 />
       {t('reserves.actions.fix')}

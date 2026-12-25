@@ -66,7 +66,7 @@ describe('role → screen map', () => {
       'overdues',
     ])
     expect(screens(['information_manager'])).toEqual(['dashboard', 'agenda', 'entities', 'sanctions', 'data'])
-    expect(screens(['credit_analyst'])).toEqual(['dashboard', 'agenda', 'entities', 'limits', 'sectors', 'sanctions'])
+    expect(screens(['credit_analyst'])).toEqual(['dashboard', 'agenda', 'entities', 'ratings', 'limits', 'sectors', 'sanctions'])
     expect(screens(['claims'])).toEqual([
       'dashboard',
       'agenda',

@@ -148,9 +148,9 @@ export function SearchToolsList({ name }: { name: string | null }) {
 export function MatchesTable({ rows, withCompany = false }: { rows: SanctionsMatch[]; withCompany?: boolean }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const listName = useListName()
-  const resolver = mayResolveMatches(actingRole)
+  const resolver = mayResolveMatches(roles)
   const [resolving, setResolving] = useState<{ match: SanctionsMatch; outcome: 'confirmed' | 'cleared' } | null>(null)
   const columns = [
     ...(withCompany ? ['12rem'] : []),

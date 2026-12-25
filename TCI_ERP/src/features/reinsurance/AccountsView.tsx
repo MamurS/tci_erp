@@ -36,8 +36,8 @@ export function AccountsView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const navigate = useNavigate()
-  const { actingRole } = useAuth()
-  const writer = mayWriteReinsurance(actingRole)
+  const { roles } = useAuth()
+  const writer = mayWriteReinsurance(roles)
   const { data, isLoading } = useAccounts()
   const { data: due } = useAccountsDue()
   const [treatyId, setTreatyId] = useState<string | null>(null)

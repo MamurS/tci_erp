@@ -2,6 +2,7 @@
 id: analysis-daily
 title: A day in credit analysis
 roles: [credit_analyst]
+pages: ["/ratings"]
 order: 1
 ---
 
@@ -12,7 +13,7 @@ Every day.
 ## Steps
 
 1. {{ui:nav.agenda}}: a buyer with no grade, a stale grade, new statements to rate, a colleague's rating proposal, a possible sanctions match, the quarterly sector review, an ADT review.
-2. {{ui:nav.limits}} › {{ui:limits.views.ratings}}: the rating worklist with the reason — no statements, no grade, new statements, a grade older than 12 months, an unconfirmed grade.
+2. {{ui:nav.ratings}} › {{ui:ratings.views.work}}: the buyers to rate, with the reason — no statements, no grade, new statements, a grade older than 12 months, an unconfirmed grade. {{ui:ratings.setRating}} opens the rating form for any buyer, {{ui:limits.adt.actions.set}} the ADT form; the tab {{ui:ratings.views.register}} lists every grade in force, {{ui:ratings.views.adt}} the live thresholds.
 
 {{shot:analysis-ratings}}
 

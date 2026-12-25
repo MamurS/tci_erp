@@ -10,13 +10,13 @@ import { useTranslation } from 'react-i18next'
 import { LinkButton, PageHeader, Tabs } from '../../components/ui'
 import { AuthoritiesTab } from './AuthoritiesTab'
 import { AutoDecisionSettingsCard } from './AutoDecisionSettingsCard'
-import { CreditAnalysisModeCard } from './CreditAnalysisModeCard'
 import { LimitDeadlineCard } from './LimitDeadlineCard'
 import { RatingWeightsCard } from './RatingWeightsCard'
 import { TierThresholdsCard } from '../tiers'
 import { AuthorityLevelsCard } from './AuthorityLevelsCard'
 import { RiskTab } from './risk/RiskTab'
 import { SecurityTab } from './SecurityTab'
+import { RoleGroupingCard } from './RoleGroupingCard'
 import { UsersRolesTab } from './UsersRolesTab'
 import { useAdminUsers } from './api'
 import { DemoDataTab } from '../demo'
@@ -76,13 +76,17 @@ export function AdminPage() {
       {/* One anchor per tab, so a tour step knows the tab it opened has rendered. */}
       <div className="mt-5" data-tour={`admin-${activeTab}`}>
         {activeTab === 'users' && (
-          <UsersRolesTab
-            selectedUserId={selectedUserId}
-            onSelectUser={(id) => {
-              setSelectedUserId(id)
-              setSearchParams({ tab: 'authorities' }, { replace: true })
-            }}
-          />
+          <div className="flex flex-col gap-5">
+            {/* Which underwriting jobs are one (0122). */}
+            <RoleGroupingCard />
+            <UsersRolesTab
+              selectedUserId={selectedUserId}
+              onSelectUser={(id) => {
+                setSelectedUserId(id)
+                setSearchParams({ tab: 'authorities' }, { replace: true })
+              }}
+            />
+          </div>
         )}
         {activeTab === 'authorities' && (
           <div className="flex flex-col gap-5">
@@ -91,8 +95,6 @@ export function AdminPage() {
             <AutoDecisionSettingsCard />
             {/* Working days for a limit decision, and the calendar (0105). */}
             <LimitDeadlineCard />
-            {/* Who rates and who decides (0069). */}
-            <CreditAnalysisModeCard />
             {/* The rating scorecard's default pillar weights (0079). */}
             <RatingWeightsCard />
             {/* Ranks 1–5 and the committee (0071). */}
