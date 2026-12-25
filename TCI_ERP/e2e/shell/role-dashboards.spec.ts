@@ -80,17 +80,22 @@ for (const c of CASES) {
         await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
       await page.waitForLoadState('networkidle')
       if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/dash-${c.role}-${viewport.width}.png`, fullPage: true })
-      // The book by grade: both figures stay where they are, the bars alone change.
+      // The book by grade: the chosen figure leads on its bar, the other one
+      // goes to the far end; no row moves.
       const switcher = page.getByRole('radio', { name: 'Экспозиция' }).or(page.getByRole('button', { name: 'Экспозиция' }))
       if (await switcher.count()) {
         const list = page.getByRole('list', { name: 'Портфель по рейтингу' })
-        const places = () =>
-          list.locator('li > span > span').evaluateAll((els) =>
-            els.filter((e) => !e.hasAttribute('data-bar')).map((e) => `${e.textContent} ${Math.round(e.getBoundingClientRect().top - e.closest('ul')!.getBoundingClientRect().top)}`),
+        const rows = () =>
+          list.locator('li').evaluateAll((els) =>
+            els.map((li) => ({
+              top: Math.round(li.getBoundingClientRect().top - li.parentElement!.getBoundingClientRect().top),
+              figures: [...li.querySelectorAll(':scope > span > span:not([data-bar])')].map((e) => e.textContent),
+            })),
           )
-        const before = await places()
+        const before = await rows()
+        expect(before[0]!.figures[0]).toMatch(/байер/)
         await switcher.first().click()
-        expect(await places()).toEqual(before)
+        expect(await rows()).toEqual(before.map((r) => ({ ...r, figures: [...r.figures].reverse() })))
         if (process.env.SHOT_DIR) await list.locator('..').screenshot({ path: `${process.env.SHOT_DIR}/mix-${viewport.width}.png` })
       }
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

@@ -34,8 +34,14 @@ export function GradeMixPanel() {
   const max = Math.max(1, ...rows.map(valueOf))
   // Exposure is offered only to whoever may read it (RLS): an error hides it.
   const exposureAvailable = !exposures.isError
-  const emphasis = (key: 'count' | 'exposure') =>
-    key === measure ? 'font-semibold text-slate-900' : 'text-slate-700'
+  const figure = (row: (typeof rows)[number], key: 'count' | 'exposure') =>
+    key === 'count' ? (
+      t('dashboard.board.buyers', { count: row.count })
+    ) : (
+      <span title={`${formatAmount(row.amount, locale)} UZS`}>
+        {row.amount > 0 ? formatCompact(row.amount, locale, 1) : '—'}
+      </span>
+    )
   return (
     <BoardPanel
       title={t('dashboard.gradeMix')}
@@ -78,8 +84,8 @@ export function GradeMixPanel() {
                 className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-2"
               >
                 <span className="text-small font-semibold text-slate-700">{row.grade}</span>
-                {/* Both figures stand in the bar, always at the same place: the
-                    switch changes only how long the colour is. */}
+                {/* The chosen figure leads, on the colour that measures it; the
+                    other one stands at the far end. */}
                 <span className="relative flex min-h-8 items-center justify-between gap-3 overflow-hidden rounded-lg bg-slate-100 px-3 py-1 text-small tabular-nums">
                   <span
                     aria-hidden
@@ -87,15 +93,10 @@ export function GradeMixPanel() {
                     className={`absolute inset-y-0 left-0 rounded-lg ${gradeSoft(row.grade)}`}
                     style={{ width: `${(valueOf(row) / max) * 100}%` }}
                   />
-                  <span className={`relative whitespace-nowrap ${emphasis('count')}`}>
-                    {t('dashboard.board.buyers', { count: row.count })}
-                  </span>
+                  <span className="relative font-semibold whitespace-nowrap text-slate-900">{figure(row, measure)}</span>
                   {exposureAvailable && (
-                    <span
-                      className={`relative whitespace-nowrap ${emphasis('exposure')}`}
-                      title={`${formatAmount(row.amount, locale)} UZS`}
-                    >
-                      {row.amount > 0 ? formatCompact(row.amount, locale, 1) : '—'}
+                    <span className="relative whitespace-nowrap text-slate-700">
+                      {figure(row, measure === 'count' ? 'exposure' : 'count')}
                     </span>
                   )}
                 </span>
