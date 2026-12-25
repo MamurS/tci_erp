@@ -8652,7 +8652,8 @@
       "claims": "Overdues and claims",
       "agenda": "Agenda and events",
       "reinsurance": "Reinsurance",
-      "reserves": "Reserves"
+      "reserves": "Reserves",
+      "tariff": "Pricing"
     },
     "admin": {
       "title": "Demo data",
@@ -9534,6 +9535,128 @@
       "reason": "Give a reason.",
       "notCancellable": "Only the latest calculation can be cancelled.",
       "assumptions": "Check the values: percentages from 0 to 100, handling no more than 3%, IBNR no less than 10%, probabilities rising with age."
+    }
+  },
+  "tariff": {
+    "tab": "Pricing",
+    "title": "Pricing",
+    "hint": "What this cover should cost, given the buyers, the turnover and the terms",
+    "question": "Is the rate enough?",
+    "recommended": "Recommended rate",
+    "missing": "Needed for the calculation: {{terms}}",
+    "verdicts": {
+      "enough": "Enough",
+      "thin": "Short of profit",
+      "short": "Below cost"
+    },
+    "says": {
+      "enough": "The rate covers expected losses, costs and profit. About {{ratio}} of the premium will go on losses.",
+      "thin": "The rate covers losses and costs but not all of the profit. About {{ratio}} of the premium will go on losses; it is {{gap}} a year short of the recommended rate.",
+      "short": "The rate does not cover losses and costs. About {{ratio}} of the premium will go on losses; it is {{gap}} a year short of the recommended rate."
+    },
+    "scale": {
+      "label": "Our rate {{offered}}; break-even {{even}}; recommended {{technical}}",
+      "offered": "Our rate",
+      "even": "Break-even",
+      "technical": "Recommended"
+    },
+    "parts": {
+      "loss": "Expected losses",
+      "safety": "Safety margin",
+      "reinsurance": "Reinsurance",
+      "expenses": "Company expenses",
+      "acquisition": "Acquisition commission",
+      "profit": "Profit",
+      "floor": "Up to the lowest rate"
+    },
+    "takeRate": "Use rate {{rate}}",
+    "takeMinimum": "Use minimum premium {{amount}}",
+    "showHow": "How it is calculated",
+    "how": {
+      "debt": "Debt we cover",
+      "debtHow_one": "Turnover of {{turnover}} on {{count}} day's credit.",
+      "debtHow_other": "Turnover of {{turnover}} on {{count}} days' credit.",
+      "split": "Of this, {{named}} is owed by buyers with limits and {{small}} by small buyers.",
+      "capped": "The limits exceed this debt, so the turnover counts.",
+      "smallUncovered": "Without a discretionary limit small buyers are not covered.",
+      "claims": "Expected losses in a year",
+      "claimsHow": "About {{n}} insured events a year, {{rate}} of turnover, after all policy terms and recoveries.",
+      "experience": "The policyholder's own record",
+      "experienceHow": "Losses of {{incurred}} on turnover of {{turnover}}. Weight in the calculation: {{weight}}.",
+      "noExperience": "No accepted declarations yet, so only the buyers count.",
+      "ratesMissing": "Some policies are left out: no exchange rate.",
+      "without_one": "{{count}} buyer is left out: it has no cover.",
+      "without_other": "{{count}} buyers are left out: they have no cover.",
+      "assumptions": "Expected losses by buyer are before recoveries. Probabilities and loadings are set by the administrator: Admin › Pricing."
+    },
+    "columns": {
+      "buyer": "Buyer",
+      "grade": "Grade",
+      "limit": "Limit, {{currency}}",
+      "default": "Default risk a year",
+      "expected": "Expected loss",
+      "unrated": "Unrated",
+      "small": "Small buyers under the discretionary limit"
+    },
+    "states": {
+      "approved": "Approved",
+      "requested": "Requested",
+      "declined": "Declined",
+      "blocked": "No cover",
+      "no_rate": "No exchange rate"
+    },
+    "occasions": {
+      "kept": "Saved by hand",
+      "review_finished": "Commercial review finished",
+      "policy_started": "Policy started"
+    },
+    "keep": {
+      "action": "Save calculation",
+      "title": "Save calculation",
+      "description": "The recommended rate of {{rate}} and everything behind it are saved as they are.",
+      "note": "Comment",
+      "noteHint": "For example, why we offer a different rate",
+      "confirm": "Save",
+      "list": "Saved calculations",
+      "rates": "{{offered}} against a recommended {{technical}}"
+    },
+    "errors": {
+      "assumptions": "Check the figures: a worse grade never has a lower risk, and expenses, commission, reinsurance and profit together are at most 80%"
+    },
+    "assumptions": {
+      "title": "Pricing assumptions",
+      "hint": "The recommended rate is built from these. Saved calculations do not change.",
+      "rule": "These are starting values: refine them with the company's own statistics.",
+      "defaults": "Probability of default in a year",
+      "defaultsHint": "How many buyers in a hundred with this grade fail to pay within a year",
+      "unrated": "Unrated",
+      "small": "Small buyers",
+      "losses": "Losses",
+      "rate": "What makes up the rate",
+      "usage_pct": "Limit in use",
+      "recovery_pct": "Recoveries",
+      "experience_years": "Years of experience counted",
+      "credibility_years": "Years to half the weight",
+      "safety_pct": "Safety margin",
+      "reinsurance_pct": "Reinsurance",
+      "expense_pct": "Company expenses",
+      "acquisition_pct": "Acquisition commission",
+      "profit_pct": "Profit",
+      "minimum_rate_pct": "Lowest rate",
+      "minimum_share_pct": "Minimum premium",
+      "hints": {
+        "usage_pct": "Share of the limit in use on the day of default",
+        "recovery_pct": "How much of what we pay comes back",
+        "experience_years": "Policies started within this time",
+        "credibility_years": "The larger, the less own experience counts",
+        "safety_pct": "Of expected losses",
+        "reinsurance_pct": "Net cost, of premium",
+        "expense_pct": "Of premium",
+        "acquisition_pct": "Of premium",
+        "profit_pct": "Of premium",
+        "minimum_rate_pct": "Never recommended below it",
+        "minimum_share_pct": "Share of the expected premium"
+      }
     }
   }
 }

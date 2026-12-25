@@ -41,6 +41,8 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'reinsurance_payment_terms', key: 'reinsurance.errors.paymentTerms' },
   { fragment: 'reinsurance_payment_exceeds', key: 'reinsurance.errors.paymentExceeds' },
   { fragment: 'reinsurance_payment_reversed', key: 'reinsurance.errors.paymentReversed' },
+  // the tariff (0120)
+  { fragment: 'tariff_assumptions_invalid', key: 'tariff.errors.assumptions' },
   // reserves (0117)
   { fragment: 'estimate_reason_required', key: 'reserves.errors.estimateReason' },
   { fragment: 'estimate_loss_status', key: 'reserves.errors.estimateLossStatus' },

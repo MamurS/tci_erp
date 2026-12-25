@@ -8652,7 +8652,8 @@
       "claims": "Muddati o‘tganlar va da’volar",
       "agenda": "Kun tartibi va hodisalar",
       "reinsurance": "Qayta sug‘urtalash",
-      "reserves": "Zaxiralar"
+      "reserves": "Zaxiralar",
+      "tariff": "Tarif"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -9534,6 +9535,128 @@
       "reason": "Sababni yozing.",
       "notCancellable": "Faqat oxirgi hisobni bekor qilish mumkin.",
       "assumptions": "Qiymatlarni tekshiring: foizlar 0 dan 100 gacha, xarajatlar 3% dan ko‘p emas, bildirilmagan zararlar 10% dan kam emas, ehtimol muddat bilan o‘sadi."
+    }
+  },
+  "tariff": {
+    "tab": "Tarif",
+    "title": "Tarif hisobi",
+    "hint": "Bayerlar, aylanma va shartlarni hisobga olganda bu himoya qancha turishi kerak",
+    "question": "Stavka yetarlimi?",
+    "recommended": "Tavsiya etilgan stavka",
+    "missing": "Hisoblash uchun yetishmaydi: {{terms}}",
+    "verdicts": {
+      "enough": "Yetarli",
+      "thin": "Foyda yetarli emas",
+      "short": "Xarajatdan past"
+    },
+    "says": {
+      "enough": "Stavka kutilayotgan zararlar, xarajatlar va foydani qoplaydi. Mukofotning taxminan {{ratio}} qismi zararlarga ketadi.",
+      "thin": "Stavka zararlar va xarajatlarni qoplaydi, lekin foydani to‘liq qoplamaydi. Mukofotning taxminan {{ratio}} qismi zararlarga ketadi; tavsiya etilganga yiliga {{gap}} yetmaydi.",
+      "short": "Stavka zararlar va xarajatlarni qoplamaydi. Mukofotning taxminan {{ratio}} qismi zararlarga ketadi; tavsiya etilganga yiliga {{gap}} yetmaydi."
+    },
+    "scale": {
+      "label": "Bizning stavka {{offered}}; foydasiz {{even}}; tavsiya etilgan {{technical}}",
+      "offered": "Bizning stavka",
+      "even": "Foydasiz",
+      "technical": "Tavsiya etilgan"
+    },
+    "parts": {
+      "loss": "Kutilayotgan zararlar",
+      "safety": "Tebranishlar uchun zaxira",
+      "reinsurance": "Qayta sug‘urtalash",
+      "expenses": "Kompaniya xarajatlari",
+      "acquisition": "Jalb qilish komissiyasi",
+      "profit": "Foyda",
+      "floor": "Minimal stavkagacha"
+    },
+    "takeRate": "{{rate}} stavkani olish",
+    "takeMinimum": "{{amount}} minimal mukofotni olish",
+    "showHow": "Qanday hisoblangan",
+    "how": {
+      "debt": "Biz qoplaydigan qarz",
+      "debtHow_one": "Aylanma {{turnover}}, to‘lov muddati {{count}} kun.",
+      "debtHow_other": "Aylanma {{turnover}}, to‘lov muddati {{count}} kun.",
+      "split": "Shundan {{named}} — limitli bayerlar, {{small}} — mayda bayerlar.",
+      "capped": "Limitlar bu qarzdan katta, shuning uchun aylanma bo‘yicha hisoblaymiz.",
+      "smallUncovered": "Diskretsion limitsiz mayda bayerlar qoplanmaydi.",
+      "claims": "Bir yilda kutilayotgan zararlar",
+      "claimsHow": "Yiliga taxminan {{n}} ta sug‘urta hodisasi, aylanmaning {{rate}} — polisning barcha shartlari va qaytarishlardan keyin.",
+      "experience": "Sug‘urtalanuvchining o‘z tajribasi",
+      "experienceHow": "{{turnover}} aylanmaga {{incurred}} zarar. Hisobdagi salmog‘i — {{weight}}.",
+      "noExperience": "Qabul qilingan deklaratsiyalar hali yo‘q, shuning uchun faqat bayerlar bo‘yicha hisoblaymiz.",
+      "ratesMissing": "Ayrim polislar hisobga olinmagan: valyuta kursi yo‘q.",
+      "without_one": "{{count}} ta bayer hisobga olinmagan: unda qoplama yo‘q.",
+      "without_other": "{{count}} ta bayer hisobga olinmagan: ularda qoplama yo‘q.",
+      "assumptions": "Bayerlar bo‘yicha kutilayotgan zararlar — qaytarishlargacha. Ehtimolliklar va ustamalarni administrator belgilaydi: Administrator › Tarif."
+    },
+    "columns": {
+      "buyer": "Bayer",
+      "grade": "Reyting",
+      "limit": "Limit, {{currency}}",
+      "default": "Yillik defolt qaltisligi",
+      "expected": "Kutilayotgan zarar",
+      "unrated": "Reytingsiz",
+      "small": "Diskretsion limitdagi mayda bayerlar"
+    },
+    "states": {
+      "approved": "Tasdiqlangan",
+      "requested": "So‘ralgan",
+      "declined": "Rad etilgan",
+      "blocked": "Qoplama yo‘q",
+      "no_rate": "Kurs yo‘q"
+    },
+    "occasions": {
+      "kept": "Qo‘lda saqlangan",
+      "review_finished": "Tijorat ko‘rib chiqish tugadi",
+      "policy_started": "Polis boshlandi"
+    },
+    "keep": {
+      "action": "Hisobni saqlash",
+      "title": "Hisobni saqlash",
+      "description": "Tavsiya etilgan {{rate}} stavka va hisobning barcha ma’lumotlari shu holida saqlanadi.",
+      "note": "Izoh",
+      "noteHint": "Masalan, nega boshqa stavka taklif qilyapmiz",
+      "confirm": "Saqlash",
+      "list": "Saqlangan hisoblar",
+      "rates": "{{offered}}, tavsiya etilgani {{technical}}"
+    },
+    "errors": {
+      "assumptions": "Raqamlarni tekshiring: yomonroq reytingda qaltislik kam bo‘lmaydi; xarajatlar, komissiya, qayta sug‘urtalash va foyda birga 80% dan oshmaydi"
+    },
+    "assumptions": {
+      "title": "Tarif taxminlari",
+      "hint": "Tavsiya etilgan stavka shulardan tuziladi. Saqlangan hisoblar o‘zgarmaydi.",
+      "rule": "Bular boshlang‘ich qiymatlar: ularni kompaniya statistikasi bo‘yicha aniqlashtiring.",
+      "defaults": "Bir yil ichida defolt ehtimoli",
+      "defaultsHint": "Shunday reytingli yuzta bayerdan nechtasi yil davomida to‘lamaydi",
+      "unrated": "Reytingsiz",
+      "small": "Mayda bayerlar",
+      "losses": "Zararlar",
+      "rate": "Stavka nimalardan tuziladi",
+      "usage_pct": "Limitdan foydalanish",
+      "recovery_pct": "Qaytarishlar",
+      "experience_years": "Necha yillik tajriba hisobga olinadi",
+      "credibility_years": "Yarim salmoqqacha, yil",
+      "safety_pct": "Tebranishlar uchun zaxira",
+      "reinsurance_pct": "Qayta sug‘urtalash",
+      "expense_pct": "Kompaniya xarajatlari",
+      "acquisition_pct": "Jalb qilish komissiyasi",
+      "profit_pct": "Foyda",
+      "minimum_rate_pct": "Minimal stavka",
+      "minimum_share_pct": "Minimal mukofot",
+      "hints": {
+        "usage_pct": "Defolt kunida limitning band qismi",
+        "recovery_pct": "To‘langan summadan qancha qaytariladi",
+        "experience_years": "Shu vaqt ichida boshlangan polislar",
+        "credibility_years": "Qancha katta bo‘lsa, o‘z tajribasi shuncha kam ahamiyatga ega",
+        "safety_pct": "Kutilayotgan zararlardan",
+        "reinsurance_pct": "Sof qiymati, mukofotdan",
+        "expense_pct": "Mukofotdan",
+        "acquisition_pct": "Mukofotdan",
+        "profit_pct": "Mukofotdan",
+        "minimum_rate_pct": "Bundan past tavsiya etmaymiz",
+        "minimum_share_pct": "Kutilayotgan mukofotning ulushi"
+      }
     }
   }
 }

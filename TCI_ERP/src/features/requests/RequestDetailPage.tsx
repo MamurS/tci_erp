@@ -28,6 +28,7 @@ import { RequestHistoryTimeline } from './RequestHistoryTimeline'
 import { REQUEST_STAGES, REQUEST_TABS, readiness, requestTab, stageIndex } from './caseFile'
 import { RequestCasePanel } from './RequestCasePanel'
 import { SalesWindowPanel } from './SalesWindowPanel'
+import { TariffCard } from '../tariff/TariffCard'
 import { DraftContractSection } from '../wording'
 import { OfferSection } from '../offers/OfferSection'
 import { bindBlocker, canBindAs } from './bind'
@@ -197,6 +198,8 @@ export function RequestDetailPage() {
                 <BuyerPackageTable request={request} buyers={buyers ?? []} />
               </div>
               <ProposedTermsSection request={request} />
+              {/* What the cover should cost, and whether the rate pays for it (0120). */}
+              <TariffCard scope="submission" id={request.id} terms={request} version={request.status} />
               {/* Prompt 31: the package by sector grade and country category. */}
               <ConcentrationPanel scope="submission" id={request.id} />
             </>

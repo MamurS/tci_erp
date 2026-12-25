@@ -19,6 +19,7 @@ import { TermsFields } from './terms/TermsFields'
 import { TermsReading } from './terms/TermsReading'
 import { TERM_FIELDS, TERM_NUMBER_KEYS, draftFromTerms, termsColumns } from './terms/model'
 import type { TermsDraft } from './terms/model'
+import { TariffReading } from '../tariff/TariffReading'
 import { validatePolicy } from './validation'
 import { refusalOr } from '../../lib/optimistic'
 import type { PolicyFormValues } from './validation'
@@ -270,6 +271,9 @@ export function PolicyFormPage() {
           <Card className="p-5">
             <SectionTitle className="mb-4">{t('policies.studio.reading')}</SectionTitle>
             <TermsReading draft={form} baseline={baseline} warnings={warnings} missing={missing} />
+            <div className="mt-5 empty:hidden">
+              <TariffReading scope="policy" id={id} draft={form} onChange={set} />
+            </div>
             {previous && (
               <div className="mt-5 border-t border-slate-100 pt-4">
                 <h3 className="mb-2 text-body font-semibold text-slate-800">{t('policies.studio.previousYear')}</h3>

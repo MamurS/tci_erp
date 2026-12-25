@@ -251,6 +251,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — proposed, awaiting the owner | Qayta sug‘urtalash; Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — proposed, awaiting the owner |
 | technical account with a reinsurer (0113) | **Технический счёт**; Сальдо, Бордеро рисков / убытков, Доля в выплатах / возвратах, Сторнировать — proposed, awaiting the owner | Texnik hisob; Qoldiq, Qaltisliklar / Zararlar bordereosi, Storno qilish — proposed, awaiting the owner |
 | reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — proposed, awaiting the owner | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — proposed, awaiting the owner |
+| tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1190,7 +1191,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117),
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1295,7 +1296,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0119.sql`)
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1420,7 +1421,7 @@ itself.
   first, every new object identical to a replay of 0110 afterwards; a shorter
   smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
   rollback). 0111 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0119.sql`)
+  (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] Settling with the reinsurers (migrations 0112–0115, owner 2026-12-25):
   a technical account per treaty and quarter (premium, commission, shares of
   claims paid and of recoveries, other items), each reinsurer's part of its
@@ -1434,7 +1435,7 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0110 first and of 0114 afterwards; a shorter smoke than the DB test run with
   role impersonation (forced rollback). 0115 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0119.sql`)
+  (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] Loss reserves (migrations 0116–0119, owner 2026-12-25): for any day the
   unearned premium, reported claims, overdue accounts without a claim, losses
   not reported and handling costs, on two bases side by side — the Regulation
@@ -1448,7 +1449,15 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0115 first, functions, policies and reserve views identical to one of 0119
   afterwards; a smoke with role impersonation (forced rollback). 0119 waits for
-  the owner (`docs/deploy/canonical-apply-0104-0119.sql`)
+  the owner (`docs/deploy/canonical-apply-0104-0121.sql`)
+- [x] The tariff (migrations 0120–0121, owner 2026-12-25): what a submission,
+  a policy draft, a renewal or an endorsement should cost — the recommended
+  rate built from the buyers' grades, the turnover, the terms and the
+  policyholder's own losses — beside the rate being typed, with its working and
+  the calculations kept; the assumptions in Admin › Тариф. See **Tariff rules**
+  below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables,
+  regulator reporting. 0121 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3663,7 +3672,7 @@ reinsurer under sanctions.
 `_claims`, `_treaties`); the screen adds rows up and draws them.
 
 **0111 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0119.sql`; until then the unload refuses as a
+`docs/deploy/canonical-apply-0104-0121.sql`; until then the unload refuses as a
 whole while demo treaties exist.
 
 ### Reinsurance account rules (migrations 0112–0115)
@@ -3728,7 +3737,35 @@ check). The defaults — 50 % loss ratio, six months' delay, 10 / 25 / 50 / 75 %
 by age — are starting values without the company's own statistics behind them.
 
 **0119 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0119.sql`.
+`docs/deploy/canonical-apply-0104-0121.sql`.
+
+### Tariff rules (migrations 0120–0121)
+
+**It informs, it never refuses.** No submission, policy or offer is stopped by
+a low rate; a calculation that fails to be kept never stops the step it follows.
+Commercial underwriting, sales and admin read it; clients never do.
+
+**One implementation.** `tci.tariff_quote(submission, policy, terms)` takes the
+terms being typed over the saved ones, so nothing is restated in TypeScript
+(`tariff/model.ts` holds shapes and pictures only). The order is the header of
+0120: debt → expected claims → the year's aggregates → own experience →
+loadings. NQL, percentage and each-loss deductible follow
+`calculate_indemnity`; a change there changes `tariff_calculate` too.
+
+**Debt comes from the turnover.** The named limits never owe more than turnover
+× days / 365; what they leave is owed by small buyers, covered only under a
+discretionary limit. Own experience weighs by years AND by volume, so a few
+declarations prove little. No accepted declarations ⇒ no weight.
+
+**The rate is compared, not the premium**: a high minimum premium does not make
+a low rate «enough».
+
+**Kept calculations** (`tariff_calculations`, immutable, with the assumptions of
+the day): by hand, at the end of the commercial review, at a policy's start.
+
+**The assumptions are admin's** (`set_tariff_assumptions`). The defaults are
+starting values without the company's own statistics behind them; the sector and
+country loadings are those of 0085.
 
 ### The analytics service in production (Phase 3d)
 

@@ -43,6 +43,7 @@ import { RenewalPanel } from './renewal/RenewalPanel'
 import { PolicyNow } from './PolicyNow'
 import { TermsSummary } from './terms/TermsSummary'
 import { PolicyPremiumTab } from './PolicyPremiumTab'
+import { TariffCard } from '../tariff/TariffCard'
 import { ConcentrationPanel } from '../risk/integrationConcentration'
 import { useAuth } from '../../auth/AuthContext'
 import { useChangePolicyStatus, usePolicy, usePolicyStatusHistory, useUpdatePolicy } from './api'
@@ -203,6 +204,7 @@ function PolicyBody({
             </Card>
           </PanelGrid>
           <PolicyLimitsSection policy={policy} />
+          <TariffCard scope="policy" id={policyId} terms={policy} version={policy.status} />
           {/* Prompt 31: the book by sector grade and country category. */}
           <ConcentrationPanel scope="policy" id={policyId} />
         </div>
