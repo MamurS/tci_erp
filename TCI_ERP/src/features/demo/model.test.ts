@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import WORLDS from '../../../supabase/migrations/0096_demo_worlds.sql?raw'
 import ENDORSEMENTS from '../../../supabase/migrations/0102_policy_endorsements.sql?raw'
+import REINSURANCE from '../../../supabase/migrations/0109_reinsurance.sql?raw'
 import SEED from '../../../supabase/migrations/0097_demo_seed.sql?raw'
 import {
   DEMO_AREAS,
@@ -28,8 +29,11 @@ describe('demo areas mirror the migration', () => {
     expect(new Set(grouped).size).toBe(grouped.length)
     // 0102 adds the endorsements to 0096's list
     expect(ENDORSEMENTS).toContain("'''policies'', ''policy_endorsements'', ''policy_status_history'''")
-    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements'].sort())
-    expect(grouped).toHaveLength(67)
+    // 0109 the reinsurance tables
+    const reinsurance = [...DEMO_AREAS.reinsurance]
+    for (const table of reinsurance) expect(REINSURANCE).toContain(`create table tci.${table} (`)
+    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance].sort())
+    expect(grouped).toHaveLength(71)
   })
 
   it('name the rules the database enforces', () => {
@@ -52,6 +56,7 @@ describe('counts', () => {
       { area: 'credit', rows: 0 },
       { area: 'policies', rows: 6 },
       { area: 'claims', rows: 1 },
+      { area: 'reinsurance', rows: 0 },
       { area: 'agenda', rows: 75 },
     ])
     expect(totalRows(counts)).toBe(100)

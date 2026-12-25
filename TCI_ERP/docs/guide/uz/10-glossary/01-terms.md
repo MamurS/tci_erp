@@ -25,6 +25,10 @@ Avtomatik qaror chegarasi (auto decision threshold): bayer bo‘yicha limit so�
 
 (buyer) Sug‘urtalanuvchining qarzdori, uning kredit riski sug‘urtalangan. Bizning mijozimiz emas.
 
+### Bayerga sig‘im {#term-reinsurance-capacity}
+
+(capacity per buyer) Kvota shartnomasi bitta bayer bo‘yicha oladigan eng katta summa. Undan ortig‘i kompaniyada qoladi.
+
 ### Benefitsiar mulkdor {#term-beneficial-owner}
 
 (beneficial owner) Tashkilotga yakunda egalik qiladigan yoki uni nazorat qiladigan shaxs; sanksiya ro‘yxatlari bo‘yicha tekshiriladi.
@@ -73,6 +77,10 @@ Avtomatik qaror chegarasi (auto decision threshold): bayer bo‘yicha limit so�
 
 (revocation) Risk bo‘yicha amal: limit yangi jo‘natmalar uchun amal qilmaydi; sug‘urtalanuvchiga darhol yetib boradi.
 
+### Maxsus aksept {#term-special-acceptance}
+
+(special acceptance) Shartnoma shartlariga to‘g‘ri kelmaydigan bayerni olishga qayta sug‘urtalovchilarning yozma roziligi.
+
 ### Ma’lumot yig‘ish {#term-information-gathering}
 
 (information gathering) Bayerida ma’lumot yetishmaydigan limit so‘rovining holati; ma’lumotlar kiritilganda o‘zi olib tashlanadi.
@@ -80,6 +88,14 @@ Avtomatik qaror chegarasi (auto decision threshold): bayer bo‘yicha limit so�
 ### Muddati o‘tganlik haqida xabarnoma {#term-noa}
 
 (overdue notification) Bayer hisob-fakturani maksimal to‘lov muddatidan ortiq to‘lamagani haqida sug‘urtalanuvchining xabari. Bayerga limitni to‘xtatadi.
+
+### O‘zida ushlab qolish {#term-net-retention}
+
+(net retention) Bayer bo‘yicha qaltislikning qayta sug‘urtalashdan keyin kompaniyada qoladigan qismi.
+
+### Qayta sug‘urtalash {#term-reinsurance}
+
+(reinsurance) Qaltislik va mukofotning bir qismini boshqa sug‘urtalovchilarga — qayta sug‘urtalovchilarga o‘tkazish.
 
 ### Qo‘lda belgilangan reyting {#term-manual-rating}
 

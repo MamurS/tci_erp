@@ -45,6 +45,10 @@ The policyholder's debtor, whose credit risk is insured. Not our client.
 
 The policy ends from a date; everything before it stands.
 
+### Capacity per buyer {#term-reinsurance-capacity}
+
+The largest amount on one buyer a quota share takes. Above it the risk stays with the company.
+
 ### Claim {#term-claim}
 
 The policyholder's demand for an indemnity on a buyer's unpaid debt. Numbered CL-YYYY-NNNN.
@@ -113,6 +117,10 @@ A grade a person sets with a required reason, possibly without statements. It ha
 
 The cap on all the insurer's payments under a policy, usually a multiple of the minimum premium.
 
+### Net retention {#term-net-retention}
+
+The part of a buyer's risk that stays with the company after reinsurance.
+
 ### Non-qualifying loss (NQL) {#term-nql}
 
 A threshold: a loss below it is not paid at all; one equal to it or above is paid in full, with nothing deducted for the threshold.
@@ -153,6 +161,10 @@ The grade the model calculates, before a person confirms it.
 
 The limit the model calculates from the buyer's statements.
 
+### Reinsurance {#term-reinsurance}
+
+Passing part of the risk and the premium to other insurers, the reinsurers.
+
 ### Request withdrawal {#term-withdrawal}
 
 The author of a request or the client gives it up; the request closes without a decision.
@@ -164,6 +176,10 @@ The time sales has to hold a limit decision before it reaches the client. Not he
 ### Sanctions {#term-sanctions}
 
 A sanctions flag on a country or a company means no cover; the database refuses new limits, submissions and policies for it.
+
+### Special acceptance {#term-special-acceptance}
+
+The reinsurers' written consent to take a buyer the treaty's terms leave out.
 
 ### Submission {#term-submission}
 

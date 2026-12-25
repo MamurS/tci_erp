@@ -363,6 +363,9 @@ per buyers' country, sized by the limits in force and coloured by the worst
 grade there, an arc from the policyholder's country, labels for the largest
 that have room (`flows.ts`, tested), each leading to that country's limits. The
 dots are generated from Natural Earth (public domain); nothing is fetched.
+The band stays LOW (owner, 2026-12-25): about a third of a laptop's height, so
+the desk's work starts on the first screen — a map 3.4 times as wide as high,
+the task's button beside its text, tiles without pictograms.
 
 **Work goes one item after another.** A decision and a claim carry a
 `WorkStepper` above the band: the place in the queue, back and next, in the
