@@ -1443,7 +1443,12 @@ itself.
   enough; the claims desk's estimate on the claim page; «Резервы»
   (`/reserves`), the assumptions in Admin › Резервы. See **Reserve rules**
   below. `tests/db/reserves.sql`, `e2e/shell/reserves.spec.ts`. Next: tariff
-  calculation, receivables, regulator reporting
+  calculation, receivables, regulator reporting. **Canonical: 0116–0118
+  applied 2026-12-25** before merge (ledger texts md5-identical to the files):
+  every tci function and reinsurance view verified identical to a local replay
+  of 0115 first, functions, policies and reserve views identical to one of 0119
+  afterwards; a smoke with role impersonation (forced rollback). 0119 waits for
+  the owner (`docs/deploy/canonical-apply-0104-0119.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
