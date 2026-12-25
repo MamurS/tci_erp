@@ -1372,8 +1372,14 @@ itself.
   information manager was refused when linking a submission's buyer to a
   company although the task was theirs (`resolve_request_buyer` is SECURITY
   DEFINER now), and linking one buyer closed the task of all the others.
-  `tests/db/identify_buyers.sql`, `e2e/shell/sales-data.spec.ts`. The new
-  submission form needs 0107: apply it to canonical AT MERGE
+  `tests/db/identify_buyers.sql`, `e2e/shell/sales-data.spec.ts`. **Canonical: 0107
+  applied 2026-12-25 at merge** (ledger text md5-identical to the file): the
+  two functions it replaces verified identical to a local replay of 0106
+  first, all four identical afterwards; the test's cases run with role
+  impersonation (forced rollback, nothing left behind) except a successful
+  `create_insurance_request` and the removal of a buyer, proved on the local
+  replay only — `insurance_request_seq` stood below the numbers of hand-made
+  demo submissions, so the next number was already taken
 - [x] A new application (owner, 2026-12-24: «абсолютно новое приложение»; NO
   migration): an ink frame around a light sheet, cobalt accent, Inter
   everywhere, no capitals; the home opens with the NEXT TASK and a map of the
