@@ -80,6 +80,19 @@ for (const c of CASES) {
         await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
       await page.waitForLoadState('networkidle')
       if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/dash-${c.role}-${viewport.width}.png`, fullPage: true })
+      // The book by grade: both figures stay where they are, the bars alone change.
+      const switcher = page.getByRole('radio', { name: 'Экспозиция' }).or(page.getByRole('button', { name: 'Экспозиция' }))
+      if (await switcher.count()) {
+        const list = page.getByRole('list', { name: 'Портфель по рейтингу' })
+        const places = () =>
+          list.locator('li > span > span').evaluateAll((els) =>
+            els.filter((e) => !e.hasAttribute('data-bar')).map((e) => `${e.textContent} ${Math.round(e.getBoundingClientRect().top - e.closest('ul')!.getBoundingClientRect().top)}`),
+          )
+        const before = await places()
+        await switcher.first().click()
+        expect(await places()).toEqual(before)
+        if (process.env.SHOT_DIR) await list.locator('..').screenshot({ path: `${process.env.SHOT_DIR}/mix-${viewport.width}.png` })
+      }
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       expect(wide).toBeLessThanOrEqual(0)
       expect(await page.locator('main').innerText()).not.toMatch(/dashboard\.|undefined|NaN/)

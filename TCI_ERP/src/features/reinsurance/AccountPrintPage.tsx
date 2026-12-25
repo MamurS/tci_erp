@@ -116,7 +116,7 @@ export function AccountPrintPage() {
                     <td className={right}>{money(signOf(g.item) * totals[g.item])}</td>
                   </tr>
                 ))}
-                <tr className="font-bold">
+                <tr className="font-semibold">
                   <td className="py-3 pr-4">
                     {doc.t('reinsurance.columns.balance')} ·{' '}
                     {doc.t(`reinsurance.printDirection.${directionOf(account.balance)}`)}

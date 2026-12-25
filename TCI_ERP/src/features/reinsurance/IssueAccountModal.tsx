@@ -247,7 +247,7 @@ export function IssueAccountModal({
         >
           <div>
             <p className="text-small text-slate-600">{t('reinsurance.columns.balance')}</p>
-            <p className="text-headline font-bold text-slate-900 tabular-nums">
+            <p className="font-display text-headline font-bold text-slate-900 tabular-nums">
               {money(Math.abs(totals.balance))}
             </p>
             <p className="text-small text-slate-600">
