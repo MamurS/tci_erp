@@ -121,7 +121,7 @@ export function KpiCard({
       >
         <span className="min-w-0">{label}</span>
         {icon && (
-          <span className={`${inv ? 'text-accent-700' : 'text-slate-600'} [&_svg]:size-4`}>
+          <span data-kpi-icon className={`${inv ? 'text-accent-700' : 'text-slate-600'} [&_svg]:size-4`}>
             {icon}
           </span>
         )}

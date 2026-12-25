@@ -23,7 +23,8 @@ interface TradeMapProps {
   children?: (view: View) => ReactNode
 }
 
-const RATIO = 2
+/** Wide and low: the home's band leaves the screen to the work below it. */
+const RATIO = 3.4
 
 export function TradeMap({ limits, countries, active, onActive, children }: TradeMapProps) {
   const land = useMemo(
@@ -44,7 +45,7 @@ export function TradeMap({ limits, countries, active, onActive, children }: Trad
   const colour = (grade: string | null) => gradeColor(grade ?? '')
   const fade = useId()
   return (
-    <div className="relative aspect-[2/1] w-full" data-trade-map>
+    <div className="relative aspect-[3.4/1] w-full" data-trade-map>
       <svg
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         className="absolute inset-0 size-full overflow-visible"

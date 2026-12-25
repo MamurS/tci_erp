@@ -50,22 +50,30 @@ export function TodayHero() {
       className="relative -mt-2 overflow-hidden rounded-xl text-slate-800 lg:-mt-3"
     >
       <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
-      <div className="relative flex flex-col gap-5 p-5 sm:p-7">
-        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="relative flex flex-col gap-4 px-5 py-4 sm:px-6">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-6 gap-y-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] 2xl:grid-cols-2">
           <div className="relative z-[1] min-w-0">
             <p className="text-small text-slate-700">
               {formatLongDate(now, i18n.language)}
               {' · '}
               {roles.length ? roles.map((r) => t(`roles.${r}`)).join(' · ') : t('roles.unassigned')}
             </p>
-            <h1 className="mt-1 flex flex-wrap items-center gap-3 font-display text-display leading-tight font-semibold text-slate-800">
+            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-headline leading-tight font-semibold text-slate-800">
               {t(`dashboard.greeting.${dayPart(now)}`)}
-              {Help && <span className="phone:hidden"><Help inverse /></span>}
+              {Help && (
+                <span className="phone:hidden">
+                  <Help inverse />
+                </span>
+              )}
               {isStaff(roles) && <DemoModeChip />}
             </h1>
             <NextTask now={now} />
           </div>
-          <figure className="hidden min-w-0 lg:block" aria-label={t('dashboard.map.title')}>
+          <figure
+            className="hidden min-w-0 lg:block"
+            aria-label={t('dashboard.map.title')}
+            title={t('dashboard.map.note')}
+          >
             <TradeMap limits={limits} countries={countries} active={active} onActive={setActive}>
               {(view) => (
                 <CountryLabels
@@ -76,13 +84,11 @@ export function TodayHero() {
                 />
               )}
             </TradeMap>
-            <figcaption className="relative ml-auto w-fit rounded-md bg-white/60 px-2 py-1 text-right text-caption text-slate-700">
-              {t('dashboard.map.note')}
-            </figcaption>
+            <figcaption className="sr-only">{t('dashboard.map.note')}</figcaption>
           </figure>
         </div>
         {/* Label, figure and note each on one line across the tiles. */}
-        <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(9.5rem*var(--ui-text,1))),1fr))] gap-3 phone:grid-cols-2 [&>[data-kpi]]:row-span-3 [&>[data-kpi]]:grid [&>[data-kpi]]:grid-rows-subgrid [&>[data-kpi]]:gap-y-1">
+        <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(8.5rem*var(--ui-text,1))),1fr))] gap-3 phone:grid-cols-2 [&>[data-kpi]]:row-span-3 [&>[data-kpi]]:grid [&>[data-kpi]]:grid-rows-subgrid [&>[data-kpi]]:gap-y-1 [&>[data-kpi]]:py-2.5 [&_[data-kpi-icon]]:hidden">
           <RoleKpis role={roles[0]} />
         </div>
       </div>
@@ -130,11 +136,14 @@ function NextTask({ now }: { now: Date }) {
   const subjects = useTaskSubjects(task ? [task] : [])
   if (!agenda.data)
     return (
-      <div className="mt-5 h-32 max-w-xl animate-pulse rounded-lg bg-white/55" aria-hidden="true" />
+      <div
+        className="mt-3 h-20 max-w-2xl animate-pulse rounded-lg bg-white/55"
+        aria-hidden="true"
+      />
     )
   if (!task) {
     return (
-      <p className="mt-5 flex items-center gap-2 text-lead text-slate-700">
+      <p className="mt-3 flex items-center gap-2 text-lead text-slate-700">
         <CheckCircle2 className="size-5 text-success-600" />
         {t('dashboard.next.clear')}
       </p>
@@ -143,34 +152,36 @@ function NextTask({ now }: { now: Date }) {
   const late = isOverdue(task, now)
   const subject = subjectFor(task, subjects.data)
   return (
-    <div className="mt-5 max-w-xl rounded-lg bg-white/60 p-4 ring-1 ring-slate-200 backdrop-blur-md">
-      <p className="flex items-center gap-2 text-caption font-medium text-slate-700">
-        <span
-          aria-hidden
-          className={`size-2 rounded-full ${late ? 'bg-danger-400' : 'bg-accent-400'}`}
-        />
-        {t('dashboard.next.title')}
-        {task.due_at && (
-          <span className={late ? 'text-danger-700' : ''}>
-            ·{' '}
-            {t(late ? 'agenda.overdueSince' : 'agenda.dueBy', {
-              moment: formatDue(task.due_at, i18n.language),
-            })}
-          </span>
-        )}
-      </p>
-      <p className="mt-1 text-lead font-semibold text-slate-800">
-        {t(taskTitleKey(task, now), {
-          ...formatTaskParams(task.params, i18n.language),
-          subject: subject ?? EM_DASH,
-        })}
-      </p>
-      {contextFor(task, subjects.data) && (
-        <p className="mt-0.5 truncate text-small text-slate-700">
-          {contextFor(task, subjects.data)}
+    <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-x-5 xl:flex-nowrap gap-y-3 rounded-lg bg-white/60 px-4 py-3 ring-1 ring-slate-200 backdrop-blur-md">
+      <div className="min-w-0 flex-[1_1_16rem]">
+        <p className="flex flex-wrap items-center gap-x-2 text-caption font-medium text-slate-700">
+          <span
+            aria-hidden
+            className={`size-2 shrink-0 rounded-full ${late ? 'bg-danger-400' : 'bg-accent-400'}`}
+          />
+          {t('dashboard.next.title')}
+          {task.due_at && (
+            <span className={late ? 'text-danger-700' : ''}>
+              ·{' '}
+              {t(late ? 'agenda.overdueSince' : 'agenda.dueBy', {
+                moment: formatDue(task.due_at, i18n.language),
+              })}
+            </span>
+          )}
         </p>
-      )}
-      <div className="mt-3 flex flex-wrap items-center gap-4">
+        <p className="mt-0.5 text-body font-semibold text-slate-800">
+          {t(taskTitleKey(task, now), {
+            ...formatTaskParams(task.params, i18n.language),
+            subject: subject ?? EM_DASH,
+          })}
+        </p>
+        {contextFor(task, subjects.data) && (
+          <p className="mt-0.5 truncate text-small text-slate-700">
+            {contextFor(task, subjects.data)}
+          </p>
+        )}
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 xl:flex-col">
         <LinkButton to={taskLink(task) ?? '/agenda'} variant="onBand">
           {t('dashboard.next.start')}
           <ArrowRight className="size-4" />
@@ -213,8 +224,8 @@ function CountryLabels({
     countries.map((c) => c.country),
     view,
     30,
-    17,
-    7,
+    22,
+    6,
   )
   return labels.map((label) => {
     const c = countries.find((x) => x.country === label.country) as CountryExposure
