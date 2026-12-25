@@ -175,7 +175,7 @@ export function PortalLimitsPage() {
       {pending.length > 0 && (
         <Card className="p-5">
           <SectionTitle className="mb-3">{t('portal.limits.pendingTitle')}</SectionTitle>
-          <Table columns={[COL.fill, COL.money, labelCol('portalRequestStatus'), COL.moment, actionsCol(['limitRequestChange'], 1)]}>
+          <Table yields={[3]} columns={[COL.fill, COL.money, labelCol('portalRequestStatus'), COL.moment, actionsCol(['limitRequestChange'], 1)]}>
             <thead>
               <tr>
                 <th>{t('portal.limits.buyer')}</th>
@@ -252,7 +252,7 @@ export function PortalLimitsPage() {
         ) : !shown.length ? (
           <PortalNoMatches onClear={() => setQuery('')} />
         ) : (
-          <Table columns={[COL.fill, ...(manyPolicies ? [COL.code] : []), COL.money, COL.period, COL.days, ...(anyConditions ? ['14rem'] : []), labelCol('limitLifecycle'), actionsCol(['limitHistory'])]}>
+          <Table yields={manyPolicies ? [1, 4, 3] : [3, 2]} columns={[COL.fill, ...(manyPolicies ? [COL.code] : []), COL.money, COL.period, COL.days, ...(anyConditions ? ['14rem'] : []), labelCol('limitLifecycle'), actionsCol(['limitHistory'])]}>
             <thead>
               <tr>
                 <th>{t('portal.limits.buyer')}</th>
@@ -271,7 +271,7 @@ export function PortalLimitsPage() {
                 const rowConditions = withdrawn ? [] : (conditionsByDecision.get(limit.decision_id) ?? [])
                 return (
                   <tr key={limit.decision_id}>
-                    <td className="font-medium text-slate-900">
+                    <td className="font-medium text-slate-800">
                       <Truncate text={limit.buyer_name} className="max-w-none" />
                     </td>
                     {manyPolicies && <td className="whitespace-nowrap text-slate-500 tabular-nums">{limit.policy_number}</td>}

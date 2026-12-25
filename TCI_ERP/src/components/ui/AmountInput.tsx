@@ -64,7 +64,7 @@ export function AmountInput({
             if (document.activeElement === el) el.setSelectionRange(at, at)
           })
         }}
-        className={`num w-full rounded-md border bg-white pl-3 text-right text-slate-900 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
+        className={`num w-full rounded-md border bg-white pl-3 text-right text-slate-800 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
           large ? 'h-14 font-display text-headline font-bold' : `text-body ${CONTROL_HEIGHT}`
         } ${suffix ? (large ? 'pr-16' : suffix.length > 1 ? 'pr-12' : 'pr-8') : 'pr-3'} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${className}`}
         {...rest}

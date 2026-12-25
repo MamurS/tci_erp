@@ -301,7 +301,7 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Gauge />}
       open
       onClose={onClose}
@@ -317,7 +317,7 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
         </>
       }
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="form-row">
         <p className="text-small leading-relaxed text-slate-600">{t('limits.adt.setHint')}</p>
         {assessments.isLoading ? (
           <Skeleton className="h-10 w-full" />
@@ -334,7 +334,7 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
           <Callout tone="neg" title={t('limits.adt.errors.noRating')} />
         )}
 
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
+        <div className="form-row">
           <Field label={t('limits.adt.fields.maxAmount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={currency} />
           </Field>
@@ -348,8 +348,8 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
             </Select>
           </Field>
         </div>
-        {/* One to five, from a list (0083): a short field, as wide as the currency. */}
-        <div className="sm:w-32">
+        {/* One to five, from a list (0083). */}
+        <div className="form-row">
           <Field label={t('limits.adt.fields.count')}>
             <Select value={count} onChange={(e) => setCount(e.target.value)}>
               {ADT_COUNT_CHOICES.map((n) => (

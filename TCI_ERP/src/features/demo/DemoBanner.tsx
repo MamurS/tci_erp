@@ -48,7 +48,7 @@ export function DemoBanner() {
       ref={ref}
       role="status"
       data-testid="demo-banner"
-      className="flex min-h-9 items-center justify-center gap-3 border-b border-warning-300 bg-warning-100 px-4 py-2 text-small text-slate-900"
+      className="flex min-h-9 items-center justify-center gap-3 border-b border-warning-300 bg-warning-100 px-4 py-2 text-small text-slate-800"
     >
       <FlaskConical className="size-4 shrink-0 text-warning-700" aria-hidden />
       <span className="min-w-0">
@@ -60,7 +60,7 @@ export function DemoBanner() {
           type="button"
           onClick={() => save.mutate(false)}
           disabled={save.isPending}
-          className="shrink-0 rounded-md border border-warning-700/40 bg-white px-3 py-0.5 text-small font-semibold text-slate-900 hover:bg-warning-50 focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none disabled:opacity-60"
+          className="shrink-0 rounded-md border border-warning-700/40 bg-white px-3 py-0.5 text-small font-semibold text-slate-800 hover:bg-warning-50 focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none disabled:opacity-60"
         >
           {t('demo.banner.leave')}
         </button>

@@ -41,7 +41,7 @@ export function LocalSourceModal({ open, onClose, statement }: LocalSourceModalP
         <div className="max-h-[65vh] overflow-y-auto pr-1">
           {templates.map((template) => (
             <div key={template.id} className="mb-5">
-              <h3 className="mb-2 text-body font-semibold text-slate-900">
+              <h3 className="mb-2 text-body font-semibold text-slate-800">
                 {templateName(template, locale)}
               </h3>
               <table className="w-full border-collapse text-small">

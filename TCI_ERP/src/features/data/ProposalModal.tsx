@@ -34,7 +34,7 @@ export function ProposalModal({ proposal, stepper, onClose }: { proposal: BuyerP
             })}
           </p>
           <p className="mt-1">
-            <strong className="num font-semibold text-slate-900">
+            <strong className="num font-semibold text-slate-800">
               {formatAmount(proposal.requested_amount, i18n.resolvedLanguage ?? 'en')} {proposal.currency_code}
             </strong>
             {proposal.proposed_registration_number && ` · ${t('data.fields.registrationNumber')}: ${proposal.proposed_registration_number}`}

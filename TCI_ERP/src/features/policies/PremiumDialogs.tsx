@@ -57,7 +57,7 @@ export function InvoiceDialog({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Banknote />}
       open
       title={t('premium.invoice.title', { sequence: instalment.sequence })}
@@ -73,16 +73,16 @@ export function InvoiceDialog({
         </>
       }
     >
-      <div className="space-y-4">
+      <div className="form-row">
         <p className="text-body text-slate-600">{t('premium.invoice.hint')}</p>
         <dl className="grid grid-cols-2 gap-3 text-body">
           <div>
             <dt className="text-slate-500">{t('premium.fields.dueDate')}</dt>
-            <dd className="font-medium text-slate-900">{formatDate(instalment.due_date, i18n.language)}</dd>
+            <dd className="font-medium text-slate-800">{formatDate(instalment.due_date, i18n.language)}</dd>
           </div>
           <div>
             <dt className="text-slate-500">{t('premium.fields.amount')}</dt>
-            <dd className="num font-medium text-slate-900">{money(instalment.amount)}</dd>
+            <dd className="num font-medium text-slate-800">{money(instalment.amount)}</dd>
           </div>
         </dl>
         <Field label={t('premium.fields.invoiceNumber')} hint={t('premium.invoice.numberHint')}>
@@ -149,7 +149,7 @@ export function PaymentDialog({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Banknote />}
       open
       title={t('premium.payment.title')}
@@ -165,9 +165,9 @@ export function PaymentDialog({
         </>
       }
     >
-      <div className="space-y-4">
+      <div className="form-row">
         <p className="text-body text-slate-600">{t('premium.payment.hint', { amount: money(outstanding) })}</p>
-        <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-3">
+        <div className="form-row">
           <Field label={t('premium.fields.amount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={currency} autoFocus invalid={Boolean(error) && !(value > 0)} />
           </Field>
@@ -175,7 +175,7 @@ export function PaymentDialog({
             <Input value={currency} readOnly disabled />
           </Field>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('premium.fields.paymentDate')}>
             <DateInput value={date} onChange={setDate} max={todayIso()} />
           </Field>

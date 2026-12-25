@@ -54,7 +54,7 @@ export function TypeTag({ type, automatic, groupLimit }: { type: TaskType; autom
 // is the row's stripe, since the amber token fails contrast as text.
 const DUE_TONE: Record<Bucket, string> = {
   overdue: 'text-neg-600',
-  today: 'text-slate-900',
+  today: 'text-slate-800',
   week: 'text-slate-600',
   later: 'text-slate-600',
 }

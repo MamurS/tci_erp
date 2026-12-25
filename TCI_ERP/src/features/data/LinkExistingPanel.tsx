@@ -72,7 +72,7 @@ export function LinkExistingPanel({
               className="flex items-center justify-between gap-4 border-b border-slate-100 py-3 text-small first:pt-0 last:border-b-0"
             >
               <div className="min-w-0">
-                <p className="font-medium text-slate-900">{c.name}</p>
+                <p className="font-medium text-slate-800">{c.name}</p>
                 <p className="text-slate-500">
                   {[countryName(c.country_code), c.registration_number].filter(Boolean).join(' · ')}
                 </p>

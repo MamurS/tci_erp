@@ -25,7 +25,7 @@ export function HelpButton({ inverse = false }: { inverse?: boolean }) {
       data-tour="help"
       data-testid="help-button"
       className={`flex size-9 shrink-0 items-center justify-center rounded-md transition-colors ${
-        inverse ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+        inverse ? 'text-slate-700 hover:bg-white/70 hover:text-slate-800' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
       }`}
     >
       <CircleHelp className="size-5" strokeWidth={2} />
@@ -46,7 +46,7 @@ export function PageHelpLink({ inverse = false }: { inverse?: boolean }) {
       title={t('help.openForPage')}
       data-testid="page-help"
       className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full transition-colors print:hidden ${
-        inverse ? 'text-white/70 hover:bg-white/10 hover:text-white' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
+        inverse ? 'text-slate-600 hover:bg-white/70 hover:text-slate-800' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
       }`}
     >
       <CircleHelp className="size-4" strokeWidth={2} />

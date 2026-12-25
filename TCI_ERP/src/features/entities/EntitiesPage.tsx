@@ -22,11 +22,11 @@ import {
   LinkButton,
   LinkRow,
   PageHeader,
+  QuickView,
   QuickViewButton,
   RowActions,
   Segmented,
   SelectCheckbox,
-  SidePanel,
   SkeletonRows,
   Table,
   TableSettings,
@@ -379,11 +379,12 @@ export function EntitiesPage() {
         </Button>
       </BulkBar>
 
-      <SidePanel
-        open={peek !== undefined}
-        title={peek?.name}
+      <QuickView
+        shown={peek?.id ?? null}
+        ids={filteredIds}
+        onShow={setPeekId}
+        title={peek?.name ?? ''}
         meta={peek?.registration_number}
-        onClose={() => setPeekId(null)}
         footer={
           peek && <LinkButton to={`/entities/${peek.id}`}>{t('ui.quickView.openCard')}</LinkButton>
         }
@@ -437,7 +438,7 @@ export function EntitiesPage() {
             ]}
           />
         )}
-      </SidePanel>
+      </QuickView>
 
       <EntityFormModal
         open={modalOpen}

@@ -128,7 +128,7 @@ function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; 
           />
         </div>
         <aside className="scrollbar-thin min-w-0 border-t border-slate-200 bg-white p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
-          <h3 className="mb-4 text-lead font-semibold text-slate-900">{t('policies.studio.reading')}</h3>
+          <h3 className="mb-4 text-lead font-semibold text-slate-800">{t('policies.studio.reading')}</h3>
           <TermsReading
             draft={draft}
             warnings={Object.values(warnings).filter((w) => w !== 'minPremiumAboveExpected').map((w) => t(`policies.validation.${w}`))}

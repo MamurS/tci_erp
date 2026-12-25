@@ -125,7 +125,7 @@ function Line({ label, value, children }: { label: string; value: string; childr
     <div>
       <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-small">
         <span className="font-medium text-slate-700">{label}</span>
-        <span className="font-semibold text-slate-900 tabular-nums">{value}</span>
+        <span className="font-semibold text-slate-800 tabular-nums">{value}</span>
       </p>
       {children && <p className="text-caption text-slate-600">{children}</p>}
     </div>
@@ -154,7 +154,7 @@ function Example({ terms, currency }: { terms: TermsColumns; currency: string })
 
   return (
     <section className="flex flex-col gap-3 border-t border-slate-100 pt-4" data-example-loss>
-      <h3 className="text-body font-semibold text-slate-900">{t('policies.studio.example')}</h3>
+      <h3 className="text-body font-semibold text-slate-800">{t('policies.studio.example')}</h3>
       <div role="group" aria-label={t('policies.studio.example')} className="flex flex-wrap gap-2">
         {LOSS_SIZES.filter((s) => losses[s]).map((s) => {
           const on = typed === null && size === s
@@ -191,7 +191,7 @@ function Example({ terms, currency }: { terms: TermsColumns; currency: string })
               </div>
             ))
           )}
-          <div className="mt-1 flex items-baseline justify-between gap-4 border-t border-slate-200 pt-2 font-semibold text-slate-900">
+          <div className="mt-1 flex items-baseline justify-between gap-4 border-t border-slate-200 pt-2 font-semibold text-slate-800">
             <dt>{t('policies.studio.wePay')}</dt>
             <dd className="tabular-nums" data-example-payable>
               {money(trace.payable)}

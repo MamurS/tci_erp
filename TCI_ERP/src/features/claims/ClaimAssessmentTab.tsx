@@ -182,7 +182,7 @@ function CheckRow({ check, claim }: { check: ClaimCheck; claim: Claim }) {
       <Icon className={`mt-0.5 size-5 shrink-0 ${className}`} role="img" aria-label={t(`claims.checks.state.${check.state}`)} />
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4">
         <div className="min-w-0">
-          <p className="text-body font-semibold text-slate-900">{t(`claims.checks.${check.key}.name`)}</p>
+          <p className="text-body font-semibold text-slate-800">{t(`claims.checks.${check.key}.name`)}</p>
           <p className="text-small text-slate-600">
             {t(`claims.checks.${check.key}.${check.say}`, {
               days: check.days,
@@ -293,7 +293,7 @@ function Why({ line }: { line: ClaimInvoiceCoverage }) {
         <p>{t('claims.line.noCap')}</p>
       ) : (
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-slate-800">
             {t(d.basis === 'discretionary' ? 'claims.line.dlAtShipment' : 'claims.line.limitAtShipment')}: {n(d.cap)}{' '}
             {line.currency_code}
           </p>

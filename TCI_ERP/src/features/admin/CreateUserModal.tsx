@@ -182,7 +182,7 @@ export function CreateUserModal({
                   >
                     <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-700" />
                     <span className="min-w-0">
-                      <span className="block text-body font-semibold text-slate-900">{t(`roles.${role}`)}</span>
+                      <span className="block text-body font-semibold text-slate-800">{t(`roles.${role}`)}</span>
                       <span className="block text-caption text-slate-600">{t(`roles.descriptions.${role}`)}</span>
                     </span>
                   </button>

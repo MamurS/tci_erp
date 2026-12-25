@@ -31,7 +31,7 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
   const preset = value === owed ? 'whole' : value === half ? 'half' : null
 
   return (
-    <Modal
+    <Modal size="form"
       open
       icon={<Banknote />}
       title={t('claims.actions.recordPayment')}
@@ -84,7 +84,7 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
           />
         </Field>
       </FieldGroup>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('claims.fields.paidAt')}>
           <DateInput value={paidAt} max={todayIso()} onChange={setPaidAt} />
         </Field>
@@ -130,7 +130,7 @@ export function RecoveryModal({
   const share = split.net > 0 ? (split.insurerShare / split.net) * 100 : 0
 
   return (
-    <Modal
+    <Modal size="form"
       open
       icon={<HandCoins />}
       title={t('claims.actions.recordRecovery')}
@@ -171,7 +171,7 @@ export function RecoveryModal({
       <Field label={t('claims.fields.gross')}>
         <AmountInput large value={gross} onChange={setGross} suffix={claim.currency_code} />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field
           label={t('claims.fields.recoveryCosts')}
           error={costsTooMuch ? t('claims.money.costsTooMuch') : undefined}

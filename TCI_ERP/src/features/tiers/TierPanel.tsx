@@ -124,7 +124,7 @@ function MeasureBlock({
         <span className="text-small font-medium text-slate-600">{t(`tiers.measure.${measure}`)}</span>
         <TierBadge tier={reached} size="sm" />
       </div>
-      <span className="text-title font-semibold text-slate-900 tabular-nums">
+      <span className="text-title font-semibold text-slate-800 tabular-nums">
         {amount === null ? '—' : <HumanAmount value={amount} currency="UZS" />}
       </span>
       <span className="text-small text-slate-500">{basis}</span>
@@ -209,7 +209,7 @@ function SetTierModal({ row, onClose }: { row: PolicyholderTier; onClose: () => 
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Gauge />}
       open
       title={t('tiers.set.title', { name: row.entity_name })}

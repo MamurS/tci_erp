@@ -27,7 +27,7 @@ export function NoticeBell() {
       aria-label={label}
       title={label}
       data-testid="notice-bell"
-      className="relative flex size-11 shrink-0 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+      className="relative flex size-11 shrink-0 items-center justify-center rounded-md text-slate-700 transition-colors hover:bg-white/70 hover:text-slate-800"
     >
       <Bell aria-hidden className="size-5" strokeWidth={2} />
       {unread > 0 && (

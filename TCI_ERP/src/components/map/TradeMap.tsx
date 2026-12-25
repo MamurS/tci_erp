@@ -1,8 +1,7 @@
 /**
  * The book on the map: a dotted world, a point on every country our
  * policyholders sell to (its size is the exposure, its colour the worst
- * grade there) and a line for every trade route. Drawn on the hero band's
- * ink; the dots run on past the box, fading under the words beside it. The
+ * grade there) and a line for every trade route. Drawn on the hero band; the dots run on past the box, fading under the words beside it. The
  * labels (`children`) are the accessible part; the drawing is decoration.
  */
 
@@ -42,8 +41,7 @@ export function TradeMap({ limits, countries, active, onActive, children }: Trad
   const u = view.w / 1000
   const top = Math.max(1, ...placed.map((c) => c.amount))
   const faded = (hit: boolean) => (active && !hit ? 0.15 : 1)
-  // The scale's solids are made for white; on ink they need light in them.
-  const colour = (grade: string | null) => `color-mix(in oklab, ${gradeColor(grade ?? '')} 62%, white)`
+  const colour = (grade: string | null) => gradeColor(grade ?? '')
   const fade = useId()
   return (
     <div className="relative aspect-[2/1] w-full" data-trade-map>
@@ -60,8 +58,8 @@ export function TradeMap({ limits, countries, active, onActive, children }: Trad
           y1="0"
           y2="0"
         >
-          <stop offset="0" stopColor="white" stopOpacity="0" />
-          <stop offset="1" stopColor="white" stopOpacity="0.3" />
+          <stop offset="0" stopColor="var(--color-accent-400)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--color-accent-400)" stopOpacity="0.28" />
         </linearGradient>
         <path
           d={land}
@@ -81,11 +79,10 @@ export function TradeMap({ limits, countries, active, onActive, children }: Trad
               opacity={faded(active === l.to)}
               className="transition-opacity"
             >
-              <path d={d} strokeWidth={width * 3} strokeOpacity="0.14" strokeLinecap="round" />
-              <path d={d} strokeWidth={width} strokeOpacity="0.8" strokeLinecap="round" />
+              <path d={d} strokeWidth={width} strokeOpacity="0.55" strokeLinecap="round" />
               <path
                 d={d}
-                stroke="white"
+                stroke="var(--color-white)"
                 strokeWidth={width}
                 strokeLinecap="round"
                 pathLength="100"
@@ -96,7 +93,7 @@ export function TradeMap({ limits, countries, active, onActive, children }: Trad
           )
         })}
         {origins.map((c) => (
-          <circle key={c} cx={COUNTRY_XY[c][0]} cy={COUNTRY_XY[c][1]} r={5 * u} fill="white" />
+          <circle key={c} cx={COUNTRY_XY[c][0]} cy={COUNTRY_XY[c][1]} r={5 * u} fill="var(--color-slate-600)" />
         ))}
         {placed.map((c) => {
           const [x, y] = COUNTRY_XY[c.country]

@@ -133,7 +133,7 @@ export function PortalDeclarationsPage() {
       ) : !shown.length ? (
         <PortalNoMatches onClear={() => setQuery('')} />
       ) : (
-        <Table columns={[COL.fill, COL.money, COL.money, COL.money, labelCol('declarationStatus')]}>
+        <Table fillMin="9rem" columns={[COL.fill, COL.money, COL.money, COL.money, labelCol('declarationStatus')]}>
           <thead>
             <tr>
               <th>{t('declarations.fields.period')}</th>

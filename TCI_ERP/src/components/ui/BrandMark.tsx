@@ -26,7 +26,7 @@ export function BrandMark({ size = 'md', inverse = false, className = '' }: Bran
       aria-label={`${first} ${second}`}
     >
       <span className="text-accent-500">{first}</span>
-      <span className={`ml-[0.24em] ${inverse ? 'text-white' : 'text-slate-900'}`}>{second}</span>
+      <span className={`ml-[0.24em] ${inverse ? 'text-slate-800' : 'text-slate-800'}`}>{second}</span>
     </span>
   )
 }

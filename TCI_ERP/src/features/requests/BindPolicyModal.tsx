@@ -85,9 +85,8 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<FileText />}
-      wide
       open={open}
       onClose={onClose}
       title={t('requests.bind.title')}
@@ -130,7 +129,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
         </div>
       )}
 
-      <div className="flex flex-col gap-3">
+      <div className="form-row">
         <Field label={t('policies.fields.policyNumber')}>
           <Input
             value={form.policy_number}
@@ -147,7 +146,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
             </button>
           )}
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('policies.fields.inceptionDate')}>
             <DateInput value={form.inception_date} onChange={(iso) => set({ inception_date: iso })} />
             {message('inception_date')}

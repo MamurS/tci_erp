@@ -15,7 +15,7 @@ export function BoardPanel({ title, action, children }: { title: string; action?
   return (
     <Card className="min-w-0 overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
-        <h2 className="min-w-0 text-lead font-semibold text-slate-900">{title}</h2>
+        <h2 className="min-w-0 text-lead font-semibold text-slate-800">{title}</h2>
         {action && <span className="shrink-0">{action}</span>}
       </div>
       {children}

@@ -49,7 +49,7 @@ function TreeBranch({
         <Link
           to={`/entities/${node.entityId}`}
           className={`text-body hover:underline ${
-            isFocus ? 'font-semibold text-slate-900' : 'text-accent-700'
+            isFocus ? 'font-semibold text-slate-800' : 'text-accent-700'
           }`}
         >
           {node.name}

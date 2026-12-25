@@ -299,7 +299,7 @@ export function Combobox({
                     <div className="truncate text-body text-slate-700">
                       {highlight(option.label, query).map((part, i) =>
                         part.match ? (
-                          <strong key={i} className="font-semibold text-slate-900">
+                          <strong key={i} className="font-semibold text-slate-800">
                             {part.text}
                           </strong>
                         ) : (

@@ -32,7 +32,7 @@ export function EntryBar({
   const figure = (label: string, n: number | null) =>
     n !== null && (
       <span className="text-small whitespace-nowrap text-slate-600">
-        {label} <strong className="num font-semibold text-slate-900">{formatAmount(n, locale)}</strong>
+        {label} <strong className="num font-semibold text-slate-800">{formatAmount(n, locale)}</strong>
       </span>
     )
   return (

@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { useUiBadgeInkSync, useUiScaleSync, useUiTextScaleSync, useUiThemeSync } from './features/account/uiScaleApi'
+import { useUiBadgeInkSync, useUiEyeCareSync, useUiScaleSync, useUiTextScaleSync, useUiThemeSync } from './features/account/uiScaleApi'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { RequirePasswordChange } from './auth/RequirePasswordChange'
@@ -77,6 +77,7 @@ const AccountPage = lazyPage(account, 'AccountPage')
 const ChangePasswordPage = lazyPage(account, 'ChangePasswordPage')
 const portal = () => import('./features/portal')
 const PortalShell = lazyPage(portal, 'PortalShell')
+const PortalHomePage = lazyPage(portal, 'PortalHomePage')
 const PortalPoliciesPage = lazyPage(portal, 'PortalPoliciesPage')
 const PortalLimitsPage = lazyPage(portal, 'PortalLimitsPage')
 const PortalDeclarationsPage = lazyPage(portal, 'PortalDeclarationsPage')
@@ -101,6 +102,7 @@ export default function App() {
   useUiTextScaleSync()
   useUiThemeSync()
   useUiBadgeInkSync()
+  useUiEyeCareSync()
   return (
     <ErrorBoundary page resetKey={pathname}>
     <Suspense fallback={<LoadingScreen />}>
@@ -126,7 +128,8 @@ export default function App() {
           <Route element={<PortalRedirect />}>
             <Route path="portal/offers/:offerId/print" element={<PortalOfferPrintPage />} />
             <Route path="portal" element={<PortalShell />}>
-              <Route index element={<PortalPoliciesPage />} />
+              <Route index element={<PortalHomePage />} />
+              <Route path="policies" element={<PortalPoliciesPage />} />
               <Route path="limits" element={<PortalLimitsPage />} />
               <Route path="declarations" element={<PortalDeclarationsPage />} />
               <Route path="premium" element={<PortalPremiumPage />} />

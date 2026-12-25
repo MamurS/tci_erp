@@ -85,7 +85,7 @@ export function MfaVerifyPage() {
       <Card className="w-full max-w-sm p-8">
         <form className="flex flex-col gap-4" onSubmit={(e) => void submit(e)}>
           <div>
-            <h1 className="text-title font-semibold text-slate-900">{t('mfaVerify.title')}</h1>
+            <h1 className="text-title font-semibold text-slate-800">{t('mfaVerify.title')}</h1>
             <p className="mt-0.5 text-small text-slate-500">{t('mfaVerify.hint')}</p>
           </div>
           <p className="text-small text-slate-500">{session.user.email}</p>

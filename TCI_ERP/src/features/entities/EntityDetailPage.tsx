@@ -13,6 +13,8 @@ import { tci } from '../../lib/supabase'
 
 import {
   BadgeSizeContext,
+  Card,
+  FactColumnsContext,
   Button,
   CountryFlag,
   DescriptionList,
@@ -23,7 +25,6 @@ import {
   HumanAmount,
   KpiCard,
   LinkButton,
-  SidePanel,
   Spinner,
   Tabs,
 } from '../../components/ui'
@@ -139,7 +140,7 @@ export function EntityDetailPage() {
     <div style={{ '--card-sticky-h': `${stickyHeight}px` } as CSSProperties}>
       <HeroBand
         eyebrow={
-          <Link to="/entities" className="hover:text-white">
+          <Link to="/entities" className="hover:text-slate-800">
             {t('nav.entities')}
           </Link>
         }
@@ -175,7 +176,7 @@ export function EntityDetailPage() {
         }
         actions={
           <>
-            <Button variant="secondary" onClick={() => setFactsOpen(true)}>
+            <Button variant="secondary" aria-expanded={factsOpen} aria-controls="entity-facts" onClick={() => setFactsOpen((v) => !v)}>
               <Info aria-hidden />
               {t('entities.facts.open')}
             </Button>
@@ -195,6 +196,16 @@ export function EntityDetailPage() {
           submissions={submissions}
         />
       </HeroBand>
+
+      {/* The facts open here, in the page: nothing is covered, and they stay
+          in view while the tabs below are read. */}
+      {factsOpen && (
+        <Card id="entity-facts" className="mb-6 p-6" data-entity-facts>
+          <FactColumnsContext.Provider value={true}>
+            <EntityFacts entity={entity} />
+          </FactColumnsContext.Provider>
+        </Card>
+      )}
 
       {/* Sections on top, the tabs of the active one under it (cardTabs.ts).
           The sections stick, with the company's name above them once the
@@ -237,7 +248,7 @@ export function EntityDetailPage() {
               aria-selected={key === activeTab}
               onClick={() => setSearchParams({ tab: key }, { replace: true })}
               className={`rounded-[5px] px-3 py-1 text-small font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
-                key === activeTab ? 'bg-white text-accent-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                key === activeTab ? 'bg-white text-accent-700 shadow-sm' : 'text-slate-600 hover:text-slate-800'
               }`}
             >
               {t(`entities.tabs.${key}`)}
@@ -267,14 +278,6 @@ export function EntityDetailPage() {
       </div>
 
       <EntityFormModal open={editOpen} onClose={() => setEditOpen(false)} initial={entity} />
-      <SidePanel
-        open={factsOpen}
-        title={entity.name}
-        meta={<RoleBadges roles={roles} />}
-        onClose={() => setFactsOpen(false)}
-      >
-        <EntityFacts entity={entity} />
-      </SidePanel>
     </div>
   )
 }

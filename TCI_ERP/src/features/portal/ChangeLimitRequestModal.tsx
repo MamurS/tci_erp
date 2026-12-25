@@ -59,10 +59,9 @@ export function ChangeLimitRequestModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<PencilLine />}
       open
-      wide
       title={t('portal.limits.change.title', { buyer })}
       onClose={onClose}
       footer={
@@ -76,13 +75,13 @@ export function ChangeLimitRequestModal({
         </>
       }
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="form-row">
         {error && <Callout tone="neg" title={error} />}
         <Callout tone={mode === 'amend' ? 'info' : 'warn'} title={t(`portal.limits.change.${mode}Title`)}>
           {t(`portal.limits.change.${mode}Hint`)}
         </Callout>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('portal.limits.amount')}>
             <AmountInput
               value={amount}

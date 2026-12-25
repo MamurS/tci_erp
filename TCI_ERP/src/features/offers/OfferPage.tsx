@@ -209,7 +209,7 @@ export function OfferPage() {
 
   return (
     <div>
-      <Link to={back} className="mb-3 inline-flex items-center gap-2 text-small text-slate-600 hover:text-slate-900">
+      <Link to={back} className="mb-3 inline-flex items-center gap-2 text-small text-slate-600 hover:text-slate-800">
         <ArrowLeft className="size-4" />
         {t('offers.edit.back', { number: offer.request_number })}
       </Link>

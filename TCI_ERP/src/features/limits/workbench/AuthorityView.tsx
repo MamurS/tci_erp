@@ -97,7 +97,7 @@ export function AuthorityView() {
           ) : !live.length ? (
             <EmptyState title={t('limits.workbench.authority.noGrants')} hint={t('limits.workbench.authority.noGrantsHint')} />
           ) : (
-            <Table dense columns={[labelCol('authorityScope'), labelCol('limitBand'), COL.fill, COL.date]} fillMin="10rem">
+            <Table dense yields={[0]} columns={[labelCol('authorityScope'), labelCol('limitBand'), COL.fill, COL.date]} fillMin="10rem">
               <thead>
                 <tr>
                   <th>{t('limits.workbench.authority.stream')}</th>

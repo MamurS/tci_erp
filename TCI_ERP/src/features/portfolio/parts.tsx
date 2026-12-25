@@ -19,7 +19,7 @@ export function ShareBar({ share, compact = false }: { share: number | null; com
           <div className="h-full rounded-full bg-accent-500" style={{ width: `${Math.round((share ?? 0) * 100)}%` }} />
         </div>
       )}
-      <span className="num w-12 shrink-0 text-right text-caption text-slate-600">{formatPercent(share, locale)}</span>
+      <span className="num shrink-0 text-right text-caption text-slate-600">{formatPercent(share, locale)}</span>
     </div>
   )
 }

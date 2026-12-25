@@ -64,8 +64,7 @@ export function CardStickyBar({
       <div ref={bar} data-card-sticky className="sticky top-16 z-sticky">
         <div
           aria-hidden={!stuck}
-          data-brand-surface
-          className={`${BLEED} flex h-12 items-center gap-3 bg-frame text-white transition-opacity duration-[var(--duration-fast-02)] ${
+          className={`${BLEED} flex h-12 items-center gap-3 bg-canvas/85 text-slate-800 backdrop-blur-xl transition-opacity duration-[var(--duration-fast-02)] ${
             stuck ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >

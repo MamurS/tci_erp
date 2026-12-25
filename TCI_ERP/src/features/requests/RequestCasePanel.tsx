@@ -65,7 +65,7 @@ export function RequestCasePanel({
         ].map(([label, value]) => (
           <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-slate-100 py-2 last:border-b-0">
             <dt className="text-slate-500">{label}</dt>
-            <dd className="ml-auto font-medium text-slate-900 tabular-nums">{value}</dd>
+            <dd className="ml-auto font-medium text-slate-800 tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>

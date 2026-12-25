@@ -216,7 +216,7 @@ function ImportListModal({ onClose }: { onClose: () => void }) {
   const missingName = list === 'other' && !otherName.trim()
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Upload />}
       open
       title={t('sanctions.import.title')}
@@ -245,7 +245,7 @@ function ImportListModal({ onClose }: { onClose: () => void }) {
         <>
           {error && <Callout tone={shrunk ? 'warn' : 'neg'} title={error} />}
           <p className="text-small text-slate-600">{t('sanctions.import.intro')}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="form-row">
             <Field label={t('sanctions.import.list')}>
               <Select
                 value={list}

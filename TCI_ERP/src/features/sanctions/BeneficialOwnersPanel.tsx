@@ -167,7 +167,7 @@ function AddOwnerModal({ entityId, onClose }: { entityId: string; onClose: () =>
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<UserCog />}
       open
       title={t('sanctions.owners.addTitle')}
@@ -188,7 +188,7 @@ function AddOwnerModal({ entityId, onClose }: { entityId: string; onClose: () =>
       <Field label={t('sanctions.owners.fields.name')} hint={t('sanctions.owners.fields.nameHint')} error={shown('fullName')}>
         <Input value={fullName} maxLength={200} onChange={(e) => setFullName(e.target.value)} />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('sanctions.owners.fields.role')}>
           <Select value={role} onChange={(e) => setRole(e.target.value as OwnerRole)}>
             {OWNER_ROLES.map((r) => (

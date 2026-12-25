@@ -57,14 +57,14 @@ export function PremiumBody({ row, now, subjects }: { row: AgendaRow; now: Date;
               return (
                 <tr key={item.id}>
                   <td className="w-full max-w-0 px-3 py-2">
-                    <span className="block font-medium whitespace-nowrap text-slate-900 tabular-nums">{number ?? EM_DASH}</span>
+                    <span className="block font-medium whitespace-nowrap text-slate-800 tabular-nums">{number ?? EM_DASH}</span>
                     <Truncate text={policy?.holder ?? EM_DASH} className="max-w-full text-small text-slate-600" />
                   </td>
                   <td className="px-3 py-2 text-right text-slate-800 tabular-nums">{String(p.sequence ?? EM_DASH)}</td>
                   <td className="px-3 py-2 whitespace-nowrap text-slate-800 tabular-nums">
                     {typeof p.due_date === 'string' ? formatDate(p.due_date, locale) : EM_DASH}
                   </td>
-                  <td className="px-3 py-2 text-right whitespace-nowrap text-slate-900 tabular-nums">{itemMoney(item, locale) ?? EM_DASH}</td>
+                  <td className="px-3 py-2 text-right whitespace-nowrap text-slate-800 tabular-nums">{itemMoney(item, locale) ?? EM_DASH}</td>
                   <td
                     className={`px-3 py-2 text-right font-semibold whitespace-nowrap tabular-nums ${
                       state.kind === 'overdue' ? 'text-neg-600' : 'text-slate-700'

@@ -167,7 +167,7 @@ function ResolveRow({
               className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-accent-600 hover:bg-accent-50 focus-visible:outline-2 focus-visible:outline-accent-500 disabled:opacity-50"
             >
               <span className="min-w-0">
-                <span className="block text-body font-medium wrap-anywhere text-slate-900">{s.name}</span>
+                <span className="block text-body font-medium wrap-anywhere text-slate-800">{s.name}</span>
                 <span className="block text-caption text-slate-500">
                   {[countryName(s.country_code), s.registration_number].filter(Boolean).join(' · ')}
                 </span>

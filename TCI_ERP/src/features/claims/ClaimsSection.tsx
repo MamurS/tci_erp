@@ -91,7 +91,7 @@ export function ClaimsSection({
           <EmptyState title={t('claims.section.emptyTitle')} hint={t('claims.section.emptyHint')} />
         </Card>
       ) : (
-        <Table columns={[COL.code, COL.fill, COL.money, COL.money, labelCol('claimStatus')]}>
+        <Table yields={[3, 0]} columns={[COL.code, COL.fill, COL.money, COL.money, labelCol('claimStatus')]}>
           <thead>
             <tr>
               <th>{t('claims.fields.number')}</th>

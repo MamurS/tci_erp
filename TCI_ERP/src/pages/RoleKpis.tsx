@@ -336,7 +336,7 @@ function PremiumKpi() {
       }
     >
       {ratio !== null && (
-        <div className="h-1.5 overflow-hidden rounded-full bg-white/20">
+        <div className="h-1.5 overflow-hidden rounded-full bg-slate-200">
           <div
             className="h-full rounded-full bg-sky-300"
             style={{ width: `${Math.min(100, ratio * 100)}%` }}

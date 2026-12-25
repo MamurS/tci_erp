@@ -57,7 +57,7 @@ function IconLink({ to, label, children }: { to: string; label: string; children
       to={to}
       title={label}
       aria-label={label}
-      className="inline-flex size-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-accent-500 [&_svg]:size-4"
+      className="inline-flex size-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-500 [&_svg]:size-4"
     >
       {children}
     </Link>
@@ -172,7 +172,7 @@ export function DraftContractSection({ target, reference, countryCode, product }
               return (
                 <LinkRow key={v.id} to={versionPath(draft.id, v.version_no)}>
                   <td className="tabular-nums">
-                    <span className={current ? 'font-semibold text-slate-900' : 'text-slate-600'}>v{v.version_no}</span>
+                    <span className={current ? 'font-semibold text-slate-800' : 'text-slate-600'}>v{v.version_no}</span>
                     {current && (
                       <span className="ml-2 inline-block size-1.5 rounded-full bg-accent-500 align-middle" title={t('contractDrafts.current')} />
                     )}

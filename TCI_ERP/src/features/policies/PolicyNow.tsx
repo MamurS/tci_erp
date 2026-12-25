@@ -15,7 +15,7 @@ export function PolicyNow({ policy, today }: { policy: PolicyWithRefs; today: st
   const { data } = usePolicyPortfolio()
   const row = data?.find((r) => r.policy_id === policy.id)
   const money = (v: number | string | null | undefined) =>
-    v === null || v === undefined ? EM_DASH : `${formatAmount(Number(v), locale)} ${policy.currency_code}`
+    v === null || v === undefined ? EM_DASH : `${formatAmount(Number(v), locale)}\u00a0${policy.currency_code}`
 
   const length = daysToExpiry(policy.expiry_date, policy.inception_date) + 1
   const passed = Math.min(Math.max(length - daysToExpiry(policy.expiry_date, today) - 1, 0), length)

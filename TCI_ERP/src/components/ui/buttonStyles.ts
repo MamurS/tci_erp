@@ -9,7 +9,7 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     'bg-accent-600 text-white shadow-sm hover:bg-accent-700 active:bg-accent-800 disabled:bg-accent-600/45',
   secondary:
     'border border-slate-300 bg-white text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 disabled:opacity-50',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50',
+  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-50',
   danger: 'bg-neg-500 text-white shadow-sm hover:bg-neg-600 disabled:opacity-50',
   // A destructive action offered beside ordinary ones (decline, withdraw,
   // cancel a policy): marked as dangerous without shouting over the primary.
@@ -17,8 +17,8 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     'border border-neg-500/35 bg-white text-neg-500 shadow-sm hover:border-neg-500/60 hover:bg-neg-50 disabled:opacity-50',
   // One prominent call to action per screen: the primary colour.
   accent: 'bg-accent-600 text-white shadow-sm hover:bg-accent-700 active:bg-accent-800 disabled:bg-accent-600/45',
-  // The primary action on the navy hero band (HeroBand): white with navy text.
-  onBand: 'bg-white text-accent-800 shadow-sm hover:bg-accent-50 active:bg-accent-100 disabled:opacity-50',
+  // The primary action on a page's band (HeroBand).
+  onBand: 'bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-800 disabled:opacity-50',
 }
 
 export function buttonClassName(variant: ButtonVariant = 'primary', size: 'md' | 'sm' = 'md', className = ''): string {

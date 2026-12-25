@@ -1,12 +1,13 @@
 # TCI ERP Design System
 
-An INK FRAME around a light sheet of work (redesign of 2026-12, the owner:
-«абсолютно новое приложение»): the menu, the top bar and the band of each
-screen are near-black ink (`--color-frame`) with cobalt light in it; the work
-lies on a light sheet with rounded top corners. Cool neutrals, one cobalt
-accent, semantic colour only for status, the grade scale as the signature
-colour, one face (Inter) for everything. Implemented with Tailwind CSS v4;
-tokens are generated from `src/design/palette.ts` into `src/design/tokens.css`.
+A PALE, CALM FRAME around a white sheet of work (owner, 2026-12-25: softer
+colours, fewer details, larger text). The menu, the top bar and the band of
+each screen are a pale tint of the theme (`--color-frame`) with dark text on
+it; cards are white and slightly translucent over the band; the darkest text is
+a soft slate, never black. Cool neutrals, one accent, semantic colour only for
+status, the grade scale as the signature colour, one face (Inter) for
+everything. Implemented with Tailwind CSS v4; tokens are generated from
+`src/design/palette.ts` into `src/design/tokens.css`.
 
 **The name is neutral.** The wordmark, the copyright
 line and the (optional, currently empty) legal block come from
@@ -103,7 +104,8 @@ Canvas: #f8f6f5 (oklch(97.4% 0.003 48.7)). Categorical: #4690d7, #c37c00, #009c9
 
 **The scale** (rem; the interface text size multiplies it): `text-caption`
 12 · `text-small` 13 · `text-body` 14 · `text-lead` 16 · `text-title` 20 ·
-`text-headline` 28 · `text-display` 36 px. **Three weights**: regular,
+`text-headline` 26 · `text-display` 32 px; a screen multiplies
+them (see **Zoom and text size**: running text is 17 px by default). **Three weights**: regular,
 `font-medium`, `font-semibold` (bold only with the display face, which has no
 semibold). Section titles are `text-lead font-semibold`, sentence case,
 neutral 900. Money and counts: `tabular-nums` (the `num` utility). Inter and PT
@@ -132,7 +134,7 @@ divided by neutral 100.
 | `raised` | 10 | a page's own sticky parts: table heads, tab rows, toolbars, the bulk bar, a form's sticky footer |
 | `sticky` | 20 | the top bar, the company card's sticky name bar, the docked sidebar |
 | `dropdown` | 30 | menus, listboxes, popovers, the calendar, tooltips, the search results |
-| `drawer` | 40 | the side panel (quick view), the sidebar drawer and the peeking sidebar (the one sidebar toggle sits a step above it) |
+| `drawer` | 40 | the sidebar drawer and the peeking sidebar (the one sidebar toggle sits a step above it) |
 | `modal` | 50 | dialogs and confirmations |
 | `toast` | 60 | the «new version» notice |
 | `tour` | 70 | the guided tour |
@@ -181,10 +183,19 @@ focus inside, Tab kept, Esc closing.
 and the title, one line of `description` on what the form does, the body,
 and a footer that holds the buttons with `status` on their left («Чтобы
 отправить: …»). `size`: `sm` a confirmation, `md` a short form, `lg` a form
-in two columns, `xl` wide content, `studio` a full workspace (the rating
+in two columns, `form` (below), `xl` wide content, `studio` a full workspace (the rating
 studio). Below `sm` a dialog is a sheet at the bottom of the screen.
 `tone="danger"` marks what withdraws, rejects or ends. Something typed is
 never lost to a stray press: the backdrop does nothing, and Esc or × asks.
+
+**Forms are wide and low** (owner, 2026-12-25). A form that asks for data is
+`size="form"`: 64 rem across, its body the `form-flow` grid, which puts as many
+fields on a row as fit (three on a laptop, one on a phone). A field takes one
+column by itself; a textarea and anything else takes the row; `form-wide` on a
+Field asks for the row (an address, a source); a group that belongs together is
+a `form-row`; a figure with its shortcuts is `FieldGroup column`. Fields go in
+the order a person thinks: what it is about, then the figures on one row, then
+the reason.
 
 * **Press before type.** A choice of up to seven is on the screen, not in a
   list: `ChoiceCards` (a decision, with one line on its consequence),
@@ -333,6 +344,16 @@ delays content.
 * **Flags** are SVG (`CountryFlag`), loaded per country — Windows does not
   draw emoji flags.
 
+### The policyholder's portal (2026-12-25)
+
+The same frame as the staff app, with its own menu in the order a policyholder
+lives with a policy: home; cover (policies, limits); each period (declarations,
+premium); when a buyer does not pay (overdues, claims); papers (submissions,
+offers, contracts); profile. A left menu from 64 rem, a menu sheet below. The home page
+answers three questions top to bottom: how the cover stands (the band), what
+waits for you (`portal/todo.ts`, the most urgent first, one press to each), and
+what the insurer is working on.
+
 ## Dashboard
 
 The first screen of a day (`pages/TodayHero.tsx`): a greeting, the NEXT TASK —
@@ -391,9 +412,11 @@ a bare `type="password"` anywhere else.
   columns show (the first never hides; remembered per person). Row actions
   are revealed on hover by OPACITY (`RowActions reveal`). A search marks what
   matched (`Highlight`). Loading is `SkeletonRows` at the density's height —
-  never a spinner in an empty table. A row's quick view opens in a
-  `SidePanel` beside the list (non-modal: the list stays usable, another row
-  swaps it, Escape closes) with the way to the full page in its footer.
+  never a spinner in an empty table. A row's quick view is a
+  `QuickView` (no side panels: owner, 2026-12-25): a wide, low card in the
+  middle, the facts in columns with the label above the value, «2 из 6» with
+  arrows (and ← →) to the row before and after, and the way to the full page
+  in its footer.
   `BulkBar` appears at the foot once rows are selected. The pieces are
   primitives — `QuickViewButton` (the hover «eye», in `RowActions reveal`
   sized `actionsCol([], 1)`), `SelectCheckbox` (head and row) and
@@ -1069,15 +1092,18 @@ and `data-mode` on `<html>`:
   light passes in dark; the page is a little darker than the cards; black
   stays black and the veil under a dialog (`scrim`) stays the theme's own.
   Page and cards are ink, not grey. «Auto» follows the device and changes with it.
-* **One frame.** The ink frame, the bands and the sign-in panel are the same in
-  every theme and in both modes; a theme shows in the accent and in the band's
-  light. (The pale «light chrome» of October went with the redesign.)
-* **What stays light**: brand surfaces (`data-brand-surface` — the sidebar,
-  hero bands, the card's name bar, the sign-in panel, the portal header, the
-  menu toggle over the menu) keep their ink and their white; documents
-  shown on screen (`data-paper` — the risk report on the Overview tab, a
-  contract) look like paper. Print routes show the house colours (blue,
-  light) whoever prints, and `@media print` is always light.
+* **The frame follows the theme**: menu, top bar and bands are its palest tint
+  in light mode and the dark page's own surface in dark mode. No surface keeps
+  colours of its own any more, except a document shown on screen
+  (`data-paper` — the risk report on the Overview tab, a contract), which looks
+  like paper. Print routes show the house colours (blue, light) whoever
+  prints, and `@media print` is always light.
+* **Eye care** (0108, `data-eye`): off (default), on, or evenings
+  (19:00–07:00 on the device's clock). The surfaces turn warm and a little
+  dimmer, the ink warms with them; `eyeCareTokens` keeps every pair readable
+  and `uiEyeCare.test.ts` measures it. It changes tokens only — no filter over
+  the page. Say what it does (less blue light and glare), not that it heals:
+  evidence that it reduces eye strain is thin.
 
 Never write a colour as hex in a screen component: use a token class, or
 `var(--color-…)` where a library takes a colour (Recharts, SVG). The
@@ -1092,13 +1118,16 @@ Two personal settings, both kept on the server (`src/lib/uiScale.ts`):
   is rem and follows it; the breakpoints are container queries in rem on
   `<body>`, so the layout responds as it would to browser zoom.
 * **Text size** (0081, 100 / 110 / 125 / 140 / 150 %, default 110 %) — only
-  the type. The seven text tokens are `calc(size × var(--ui-text))`; a box
+  the type. `--ui-text` is the chosen size × `TEXT_BASE` (1.1), so the default
+  draws running text at 17 px; paper is pinned to 1. The seven text tokens are
+  `calc(size × var(--ui-text))`; a table column grows with its text, not with
+  its padding (`columnFit.ts`); a box
   that IS a line of text grows with them (`h-text-*`, `leading-text-*` —
   badges, counters); so do the widths reserved for text: table columns
   (the Table primitive), the Agenda's tag and due tracks, the sidebar, the
   hero tiles' least width (they wrap rather than cut a figure). Spacing,
   breakpoints and every other box stay at the zoom. Never size text by
-  anything but a token: an inline SVG label reads `useUiTextScaleValue()`.
+  anything but a token: an inline SVG label reads `useUiTextFactor()`.
 
 Never size text or a box in px — the contract test refuses it; hairlines and
 radii stay px. Print routes hold 100 % of both. `e2e/layout/scale.spec.ts`

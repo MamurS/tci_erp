@@ -158,7 +158,7 @@ export function QueueView() {
             {rows.map((i) => (
               <LinkRow key={i.key} to={i.to} className="transition-colors hover:bg-slate-50">
                 <td>
-                  <Truncate text={i.company} className="max-w-none font-medium text-slate-900" />
+                  <Truncate text={i.company} className="max-w-none font-medium text-slate-800" />
                   <span className="block text-caption whitespace-normal text-slate-500">
                     {[i.country && countryName(i.country), ...i.gaps.map((g) => t(`limits.information.gaps.${g}`))].filter(Boolean).join(' · ') ||
                       t('data.work.noCompany')}

@@ -53,7 +53,7 @@ import { EM_DASH, formatAmount, formatDate, formatMoment, formatPercent } from '
 import { gradeChange, useGradeScale } from '../../../lib/gradeScale'
 import type { GradeBand } from '../../../lib/gradeScale'
 import { tci } from '../../../lib/supabase'
-import { useUiTextScaleValue } from '../../../lib/uiScale'
+import { useUiTextFactor } from '../../../lib/uiScale'
 import { DEEP_LINK_SCROLL_MARGIN, useDeepLinkFocus } from '../../../lib/useDeepLinkFocus'
 import { AdtSection } from '../../limits/AdtSection'
 import { AgencyRatingsPanel } from './AgencyRatingsPanel'
@@ -475,7 +475,7 @@ function ResultView({
       {/* Limit card */}
       <Card className="flex flex-col items-start gap-2 p-5">
         <SectionTitle>{t('rating.limitTitle')}</SectionTitle>
-        <span className="num text-headline font-semibold text-slate-900">
+        <span className="num text-headline font-semibold text-slate-800">
           {formatAmount(limit.suggested_limit, locale)}{' '}
           <span className="text-title font-medium text-slate-500">{limit.currency}</span>
         </span>
@@ -564,7 +564,7 @@ function ResultView({
 /** A strengths / weaknesses column: the chips, or a calm line when none. */
 function FactorGroup({ title, chips, none }: { title: string; chips: FactorChip[]; none: string }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h4 className="mb-2 text-small font-semibold text-slate-600">{title}</h4>
       {chips.length > 0 ? <FactorChipList chips={chips} /> : <p className="text-small text-slate-500">{none}</p>}
     </div>
@@ -594,7 +594,7 @@ function ScoreHistoryChart({
 }) {
   const { t } = useTranslation()
   // SVG labels do not read the type tokens: sized at the person's text size here.
-  const tickSize = `${(0.6875 * useUiTextScaleValue()) / 100}rem`
+  const tickSize = `${0.6875 * useUiTextFactor()}rem`
   // Nothing to draw before the first assessment (the result card says so).
   // A manual rating (0073) has no score to plot.
   const scored = assessments.filter((a) => a.rating_score !== null)

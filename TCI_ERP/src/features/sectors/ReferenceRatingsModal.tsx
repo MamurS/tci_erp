@@ -92,7 +92,7 @@ export function ReferenceRatingsModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Gauge />}
       open
       title={t('risk.reference.title')}
@@ -132,7 +132,7 @@ export function ReferenceRatingsModal({
             <CountryPicker value={country} onChange={setCountry} invalid={Boolean(shown('country'))} aria-label={t('risk.countries.fields.country')} />
           </Field>
           {country && (
-            <p className="-mt-2 flex flex-wrap items-center gap-2 text-caption text-slate-500">
+            <p className="flex flex-wrap items-center gap-2 text-caption text-slate-500">
               {t('risk.reference.one.now')}
               {current ? <ReferenceRatingBadge rating={current} /> : <span>{t('risk.reference.none')}</span>}
             </p>
@@ -187,7 +187,7 @@ export function ReferenceRatingsModal({
         </Field>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('risk.reference.asOf')} hint={t('risk.reference.asOfHint')} error={shown('asOf')}>
           <DateInput value={asOf} onChange={setAsOf} max={todayIso()} invalid={Boolean(shown('asOf'))} required />
         </Field>

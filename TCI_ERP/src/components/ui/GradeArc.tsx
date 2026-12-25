@@ -22,31 +22,9 @@ export function GradeArc({ className = '' }: { className?: string }) {
     <svg viewBox="0 0 1000 500" className={className} aria-hidden="true">
       {GRADES.map((g, i) => (
         <g key={g} fill="none" stroke={`var(--color-grade-${g})`}>
-          <path d={segment(455, i * step + GAP / 2, (i + 1) * step - GAP / 2)} strokeWidth="34" />
-          <path
-            d={segment(395, i * step + GAP / 2, (i + 1) * step - GAP / 2)}
-            strokeWidth="60"
-            opacity="0.16"
-          />
+          <path d={segment(455, i * step + GAP / 2, (i + 1) * step - GAP / 2)} strokeWidth="46" opacity="0.55" />
         </g>
       ))}
-      {Array.from({ length: 71 }, (_, i) => (
-        <path
-          key={i}
-          d={`M ${point(345, (i * 180) / 70)} L ${point(i % 10 === 0 ? 318 : 332, (i * 180) / 70)}`}
-          stroke="white"
-          strokeWidth="2"
-          opacity={i % 10 === 0 ? 0.55 : 0.22}
-        />
-      ))}
-      <path
-        d={`M ${point(60, 52)} L ${point(425, 52)}`}
-        stroke="white"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      <circle cx="500" cy="500" r="52" fill="white" opacity="0.12" />
-      <circle cx="500" cy="500" r="20" fill="white" />
     </svg>
   )
 }

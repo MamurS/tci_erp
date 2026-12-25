@@ -126,7 +126,7 @@ export function RequestsPage() {
 
       <div data-tour="requests-queue">
         {isLoading ? (
-          <Table id="requests" yields={[6, 5]} columns={COLUMNS}>
+          <Table id="requests" yields={[6, 5, 2]} columns={COLUMNS}>
             {tableHead}
             <tbody>
               <SkeletonRows columns={COLUMNS.length} />
@@ -151,7 +151,7 @@ export function RequestsPage() {
         ) : asBoard ? (
           <SubmissionBoard rows={filtered} />
         ) : (
-          <Table id="requests" yields={[6, 5]} columns={COLUMNS} stickyHead freezeFirst>
+          <Table id="requests" yields={[6, 5, 2]} columns={COLUMNS} stickyHead freezeFirst>
             {tableHead}
             <tbody>
               {filtered.map((r) => (

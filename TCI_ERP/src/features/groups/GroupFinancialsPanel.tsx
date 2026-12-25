@@ -154,7 +154,7 @@ function Figure({
     <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
       <p className="text-caption text-slate-500">{label}</p>
       {/* Null is "—", never 0: absent is not nil (DESIGN.md). */}
-      <p className="mt-0.5 text-body font-semibold text-slate-900 tabular-nums">
+      <p className="mt-0.5 text-body font-semibold text-slate-800 tabular-nums">
         {value === null || value === undefined ? '—' : formatAmount(Number(value), locale)}
       </p>
     </div>

@@ -259,7 +259,7 @@ function HistoryList({ grants }: { grants: AuthorityGrant[] }) {
     <Card className="p-5">
       <button
         type="button"
-        className="text-body font-semibold text-slate-900"
+        className="text-body font-semibold text-slate-800"
         onClick={() => setOpen((v) => !v)}
       >
         {open ? '▾' : '▸'} {t('admin.expiredGrants', { count: grants.length })}

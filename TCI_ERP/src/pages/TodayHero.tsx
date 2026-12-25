@@ -47,19 +47,18 @@ export function TodayHero() {
   return (
     <section
       data-hero
-      data-brand-surface
-      className="relative -mt-2 overflow-hidden rounded-xl bg-frame text-white shadow-card lg:-mt-3"
+      className="relative -mt-2 overflow-hidden rounded-xl text-slate-800 lg:-mt-3"
     >
       <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
       <div className="relative flex flex-col gap-5 p-5 sm:p-7">
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div className="relative z-[1] min-w-0">
-            <p className="text-small text-white/85">
+            <p className="text-small text-slate-700">
               {formatLongDate(now, i18n.language)}
               {' · '}
               {roles.length ? roles.map((r) => t(`roles.${r}`)).join(' · ') : t('roles.unassigned')}
             </p>
-            <h1 className="mt-1 flex flex-wrap items-center gap-3 font-display text-display leading-tight font-semibold text-white">
+            <h1 className="mt-1 flex flex-wrap items-center gap-3 font-display text-display leading-tight font-semibold text-slate-800">
               {t(`dashboard.greeting.${dayPart(now)}`)}
               {Help && <span className="phone:hidden"><Help inverse /></span>}
               {isStaff(roles) && <DemoModeChip />}
@@ -77,7 +76,7 @@ export function TodayHero() {
                 />
               )}
             </TradeMap>
-            <figcaption className="relative ml-auto w-fit rounded-md bg-frame/70 px-2 py-1 text-right text-caption text-white/85">
+            <figcaption className="relative ml-auto w-fit rounded-md bg-white/60 px-2 py-1 text-right text-caption text-slate-700">
               {t('dashboard.map.note')}
             </figcaption>
           </figure>
@@ -131,12 +130,12 @@ function NextTask({ now }: { now: Date }) {
   const subjects = useTaskSubjects(task ? [task] : [])
   if (!agenda.data)
     return (
-      <div className="mt-5 h-32 max-w-xl animate-pulse rounded-lg bg-white/8" aria-hidden="true" />
+      <div className="mt-5 h-32 max-w-xl animate-pulse rounded-lg bg-white/55" aria-hidden="true" />
     )
   if (!task) {
     return (
-      <p className="mt-5 flex items-center gap-2 text-lead text-white/85">
-        <CheckCircle2 className="size-5 text-success-300" />
+      <p className="mt-5 flex items-center gap-2 text-lead text-slate-700">
+        <CheckCircle2 className="size-5 text-success-600" />
         {t('dashboard.next.clear')}
       </p>
     )
@@ -144,15 +143,15 @@ function NextTask({ now }: { now: Date }) {
   const late = isOverdue(task, now)
   const subject = subjectFor(task, subjects.data)
   return (
-    <div className="mt-5 max-w-xl rounded-lg bg-frame/55 p-4 ring-1 ring-white/15 backdrop-blur-md">
-      <p className="flex items-center gap-2 text-caption font-medium text-white/85">
+    <div className="mt-5 max-w-xl rounded-lg bg-white/60 p-4 ring-1 ring-slate-200 backdrop-blur-md">
+      <p className="flex items-center gap-2 text-caption font-medium text-slate-700">
         <span
           aria-hidden
           className={`size-2 rounded-full ${late ? 'bg-danger-400' : 'bg-accent-400'}`}
         />
         {t('dashboard.next.title')}
         {task.due_at && (
-          <span className={late ? 'text-danger-200' : ''}>
+          <span className={late ? 'text-danger-700' : ''}>
             ·{' '}
             {t(late ? 'agenda.overdueSince' : 'agenda.dueBy', {
               moment: formatDue(task.due_at, i18n.language),
@@ -160,14 +159,14 @@ function NextTask({ now }: { now: Date }) {
           </span>
         )}
       </p>
-      <p className="mt-1 text-lead font-semibold text-white">
+      <p className="mt-1 text-lead font-semibold text-slate-800">
         {t(taskTitleKey(task, now), {
           ...formatTaskParams(task.params, i18n.language),
           subject: subject ?? EM_DASH,
         })}
       </p>
       {contextFor(task, subjects.data) && (
-        <p className="mt-0.5 truncate text-small text-white/85">
+        <p className="mt-0.5 truncate text-small text-slate-700">
           {contextFor(task, subjects.data)}
         </p>
       )}
@@ -179,7 +178,7 @@ function NextTask({ now }: { now: Date }) {
         {tasks.length > 1 && (
           <Link
             to="/agenda"
-            className="text-small font-medium text-white/85 underline-offset-4 hover:text-white hover:underline"
+            className="text-small font-medium text-slate-700 underline-offset-4 hover:text-slate-800 hover:underline"
           >
             {t('dashboard.next.more', { count: tasks.length - 1 })}
           </Link>
@@ -231,17 +230,17 @@ function CountryLabels({
         onMouseLeave={() => onActive(null)}
         onFocus={() => onActive(c.country)}
         onBlur={() => onActive(null)}
-        className={`absolute flex max-w-[34%] flex-col rounded-md px-2 py-0.5 leading-tight whitespace-nowrap transition-[background-color,opacity] focus-visible:outline-2 focus-visible:outline-white ${
+        className={`absolute flex max-w-[34%] flex-col rounded-md px-2 py-0.5 leading-tight whitespace-nowrap transition-[background-color,opacity] focus-visible:outline-2 focus-visible:outline-accent-500 ${
           SIDE[label.side]
-        } ${active === c.country ? 'bg-frame/80' : active ? 'opacity-40' : ''}`}
+        } ${active === c.country ? 'bg-white/85' : active ? 'opacity-40' : ''}`}
       >
-        <span className="w-full truncate text-caption font-medium text-white [text-shadow:0_0_6px_var(--color-frame),0_0_2px_var(--color-frame)]">
+        <span className="w-full truncate text-caption font-medium text-slate-800 [text-shadow:0_0_6px_var(--color-white),0_0_2px_var(--color-white)]">
           {name(c.country)}
         </span>
-        <span className="flex items-center gap-2 text-caption text-white/85 tabular-nums [text-shadow:0_0_6px_var(--color-frame),0_0_2px_var(--color-frame)]">
+        <span className="flex items-center gap-2 text-caption text-slate-700 tabular-nums [text-shadow:0_0_6px_var(--color-white),0_0_2px_var(--color-white)]">
           {formatCompact(c.amount, i18n.language, 1)}
           {c.missingRates > 0 && '+'}
-          {c.worst && <b className="font-semibold text-white">{c.worst}</b>}
+          {c.worst && <b className="font-semibold text-slate-800">{c.worst}</b>}
         </span>
       </Link>
     )

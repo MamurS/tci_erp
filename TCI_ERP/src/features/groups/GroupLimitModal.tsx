@@ -63,7 +63,7 @@ export function GroupLimitModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Network />}
       open={open}
       onClose={onClose}
@@ -84,11 +84,11 @@ export function GroupLimitModal({
         </>
       }
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="form-row">
         <p className="text-small text-slate-500">
           {t('groups.limitModalHint', { name: ultimateParentName })}
         </p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('groups.fields.maxAmount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={currency} />
           </Field>

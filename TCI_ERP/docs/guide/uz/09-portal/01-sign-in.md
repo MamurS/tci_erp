@@ -18,7 +18,7 @@ Birinchi kirish va parolni almashtirish.
 
 ## Natija
 
-{{ui:portal.nav.policies}} bo‘limi ochiladi.
+{{ui:portal.nav.home}} bo‘limi ochiladi.
 
 ## Ko‘p uchraydigan xatolar
 

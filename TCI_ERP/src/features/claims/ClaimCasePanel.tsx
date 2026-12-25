@@ -227,7 +227,7 @@ function Waterfall({ trace, claim }: { trace: IndemnityTrace; claim: Claim }) {
           <li key={r.key} className="text-small">
             <span className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="min-w-0 text-slate-700">{r.label}</span>
-              <span className={`font-semibold tabular-nums ${r.failed ? 'text-danger-700' : 'text-slate-900'}`}>
+              <span className={`font-semibold tabular-nums ${r.failed ? 'text-danger-700' : 'text-slate-800'}`}>
                 {money(r.amount)}
               </span>
             </span>

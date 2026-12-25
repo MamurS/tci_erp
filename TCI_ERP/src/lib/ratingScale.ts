@@ -25,8 +25,8 @@ export const SCALE_LABEL_KEYS: Record<ScalePoint, string> = {
   100: 'insolvent',
 }
 
-/** Five colours, used in pairs (10/20, 30/40, …), measured from the reference. */
-export const SCALE_COLORS = ['#17b81a', '#a6c419', '#f2a900', '#f2661a', '#ee1c1c'] as const
+/** Five colours, used in pairs (10/20, 30/40, …), soft steps of the grade hues. */
+export const SCALE_COLORS = ['#5cb89f', '#a3bf6b', '#e3bd5c', '#e09566', '#dc7272'] as const
 
 export function colorForPoint(point: ScalePoint): string {
   return SCALE_COLORS[Math.floor((point - 10) / 20)]

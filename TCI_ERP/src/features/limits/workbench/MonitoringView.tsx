@@ -61,7 +61,7 @@ export function MonitoringView() {
         // One list under another, full width: side by side the halves left
         // the buyer's name about 100px at 1280 and cut every one of them.
         <div className="grid gap-5">
-          <TableCard columns={[COL.fill, COL.code, COL.moneyShort, COL.days]}
+          <TableCard yields={[1]} columns={[COL.fill, COL.code, COL.moneyShort, COL.days]}
             title={t('limits.workbench.monitoring.reviews', { days: REVIEW_WINDOW_DAYS })}
             hint={t('limits.workbench.monitoring.reviewsHint')}
             empty={reviews.length ? null : t('portfolio.credit.noReviews')}
@@ -134,7 +134,7 @@ export function MonitoringView() {
             ))}
           </TableCard>
 
-          <TableCard columns={[COL.fill, COL.fill, COL.moneyShort, COL.days, labelCol('monitoringSuspension')]}
+          <TableCard yields={[1]} columns={[COL.fill, COL.fill, COL.moneyShort, COL.days, labelCol('monitoringSuspension')]}
             title={t('limits.workbench.monitoring.noas')}
             hint={t('limits.workbench.monitoring.noasHint')}
             empty={openNoas.length ? null : t('limits.workbench.monitoring.noNoas')}

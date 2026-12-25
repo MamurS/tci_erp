@@ -154,7 +154,7 @@ export function PasteDialog({
                     {l.code && <span className="num mr-2 text-caption text-slate-500">{l.code}</span>}
                     {l.caption}
                   </span>
-                  <span className="num shrink-0 font-medium text-slate-900">{formatAmount(values[l.key]!, locale)}</span>
+                  <span className="num shrink-0 font-medium text-slate-800">{formatAmount(values[l.key]!, locale)}</span>
                 </li>
               ))}
             </ul>

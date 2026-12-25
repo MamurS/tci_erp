@@ -272,7 +272,7 @@ export function PolicyFormPage() {
             <TermsReading draft={form} baseline={baseline} warnings={warnings} missing={missing} />
             {previous && (
               <div className="mt-5 border-t border-slate-100 pt-4">
-                <h3 className="mb-2 text-body font-semibold text-slate-900">{t('policies.studio.previousYear')}</h3>
+                <h3 className="mb-2 text-body font-semibold text-slate-800">{t('policies.studio.previousYear')}</h3>
                 <Experience policyId={previous.id} currency={previous.currency_code} />
               </div>
             )}

@@ -86,7 +86,7 @@ export function DemoModeChip() {
       data-tour="demo-mode"
       disabled={save.isPending}
       onClick={() => save.mutate(!on)}
-      className="inline-flex h-9 items-center gap-2 rounded-md border border-white/40 px-3 text-small font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none disabled:opacity-60"
+      className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 px-3 text-small font-semibold text-slate-800 hover:bg-white/70 focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none disabled:opacity-60"
     >
       <FlaskConical className="size-4 shrink-0" aria-hidden />
       {on ? t('demo.mode.leave') : t('demo.mode.enter')}

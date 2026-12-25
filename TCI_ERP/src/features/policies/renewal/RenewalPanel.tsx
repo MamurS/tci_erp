@@ -138,10 +138,9 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
     }
   }
   return (
-    <Modal
+    <Modal size="form"
       icon={<CalendarSync />}
       open
-      wide
       onClose={onClose}
       description={policy.legal_entities?.name}
       title={t('policies.renewal.title', { number: policy.policy_number })}
@@ -157,10 +156,10 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
       }
     >
       <div className="rounded-xl bg-slate-50 p-4">
-        <h3 className="mb-3 text-small font-semibold text-slate-900">{t('policies.studio.previousYear')}</h3>
+        <h3 className="mb-3 text-small font-semibold text-slate-800">{t('policies.studio.previousYear')}</h3>
         <Experience policyId={policy.id} currency={policy.currency_code} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="form-row">
         <Field label={t('policies.fields.policyNumber')}>
           <Input value={number} onChange={(e) => setNumber(e.target.value)} />
         </Field>
@@ -173,7 +172,7 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
       </div>
       {inception > dates.inception && <Callout tone="warn" title={t('policies.renewal.gap')} />}
       <div>
-        <h3 className="mb-2 text-small font-semibold text-slate-900">{t('policies.renewal.next')}</h3>
+        <h3 className="mb-2 text-small font-semibold text-slate-800">{t('policies.renewal.next')}</h3>
         <ol className="flex list-decimal flex-col gap-1 pl-5 text-small text-slate-600">
           {(['draft', 'terms', 'limits'] as const).map((step) => (
             <li key={step}>{t(`policies.renewal.steps.${step}`)}</li>

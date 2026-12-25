@@ -127,7 +127,7 @@ function PrintPageRules({ t }: { t: TFunction }) {
   size: A4;
   margin: 11mm 12mm 15mm;
   @bottom-left { content: ${cssString(`© ${BRAND.copyright} ${new Date().getFullYear()}`)}; color: #666666; ${box} }
-  @bottom-center { content: ${cssString(`${t('report.tagline')}`)}; color: #2f4ce3; font-weight: 600; ${box} }
+  @bottom-center { content: ${cssString(`${t('report.tagline')}`)}; color: #3a59ad; font-weight: 600; ${box} }
   @bottom-right { content: ${pageCounterContent(t('report.pageOf', { page: PAGE, pages: PAGES }), PAGE, PAGES)}; color: #666666; ${box} }
 }`
   return <style>{css}</style>

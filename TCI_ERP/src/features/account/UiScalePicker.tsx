@@ -4,6 +4,7 @@
  * - «Цветовая тема» (colour theme, 0082): the brand colours;
  * - «Текст на цветных метках» (0089): white or dark text on coloured badges;
  * - «Светлая или тёмная» (0082): light, dark, or as the device;
+ * - «Защита зрения» (0108): warmer, dimmer colours — on, off, evenings;
  * - «Масштаб» (zoom, 0076): the whole interface at 100–200 %;
  * - «Размер текста» (text size, 0081): only the type, 100–150 %; spacing,
  *   boxes and the layout stay as the zoom sets them.
@@ -13,9 +14,9 @@
 import { useTranslation } from 'react-i18next'
 
 import { UI_SCALES, UI_TEXT_SCALES, useUiScaleValue, useUiTextScaleValue } from '../../lib/uiScale'
-import { UI_BADGE_INKS, UI_MODES, UI_THEMES, useUiBadgeInkValue, useUiModeValue, useUiThemeValue } from '../../lib/uiTheme'
+import { UI_BADGE_INKS, UI_EYE_CARE, UI_MODES, UI_THEMES, useUiBadgeInkValue, useUiEyeCareValue, useUiModeValue, useUiThemeValue } from '../../lib/uiTheme'
 import type { UiTheme } from '../../lib/uiTheme'
-import { useSaveUiBadgeInk, useSaveUiScale, useSaveUiTextScale, useSaveUiTheme } from './uiScaleApi'
+import { useSaveUiBadgeInk, useSaveUiEyeCare, useSaveUiScale, useSaveUiTextScale, useSaveUiTheme } from './uiScaleApi'
 
 /** Each theme's own colour (tokens.css `--color-swatch-*`), as literal
  * classes so Tailwind emits them. */
@@ -42,7 +43,7 @@ function ThemeChoice({ label, value, onPick }: { label: string; value: UiTheme; 
             onClick={() => onPick(theme)}
             className={`flex items-center gap-2 rounded-md border px-3 py-1 text-small transition-colors ${
               active
-                ? 'border-accent-600 bg-accent-50 font-semibold text-slate-900'
+                ? 'border-accent-600 bg-accent-50 font-semibold text-slate-800'
                 : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -104,6 +105,8 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
   const saveTheme = useSaveUiTheme()
   const badgeInk = useUiBadgeInkValue()
   const saveInk = useSaveUiBadgeInk()
+  const eye = useUiEyeCareValue()
+  const saveEye = useSaveUiEyeCare()
   const heading = compact
     ? 'mb-2 text-caption font-medium text-slate-500'
     : 'text-body font-medium text-slate-800'
@@ -124,6 +127,17 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
           value={mode}
           onPick={(v) => saveTheme.mutate({ mode: v })}
           format={(v) => t(`account.uiTheme.mode.${v}`)}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <span className={heading}>{t('account.uiEyeCare.title')}</span>
+        {!compact && <span className="text-small text-slate-600">{t('account.uiEyeCare.hint')}</span>}
+        <ScaleChoice
+          label={t('account.uiEyeCare.title')}
+          values={UI_EYE_CARE}
+          value={eye}
+          onPick={(v) => saveEye.mutate(v)}
+          format={(v) => t(`account.uiEyeCare.${v}`)}
         />
       </div>
       <div className="flex flex-col gap-2">
@@ -157,7 +171,7 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
           onPick={(v) => saveScale.mutate(v)}
         />
       </div>
-      {(saveScale.isError || saveText.isError || saveTheme.isError || saveInk.isError) && (
+      {(saveScale.isError || saveText.isError || saveTheme.isError || saveInk.isError || saveEye.isError) && (
         <span className="text-small text-slate-500" role="status">
           {t('account.uiScale.notSaved')}
         </span>

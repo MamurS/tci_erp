@@ -19,13 +19,13 @@ import type { GoodDirection } from './kpi'
 const DELTA_TONES = {
   pos: 'text-success-600',
   neg: 'text-danger-600',
-  neutral: 'text-slate-500',
+  neutral: 'text-slate-600',
 } as const
 // On the navy hero band: light steps of the same hues.
 const DELTA_TONES_INVERSE = {
-  pos: 'text-success-200',
-  neg: 'text-danger-200',
-  neutral: 'text-accent-100',
+  pos: 'text-success-600',
+  neg: 'text-danger-600',
+  neutral: 'text-slate-600',
 } as const
 
 export interface KpiCardProps {
@@ -84,16 +84,16 @@ export function KpiCard({
       [title, typeof meta === 'string' ? meta : null].filter(Boolean).join('\n') || undefined
     const figure = (
       <>
-        <span className="text-caption font-medium whitespace-nowrap text-accent-100">{label}</span>
-        <span className="flex items-baseline gap-2 font-display text-title leading-none font-semibold whitespace-nowrap text-white tabular-nums">
+        <span className="text-caption font-medium whitespace-nowrap text-slate-600">{label}</span>
+        <span className="flex items-baseline gap-2 font-display text-title leading-none font-semibold whitespace-nowrap text-slate-800 tabular-nums">
           {value}
           {unit && (
-            <span className="font-sans text-caption font-medium text-accent-100">{unit}</span>
+            <span className="font-sans text-caption font-medium text-slate-600">{unit}</span>
           )}
           {ribbon && <span aria-hidden className={`size-2.5 self-center rounded-full ${ribbon}`} />}
         </span>
         {figures === 'detail' && meta && (
-          <span className="text-caption whitespace-nowrap text-accent-100">{meta}</span>
+          <span className="text-caption whitespace-nowrap text-slate-600">{meta}</span>
         )}
       </>
     )
@@ -103,7 +103,7 @@ export function KpiCard({
         to={to}
         data-kpi
         title={hint}
-        className={`${cls} underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200`}
+        className={`${cls} underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-500`}
       >
         {figure}
       </Link>
@@ -117,11 +117,11 @@ export function KpiCard({
     <>
       {ribbon && <span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${ribbon}`} />}
       <span
-        className={`flex items-start justify-between gap-2 text-caption font-medium ${inv ? 'text-accent-100' : 'text-slate-500'}`}
+        className={`flex items-start justify-between gap-2 text-caption font-medium ${inv ? 'text-slate-600' : 'text-slate-600'}`}
       >
         <span className="min-w-0">{label}</span>
         {icon && (
-          <span className={`${inv ? 'text-sky-200' : 'text-slate-500'} [&_svg]:size-4`}>
+          <span className={`${inv ? 'text-accent-700' : 'text-slate-600'} [&_svg]:size-4`}>
             {icon}
           </span>
         )}
@@ -130,13 +130,13 @@ export function KpiCard({
         <span
           // A long figure breaks at its space («≈ 203.2» / «млн») rather
           // than be cut when the text size grows.
-          className={`font-display leading-none font-semibold tabular-nums ${inv ? 'text-headline text-white phone:text-title' : 'text-headline text-slate-900'}`}
+          className={`font-display leading-none font-semibold tabular-nums ${inv ? 'text-headline text-slate-800 phone:text-title' : 'text-headline text-slate-800'}`}
         >
           {value}
         </span>
         {unit && (
           <span
-            className={`text-small font-medium whitespace-nowrap ${inv ? 'text-accent-100' : 'text-slate-500'}`}
+            className={`text-small font-medium whitespace-nowrap ${inv ? 'text-slate-600' : 'text-slate-600'}`}
           >
             {unit}
           </span>
@@ -144,12 +144,12 @@ export function KpiCard({
       </span>
       <span className="flex min-w-0 flex-col gap-2">
         {delta && meta && (
-          <span className={`text-caption ${inv ? 'text-accent-100' : 'text-slate-500'}`}>
+          <span className={`text-caption ${inv ? 'text-slate-600' : 'text-slate-600'}`}>
             {meta}
           </span>
         )}
         <span className={path ? 'flex min-h-6 items-end justify-between gap-3' : 'flex items-end'}>
-          <span className={`min-w-0 text-caption ${inv ? 'text-accent-100' : 'text-slate-500'}`}>
+          <span className={`min-w-0 text-caption ${inv ? 'text-slate-600' : 'text-slate-600'}`}>
             {delta ? (
               <>
                 <span
@@ -169,7 +169,7 @@ export function KpiCard({
               <path
                 d={path}
                 fill="none"
-                stroke={inv ? 'var(--color-sky-300)' : 'var(--color-data-1)'}
+                stroke={inv ? 'var(--color-accent-400)' : 'var(--color-data-1)'}
                 strokeWidth={inv ? 2 : 1.5}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -182,7 +182,7 @@ export function KpiCard({
     </>
   )
   const className = inv
-    ? 'relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-lg bg-white/8 px-4 py-4 text-left ring-1 ring-white/12 backdrop-blur-sm'
+    ? 'relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-lg bg-white/55 px-4 py-4 text-left ring-1 ring-slate-200 backdrop-blur-sm'
     : 'relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-lg border border-slate-200 bg-white px-4 py-4 text-left shadow-card'
   return to ? (
     <Link
@@ -190,7 +190,7 @@ export function KpiCard({
       data-kpi
       className={`${className} transition-colors focus-visible:outline-2 ${
         inv
-          ? 'hover:bg-white/15 focus-visible:outline-sky-200'
+          ? 'hover:bg-white/70 focus-visible:outline-accent-500'
           : 'hover:border-slate-300 focus-visible:outline-sky-500'
       }`}
     >

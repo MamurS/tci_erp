@@ -23,11 +23,11 @@ import {
   LinkButton,
   LinkRow,
   PageHeader,
+  QuickView,
   QuickViewButton,
   RowActions,
   Segmented,
   SelectCheckbox,
-  SidePanel,
   SkeletonRows,
   Table,
   TableSettings,
@@ -226,9 +226,11 @@ export function ClaimsPage() {
         </Button>
       </BulkBar>
 
-      <SidePanel
-        open={peek !== undefined}
-        title={peek?.buyer_name}
+      <QuickView
+        shown={peek?.id ?? null}
+        ids={rowIds}
+        onShow={setPeekId}
+        title={peek?.buyer_name ?? ''}
         meta={
           peek && (
             <>
@@ -243,11 +245,10 @@ export function ClaimsPage() {
             </>
           )
         }
-        onClose={() => setPeekId(null)}
         footer={peek && <LinkButton to={`/claims/${peek.id}`}>{t('claims.quickView.openClaim')}</LinkButton>}
       >
         {peek && <ClaimSummary claim={peek} />}
-      </SidePanel>
+      </QuickView>
     </div>
   )
 }

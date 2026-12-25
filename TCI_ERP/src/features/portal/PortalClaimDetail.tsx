@@ -242,10 +242,9 @@ function AddInvoice({ claim, onError }: { claim: ClientClaim; onError: (e: unkno
       <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
         {t('portal.claims.actions.addInvoice')}
       </Button>
-      <Modal
+      <Modal size="form"
         icon={<ShieldAlert />}
         open={open}
-        wide
         title={t('portal.claims.actions.addInvoice')}
         onClose={close}
         footer={
@@ -275,7 +274,7 @@ function AddInvoice({ claim, onError }: { claim: ClientClaim; onError: (e: unkno
           </>
         }
       >
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('portal.claims.fields.invoiceNumber')}>
             <Input value={form.invoice_number} onChange={set('invoice_number')} autoFocus />
           </Field>

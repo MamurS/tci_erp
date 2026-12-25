@@ -13,6 +13,16 @@ export function widthRem(width: string): number {
   return [...width.matchAll(/([\d.]+)rem/g)].reduce((sum, m) => sum + Number(m[1]), 0)
 }
 
+/** Two sides of a cell's padding, in rem: ordinary rows and `dense` ones. */
+export const CELL_PAD = { normal: 2, dense: 1.5 } as const
+
+/** What the box offers, in rem at 100 % text: a column's TEXT grows with the
+ * person's text size, its padding does not, so each column drawn needs a
+ * little less than its width times the size. */
+export function boxAtFullText(boxRem: number, text: number, drawn: number, pad: number): number {
+  return boxRem <= 0 ? 0 : (boxRem + drawn * pad * (text - 1)) / text
+}
+
 /** What the table needs with these columns out, in rem at 100 % text. */
 export function neededRem(columns: readonly string[], fillMin: string, out: readonly number[]): number {
   return columns.reduce((sum, c, i) => (out.includes(i) ? sum : sum + widthRem(c === 'fill' ? fillMin : c)), 0)

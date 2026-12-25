@@ -82,7 +82,7 @@ export function SidebarToggle({
       aria-controls={controls}
       className={`relative flex size-9 shrink-0 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none ${
         tone === 'inverse'
-          ? 'text-white/65 hover:bg-white/10 hover:text-white focus-visible:ring-white/60'
+          ? 'text-slate-600 hover:bg-white/70 hover:text-slate-800 focus-visible:ring-accent-400'
           : 'text-slate-500 hover:bg-slate-100 hover:text-accent-600 focus-visible:ring-accent-400'
       }`}
     >
@@ -95,10 +95,10 @@ export function SidebarToggle({
             role="tooltip"
             data-overlay="tooltip"
             style={{ ...anchoredStyle(place, zIndex), maxHeight: undefined }}
-            className="pointer-events-none flex items-center gap-2 rounded-md bg-slate-900 px-2 py-1 text-caption font-medium whitespace-nowrap text-white shadow-lg"
+            className="pointer-events-none flex items-center gap-2 rounded-md bg-slate-800 px-2 py-1 text-caption font-medium whitespace-nowrap text-white shadow-lg"
           >
             {label}
-            <span className="text-white/70">{isMac ? '⌘B' : 'Ctrl+B'}</span>
+            <span className="text-white/80">{isMac ? '⌘B' : 'Ctrl+B'}</span>
           </span>
         </Portal>
       )}

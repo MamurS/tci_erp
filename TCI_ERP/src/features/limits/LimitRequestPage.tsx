@@ -293,7 +293,7 @@ export function LimitRequestPage() {
         }
         subtitle={
           <span>
-            <Link to="/limits" className="text-sky-200 hover:text-white hover:underline">
+            <Link to="/limits" className="text-accent-700 hover:text-slate-800 hover:underline">
               {t('nav.limits')}
             </Link>
             {/* A pre-bind request has no policy yet: the submission is where
@@ -303,7 +303,7 @@ export function LimitRequestPage() {
                 {' / '}
                 <Link
                   to={`/policies/${request.policy_id}`}
-                  className="text-sky-200 hover:text-white hover:underline"
+                  className="text-accent-700 hover:text-slate-800 hover:underline"
                 >
                   {request.policies?.policy_number ?? EM_DASH}
                 </Link>
@@ -314,7 +314,7 @@ export function LimitRequestPage() {
                 {' / '}
                 <Link
                   to={`/requests/${request.insurance_request_id}`}
-                  className="text-sky-200 hover:text-white hover:underline"
+                  className="text-accent-700 hover:text-slate-800 hover:underline"
                 >
                   {request.insurance_requests?.request_number ?? t('limits.fromSubmission')}
                 </Link>

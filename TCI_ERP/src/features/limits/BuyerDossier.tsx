@@ -190,7 +190,7 @@ function Fact({
   return (
     <div className="flex min-w-0 flex-col">
       <dt className="text-caption text-slate-500">{label}</dt>
-      <dd className={`mt-auto pt-1 font-display text-title font-bold tabular-nums ${tone === 'neg' ? 'text-neg-500' : 'text-slate-900'}`}>
+      <dd className={`mt-auto pt-1 font-display text-title font-bold tabular-nums ${tone === 'neg' ? 'text-neg-500' : 'text-slate-800'}`}>
         {children}
       </dd>
       <dd className="text-caption text-slate-500">{note}</dd>
@@ -237,7 +237,7 @@ function YearsTable({ years, locale }: { years: ReturnType<typeof dossierYears>;
             {years.map((y) => (
               <td
                 key={y.year}
-                className={`num py-2 pl-3 text-right whitespace-nowrap ${row.bad?.(y) ? 'text-neg-500' : 'text-slate-900'}`}
+                className={`num py-2 pl-3 text-right whitespace-nowrap ${row.bad?.(y) ? 'text-neg-500' : 'text-slate-800'}`}
               >
                 {row.cell(y)}
               </td>

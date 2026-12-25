@@ -66,7 +66,7 @@ export function BuyerProposalsSection() {
         <tbody>
           {proposals.map((proposal) => (
             <tr key={proposal.id}>
-              <td className="font-medium text-slate-900">
+              <td className="font-medium text-slate-800">
                 <span className="flex min-w-0 flex-wrap items-center gap-2 whitespace-normal">
                   {proposal.proposed_name}
                   <Badge tone="warn">{t('limits.proposals.fromClient')}</Badge>

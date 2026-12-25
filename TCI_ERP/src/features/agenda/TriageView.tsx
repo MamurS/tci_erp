@@ -245,7 +245,7 @@ function QueueItem({
         } ${gone ? 'opacity-60' : ''}`}
       >
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-body font-semibold ${gone ? 'text-slate-600 line-through' : selected ? 'text-accent-700' : 'text-slate-900'}`}>
+          <span className={`block truncate text-body font-semibold ${gone ? 'text-slate-600 line-through' : selected ? 'text-accent-700' : 'text-slate-800'}`}>
             {what}
           </span>
           <span className="block truncate text-caption text-slate-600">
@@ -440,7 +440,7 @@ function DetailPanel({
             <OwnerAvatar task={lead} staff={staff} />
           </span>
         </div>
-        <h2 className="mt-3 text-title leading-snug font-semibold text-slate-900">
+        <h2 className="mt-3 text-title leading-snug font-semibold text-slate-800">
           {row.kind === 'collapsed'
             ? t(`agenda.row.collapsed.${row.displayType}`, { count: row.items.length })
             : rowTitle(row, t, locale, undefined, null)}
@@ -527,7 +527,7 @@ function DetailPanel({
                   </span>
                   <div className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-4 py-3">
                     <p className="text-small text-slate-600">
-                      <span className="font-semibold text-slate-900">{entry.who}</span>
+                      <span className="font-semibold text-slate-800">{entry.who}</span>
                       {entry.role && ` · ${entry.role}`} · {formatMoment(entry.at, locale)}
                     </p>
                     <p className="mt-1 text-body whitespace-pre-line text-slate-800">{entry.body}</p>

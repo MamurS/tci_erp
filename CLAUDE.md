@@ -1376,10 +1376,10 @@ itself.
   applied 2026-12-25 at merge** (ledger text md5-identical to the file): the
   two functions it replaces verified identical to a local replay of 0106
   first, all four identical afterwards; the test's cases run with role
-  impersonation (forced rollback, nothing left behind) except a successful
-  `create_insurance_request` and the removal of a buyer, proved on the local
-  replay only — `insurance_request_seq` stood below the numbers of hand-made
-  demo submissions, so the next number was already taken
+  impersonation (forced rollback, nothing left behind); `insurance_request_seq` stood
+  below the numbers of hand-made demo submissions and was moved past them (to
+  11) at the owner's request, after which a submission was created and rolled
+  back the same way
 - [x] A new application (owner, 2026-12-24: «абсолютно новое приложение»; NO
   migration): an ink frame around a light sheet, cobalt accent, Inter
   everywhere, no capitals; the home opens with the NEXT TASK and a map of the
@@ -1391,6 +1391,15 @@ itself.
   past their cards — held by `controls.test.ts` and
   `e2e/layout/clipping.spec.ts`. Rules of authority, four eyes and sanctions
   are untouched. See DESIGN.md
+- [x] Calm colours, larger text, eye care, wide forms, the portal redone (owner,
+  2026-12-25; migration 0108): the ink frame became a pale tint of the theme;
+  running text is 17 px by default (`TEXT_BASE` 1.1 × 110 %, paper untouched);
+  «Защита зрения» off / on / evenings per person (`ui_eye_care`); every form
+  is wide and low (`Modal size="form"`, `form-flow`); side panels are gone —
+  `QuickView` is a wide card with arrows through the list, «Кратко об
+  организации» opens in the page; the portal has a left menu in five groups, a
+  home with «Ждёт вас» (`portal/todo.ts`) and policies on their own page
+  (`/portal/policies`). See DESIGN.md
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -2813,13 +2822,13 @@ and saves through the column grant (`update (ui_scale)` on
 seeds the sign-in page and the first paint.
 
 **The text size is a second number (0081).** `--ui-text` on `<html>`
-(`ui_text_scale` / 100, NULL ⇒ 1.1) multiplies the seven type tokens
+(`ui_text_scale` / 100 × `TEXT_BASE` 1.1, NULL ⇒ 110 % ⇒ 1.21; 1 on paper) multiplies the seven type tokens
 (`textSized` in `src/design/palette.ts`), the `h-text-*` / `leading-text-*`
 utilities (badges, counters, one-line hints), every table column and min
 width (the Table primitive), the Agenda's tag and due tracks, the sidebar
 width and the hero tiles' least width — nothing else: spacing, breakpoints
 and other boxes keep the zoom's geometry. Inline SVG labels read
-`useUiTextScaleValue()`. It is read in its OWN query (`useUiTextScaleSync`),
+`useUiTextFactor()`. It is read in its OWN query (`useUiTextScaleSync`),
 so a database without the column leaves the text at the default and the zoom
 working. Print routes pin it to 100 % with the zoom.
 
@@ -2836,11 +2845,15 @@ mirrors each colour's contrast with white as contrast with the dark card
 surface (stretched ^1.02 against 8-bit rounding), so any two colours keep
 their contrast; `contrast.test.ts` audits every class in use in every theme
 and mode. Black stays black and the `scrim` (the veil under dialogs) stays
-the theme's own. A brand surface (`data-brand-surface`: the ink frame and the
-bands, the same in every theme since the redesign of 2026-12) and a document on
-screen (`data-paper`) keep their light colours; a new ink surface or a
-document view must carry one of them, and a new hex colour in a screen
+the theme's own. The frame (menu, top bar, bands) is a pale tint of the theme
+since 2026-12-25 and turns dark with the rest; only a document on screen
+(`data-paper`) keeps its light colours, and a new hex colour in a screen
 component is a bug (use a token, or `var(--color-…)` for Recharts / SVG).
+
+**Eye care is an attribute of its own (0108).** `data-eye` (`ui_eye_care` 'off' |
+'on' | 'evening', NULL = off) warms and dims the surfaces through tokens
+(`eyeCareTokens`), in either mode, never on paper; «evening» follows the
+device's clock (19:00–07:00). It is read in its own query, as the others are.
 
 **The badge text is a third attribute (0089).** `data-badge-ink` on <html>
 (`white` | `dark`, `ui_badge_ink`, NULL = `dark` — the PASTEL badge since

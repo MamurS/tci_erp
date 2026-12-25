@@ -14,26 +14,54 @@ export interface PortalNavItem {
   path: string
 }
 
+/** One group of the portal's menu; `null` heads nothing (the first links). */
+export interface PortalNavGroup {
+  /** i18n key under "portal.groups.", or null. */
+  key: string | null
+  items: readonly PortalNavItem[]
+}
+
 /**
- * Deliberately short. The portal is not a smaller copy of the staff app: a
- * policyholder has four things to look at and one thing to do.
+ * In the policyholder's order of business: where things stand, the cover,
+ * what is done each period, what happens when a buyer does not pay, papers.
  */
-export const PORTAL_NAV_ITEMS: readonly PortalNavItem[] = [
-  { key: 'policies', path: '/portal' },
-  { key: 'limits', path: '/portal/limits' },
-  // Phase 4: the policyholder declares, pays and reports overdue accounts.
-  { key: 'declarations', path: '/portal/declarations' },
-  { key: 'premium', path: '/portal/premium' },
-  { key: 'overdues', path: '/portal/overdues' },
-  // Phase 5: an overdue account that never gets paid becomes a claim.
-  { key: 'claims', path: '/portal/claims' },
-  { key: 'submissions', path: '/portal/submissions' },
-  // Prompt 26 (0058): commercial offers published to the policyholder.
-  { key: 'offers', path: '/portal/offers' },
-  // Prompt 25 (0057): draft contracts the insurer shared, read-only.
-  { key: 'contracts', path: '/portal/contracts' },
-  { key: 'account', path: '/portal/account' },
+export const PORTAL_NAV_GROUPS: readonly PortalNavGroup[] = [
+  { key: null, items: [{ key: 'home', path: '/portal' }] },
+  {
+    key: 'cover',
+    items: [
+      { key: 'policies', path: '/portal/policies' },
+      { key: 'limits', path: '/portal/limits' },
+    ],
+  },
+  {
+    key: 'period',
+    items: [
+      { key: 'declarations', path: '/portal/declarations' },
+      { key: 'premium', path: '/portal/premium' },
+    ],
+  },
+  {
+    key: 'unpaid',
+    items: [
+      { key: 'overdues', path: '/portal/overdues' },
+      { key: 'claims', path: '/portal/claims' },
+    ],
+  },
+  {
+    key: 'papers',
+    items: [
+      { key: 'submissions', path: '/portal/submissions' },
+      { key: 'offers', path: '/portal/offers' },
+      { key: 'contracts', path: '/portal/contracts' },
+    ],
+  },
 ]
+
+/** The person's own page, at the foot of the menu. */
+export const PORTAL_ACCOUNT: PortalNavItem = { key: 'account', path: '/portal/account' }
+
+export const PORTAL_NAV_ITEMS: readonly PortalNavItem[] = [...PORTAL_NAV_GROUPS.flatMap((g) => g.items), PORTAL_ACCOUNT]
 
 /**
  * A portal user holds `client` and NO staff role.

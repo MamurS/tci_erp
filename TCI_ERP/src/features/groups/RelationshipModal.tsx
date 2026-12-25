@@ -66,7 +66,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Network />}
       open={open}
       onClose={onClose}
@@ -87,7 +87,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
         </>
       }
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="form-row">
         {/* Two full sentences, both visible: a native select cut them off
             («PAO Ozon Holding — матер…») exactly where the meaning is. */}
         <FieldGroup label={t('groups.fields.direction')}>
@@ -128,7 +128,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
           <EntityPicker value={otherId} onChange={setOtherId} exclude={[entityId]} allowRequest />
         </Field>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('groups.fields.relationshipType')}>
             <Select
               value={relationshipType}
@@ -148,7 +148,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
           )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('groups.fields.validFrom')}>
             <DateInput value={validFrom} onChange={setValidFrom} />
           </Field>

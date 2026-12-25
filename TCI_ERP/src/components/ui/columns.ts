@@ -32,10 +32,10 @@ export const COL = {
   money: '11.5rem',
   /** A short amount (a limit in whole units) with its currency: 1,250,000 USD */
   moneyShort: '9.5rem',
-  /** A document number: TCI-2026-0007, CL-2026-0042, IR-2026-0001 */
-  code: '9.25rem',
+  /** A document number: TCI-2026-0007, and a demo one: DEMO-TCI-2026-0007 */
+  code: '11rem',
   /** A registration number (ИНН / OGRN / company number): up to 15 characters */
-  regNumber: '10.5rem',
+  regNumber: '11.5rem',
   /** A small count (its header is a word or two, which may wrap) */
   count: '6rem',
   /** A percentage: 85.0% */

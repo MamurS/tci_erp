@@ -518,7 +518,7 @@ export function AgendaPage() {
           data-agenda-caught-up
         >
           <Pictogram name="allDone" className="animate-completion-in mb-1 size-16" />
-          <p className="font-display text-title font-bold text-slate-900">{t('agenda.empty.caughtUp')}</p>
+          <p className="font-display text-title font-bold text-slate-800">{t('agenda.empty.caughtUp')}</p>
           <p className="max-w-md text-small leading-relaxed text-slate-600">
             {t('agenda.empty.caughtUpHint', { count: cleared })}
           </p>
@@ -629,7 +629,7 @@ function Chip({
       className={`inline-flex h-8 items-center gap-2 rounded-full border px-4 text-small font-medium transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-1 focus-visible:outline-none ${
         active
           ? 'border-accent-600 bg-accent-600 text-white'
-          : `bg-white text-slate-700 hover:border-slate-400 hover:text-slate-900 ${
+          : `bg-white text-slate-700 hover:border-slate-400 hover:text-slate-800 ${
               dashed ? 'border-dashed border-slate-400' : 'border-slate-300'
             }`
       }`}

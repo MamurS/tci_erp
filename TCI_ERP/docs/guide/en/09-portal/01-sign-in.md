@@ -18,7 +18,7 @@ The first sign-in and changing your password.
 
 ## Result
 
-{{ui:portal.nav.policies}} opens.
+{{ui:portal.nav.home}} opens.
 
 ## Common mistakes
 

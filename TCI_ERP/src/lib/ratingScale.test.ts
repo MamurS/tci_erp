@@ -18,14 +18,14 @@ describe('ratingScale', () => {
     expect(colorForPoint(10)).toBe(colorForPoint(20))
     expect(colorForPoint(30)).toBe(colorForPoint(40))
     expect(colorForPoint(90)).toBe(colorForPoint(100))
-    expect(colorForPoint(10)).toBe('#17b81a')
-    expect(colorForPoint(100)).toBe('#ee1c1c')
+    expect(colorForPoint(10)).toBe('#5cb89f')
+    expect(colorForPoint(100)).toBe('#dc7272')
   })
 
   it('colours a score by the band it falls in', () => {
-    expect(colorForScore(5)).toBe('#17b81a')
+    expect(colorForScore(5)).toBe('#5cb89f')
     expect(colorForScore(72)).toBe(colorForPoint(80))
-    expect(colorForScore(100)).toBe('#ee1c1c')
+    expect(colorForScore(100)).toBe('#dc7272')
   })
 
   it('places a score in the first half of a decade inside that band', () => {

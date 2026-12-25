@@ -178,7 +178,7 @@ function ToolButton({
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className={`inline-flex size-8 shrink-0 items-center justify-center rounded-md border transition-colors focus-visible:outline-2 focus-visible:outline-accent-500 disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4 ${
-        active ? 'border-accent-600 bg-accent-50 text-accent-700' : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        active ? 'border-accent-600 bg-accent-50 text-accent-700' : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-800'
       }`}
     >
       {children}

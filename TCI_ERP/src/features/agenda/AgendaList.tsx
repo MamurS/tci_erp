@@ -212,7 +212,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
                 data-row-link={row.key}
                 data-agenda-title
                 onFocus={() => ctx.onFocusRow(row.key)}
-                className="min-w-0 truncate text-body font-semibold text-slate-900 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                className="min-w-0 truncate text-body font-semibold text-slate-800 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
               >
                 {title}
               </Link>

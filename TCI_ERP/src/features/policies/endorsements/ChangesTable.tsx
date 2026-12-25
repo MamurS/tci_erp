@@ -33,7 +33,7 @@ export function ChangesTable({
             <span aria-hidden className="mx-2 text-slate-500">
               →
             </span>
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-slate-800">
               <span className="sr-only">{t('policies.endorsements.becomes')} </span>
               {formatTerm(term, to, currency, locale, t)}
             </span>

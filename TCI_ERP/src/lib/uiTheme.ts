@@ -44,6 +44,24 @@ export const UI_BADGE_INKS = ['dark', 'white'] as const
 export type UiBadgeInk = (typeof UI_BADGE_INKS)[number]
 export const DEFAULT_UI_BADGE_INK: UiBadgeInk = 'dark'
 
+/** Eye care (0108, ui_eye_care): warmer, dimmer colours at the same contrast
+ * (palette.ts eyeCareTokens) — off, on, or by itself in the evening. */
+export const UI_EYE_CARE = ['off', 'on', 'evening'] as const
+export type UiEyeCare = (typeof UI_EYE_CARE)[number]
+export const DEFAULT_UI_EYE_CARE: UiEyeCare = 'off'
+
+export function uiEyeCareOrDefault(value: unknown): UiEyeCare {
+  return (UI_EYE_CARE as readonly unknown[]).includes(value) ? (value as UiEyeCare) : DEFAULT_UI_EYE_CARE
+}
+
+/** Whether the warm colours show now: «evening» is 19:00–07:00 on the
+ * person's own clock; never on paper. */
+export function eyeCareShown(choice: UiEyeCare, now: Date, paper: boolean): boolean {
+  if (paper || choice === 'off') return false
+  return choice === 'on' || now.getHours() >= 19 || now.getHours() < 7
+}
+
+const EYE_KEY = 'tci-erp-ui-eye'
 const THEME_KEY = 'tci-erp-ui-theme'
 const MODE_KEY = 'tci-erp-ui-mode'
 const BADGE_INK_KEY = 'tci-erp-ui-badge-ink'
@@ -93,6 +111,7 @@ function write(key: string, value: string) {
 let theme: UiTheme = typeof window === 'undefined' ? DEFAULT_UI_THEME : uiThemeOrDefault(read(THEME_KEY))
 let mode: UiMode = typeof window === 'undefined' ? DEFAULT_UI_MODE : uiModeOrDefault(read(MODE_KEY))
 let badgeInk: UiBadgeInk = typeof window === 'undefined' ? DEFAULT_UI_BADGE_INK : uiBadgeInkOrDefault(read(BADGE_INK_KEY))
+let eyeCare: UiEyeCare = typeof window === 'undefined' ? DEFAULT_UI_EYE_CARE : uiEyeCareOrDefault(read(EYE_KEY))
 /** A print page shows the house colours (the default theme, light) while
  * it is open. */
 let pinnedPaper = false
@@ -110,6 +129,7 @@ function paint() {
   root.dataset.theme = pinnedPaper ? DEFAULT_UI_THEME : theme
   const shown = pinnedPaper ? 'light' : resolveMode(mode, systemQuery()?.matches ?? false)
   root.dataset.mode = shown
+  root.dataset.eye = eyeCareShown(eyeCare, new Date(), pinnedPaper) ? 'on' : 'off'
   root.dataset.badgeInk = effectiveBadgeInk(badgeInk, shown, pinnedPaper)
 }
 
@@ -133,6 +153,12 @@ export function setUiMode(next: UiMode) {
 export function setUiBadgeInk(next: UiBadgeInk) {
   badgeInk = next
   write(BADGE_INK_KEY, next)
+  emit()
+}
+
+export function setUiEyeCare(next: UiEyeCare) {
+  eyeCare = next
+  write(EYE_KEY, next)
   emit()
 }
 
@@ -161,6 +187,10 @@ export function useUiBadgeInkValue(): UiBadgeInk {
   return useSyncExternalStore(subscribe, () => badgeInk, () => DEFAULT_UI_BADGE_INK)
 }
 
+export function useUiEyeCareValue(): UiEyeCare {
+  return useSyncExternalStore(subscribe, () => eyeCare, () => DEFAULT_UI_EYE_CARE)
+}
+
 /** Paint the cached choice before React renders, and follow the system
  * while the mode is «auto» (main.tsx). */
 export function initUiTheme() {
@@ -168,4 +198,8 @@ export function initUiTheme() {
   systemQuery()?.addEventListener('change', () => {
     if (mode === 'auto') emit()
   })
+  // «Evening» begins and ends while a tab stays open.
+  window.setInterval(() => {
+    if (eyeCare === 'evening') paint()
+  }, 60_000)
 }

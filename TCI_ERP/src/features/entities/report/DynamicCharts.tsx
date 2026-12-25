@@ -22,7 +22,7 @@ import { formatAmount, formatCompact } from '../../../lib/format'
 import type { StatementBundle } from '../types'
 import type { ChartRow } from './chartData'
 import { buildDynamicChartData } from './chartData'
-import { useUiTextScaleValue } from '../../../lib/uiScale'
+import { useUiTextFactor } from '../../../lib/uiScale'
 
 /** Navy, process blue, orange — the brand's chart order. */
 /** The series colours: the brand, the secondary brand, the orange accent —
@@ -83,7 +83,7 @@ function DynamicsLineChart({
   days: boolean
 }) {
   // The person's text size on screen (0081); paper keeps the A4 size.
-  const textScale = useUiTextScaleValue() / 100
+  const textScale = useUiTextFactor()
   const axis = {
     fontSize: `${0.625 * (variant === 'screen' ? textScale : 1)}rem`,
     fill: 'var(--color-slate-500)',

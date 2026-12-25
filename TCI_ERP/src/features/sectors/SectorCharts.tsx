@@ -15,7 +15,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { useTranslation } from 'react-i18next'
 
 import { formatAmount, formatCompact, formatDate, formatPeriod } from '../../lib/format'
-import { useUiTextScaleValue } from '../../lib/uiScale'
+import { useUiTextFactor } from '../../lib/uiScale'
 import { POSITION_GRADE } from './model'
 import type { ExposurePoint, GradePoint } from './model'
 
@@ -31,7 +31,7 @@ const LINE = 'var(--color-accent-600)'
 
 function useTickSize(): string {
   // SVG labels do not read the type tokens: sized at the person's text size.
-  return `${(0.6875 * useUiTextScaleValue()) / 100}rem`
+  return `${0.6875 * useUiTextFactor()}rem`
 }
 
 export function GradeHistoryChart({ points }: { points: GradePoint[] }) {

@@ -63,7 +63,7 @@ function IconLink({ to, label, children }: { to: string; label: string; children
       to={to}
       title={label}
       aria-label={label}
-      className="inline-flex size-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-accent-500 [&_svg]:size-4"
+      className="inline-flex size-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-500 [&_svg]:size-4"
     >
       {children}
     </Link>
@@ -210,7 +210,7 @@ export function OfferSection({ requestId, requestStatus, entityId, termsReady }:
               return (
                 <LinkRow key={v.id} to={offerEditPath(shown.id, newest ? null : v.version_no)}>
                   <td className="tabular-nums">
-                    <span className={newest ? 'font-semibold text-slate-900' : 'text-slate-600'}>v{v.version_no}</span>
+                    <span className={newest ? 'font-semibold text-slate-800' : 'text-slate-600'}>v{v.version_no}</span>
                   </td>
                   <td>
                     <Badge tone={state === 'published' ? statusTone(shown.effective_status) : 'neutral'}>
