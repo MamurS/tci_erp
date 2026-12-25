@@ -1457,7 +1457,9 @@ itself.
   policyholder's own losses — beside the rate being typed, with its working and
   the calculations kept; the assumptions in Admin › Тариф. See **Tariff rules**
   below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables,
-  regulator reporting. 0121 waits for the owner
+  regulator reporting. **Canonical: 0120 applied
+  2026-12-25** before merge (functions identical to a local replay before and
+  after; smoke with a forced rollback); 0121 waits for the owner
   (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] The analyst's section and joined roles (migration 0122, owner 2026-12-25):
   «Кредитные рейтинги» with the rating and ADT tools for credit analysts,
@@ -1465,7 +1467,9 @@ itself.
   (Admin › Пользователи и роли), and joined roles work in one workspace. See
   **Role grouping rules** below. `tests/db/role_grouping.sql`,
   `e2e/shell/ratings.spec.ts`. The home's chart by grade shows one measure, its
-  total in the link
+  total in the link. **Canonical: 0122 applied 2026-12-25 AT MERGE** (ledger text
+  md5-identical to the file; functions, policies and views identical to a local
+  replay; smoke with role impersonation and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
