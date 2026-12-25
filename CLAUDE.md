@@ -1428,8 +1428,12 @@ itself.
   «Расчёты» of `/reinsurance` and `/reinsurance/accounts/:id`. FIX riding
   along: a document printed in another language could come out in Russian
   (`useFixedT` asks the store now). `tests/db/reinsurance_accounts.sql`,
-  `e2e/shell/reinsurance.spec.ts`. Next: loss reserves. **Canonical: waits for
-  the owner's yes** (0115 names a deletion: the owner's script)
+  `e2e/shell/reinsurance.spec.ts`. Next: loss reserves. **Canonical: 0112–0114
+  applied 2026-12-25** before merge (ledger texts md5-identical to the files):
+  every tci function and reinsurance view verified identical to a local replay
+  of 0110 first and of 0114 afterwards; a shorter smoke than the DB test run with
+  role impersonation (forced rollback). 0115 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0115.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
