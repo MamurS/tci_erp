@@ -87,6 +87,12 @@ export const TASK_TYPES = [
   // the policyholder's answer; commercial underwriting renews an ending policy
   'endorsement_answered',
   'policy_renewal_due',
+  // Settling with the reinsurers (migrations 0112–0113), for commercial
+  // underwriting: a quarter to account for, a balance to settle, a treaty
+  // ending with no successor
+  'reinsurance_account_due',
+  'reinsurance_payment_due',
+  'reinsurance_treaty_ending',
 ] as const
 
 export type TaskType = (typeof TASK_TYPES)[number]
@@ -131,6 +137,9 @@ export type TaskObjectType =
   | 'country_risk_list'
   // an imported OECD list that made countries worse (0087)
   | 'country_risk_import'
+  // a reinsurance treaty and a technical account of it (0113)
+  | 'reinsurance_treaty'
+  | 'reinsurance_account'
 
 export interface Task {
   id: string

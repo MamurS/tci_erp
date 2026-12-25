@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { Badge } from '../../components/ui'
 import type { BadgeTone } from '../../components/ui'
 import { formatAmount } from '../../lib/format'
+import type { AccountState } from './accounts'
+import { directionOf } from './accounts'
 import type { TreatyState } from './model'
 
 const STATE_TONE: Record<TreatyState, BadgeTone> = {
@@ -20,6 +22,34 @@ const STATE_TONE: Record<TreatyState, BadgeTone> = {
 export function TreatyStateBadge({ state }: { state: TreatyState }) {
   const { t } = useTranslation()
   return <Badge tone={STATE_TONE[state]}>{t(`reinsurance.states.${state}`)}</Badge>
+}
+
+const ACCOUNT_TONE: Record<AccountState, BadgeTone> = {
+  open: 'accent',
+  part_paid: 'accent',
+  overdue: 'neg',
+  settled: 'pos',
+  cancelled: 'neutral',
+}
+export function AccountStateBadge({ state }: { state: AccountState }) {
+  const { t } = useTranslation()
+  return <Badge tone={ACCOUNT_TONE[state]}>{t(`reinsurance.accountStates.${state}`)}</Badge>
+}
+
+/** An amount with who pays it, never a bare minus. */
+export function BalanceText({ value, currency }: { value: number; currency: string }) {
+  const { t, i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
+  return (
+    <>
+      <span className="font-semibold text-slate-800 tabular-nums">
+        {formatAmount(Math.abs(value), locale, 2)} {currency}
+      </span>
+      <span className="block text-caption font-normal text-slate-600">
+        {t(`reinsurance.direction.${directionOf(value)}`)}
+      </span>
+    </>
+  )
 }
 
 const PARTS = [

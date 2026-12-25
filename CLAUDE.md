@@ -249,6 +249,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | policy endorsement (0102) | **Аддендум** — proposed by Claude, awaiting the owner | Qo‘shimcha kelishuv — proposed, awaiting the owner |
 | policy renewal (0103) | **Продление полиса** — proposed, awaiting the owner | Polisni uzaytirish — proposed, awaiting the owner |
 | reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — proposed, awaiting the owner | Qayta sug‘urtalash; Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — proposed, awaiting the owner |
+| technical account with a reinsurer (0113) | **Технический счёт**; Сальдо, Бордеро рисков / убытков, Доля в выплатах / возвратах, Сторнировать — proposed, awaiting the owner | Texnik hisob; Qoldiq, Qaltisliklar / Zararlar bordereosi, Storno qilish — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1188,7 +1189,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109),
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1293,7 +1294,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0111.sql`)
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0115.sql`)
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1418,7 +1419,17 @@ itself.
   first, every new object identical to a replay of 0110 afterwards; a shorter
   smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
   rollback). 0111 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0111.sql`)
+  (`docs/deploy/canonical-apply-0104-0115.sql`)
+- [x] Settling with the reinsurers (migrations 0112–0115, owner 2026-12-25):
+  a technical account per treaty and quarter (premium, commission, shares of
+  claims paid and of recoveries, other items), each reinsurer's part of its
+  balance, payments with reversals, the risk and loss bordereaux frozen with it
+  (Excel), an A4 statement in en / ru / uz, and three Agenda reminders. A view
+  «Расчёты» of `/reinsurance` and `/reinsurance/accounts/:id`. FIX riding
+  along: a document printed in another language could come out in Russian
+  (`useFixedT` asks the store now). `tests/db/reinsurance_accounts.sql`,
+  `e2e/shell/reinsurance.spec.ts`. Next: loss reserves. **Canonical: waits for
+  the owner's yes** (0115 names a deletion: the owner's script)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3633,8 +3644,37 @@ reinsurer under sanctions.
 `_claims`, `_treaties`); the screen adds rows up and draws them.
 
 **0111 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0111.sql`; until then the unload refuses as a
+`docs/deploy/canonical-apply-0104-0115.sql`; until then the unload refuses as a
 whole while demo treaties exist.
+
+### Reinsurance account rules (migrations 0112–0115)
+
+**An account is cumulative.** `reinsurance_position(treaty, day)` says what the
+treaty has earned and paid since its first day; `reinsurance_account_items`
+subtracts what the live accounts already carried, per (item, policy, claim,
+company, currency) and in the line's OWN currency. So a correction of an old
+quarter lands in the next account, a cancelled account's lines come back, and
+no exchange difference appears; the rate into the treaty's currency is frozen
+on the line at issue.
+
+**Only money that moved.** Premium written (earned, not below the minimum, from
+inception), claims PAID, recoveries RECEIVED. An approved but unpaid indemnity
+is in the loss bordereau, never in the balance. An excess of loss books its
+deposits at once and its rate once the treaty is over; a stop loss pays at its
+end; its premium, and any reinstatement premium, is typed as an other item.
+
+**The sign.** Balance = premium + recoveries + other − commission − claims:
+above zero we pay, below zero they pay us; the screens say who pays, never a
+bare minus. Shares follow the panel, the leader takes the rounding
+(`accounts.ts splitBalance` mirrors `v_reinsurance_account_shares`).
+
+**Issued is final** (trigger, owner included). Only the latest account of a
+treaty, with nothing paid on it, is cancelled with a reason; payments are
+reversed, never edited, and never exceed what is open.
+
+**`set jit = off`** stands on the three reading functions: views over views look
+dear to the planner, and compiling took 11 s for a 0.04 s query. Look for the
+same before blaming a slow new view.
 
 ### The analytics service in production (Phase 3d)
 

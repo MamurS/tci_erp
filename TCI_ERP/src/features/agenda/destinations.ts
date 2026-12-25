@@ -389,6 +389,21 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
   }),
   endorsement_answered: policyWork('open', 'endorsements'),
   policy_renewal_due: policyWork('review', null),
+  reinsurance_account_due: (_row, lead) => ({
+    path: `/reinsurance/${lead.object_id}?account=new`,
+    action: 'open',
+    crumbs: [{ key: 'nav.reinsurance' }, { text: String(lead.params?.treaty ?? '') }],
+  }),
+  reinsurance_payment_due: (_row, lead) => ({
+    path: `/reinsurance/accounts/${lead.object_id}`,
+    action: 'open',
+    crumbs: [{ key: 'nav.reinsurance' }, { text: String(lead.params?.account_number ?? '') }],
+  }),
+  reinsurance_treaty_ending: (_row, lead) => ({
+    path: `/reinsurance/${lead.object_id}`,
+    action: 'review',
+    crumbs: [{ key: 'nav.reinsurance' }, { text: String(lead.params?.treaty ?? '') }],
+  }),
   country_downgrade_review: () => ({
     path: '/sectors?view=countries',
     action: 'review',

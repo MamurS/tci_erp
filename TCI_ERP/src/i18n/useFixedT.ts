@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 
@@ -6,29 +6,28 @@ import type { TFunction } from 'i18next'
  * A `t` bound to a language other than the UI's (the printed report is
  * produced in the language picked for it). en / uz are loaded on demand,
  * so `ready` is false until that language's bundle has arrived.
+ *
+ * The STORE says so, not loadLanguages(): asked twice for one language, the
+ * second promise resolves at once while the first is still loading, and a
+ * document in English came out in Russian.
  */
 export function useFixedT(language: string): { t: TFunction; ready: boolean } {
   const { i18n } = useTranslation()
-  const [loaded, setLoaded] = useState<string | null>(() =>
-    i18n.hasResourceBundle(language, 'translation') ? language : null,
+  const subscribe = useCallback(
+    (changed: () => void) => {
+      i18n.store.on('added', changed)
+      return () => i18n.store.off('added', changed)
+    },
+    [i18n],
   )
-
+  const ready = useSyncExternalStore(subscribe, () =>
+    i18n.hasResourceBundle(language, 'translation'),
+  )
   useEffect(() => {
-    if (i18n.hasResourceBundle(language, 'translation')) {
-      setLoaded(language)
-      return
-    }
-    let alive = true
-    void i18n.loadLanguages(language).then(() => {
-      if (alive) setLoaded(language)
-    })
-    return () => {
-      alive = false
-    }
-  }, [i18n, language])
+    if (!ready) void i18n.loadLanguages(language)
+  }, [i18n, language, ready])
 
-  // getFixedT reads the store at call time; the setLoaded re-render is what
-  // makes the freshly loaded strings appear.
-  const t = useMemo(() => i18n.getFixedT(language), [i18n, language])
-  return { t, ready: loaded === language }
+  // A new function once the strings are there, for whoever memoises on it.
+  const t = useMemo(() => (void ready, i18n.getFixedT(language)), [i18n, language, ready])
+  return { t, ready }
 }

@@ -1,7 +1,7 @@
 /**
  * «Перестрахование» (0109): what the company passes on and what stays with
  * it. The treaties, each buyer's risk split between them, and the reinsurers'
- * part of the claims, as views of one section (?view=).
+ * part of the claims, the accounts settled with them, as views of one section (?view=).
  */
 
 import { AlertTriangle, Building2, Landmark, Umbrella } from 'lucide-react'
@@ -11,6 +11,7 @@ import { useSearchParams } from 'react-router-dom'
 
 import { KpiCard, SectionPage } from '../../components/ui'
 import { formatAmount, formatCompact, formatPercent } from '../../lib/format'
+import { AccountsView } from './AccountsView'
 import { useBuyerRetentions } from './api'
 import { BuyersView } from './BuyersView'
 import { ClaimsView } from './ClaimsView'
@@ -30,7 +31,15 @@ export function ReinsuranceSection() {
       onChange={(key) => setParams({ view: key }, { replace: true })}
       figures={<Figures />}
     >
-      {view === 'treaties' ? <TreatiesView /> : view === 'buyers' ? <BuyersView /> : <ClaimsView />}
+      {view === 'treaties' ? (
+        <TreatiesView />
+      ) : view === 'buyers' ? (
+        <BuyersView />
+      ) : view === 'claims' ? (
+        <ClaimsView />
+      ) : (
+        <AccountsView />
+      )}
     </SectionPage>
   )
 }

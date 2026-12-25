@@ -23,10 +23,13 @@
 --   * payments are rows that are reversed, never edited; none exceeds what the
 --     reinsurer's part of the account still leaves open.
 --
--- Agenda (0112's types), all to commercial_underwriter, all AUTO:
---   reinsurance_account_due    a quarter is over and not accounted for
---   reinsurance_payment_due    a balance falls due within 7 days, or is late
---   reinsurance_treaty_ending  90 days before the end, no successor prepared
+-- Agenda (0112's types):
+--   reinsurance_account_due    commercial_underwriter  normal, late: high  AUTO
+--                              a quarter is over and not accounted for
+--   reinsurance_payment_due    commercial_underwriter  normal, late: high  AUTO
+--                              a balance falls due within 7 days, or is late
+--   reinsurance_treaty_ending  commercial_underwriter  high <=30d, else normal  AUTO
+--                              90 days before the end, no successor prepared
 
 create sequence tci.reinsurance_account_seq;
 

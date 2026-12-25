@@ -137,7 +137,7 @@ export function mayWriteReinsurance(role: UserRole | null | undefined): boolean 
   return role === 'commercial_underwriter'
 }
 
-export const REINSURANCE_VIEWS = ['treaties', 'buyers', 'claims'] as const
+export const REINSURANCE_VIEWS = ['treaties', 'buyers', 'claims', 'accounts'] as const
 export type ReinsuranceView = (typeof REINSURANCE_VIEWS)[number]
 export function parseReinsuranceView(value: string | null): ReinsuranceView {
   return REINSURANCE_VIEWS.find((v) => v === value) ?? 'treaties'

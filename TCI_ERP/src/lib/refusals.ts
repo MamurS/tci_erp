@@ -30,6 +30,17 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'acceptance_treaty', key: 'reinsurance.errors.acceptanceTreaty' },
   { fragment: 'acceptance_terms', key: 'reinsurance.errors.acceptanceTerms' },
   { fragment: 'acceptance_ended', key: 'reinsurance.errors.acceptanceEnded' },
+  // technical accounts (0113)
+  { fragment: 'account_treaty', key: 'reinsurance.errors.accountTreaty' },
+  { fragment: 'account_period', key: 'reinsurance.errors.accountPeriod' },
+  { fragment: 'account_due', key: 'reinsurance.errors.accountDue' },
+  { fragment: 'account_other', key: 'reinsurance.errors.accountOther' },
+  { fragment: 'account_rate_missing', key: 'reinsurance.errors.accountRateMissing' },
+  { fragment: 'account_reason_required', key: 'reinsurance.errors.reasonRequired' },
+  { fragment: 'account_not_cancellable', key: 'reinsurance.errors.accountNotCancellable' },
+  { fragment: 'reinsurance_payment_terms', key: 'reinsurance.errors.paymentTerms' },
+  { fragment: 'reinsurance_payment_exceeds', key: 'reinsurance.errors.paymentExceeds' },
+  { fragment: 'reinsurance_payment_reversed', key: 'reinsurance.errors.paymentReversed' },
   // submissions (0107)
   { fragment: 'submission_buyer_twice', key: 'requests.errors.buyerTwice' },
   { fragment: 'submission_buyers_required', key: 'requests.edit.needBuyer' },
