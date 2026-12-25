@@ -458,7 +458,7 @@ export function Segmented({ value, options, onChange, ariaLabel, tone = 'default
           disabled={option.disabled}
           aria-pressed={option.key === value}
           onClick={() => onChange(option.key)}
-          className={`h-full shrink-0 rounded-md px-3.5 text-small font-semibold whitespace-nowrap transition-colors focus-visible:outline-none ${
+          className={`h-full shrink-0 rounded-md px-3 text-small font-semibold whitespace-nowrap transition-colors focus-visible:outline-none ${
             option.key === value
               ? SEGMENT_ON[tone]
               : 'text-slate-600 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-inset'
@@ -711,9 +711,9 @@ interface TabsProps {
 export function Tabs({ tabs, active, onChange, size = 'md' }: TabsProps) {
   // A section with many views tightens its tabs so the strip still fits a
   // laptop (1280 px) in every language instead of scrolling; credit limits,
-  // with eight views since 0061, tightens once more.
+  // with seven views, tightens once more.
   const dense = tabs.length > 5
-  const crowded = tabs.length > 7
+  const crowded = tabs.length > 6
   const pad =
     size === 'sm'
       ? 'px-3 py-2 text-small'
