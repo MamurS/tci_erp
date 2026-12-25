@@ -6,6 +6,8 @@
  */
 
 import { parseAmount } from '../../components/ui/amount'
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 
 export const TREATY_KINDS = ['quota_share', 'excess_of_loss', 'stop_loss'] as const
@@ -133,8 +135,8 @@ export const REINSURANCE_READERS: readonly UserRole[] = [
   'claims',
   'admin',
 ]
-export function mayWriteReinsurance(role: UserRole | null | undefined): boolean {
-  return role === 'commercial_underwriter'
+export function mayWriteReinsurance(acting: Acting): boolean {
+  return actsAs(acting, 'commercial_underwriter')
 }
 
 export const REINSURANCE_VIEWS = ['treaties', 'buyers', 'claims', 'accounts'] as const

@@ -86,7 +86,7 @@ export function RatingsView() {
           <EmptyState title={t('limits.workbench.ratings.empty')} hint={t('limits.workbench.ratings.emptyHint')} />
         </Card>
       ) : (
-        <Table dense yields={[6, 5, 4]} columns={[COL.fill, labelCol('ratingReason'), COL.grade, COL.date, COL.count, COL.count, '7.5rem']}>
+        <Table yields={[6, 5, 4]} columns={[COL.fill, labelCol('ratingReason'), COL.grade, COL.date, COL.count, COL.count, '7.5rem']}>
           <thead>
             <tr>
               <th>{t('limits.fields.buyer')}</th>

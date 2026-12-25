@@ -56,8 +56,9 @@ import {
 } from './roleBoards'
 import { useReferenceSources } from './useReferenceSources'
 
-export function RoleBoard({ role }: { role: UserRole | undefined }) {
-  switch (role) {
+export function RoleBoard({ roles }: { roles: readonly UserRole[] }) {
+  if (roles.length > 1) return <JoinedBoard roles={roles} />
+  switch (roles[0]) {
     case 'credit_underwriter':
       return (
         <Board>
@@ -135,6 +136,28 @@ export function RoleBoard({ role }: { role: UserRole | undefined }) {
 }
 
 /** Pairs of one height; a panel that fails stays the only one that does. */
+/** Several underwriting jobs in one pair of hands (0122): each job's queue
+ * first, then what they watch together. */
+function JoinedBoard({ roles }: { roles: readonly UserRole[] }) {
+  const rates = roles.includes('credit_analyst')
+  const decides = roles.includes('credit_underwriter')
+  const terms = roles.includes('commercial_underwriter')
+  const panels: [boolean, ReactNode][] = [
+    [decides, <RequestsToDecide key="decide" />],
+    [rates, <RatingsToWork key="rate" />],
+    [terms, <Submissions key="terms" stages={['commercial_review']} k="commercialReview" />],
+    [true, <AgendaPanel key="agenda" />],
+    [decides || rates, <GradeMixPanel key="mix" />],
+    [decides || rates, <LimitsToWatch key="watch" worseOnly={!decides} />],
+    [rates, <SanctionsMatches key="sanctions" />],
+    [terms, <Renewals key="renewals" />],
+    [rates, <SectorsToReview key="sectors" />],
+    [terms, <PremiumPastDue key="premium" />],
+    [decides, <GroupsAtRisk key="groups" />],
+  ]
+  return <Board>{panels.filter(([shown]) => shown).map(([, panel]) => panel)}</Board>
+}
+
 function Board({ children }: { children: ReactNode[] }) {
   return (
     <PanelGrid cols="lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]" gap="gap-6">
@@ -283,7 +306,7 @@ function RatingsToWork() {
   return (
     <ListPanel
       title={b('ratings')}
-      to="/limits?view=ratings"
+      to="/ratings"
       query={query}
       empty={b('ratingsEmpty')}
       lines={(rows) =>

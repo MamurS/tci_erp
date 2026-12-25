@@ -11,6 +11,7 @@ import { amountToPlain, parseAmount } from '../../../components/ui/amount'
 import { formatDate } from '../../../lib/format'
 import { refusalOr } from '../../../lib/optimistic'
 import { LiabilityTerm, TermField } from '../terms/TermsFields'
+import { TariffReading } from '../../tariff/TariffReading'
 import { TermsReading } from '../terms/TermsReading'
 import { OPTIONAL_TERMS, TERM_FIELDS, TERM_NUMBER_KEYS, draftFromTerms, termsColumns } from '../terms/model'
 import type { TermKey, TermsDraft } from '../terms/model'
@@ -215,6 +216,7 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
             <h3 className="mb-3 text-body font-semibold text-slate-800">{t('policies.endorsements.afterChange')}</h3>
             <TermsReading draft={draft} baseline={before} />
           </section>
+          <TariffReading scope="policy" id={policy.id} draft={draft} />
         </aside>
       </div>
     </Modal>

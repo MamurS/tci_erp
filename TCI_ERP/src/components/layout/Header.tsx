@@ -47,7 +47,8 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
   const { pathname } = useLocation()
   const section = sectionFor(pathname)
   const SectionIcon = section ? navIcon(section.key) : null
-  const { session, actingRole, heldRoles, signOut } = useAuth()
+  const { session, roles, heldRoles, signOut } = useAuth()
+  const actingName = roles.map((r) => t(`roles.${r}`)).join(' + ')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const email = session?.user.email
@@ -116,10 +117,10 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
             <span className="w-full truncate text-small font-semibold text-slate-800">{email}</span>
             {/* The acting role (0063): what the database answers for now. */}
             <span className="w-full truncate text-caption text-slate-600" data-testid="acting-role">
-              {actingRole
+              {roles.length
                 ? heldRoles.length > 1
-                  ? t('roles.actingAs', { role: t(`roles.${actingRole}`) })
-                  : t(`roles.${actingRole}`)
+                  ? t('roles.actingAs', { role: actingName })
+                  : actingName
                 : t('roles.unassigned')}
             </span>
           </span>
@@ -138,8 +139,8 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
               <div className="border-b border-slate-100 px-4 py-3">
                 <div className="truncate text-small font-semibold text-slate-800">{email}</div>
                 <div className="mt-0.5 text-caption leading-snug text-slate-600">
-                  {actingRole
-                    ? t('roles.actingAs', { role: t(`roles.${actingRole}`) })
+                  {roles.length
+                    ? t('roles.actingAs', { role: actingName })
                     : t('roles.unassigned')}
                 </div>
                 {heldRoles.length > 1 && (

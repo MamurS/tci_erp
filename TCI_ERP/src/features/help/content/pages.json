@@ -261,6 +261,14 @@
    ]
   }
  ],
+ "/ratings": [
+  {
+   "id": "analysis-daily",
+   "roles": [
+    "credit_analyst"
+   ]
+  }
+ ],
  "/entities/:id/statements/new": [
   {
    "id": "analysis-statements",

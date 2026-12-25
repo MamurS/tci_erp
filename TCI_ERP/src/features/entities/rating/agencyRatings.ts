@@ -7,7 +7,8 @@
  * grade, never in its place: nothing that decides reads it.
  */
 
-import type { UserRole } from '../../../lib/roles'
+import { actsAs } from '../../../lib/roleGrouping'
+import type { Acting } from '../../../lib/roleGrouping'
 
 export const AGENCIES = ['sp', 'moodys', 'fitch', 'ahbor_reyting', 'saipro', 'acra', 'expert_ra', 'other'] as const
 export type Agency = (typeof AGENCIES)[number]
@@ -60,8 +61,8 @@ export function agencyName(agency: Agency, other: string | null | undefined, sho
 }
 
 /** Who enters agency ratings: the information desk and credit analysts. */
-export function mayEnterAgencyRatings(actingRole: UserRole | null | undefined): boolean {
-  return actingRole === 'information_manager' || actingRole === 'credit_analyst'
+export function mayEnterAgencyRatings(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'information_manager', 'credit_analyst')
 }
 
 export function isValidAgencyRating(text: string): boolean {

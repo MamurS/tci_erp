@@ -52,8 +52,8 @@ export function Sidebar({
   onSwitchWorkspace,
 }: SidebarProps) {
   const { t } = useTranslation()
-  const { roles, heldRoles } = useAuth()
-  const workspaces = availableWorkspaces(heldRoles)
+  const { roles, heldRoles, grouping } = useAuth()
+  const workspaces = availableWorkspaces(heldRoles, grouping)
   const current = workspaces.find((w) => w.key === workspace) ?? null
   const { common, own } = workspaceNav(roles, current)
   // Anyone who may decide sees the escalated queue size.

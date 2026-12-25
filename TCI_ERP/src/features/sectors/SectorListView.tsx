@@ -48,13 +48,13 @@ export function SectorListView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const lang = uiLang(locale)
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const [params, setParams] = useSearchParams()
   const filter = parseSectorFilter(params.get('filter'))
   const { query } = usePageSearch('sectors')
   const { data, isLoading } = useSectorGrades()
   const staff = useStaffDirectory()
-  const admin = mayAssignAnalyst(actingRole)
+  const admin = mayAssignAnalyst(roles)
   const [assigning, setAssigning] = useState<SectorRow | null>(null)
 
   const all = useMemo(() => data ?? [], [data])

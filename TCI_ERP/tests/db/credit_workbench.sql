@@ -142,6 +142,14 @@ begin
         (select w.reason from tci.v_rating_worklist w where w.entity_id = v_r.entity_id);
     end if;
   end loop;
+  -- fresh but not confirmed: listed while rating and deciding are apart (0069)
+  if (select w.reason from tci.v_rating_worklist w where w.entity_id = '99999999-0000-4000-8000-0000000001e6')
+     is distinct from 'unconfirmed' then
+    raise exception 'workbench: an unconfirmed rating is not on the worklist';
+  end if;
+  perform set_config('role', 'postgres', true);
+  update tci.workflow_settings set role_grouping = 'credit' where id;
+  perform pg_temp.act('99999999-0000-4000-8000-0000000001c1');
   if exists (select 1 from tci.v_rating_worklist where entity_id = '99999999-0000-4000-8000-0000000001e6') then
     raise exception 'workbench: a freshly rated buyer is on the rating worklist';
   end if;

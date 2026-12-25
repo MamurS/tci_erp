@@ -52,7 +52,7 @@ export function TreatyPage() {
   const { treatyId } = useParams<{ treatyId: string }>()
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const { data, isLoading } = useTreaties()
   const { data: acceptances } = useAcceptances()
   const [open, setOpen] = useState<'edit' | 'activate' | 'end' | 'accept' | null>(null)
@@ -80,7 +80,7 @@ export function TreatyPage() {
       </Card>
     )
 
-  const writer = mayWriteReinsurance(actingRole)
+  const writer = mayWriteReinsurance(roles)
   const draft = treaty.status === 'draft'
   const running = treaty.status === 'active' && treaty.state !== 'expired'
   const gaps = activationGaps(treaty)

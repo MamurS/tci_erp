@@ -28,13 +28,13 @@ import { TIER_SOLID } from './tierTone'
 export function TierPanel({ entityId }: { entityId: string }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const row = usePolicyholderTier(entityId)
   const thresholds = useTierThresholds()
   const people = useStaffDirectory()
   const [setting, setSetting] = useState(false)
   const [ending, setEnding] = useState(false)
-  const writer = maySetTier(actingRole)
+  const writer = maySetTier(roles)
 
   if (!row) return null
   const who = (id: string | null) => (id ? (people.data?.get(id)?.full_name ?? people.data?.get(id)?.email ?? '—') : '—')

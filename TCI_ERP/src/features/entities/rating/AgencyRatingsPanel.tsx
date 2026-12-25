@@ -54,12 +54,12 @@ import type { AgencyRating } from './agencyRatingsApi'
 export function AgencyRatingsPanel({ entityId }: { entityId: string }) {
   const { t } = useTranslation()
   const staff = useIsStaffReader()
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const live = useAgencyRatings(entityId)
   const [adding, setAdding] = useState<AgencyRating | 'new' | null>(null)
   const [historyOpen, setHistoryOpen] = useState(false)
   const history = useAgencyRatingHistory(entityId, historyOpen)
-  const writer = mayEnterAgencyRatings(actingRole)
+  const writer = mayEnterAgencyRatings(roles)
 
   if (!staff) return null
   const rows = live.data ?? []

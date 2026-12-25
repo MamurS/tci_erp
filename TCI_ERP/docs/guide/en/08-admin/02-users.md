@@ -16,7 +16,9 @@ A new colleague, a change of duties, a forgotten password, a lockout.
 
 {{shot:admin-users}}
 
-2. Roles: tick one or several. The client role is never combined with another. A user works in one role at a time and switches through the workspaces.
+2. Roles: tick one or several. The client role is never combined with another. A user works in one role at a time and switches through the workspaces — unless you joined the roles.
+
+   **{{ui:admin.roleGrouping.title}}** (the card above the list): {{ui:admin.roleGrouping.options.separate.title}}, {{ui:admin.roleGrouping.options.credit.title}} or {{ui:admin.roleGrouping.options.underwriting.title}}. In a small team join the jobs: a person then acts in all the roles they hold in the joined block, in one workspace. Where roles are missing, tick in the dialog who should get them.
 3. A credit analyst may be marked "senior" — they set group ratings and approve internal country categories.
 4. The person's manager, ban and unban, password reset (the user changes the temporary password at sign-in).
 5. Users are created through the user-provisioning service. Until it is hosted, the screen says "service unavailable" and accounts are created by hand following the system owner's instructions.

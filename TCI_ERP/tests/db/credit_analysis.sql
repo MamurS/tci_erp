@@ -123,21 +123,20 @@ declare
   v_a2       uuid;
   v_row      tci.credit_assessments;
   v_req      uuid;
-  v_task     uuid;
   v_caps     jsonb;
 begin
-  -- 1. Combined mode (the default): credit underwriting rates and decides,
-  --    an analyst rates but never decides.
-  if tci.credit_analysis_mode() <> 'combined' then
-    raise exception 'credit_analysis: the default mode is not combined';
+  -- 1. Apart (the default): an analyst rates, an underwriter decides.
+  if tci.credit_analysis_mode() <> 'separate' or tci.role_grouping() <> 'separate' then
+    raise exception 'credit_analysis: the jobs are not apart by default';
   end if;
   perform pg_temp.act(c_credit);
-  if not (tci.has_capability('rate') and tci.has_capability('confirm_rating') and tci.has_capability('decide')) then
-    raise exception 'credit_analysis: a credit underwriter lacks a capability in combined mode';
+  if tci.has_capability('rate') or tci.has_capability('confirm_rating') or not tci.has_capability('decide') then
+    raise exception 'credit_analysis: a credit underwriter''s capabilities are wrong';
   end if;
+  perform pg_temp.refused('select pg_temp.rate(''B1'')', '42501', 'a rating by credit underwriting');
   perform pg_temp.act(c_analyst);
   if not tci.has_capability('rate') or tci.has_capability('decide') then
-    raise exception 'credit_analysis: an analyst''s capabilities are wrong in combined mode';
+    raise exception 'credit_analysis: an analyst''s capabilities are wrong';
   end if;
   perform pg_temp.act(c_sales);
   if tci.has_capability('rate') or tci.has_capability('decide') then
@@ -146,17 +145,17 @@ begin
 
   -- 2. The engine grade is frozen on insert, and who calculated is who is
   --    signed in, whatever the row claims.
-  perform pg_temp.act(c_credit);
+  perform pg_temp.act(c_analyst2);
   v_a1 := pg_temp.rate('B1');
   perform pg_temp.owner();
   select * into v_row from tci.credit_assessments where id = v_a1;
-  if v_row.engine_grade <> 'B1' or v_row.rating_grade <> 'B1' or v_row.created_by <> c_credit
+  if v_row.engine_grade <> 'B1' or v_row.rating_grade <> 'B1' or v_row.created_by <> c_analyst2
      or v_row.confirmed_at is not null then
     raise exception 'credit_analysis: the inserted assessment is wrong (%)', to_jsonb(v_row);
   end if;
 
   -- 3. Four eyes: the one who calculated does not confirm.
-  perform pg_temp.act(c_credit);
+  perform pg_temp.act(c_analyst2);
   perform pg_temp.refused(format('select tci.confirm_rating(%L)', v_a1), '42501', 'confirming one''s own rating',
                           'four_eyes_own_rating');
   -- sales confirms nothing
@@ -199,7 +198,7 @@ begin
                           'an owner update of an assessment', 'rating_immutable');
 
   -- 6. Only the buyer's current rating is confirmed.
-  perform pg_temp.act(c_credit2);
+  perform pg_temp.act(c_analyst2);
   v_a2 := pg_temp.rate('B2');
   perform pg_temp.owner();
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
@@ -218,33 +217,14 @@ begin
   perform pg_temp.refused('select tci.set_credit_analysis_mode(''both'')', 'P0001', 'an unknown mode',
                           'credit_analysis_mode_invalid');
 
-  -- An open rating task for the department, opened in combined mode.
   perform pg_temp.owner();
-  perform tci.begin_trusted_call();
-  perform tci.open_task('rating_stale', 'legal_entity', c_buyer, 'agenda.tasks.rating_stale',
-                        jsonb_build_object('entity_id', c_buyer), 'credit_underwriter'::tci.user_role);
-  select id into v_task from tci.tasks where task_type = 'rating_stale' and object_id = c_buyer and status = 'open';
-  if (select target_role from tci.tasks where id = v_task) <> 'credit_underwriter' then
-    raise exception 'credit_analysis: a combined-mode rating task did not go to credit underwriting';
-  end if;
-
-  perform pg_temp.act(c_admin);
-  v_caps := tci.set_credit_analysis_mode('separate');
-  if (v_caps ->> 'tasks_moved')::int < 1 or v_caps ->> 'mode' <> 'separate' then
-    raise exception 'credit_analysis: the mode switch answered %', v_caps;
-  end if;
-  perform pg_temp.owner();
-  if (select target_role from tci.tasks where id = v_task) <> 'credit_analyst' then
-    raise exception 'credit_analysis: the open rating task did not follow the mode';
-  end if;
   -- a new rating task goes to the analysts directly
   perform tci.begin_trusted_call();
-  perform tci.close_tasks(array['rating_stale']::tci.task_type[], c_buyer);
   perform tci.open_task('buyer_needs_rating', 'legal_entity', c_buyer, 'agenda.tasks.buyer_needs_rating',
                         jsonb_build_object('entity_id', c_buyer), 'credit_underwriter'::tci.user_role);
   if (select target_role from tci.tasks where task_type = 'buyer_needs_rating' and object_id = c_buyer and status = 'open')
      <> 'credit_analyst' then
-    raise exception 'credit_analysis: a separate-mode rating task did not go to the analysts';
+    raise exception 'credit_analysis: a rating task did not go to the analysts';
   end if;
   -- any other task keeps its department
   perform tci.open_task('limit_needs_decision', 'credit_limit_request', c_buyer, 'agenda.tasks.limit_needs_decision',
@@ -321,7 +301,7 @@ begin
     raise exception 'credit_analysis: the ADT recheck does not hear a confirmation';
   end if;
 
-  -- 11. Back in combined mode the analyst still never decides, and the
+  -- 11. Joined, an analyst who holds nothing else still never decides, and the
   --     rating/decision separation no longer applies.
   perform pg_temp.act(c_admin);
   perform tci.set_credit_analysis_mode('combined');
@@ -334,7 +314,7 @@ begin
     raise exception 'credit_analysis: the rating separation applies in combined mode';
   end if;
 
-  raise notice 'credit_analysis: OK — capabilities by mode, engine vs confirmed grade, four eyes on the rating, tasks follow the mode';
+  raise notice 'credit_analysis: OK — capabilities by role, engine vs confirmed grade, four eyes on the rating, rating tasks to analysts';
 end;
 $$;
 

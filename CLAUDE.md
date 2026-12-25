@@ -29,12 +29,12 @@ Benchmark for domain logic: Allianz Trade / Coface / Atradius practices.
 
 ## Roles & access model
 
-Department roles (stored in `tci.user_roles`, enforced via RLS). **A user may hold SEVERAL roles** — one row per (user, role) — but since 0063 **acts in ONE at a time**: the acting role (the role of the active workspace, kept per sign-in session in `tci.acting_roles`) is what every gate answers for; access is NOT the union. See **Acting role and four-eyes rules** below.
+Department roles (stored in `tci.user_roles`, enforced via RLS). **A user may hold SEVERAL roles** — one row per (user, role) — but since 0063 **acts in ONE at a time**: the acting role (the role of the active workspace, kept per sign-in session in `tci.acting_roles`) is what every gate answers for; access is NOT the union, except inside a group of underwriting roles admin has JOINED (0122, **Role grouping rules**). See **Acting role and four-eyes rules** below.
 
 - `admin` — **technical**: users, roles, authorities, reference data, contract templates and settings; read-only oversight of the business screens; makes **no business decisions** — on limits since 0063 (no decide, adjust, hold, release, revoke, validate, ADT or group limit, no authority), everywhere else since 0065 (no claims, declarations, premium, policy status or edits, submissions, bind, offers, contract drafts, companies, statements, ratings, data requests, relationships, nor another department's Agenda task)
 - `sales` — companies and policies (read), raises limit requests
 - `commercial_underwriter` — policy terms; the commercial stage of decisions (Phase 3c)
-- `credit_underwriter` — ratings, limits and credit decisions within band authority (rates only in `combined` credit analysis mode, 0069)
+- `credit_underwriter` — credit limits and credit decisions within band authority; rates nobody (0122)
 - `credit_analyst` — rates buyers and confirms ratings, enters statements, proposes manual grades and sends grades for validation, sets buyers' ADT within their own authority grants (0073); a credit analyst marked SENIOR by admin sets group ratings (0074); never decides a limit (0068–0069, workspace «Кредитный анализ»). See **Credit analysis rules** and **Rating proposal rules** below
 - `claims` — claims and recoveries
 - `information_manager` — fills in company data and financial statements
@@ -251,6 +251,8 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — proposed, awaiting the owner | Qayta sug‘urtalash; Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — proposed, awaiting the owner |
 | technical account with a reinsurer (0113) | **Технический счёт**; Сальдо, Бордеро рисков / убытков, Доля в выплатах / возвратах, Сторнировать — proposed, awaiting the owner | Texnik hisob; Qoldiq, Qaltisliklar / Zararlar bordereosi, Storno qilish — proposed, awaiting the owner |
 | reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — proposed, awaiting the owner | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — proposed, awaiting the owner |
+| tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
+| credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1190,7 +1192,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117),
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1295,7 +1297,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0119.sql`)
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1420,7 +1422,7 @@ itself.
   first, every new object identical to a replay of 0110 afterwards; a shorter
   smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
   rollback). 0111 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0119.sql`)
+  (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] Settling with the reinsurers (migrations 0112–0115, owner 2026-12-25):
   a technical account per treaty and quarter (premium, commission, shares of
   claims paid and of recoveries, other items), each reinsurer's part of its
@@ -1434,7 +1436,7 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0110 first and of 0114 afterwards; a shorter smoke than the DB test run with
   role impersonation (forced rollback). 0115 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0119.sql`)
+  (`docs/deploy/canonical-apply-0104-0121.sql`)
 - [x] Loss reserves (migrations 0116–0119, owner 2026-12-25): for any day the
   unearned premium, reported claims, overdue accounts without a claim, losses
   not reported and handling costs, on two bases side by side — the Regulation
@@ -1448,7 +1450,22 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0115 first, functions, policies and reserve views identical to one of 0119
   afterwards; a smoke with role impersonation (forced rollback). 0119 waits for
-  the owner (`docs/deploy/canonical-apply-0104-0119.sql`)
+  the owner (`docs/deploy/canonical-apply-0104-0121.sql`)
+- [x] The tariff (migrations 0120–0121, owner 2026-12-25): what a submission,
+  a policy draft, a renewal or an endorsement should cost — the recommended
+  rate built from the buyers' grades, the turnover, the terms and the
+  policyholder's own losses — beside the rate being typed, with its working and
+  the calculations kept; the assumptions in Admin › Тариф. See **Tariff rules**
+  below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables,
+  regulator reporting. 0121 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0121.sql`)
+- [x] The analyst's section and joined roles (migration 0122, owner 2026-12-25):
+  «Кредитные рейтинги» with the rating and ADT tools for credit analysts,
+  limits for underwriters; admin joins or separates the underwriting roles
+  (Admin › Пользователи и роли), and joined roles work in one workspace. See
+  **Role grouping rules** below. `tests/db/role_grouping.sql`,
+  `e2e/shell/ratings.spec.ts`. The home's chart by grade shows one measure, its
+  total in the link
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -2634,16 +2651,33 @@ write grant) and sends the request on; the routing then lets it pass.
 queue, freshness and rating views). Withdrawing now emits
 `limit.request_withdrawn`, which closes the request's open limit tasks.
 
-### Credit analysis rules (migrations 0068–0069)
+### Role grouping rules (migration 0122)
 
-**Capabilities, not roles, decide who rates.** `tci.has_capability(cap)`
-answers for the acting role under `workflow_settings.credit_analysis_mode`:
-'rate' and 'confirm_rating' = credit analyst, plus credit underwriting in
-`combined`; 'decide' = credit underwriting in every mode (never admin). The
-"credit_assessments: credit write" policy asks `has_capability('rate')`;
-`src/lib/creditAnalysis.ts` mirrors it (contract-tested) and the screens ask
-the mode through `tci.credit_analysis_mode()`, assuming `combined` until it
-answers — the database still refuses what it must.
+**Three jobs, joined or apart, chosen by admin.** `workflow_settings.role_grouping`:
+`separate` (default), `credit` (analyst + credit underwriter), `underwriting`
+(those + commercial underwriter). `tci.effective_roles()` = the acting role, or
+— when it belongs to the joined group — every role of the group the person
+HOLDS; `has_role` and `current_user_roles` answer for that set, so RLS, gates,
+capabilities and the Agenda follow without being rewritten. Joining gives
+nobody a role: `set_role_grouping(grouping, people)` (admin) adds the missing
+ones only to people admin names who already do one of the jobs, and separating
+takes none away. `src/lib/roleGrouping.ts` mirrors it (contract-tested);
+`useAuth().roles` is the effective set — a gate asks `actsAs(roles, …)`, never
+`actingRole === …`.
+
+**Rating and the ADT are the analyst's, the limit the underwriter's**, under
+every grouping: 'rate' / 'confirm_rating' = `credit_analyst`, 'decide' =
+`credit_underwriter`; whoever does both holds both. `credit_analysis_mode()` is
+now derived (`separate` ⇒ separate, else `combined`) and only decides whether
+the rater may also decide that limit. Every other four-eyes rule stands.
+
+**One workspace** (`creditDesk` / `underwriting` in `workspaces.ts`) for whoever
+holds two or more roles of the group; the dashboard joins their queues.
+«Кредитные рейтинги» (`/ratings`, analysts; admin reads) holds the worklist,
+every rating (`v_current_ratings`), the ADTs (`v_live_adts`) and the auto
+decisions; `/limits?view=ratings` leads there.
+
+### Credit analysis rules (migrations 0068–0069, capabilities since 0122)
 
 **`rating_grade` is the grade IN FORCE.** The engine's grade is frozen in
 `engine_grade` by a BEFORE INSERT trigger; `tci.confirm_rating(assessment,
@@ -2660,16 +2694,14 @@ trigger refuses any change but the confirmation, owner included
 
 **Four eyes on the rating.** Whoever calculated a rating never confirms it
 (`four_eyes_own_rating`, 42501; `created_by` is forced to the signed-in user
-on insert). In `separate` mode `tci.limit_four_eyes_refusal` also refuses a
+on insert). While the roles are apart `tci.limit_four_eyes_refusal` also refuses a
 CREDIT decision, proposal or validation by whoever calculated or confirmed
 the buyer's current rating — a person holding both roles rates as an analyst
-and is still kept off the decision on that rating. In `combined` mode the
-same underwriter may rate and decide (that is what combined means).
+and is still kept off the decision on that rating. With joined
+roles the same person may rate and decide (that is what joining means).
 
-**Rating tasks follow the mode.** `tci.open_task` sends `buyer_needs_rating`,
-`rating_stale` and `rating_new_statements` to `tci.rating_task_role()`
-(credit analysts in `separate`), and `set_credit_analysis_mode` (admin) moves
-the open, department-addressed ones. In `separate` mode the rating worklist
+**Rating tasks go to the analysts** (`tci.rating_task_role()`), `adt_review`
+too since 0122. In `separate` mode the rating worklist
 names a current rating nobody has confirmed (`unconfirmed`, tested last —
 `RATING_REASONS` mirrors the order from 0069's text).
 
@@ -3663,7 +3695,7 @@ reinsurer under sanctions.
 `_claims`, `_treaties`); the screen adds rows up and draws them.
 
 **0111 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0119.sql`; until then the unload refuses as a
+`docs/deploy/canonical-apply-0104-0121.sql`; until then the unload refuses as a
 whole while demo treaties exist.
 
 ### Reinsurance account rules (migrations 0112–0115)
@@ -3728,7 +3760,35 @@ check). The defaults — 50 % loss ratio, six months' delay, 10 / 25 / 50 / 75 %
 by age — are starting values without the company's own statistics behind them.
 
 **0119 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0119.sql`.
+`docs/deploy/canonical-apply-0104-0121.sql`.
+
+### Tariff rules (migrations 0120–0121)
+
+**It informs, it never refuses.** No submission, policy or offer is stopped by
+a low rate; a calculation that fails to be kept never stops the step it follows.
+Commercial underwriting, sales and admin read it; clients never do.
+
+**One implementation.** `tci.tariff_quote(submission, policy, terms)` takes the
+terms being typed over the saved ones, so nothing is restated in TypeScript
+(`tariff/model.ts` holds shapes and pictures only). The order is the header of
+0120: debt → expected claims → the year's aggregates → own experience →
+loadings. NQL, percentage and each-loss deductible follow
+`calculate_indemnity`; a change there changes `tariff_calculate` too.
+
+**Debt comes from the turnover.** The named limits never owe more than turnover
+× days / 365; what they leave is owed by small buyers, covered only under a
+discretionary limit. Own experience weighs by years AND by volume, so a few
+declarations prove little. No accepted declarations ⇒ no weight.
+
+**The rate is compared, not the premium**: a high minimum premium does not make
+a low rate «enough».
+
+**Kept calculations** (`tariff_calculations`, immutable, with the assumptions of
+the day): by hand, at the end of the commercial review, at a policy's start.
+
+**The assumptions are admin's** (`set_tariff_assumptions`). The defaults are
+starting values without the company's own statistics behind them; the sector and
+country loadings are those of 0085.
 
 ### The analytics service in production (Phase 3d)
 

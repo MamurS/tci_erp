@@ -41,6 +41,8 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'reinsurance_payment_terms', key: 'reinsurance.errors.paymentTerms' },
   { fragment: 'reinsurance_payment_exceeds', key: 'reinsurance.errors.paymentExceeds' },
   { fragment: 'reinsurance_payment_reversed', key: 'reinsurance.errors.paymentReversed' },
+  // the tariff (0120)
+  { fragment: 'tariff_assumptions_invalid', key: 'tariff.errors.assumptions' },
   // reserves (0117)
   { fragment: 'estimate_reason_required', key: 'reserves.errors.estimateReason' },
   { fragment: 'estimate_loss_status', key: 'reserves.errors.estimateLossStatus' },
@@ -276,7 +278,8 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'rating_override_comment_required', key: 'rating.confirmation.errors.commentRequired' },
   { fragment: 'rating_grade_invalid', key: 'rating.confirmation.errors.gradeInvalid' },
   { fragment: 'rating_immutable', key: 'rating.confirmation.errors.immutable' },
-  { fragment: 'credit_analysis_mode_invalid', key: 'admin.creditAnalysis.errors.modeInvalid' },
+  { fragment: 'role_grouping_invalid', key: 'admin.roleGrouping.errors.invalid' },
+  { fragment: 'credit_analysis_mode_invalid', key: 'admin.roleGrouping.errors.invalid' },
   // the rating scorecard (0079)
   { fragment: 'rating_scorecard_required', key: 'rating.scorecard.errors.required' },
   { fragment: 'rating_scorecard_invalid', key: 'rating.scorecard.errors.invalid' },

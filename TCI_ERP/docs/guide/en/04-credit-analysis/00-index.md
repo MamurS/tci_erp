@@ -9,4 +9,4 @@ The credit analyst assesses buyers: enters and analyses financial statements, ca
 The credit analyst **never decides a limit**. Their workspace is {{ui:nav.workspaces.analysis.name}}.
 
 > [!NOTE]
-> Who rates depends on the credit analysis mode the administrator sets: "combined" (the default: analysts and credit underwriters both rate) or "separate" (only analysts rate and confirm; underwriters only decide).
+> Ratings and ADTs are the credit analyst's work, limits the credit underwriter's. Where the administrator joined these roles, a person holding both does both in one workspace.

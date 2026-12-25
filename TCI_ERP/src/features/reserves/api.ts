@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useAuth } from '../../auth/AuthContext'
+import { actsAs } from '../../lib/roleGrouping'
 import { tci } from '../../lib/supabase'
 import { RESERVE_READERS } from './model'
 import type { Assumptions, ClaimEstimate, ComponentSum, ReserveLine, RunOff, Valuation } from './model'
@@ -10,8 +11,8 @@ import type { Assumptions, ClaimEstimate, ComponentSum, ReserveLine, RunOff, Val
 const ALL = ['reserves'] as const
 
 function useReader(): boolean {
-  const { actingRole } = useAuth()
-  return actingRole !== null && RESERVE_READERS.includes(actingRole)
+  const { roles } = useAuth()
+  return actsAs(roles, ...RESERVE_READERS)
 }
 
 const LINE_NUMBERS = ['statutory', 'estimate', 'ceded_statutory', 'ceded_estimate', 'rate_uzs'] as const

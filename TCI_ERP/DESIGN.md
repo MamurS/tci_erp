@@ -815,7 +815,8 @@ one rule.
 
 A queue to work, not a report. The page title keeps the house heading; under
 it ONE live summary line (overdue in red, money at stake in UZS, today's
-desk, cleared today). Right: List | Triage (`Segmented tone="solid"`,
+desk, cleared today). Right: List | Triage (`Segmented tone="solid"` — as tall as the select and button beside it, the
+chosen segment filled to the edge, no rim round the colour,
 remembered per person) and «Группировать: …» — in BOTH views (the triage
 queue is grouped the same way), as wide as its widest choice, so neither
 switching views nor picking a grouping moves the switch.

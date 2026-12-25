@@ -72,7 +72,7 @@ begin
   -- band-aware task (cu1 and cu2), and a validation step.
   perform pg_temp.owner();
   perform tci.begin_trusted_call();
-  perform tci.open_task('rating_stale', 'legal_entity', o1, 'agenda.tasks.rating_stale', '{}'::jsonb, 'credit_underwriter', null, null, 'normal', null);
+  perform tci.open_task('limit_review_due', 'legal_entity', o1, 'agenda.tasks.limit_review_due', '{}'::jsonb, 'credit_underwriter', null, null, 'normal', null);
   perform tci.open_task('limit_review_due', 'legal_entity', o2, 'agenda.tasks.limit_review_due', '{}'::jsonb, 'credit_underwriter', null, null, 'normal', null);
   perform tci.open_task('limit_needs_decision', 'credit_limit_request', o3, 'agenda.tasks.limit_needs_decision', '{}'::jsonb, 'credit_underwriter', c_cu1, null, 'normal', null);
   perform tci.open_task('limit_needs_decision', 'credit_limit_request', o3, 'agenda.tasks.limit_needs_decision', '{}'::jsonb, 'credit_underwriter', c_cu2, null, 'normal', null);

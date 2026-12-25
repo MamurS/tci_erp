@@ -37,9 +37,9 @@ import type { OwnerRole } from './model'
 export function BeneficialOwnersPanel({ entityId }: { entityId: string }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const owners = useBeneficialOwners(entityId)
-  const writer = mayEnterOwners(actingRole)
+  const writer = mayEnterOwners(roles)
   const [adding, setAdding] = useState(false)
   const [ending, setEnding] = useState<BeneficialOwner | null>(null)
   const [showEnded, setShowEnded] = useState(false)

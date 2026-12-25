@@ -36,7 +36,7 @@ export function AccountPage() {
   const { accountId = '' } = useParams()
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const writer = mayWriteReinsurance(useAuth().actingRole)
+  const writer = mayWriteReinsurance(useAuth().roles)
   const { data, isLoading } = useAccounts()
   const { data: lines } = useAccountLines(accountId)
   const { data: payments } = useReinsurerPayments(accountId)

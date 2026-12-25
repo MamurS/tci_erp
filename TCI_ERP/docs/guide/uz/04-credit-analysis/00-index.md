@@ -9,4 +9,4 @@ Kredit tahlilchi bayerlarni baholaydi: moliyaviy hisobotni kiritadi va tahlil qi
 Kredit tahlilchi **hech qachon limit bo‘yicha qaror qabul qilmaydi**. Ish maydoni — {{ui:nav.workspaces.analysis.name}}.
 
 > [!NOTE]
-> Reytingni kim baholashi administrator belgilaydigan kredit tahlili rejimiga bog‘liq: «birgalikdagi» (standart: tahlilchilar ham, kredit anderrayterlari ham baholaydi) yoki «alohida» (faqat tahlilchilar baholaydi va tasdiqlaydi, anderrayterlar faqat qaror qabul qiladi).
+> Reytinglar va ADT — kredit tahlilchining ishi, limitlar — kredit anderrayterining ishi. Administrator bu rollarni birlashtirgan bo‘lsa, ikkala roli bor xodim ikkalasini ham bitta ish maydonida bajaradi.

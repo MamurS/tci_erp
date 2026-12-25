@@ -23,8 +23,12 @@ insert into tci.user_roles (user_id, role) values
   ('99999999-0000-4000-8000-0000000074a2', 'credit_analyst'),
   ('99999999-0000-4000-8000-0000000074a3', 'credit_underwriter'),
   ('99999999-0000-4000-8000-0000000074a4', 'credit_underwriter'),
+  -- 0122: these two do both credit jobs, which are joined here
+  ('99999999-0000-4000-8000-0000000074a3', 'credit_analyst'),
+  ('99999999-0000-4000-8000-0000000074a4', 'credit_analyst'),
   ('99999999-0000-4000-8000-0000000074a6', 'sales'),
   ('99999999-0000-4000-8000-0000000074a7', 'admin');
+update tci.workflow_settings set role_grouping = 'credit' where id;
 insert into tci.user_profiles (user_id, full_name, must_change_password)
 select u, 'GR ' || right(u::text, 2), false
   from unnest(array['99999999-0000-4000-8000-0000000074a1', '99999999-0000-4000-8000-0000000074a2',
@@ -148,8 +152,8 @@ begin
   perform pg_temp.act(c_sales);
   perform pg_temp.refused(format('select tci.set_senior_credit_analyst(%L, true)', c_senior), '42501', 'sales marking a senior');
   perform pg_temp.act(c_admin);
-  perform pg_temp.refused(format('select tci.set_senior_credit_analyst(%L, true)', c_credit), 'P0001',
-    'a credit underwriter marked senior', 'senior_requires_analyst');
+  perform pg_temp.refused(format('select tci.set_senior_credit_analyst(%L, true)', '99999999-0000-4000-8000-0000000074a6'), 'P0001',
+    'someone who is no analyst marked senior', 'senior_requires_analyst');
   perform tci.set_senior_credit_analyst(c_senior, true);
   if not exists (select 1 from tci.senior_credit_analysts() s where s = c_senior) then
     raise exception 'group_ratings: the senior is not listed';

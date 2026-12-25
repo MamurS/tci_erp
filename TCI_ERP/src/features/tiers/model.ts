@@ -9,7 +9,8 @@
  * what the next tier needs.
  */
 
-import type { UserRole } from '../../lib/roles'
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
 
 export const TIERS = ['bronze', 'silver', 'gold', 'platinum'] as const
 export type Tier = (typeof TIERS)[number]
@@ -71,13 +72,13 @@ export function nextStep(
 }
 
 /** Who sets a tier by hand (set_policyholder_tier) — commercial underwriting. */
-export function maySetTier(role: UserRole | null): boolean {
-  return role === 'commercial_underwriter'
+export function maySetTier(acting: Acting): boolean {
+  return actsAs(acting, 'commercial_underwriter')
 }
 
 /** Who sets the thresholds (set_policyholder_tier_thresholds) — admin. */
-export function maySetThresholds(role: UserRole | null): boolean {
-  return role === 'admin'
+export function maySetThresholds(acting: Acting): boolean {
+  return actsAs(acting, 'admin')
 }
 
 export const TIER_REASON_MIN = 3

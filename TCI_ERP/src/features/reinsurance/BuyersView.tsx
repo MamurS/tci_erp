@@ -31,13 +31,13 @@ import { SplitBar, SplitLegend } from './parts'
 export function BuyersView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const { data, isLoading } = useBuyerRetentions()
   const { data: treaties } = useTreaties()
   const { query } = usePageSearch('reinsurance')
   const [accepting, setAccepting] = useState<BuyerRetention | null>(null)
   const writer =
-    mayWriteReinsurance(actingRole) &&
+    mayWriteReinsurance(roles) &&
     (treaties ?? []).some((r) => r.state === 'active' && r.kind !== 'stop_loss')
   const columns = [
     COL.fill,

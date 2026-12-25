@@ -74,7 +74,6 @@ import { limitReason } from './limitReasons'
 import { ScoreChangeNote } from './ScoreChangeNote'
 import { mayEnterStatements } from '../financials/access'
 import { mayRate } from '../access'
-import { useCreditAnalysisMode } from '../../../lib/useCreditAnalysisMode'
 import { RatingConfirmation } from './RatingConfirmation'
 import { RATING_PROPOSAL_ANCHOR, RatingProposalPanel } from './RatingProposalPanel'
 import { useRatingProposals } from './proposalsApi'
@@ -111,7 +110,6 @@ export function RatingTab({ entityId }: { entityId: string }) {
   const { roles: myRoles } = useAuth()
   const { data: statements, isLoading } = useStatements(entityId)
   const { data: gradeBands } = useGradeScale()
-  const mode = useCreditAnalysisMode()
   const ordered = useMemo(
     () => sortChronological(statements ?? []).reverse(),
     [statements],
@@ -265,7 +263,6 @@ export function RatingTab({ entityId }: { entityId: string }) {
             entityId={entityId}
             current={assessments.data[0]}
             bands={gradeBands}
-            mode={mode}
             locale={locale}
             proposalPending={Boolean(proposals.data?.pending)}
           />
@@ -318,7 +315,7 @@ export function RatingTab({ entityId }: { entityId: string }) {
               ))}
             </Select>
           </label>
-          {mayRate(myRoles, mode) && (
+          {mayRate(myRoles) && (
             <Button
               onClick={() => selected && calculate.mutate(selected)}
               disabled={!selected}
@@ -351,7 +348,6 @@ export function RatingTab({ entityId }: { entityId: string }) {
           entityId={entityId}
           current={latestStored}
           bands={gradeBands}
-          mode={mode}
           locale={locale}
           proposalPending={Boolean(proposals.data?.pending)}
         />

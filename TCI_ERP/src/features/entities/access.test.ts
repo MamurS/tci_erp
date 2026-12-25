@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import M65 from '../../../supabase/migrations/0065_admin_technical_only.sql?raw'
 import M69 from '../../../supabase/migrations/0069_credit_analysis.sql?raw'
+import { USER_ROLES } from '../../lib/roles'
 import { ENTITY_WRITERS, mayConfirmRating, mayRate, mayWriteEntities } from './access'
 
 const roleArray = (roles: readonly string[]) => roles.map((r) => `'${r}'::tci.user_role`).join(', ')
@@ -21,23 +22,18 @@ describe('company and rating access (0065: admin is technical)', () => {
     expect(mayWriteEntities(['client'])).toBe(false)
   })
 
-  it('offers «calculate rating» to whoever rates under the mode', () => {
-    expect(mayRate(['credit_underwriter'], 'combined')).toBe(true)
-    expect(mayRate(['credit_underwriter'], 'separate')).toBe(false)
-    expect(mayRate(['credit_analyst'], 'separate')).toBe(true)
-    for (const r of ['admin', 'sales', 'commercial_underwriter', 'information_manager', 'claims'] as const) {
-      expect(mayRate([r], 'combined')).toBe(false)
-    }
+  it('offers «calculate rating» to credit analysts only (0122)', () => {
+    for (const r of USER_ROLES) expect(mayRate([r])).toBe(r === 'credit_analyst')
+    expect(mayRate(['credit_analyst', 'credit_underwriter'])).toBe(true)
   })
 
   it('offers «confirm» on an unconfirmed rating, never to the one who calculated it', () => {
     const rating = { created_by: 'u1', confirmed_at: null }
-    expect(mayConfirmRating(['credit_analyst'], 'separate', rating, 'u2')).toBe(true)
-    expect(mayConfirmRating(['credit_analyst'], 'separate', rating, 'u1')).toBe(false)
-    expect(mayConfirmRating(['credit_underwriter'], 'separate', rating, 'u2')).toBe(false)
-    expect(mayConfirmRating(['credit_underwriter'], 'combined', rating, 'u2')).toBe(true)
-    expect(mayConfirmRating(['credit_analyst'], 'combined', { ...rating, confirmed_at: '2026-10-23' }, 'u2')).toBe(false)
-    expect(mayConfirmRating(['credit_analyst'], 'combined', null, 'u2')).toBe(false)
+    expect(mayConfirmRating(['credit_analyst'], rating, 'u2')).toBe(true)
+    expect(mayConfirmRating(['credit_analyst'], rating, 'u1')).toBe(false)
+    expect(mayConfirmRating(['credit_underwriter'], rating, 'u2')).toBe(false)
+    expect(mayConfirmRating(['credit_analyst'], { ...rating, confirmed_at: '2026-10-23' }, 'u2')).toBe(false)
+    expect(mayConfirmRating(['credit_analyst'], null, 'u2')).toBe(false)
     expect(M69).toContain("raise exception 'four_eyes_own_rating: you calculated this rating and cannot confirm it'")
   })
 })

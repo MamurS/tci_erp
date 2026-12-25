@@ -10,7 +10,7 @@ export const CREDIT_ANALYST_TOUR: Tour = {
   steps: [
     welcome(K),
     ...STAFF_OPENING,
-    own(K, 'ratings', 'ratings-worklist', { route: '/limits?view=ratings', needsData: true }),
+    own(K, 'ratings', 'ratings-worklist', { route: '/ratings', needsData: true }),
     own(K, 'sectors', 'section-tabs', { route: '/sectors' }),
     ...STAFF_CLOSING,
   ],

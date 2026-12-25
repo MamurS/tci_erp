@@ -427,37 +427,27 @@ interface SegmentedProps {
   options: SegmentedOption[]
   onChange: (key: string) => void
   ariaLabel?: string
-  /** "solid": the selected option is filled navy at button height — a view
-   * switch in a page header (List | Triage). */
+  /** "solid": the selected option in full accent — a view switch in a page
+   * header (List | Triage). */
   tone?: 'default' | 'solid'
 }
 
-/** Small mutually-exclusive switch (report type, display currency, language). */
+const SEGMENT_ON = {
+  default: 'bg-accent-100 text-accent-700 ring-1 ring-accent-300 ring-inset focus-visible:ring-2 focus-visible:ring-accent-600',
+  solid: 'bg-accent-600 text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset',
+}
+
+/**
+ * Small mutually-exclusive switch (a view, a filter, a currency). As tall as
+ * the buttons and selects beside it, and the chosen segment fills it to the
+ * edge: the frame is an inset shadow the segment covers, so no white rim is
+ * left around the colour (owner, 2026-12-25).
+ */
 export function Segmented({ value, options, onChange, ariaLabel, tone = 'default' }: SegmentedProps) {
-  if (tone === 'solid') {
-    return (
-      <div className="inline-flex h-9 rounded-md border border-slate-200 bg-white p-0.5" role="group" aria-label={ariaLabel}>
-        {options.map((option) => (
-          <button
-            key={option.key}
-            type="button"
-            disabled={option.disabled}
-            aria-pressed={option.key === value}
-            onClick={() => onChange(option.key)}
-            className={`rounded-[5px] px-3 text-small font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
-              option.key === value ? 'bg-accent-600 text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
-            } ${option.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    )
-  }
   return (
     <div
       // Wider than a phone: it scrolls inside its own box, never the page.
-      className="scrollbar-none inline-flex max-w-full overflow-x-auto rounded-md border border-slate-200 bg-slate-100/70 p-0.5"
+      className={`scrollbar-none inline-flex max-w-full overflow-x-auto rounded-md bg-white shadow-[inset_0_0_0_1px_var(--color-slate-300)] ${CONTROL_HEIGHT}`}
       role="group"
       aria-label={ariaLabel}
     >
@@ -468,10 +458,10 @@ export function Segmented({ value, options, onChange, ariaLabel, tone = 'default
           disabled={option.disabled}
           aria-pressed={option.key === value}
           onClick={() => onChange(option.key)}
-          className={`shrink-0 rounded-[5px] px-3 py-1 text-caption whitespace-nowrap font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
+          className={`h-full shrink-0 rounded-md px-3 text-small font-semibold whitespace-nowrap transition-colors focus-visible:outline-none ${
             option.key === value
-              ? 'bg-white text-accent-600 shadow-sm ring-1 ring-slate-200'
-              : 'text-slate-600 hover:text-slate-800'
+              ? SEGMENT_ON[tone]
+              : 'text-slate-600 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-inset'
           } ${option.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
         >
           {option.label}
@@ -564,6 +554,8 @@ interface SectionPageProps {
    * title on every view: the tabs never move and the list starts high
    * (audit 2026-12: the tiles pushed the rows off the first screen). */
   figures?: ReactNode
+  /** What the section is for doing, at the right of the tabs on every view. */
+  actions?: ReactNode
 }
 
 /**
@@ -573,7 +565,7 @@ interface SectionPageProps {
  * shell's full content width like every other page, so the title does not
  * jump sideways when the person moves between sections.
  */
-export function SectionPage({ title, subtitle, tabs, active, onChange, children, figures }: SectionPageProps) {
+export function SectionPage({ title, subtitle, tabs, active, onChange, children, figures, actions }: SectionPageProps) {
   return (
     <div>
       {figures ? (
@@ -583,8 +575,11 @@ export function SectionPage({ title, subtitle, tabs, active, onChange, children,
       ) : (
         <PageHeader band title={title} subtitle={subtitle} />
       )}
-      <div className="mb-5" data-tour="section-tabs">
-        <Tabs tabs={tabs} active={active} onChange={onChange} />
+      <div className="mb-5 flex flex-wrap-reverse items-center gap-x-6 gap-y-3">
+        <div className="min-w-0 flex-1 phone:basis-full" data-tour="section-tabs">
+          <Tabs tabs={tabs} active={active} onChange={onChange} />
+        </div>
+        {actions}
       </div>
       {/* Views load lazily; the header and the tabs must not blink while one does. */}
       <Suspense
@@ -716,9 +711,9 @@ interface TabsProps {
 export function Tabs({ tabs, active, onChange, size = 'md' }: TabsProps) {
   // A section with many views tightens its tabs so the strip still fits a
   // laptop (1280 px) in every language instead of scrolling; credit limits,
-  // with eight views since 0061, tightens once more.
+  // with seven views, tightens once more.
   const dense = tabs.length > 5
-  const crowded = tabs.length > 7
+  const crowded = tabs.length > 6
   const pad =
     size === 'sm'
       ? 'px-3 py-2 text-small'

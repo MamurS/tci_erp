@@ -52,8 +52,18 @@ import {
 } from './roleFigures'
 
 /** The acting role's own set. */
-export function RoleKpis({ role }: { role: UserRole | undefined }) {
-  switch (role) {
+export function RoleKpis({ roles }: { roles: readonly UserRole[] }) {
+  // Joined jobs (0122): the first figures of each.
+  if (roles.length > 1) {
+    return (
+      <>
+        {roles.includes('credit_underwriter') && <CreditKpis short />}
+        {roles.includes('credit_analyst') && <AnalystKpis short={roles.length > 2 ? 'one' : 'two'} />}
+        {roles.includes('commercial_underwriter') && <CommercialKpis short />}
+      </>
+    )
+  }
+  switch (roles[0]) {
     case 'credit_underwriter':
       return <CreditKpis />
     case 'credit_analyst':
@@ -73,7 +83,7 @@ export function RoleKpis({ role }: { role: UserRole | undefined }) {
   }
 }
 
-function CreditKpis() {
+function CreditKpis({ short = false }: { short?: boolean }) {
   const { t, i18n } = useTranslation()
   const queue = useLimitQueue()
   const book = useCreditPortfolio()
@@ -97,44 +107,48 @@ function CreditKpis() {
         note={q?.late ? t('dashboard.role.pastDeadline', { count: q.late }) : null}
         bad
       />
-      <Tile
-        to="/limits?view=monitoring"
-        icon={CalendarClock}
-        k="reviews"
-        value={b?.reviews}
-        note={b?.reviewsOverdue ? t('dashboard.role.reviewsOverdue', { count: b.reviewsOverdue }) : null}
-        bad
-      />
-      <Tile to="/limits?view=monitoring" icon={TrendingDown} k="deteriorated" value={b?.deteriorated} />
-      <OverdueTile />
+      {!short && (
+        <>
+          <Tile
+            to="/limits?view=monitoring"
+            icon={CalendarClock}
+            k="reviews"
+            value={b?.reviews}
+            note={b?.reviewsOverdue ? t('dashboard.role.reviewsOverdue', { count: b.reviewsOverdue }) : null}
+            bad
+          />
+          <Tile to="/limits?view=monitoring" icon={TrendingDown} k="deteriorated" value={b?.deteriorated} />
+          <OverdueTile />
+        </>
+      )}
     </>
   )
 }
 
-function AnalystKpis() {
+function AnalystKpis({ short }: { short?: 'one' | 'two' }) {
   const work = useRatingWorklist()
   const by = work.data ? countByReason(work.data) : null
-  const to = '/limits?view=ratings'
+  const to = '/ratings'
   return (
     <>
       <Tile to={to} icon={Gauge} k="ratings" value={work.data?.length} />
-      <Tile to={to} icon={UserRoundSearch} k="noRating" value={by?.no_rating} />
-      <Tile to={to} icon={FileText} k="newStatement" value={by?.new_statement} />
-      <Tile to={to} icon={FileClock} k="staleRating" value={by?.stale} />
+      {short !== 'one' && <Tile to={to} icon={UserRoundSearch} k="noRating" value={by?.no_rating} />}
+      {!short && <Tile to={to} icon={FileText} k="newStatement" value={by?.new_statement} />}
+      {!short && <Tile to={to} icon={FileClock} k="staleRating" value={by?.stale} />}
     </>
   )
 }
 
-function CommercialKpis() {
+function CommercialKpis({ short = false }: { short?: boolean }) {
   const book = usePolicyPortfolio()
   const f = book.data ? policyBookFigures(book.data) : null
   return (
     <>
-      <Tile to="/policies?view=registry" icon={FileText} k="activePolicies" value={f?.active} />
+      {!short && <Tile to="/policies?view=registry" icon={FileText} k="activePolicies" value={f?.active} />}
       <Tile to="/policies?view=overview" icon={CalendarClock} k="expiring" value={f?.expiring} />
       <Tile to="/policies?view=payments" icon={Wallet} k="premiumOverdue" value={f?.premiumOverdue} />
-      <ClaimsTile />
-      <PremiumKpi />
+      {!short && <ClaimsTile />}
+      {!short && <PremiumKpi />}
     </>
   )
 }

@@ -242,7 +242,7 @@ begin
    where task_type = 'rating_new_statements' and object_id = '99999999-0000-4000-8000-0000000003e2'
      and status = 'open';
   if not found then raise exception 'agenda: rating_new_statements not opened'; end if;
-  if v_task.target_role <> 'credit_underwriter' or v_task.priority <> 'high'
+  if v_task.target_role <> 'credit_analyst' or v_task.priority <> 'high'
      or v_task.params ->> 'statement_id' <> '99999999-0000-4000-8000-000000000322'
      or (v_task.params ->> 'fiscal_year')::int <> 2025
      or v_task.params ->> 'grade' <> 'A2'
@@ -261,6 +261,9 @@ begin
    where task_type = 'rating_new_statements' and object_id = '99999999-0000-4000-8000-0000000003e2';
   if v_n <> 1 then raise exception 'agenda: refresh_agenda duplicated rating_new_statements (%)', v_n; end if;
 
+  -- 0122: this underwriter also rates; the two credit jobs are joined
+  insert into tci.user_roles (user_id, role) values ('99999999-0000-4000-8000-0000000003b1', 'credit_analyst');
+  update tci.workflow_settings set role_grouping = 'credit' where id;
   perform pg_temp.act('99999999-0000-4000-8000-0000000003b1');
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version)

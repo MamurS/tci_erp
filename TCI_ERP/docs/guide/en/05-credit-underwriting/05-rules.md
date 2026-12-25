@@ -9,7 +9,7 @@ order: 5
 
 - Whoever raised a limit request never takes it into review, decides it, proposes a decision on it, validates it or adjusts it.
 - Whoever made the credit decision does not run its commercial stage.
-- In separate credit analysis, whoever calculated or confirmed the buyer's current grade does not decide the limit on it.
+- While the roles are apart, whoever calculated or confirmed the buyer's current grade does not decide the limit on it. With joined roles this is allowed.
 
 ## The cover matrix
 

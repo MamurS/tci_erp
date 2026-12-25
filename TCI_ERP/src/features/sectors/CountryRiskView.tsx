@@ -23,6 +23,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { useAuth } from '../../auth/AuthContext'
+import { actsAs } from '../../lib/roleGrouping'
 import {
   Badge,
   Button,
@@ -96,7 +97,7 @@ export function CountryRiskView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const lang = uiLang(locale)
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const head = useIsHeadAnalyst()
   const [params, setParams] = useSearchParams()
   const filter = parseCountryFilter(params.get('country'))
@@ -145,9 +146,9 @@ export function CountryRiskView() {
 
   const endable = (row: CountryRiskRow) => {
     const o = row.override_id ? overrideById.get(row.override_id) : undefined
-    return o && mayEndOverride({ actingRole, senior: head, override: o }) ? o : null
+    return o && mayEndOverride({ actingRole: roles, senior: head, override: o }) ? o : null
   }
-  const showEnd = actingRole === 'credit_analyst' && head
+  const showEnd = actsAs(roles, 'credit_analyst') && head
   const columns = [COL.fill, '9.5rem', '9.5rem', '13rem', '8.5rem', '8rem', '10rem', ...(showEnd ? ['8rem'] : [])]
   const tableHead = (
     <thead>
@@ -182,12 +183,12 @@ export function CountryRiskView() {
                 options={COUNTRY_FILTERS.map((f) => ({ key: f, label: `${t(`risk.countries.filters.${f}`)} · ${counts[f]}` }))}
               />
             )}
-            {mayEnterReferenceRatings(actingRole) && (
+            {mayEnterReferenceRatings(roles) && (
               <Button variant="secondary" onClick={() => setEntering(true)}>
                 {t('risk.reference.action')}
               </Button>
             )}
-            {mayProposeOverride(actingRole) && (
+            {mayProposeOverride(roles) && (
               <Button onClick={() => setProposing(true)}>{t('risk.countries.propose.action')}</Button>
             )}
           </>
@@ -362,12 +363,12 @@ function PendingOverride({
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const lang = uiLang(locale)
-  const { actingRole, session } = useAuth()
+  const { roles, session } = useAuth()
   const staff = useStaffDirectory()
   const decide = useDecideCountryOverride()
   const [rejecting, setRejecting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const state = overrideDecisionState({ actingRole, senior: head, userId: session?.user.id, override: o })
+  const state = overrideDecisionState({ actingRole: roles, senior: head, userId: session?.user.id, override: o })
 
   const approve = () => {
     setError(null)

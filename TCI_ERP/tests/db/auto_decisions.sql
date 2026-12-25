@@ -18,9 +18,13 @@ insert into auth.users (id, email) values
 insert into tci.user_roles (user_id, role) values
   ('99999999-0000-4000-8000-0000000009a1', 'credit_underwriter'),
   ('99999999-0000-4000-8000-0000000009a2', 'credit_underwriter'),
+  -- 0122: the ADT is the analyst's; here the two jobs are joined
+  ('99999999-0000-4000-8000-0000000009a1', 'credit_analyst'),
+  ('99999999-0000-4000-8000-0000000009a2', 'credit_analyst'),
   ('99999999-0000-4000-8000-0000000009a3', 'sales'),
   ('99999999-0000-4000-8000-0000000009a4', 'commercial_underwriter'),
   ('99999999-0000-4000-8000-0000000009a5', 'admin');
+update tci.workflow_settings set role_grouping = 'credit' where id;
 insert into tci.user_profiles (user_id, full_name, must_change_password) values
   ('99999999-0000-4000-8000-0000000009a1', 'ADT Credit', false),
   ('99999999-0000-4000-8000-0000000009a2', 'ADT Junior', false),
@@ -203,7 +207,7 @@ begin
     raise exception 'auto_decisions: used is %, not 2', tci.adt_used(v_adt.id);
   end if;
   if not exists (select 1 from tci.tasks where task_type = 'adt_review' and object_id = c_buyer and status = 'open'
-                  and title_key = 'agenda.tasks.adt_review_exhausted' and target_role = 'credit_underwriter') then
+                  and title_key = 'agenda.tasks.adt_review_exhausted' and target_role = 'credit_analyst') then
     raise exception 'auto_decisions: no review task when the ADT ran out';
   end if;
   -- 5. Used up: the next one goes to the underwriter, with the reason.

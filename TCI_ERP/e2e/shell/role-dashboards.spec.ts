@@ -92,10 +92,16 @@ for (const c of CASES) {
               figures: [...li.querySelectorAll(':scope > span > span:not([data-bar])')].map((e) => e.textContent),
             })),
           )
+        const link = page.getByRole('link', { name: /с рейтингом$|UZS всего$/ })
+        await expect(link).toHaveText(/организац/)
         const before = await rows()
-        expect(before[0]!.figures[0]).toMatch(/байер/)
+        for (const r of before) expect(r.figures).toEqual([expect.stringMatching(/байер/)])
         await switcher.first().click()
-        expect(await rows()).toEqual(before.map((r) => ({ ...r, figures: [...r.figures].reverse() })))
+        // Only the chosen measure is shown, its total is in the link, and no line moves.
+        await expect(link).toHaveText(/UZS всего/)
+        const after = await rows()
+        expect(after.map((r) => r.top)).toEqual(before.map((r) => r.top))
+        for (const r of after) expect(r.figures).toEqual([expect.not.stringMatching(/байер/)])
         if (process.env.SHOT_DIR) await list.locator('..').screenshot({ path: `${process.env.SHOT_DIR}/mix-${viewport.width}.png` })
       }
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

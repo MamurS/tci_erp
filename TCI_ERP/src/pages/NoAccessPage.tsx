@@ -10,23 +10,23 @@ import { useTranslation } from 'react-i18next'
 import { Button, Card } from '../components/ui'
 import { useAuth } from '../auth/AuthContext'
 import { rolesOpening } from '../auth/actingRole'
-import { rememberWorkspace, workspaceForRole } from '../components/layout/workspaces'
+import { rememberWorkspace, currentWorkspace } from '../components/layout/workspaces'
 import { refusalKey } from '../lib/refusals'
 import type { UserRole } from '../lib/roles'
 
 export function NoAccessPage() {
   const { t } = useTranslation()
-  const { heldRoles, actingRole, switchActingRole } = useAuth()
+  const { heldRoles, roles, grouping, switchActingRole } = useAuth()
   const { pathname } = useLocation()
   const [switching, setSwitching] = useState<UserRole | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const others = rolesOpening(heldRoles, actingRole, pathname)
+  const others = rolesOpening(heldRoles, roles, pathname)
 
   const switchTo = async (role: UserRole) => {
     setError(null)
     setSwitching(role)
     try {
-      const workspace = workspaceForRole(role)
+      const workspace = currentWorkspace(heldRoles, role, grouping)
       if (workspace) rememberWorkspace(workspace.key)
       await switchActingRole(role)
     } catch (failure) {

@@ -13,10 +13,9 @@ order: 2
 | {{ui:limits.views.queue}} | Hal qilinadigan so‘rovlar: diapazon, UZS dagi summa, «vakolatim doirasida». |
 | {{ui:limits.views.inforce}} | Filtrlar bilan amaldagi limitlar reyestri. |
 | {{ui:limits.views.monitoring}} | ≤ 30 kunlik va muddati o‘tgan qayta ko‘rib chiqishlar, qarordagidan yomonroq reyting, ochiq xabarnomalar, chegaraga yaqin guruhlar. |
-| {{ui:limits.views.ratings}} | Sababi bilan ishlanadigan reytinglar. |
 | {{ui:limits.views.groups}} | Guruhlar va ularning limitlari. |
 | {{ui:limits.views.authority}} | Diapazonlar bo‘yicha vakolatlaringiz. |
-| {{ui:limits.views.auto}} | ADT bo‘yicha avtoqarorlar. |
+| {{ui:limits.views.auto}} | ADT bo‘yicha avtoqarorlar. «{{ui:nav.ratings}}» bo‘limi bor xodim ularni o‘sha yerda ko‘radi. |
 
 Ko‘rinishlar to‘plami rolga bog‘liq: sotuv va tijorat anderraytingi navbat va reyestrni ko‘radi; kredit tahlilchi — qarorlar navbatisiz tahliliy ko‘rinishlarni.
 

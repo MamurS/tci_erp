@@ -27,6 +27,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   agenda: ListChecks,
   entities: Building2,
   requests: Inbox,
+  ratings: Gauge,
   limits: ShieldCheck,
   sectors: ChartColumnBig,
   sanctions: ShieldAlert,
@@ -48,7 +49,10 @@ export function navIcon(key: string): LucideIcon {
 /** One icon per role workspace — the switcher at the top of the sidebar. */
 export const WORKSPACE_ICONS: Record<string, LucideIcon> = {
   commercial: BriefcaseBusiness,
-  credit: Gauge,
+  creditDesk: ShieldCheck,
+  underwriting: BriefcaseBusiness,
+  analysis: Gauge,
+  credit: ShieldCheck,
   sales: Handshake,
   claims: FileWarning,
   data: DatabaseZap,

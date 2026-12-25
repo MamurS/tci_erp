@@ -14,6 +14,7 @@ import { TermsReading } from '../policies/terms/TermsReading'
 import { TermsSummary } from '../policies/terms/TermsSummary'
 import { draftFromTerms, termsColumns } from '../policies/terms/model'
 import { validatePolicy } from '../policies/validation'
+import { TariffReading } from '../tariff/TariffReading'
 import { useUpdateProposedTerms } from './api'
 import { missingTerms } from './bind'
 import { canEditTerms } from './machine'
@@ -127,13 +128,14 @@ function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; 
             }}
           />
         </div>
-        <aside className="scrollbar-thin min-w-0 border-t border-slate-200 bg-white p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
-          <h3 className="mb-4 text-lead font-semibold text-slate-800">{t('policies.studio.reading')}</h3>
+        <aside className="scrollbar-thin flex min-w-0 flex-col gap-5 border-t border-slate-200 bg-white p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+          <h3 className="-mb-1 text-lead font-semibold text-slate-800">{t('policies.studio.reading')}</h3>
           <TermsReading
             draft={draft}
             warnings={Object.values(warnings).filter((w) => w !== 'minPremiumAboveExpected').map((w) => t(`policies.validation.${w}`))}
             missing={missing.map((m) => t(`requests.terms.${m}`))}
           />
+          <TariffReading scope="submission" id={request.id} draft={draft} onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))} />
         </aside>
       </div>
     </Modal>

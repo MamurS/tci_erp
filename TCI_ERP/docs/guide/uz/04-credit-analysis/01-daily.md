@@ -2,6 +2,7 @@
 id: analysis-daily
 title: Kredit tahlilchining ish kuni
 roles: [credit_analyst]
+pages: ["/ratings"]
 order: 1
 ---
 
@@ -12,7 +13,7 @@ Har kuni.
 ## Qadamlar
 
 1. {{ui:nav.agenda}}: reytingsiz bayer, eskirgan reyting, baholanadigan yangi hisobot, hamkasbdan reyting taklifi, ehtimoliy sanksiya mosligi, sektorni choraklik qayta ko‘rib chiqish, ADT ni qayta ko‘rib chiqish.
-2. {{ui:nav.limits}} › {{ui:limits.views.ratings}}: sababi bilan ishlanadigan reytinglar ro‘yxati — hisobot yo‘q, reyting yo‘q, yangi hisobot, 12 oydan eski reyting, tasdiqlanmagan reyting.
+2. {{ui:nav.ratings}} › {{ui:ratings.views.work}}: baholanishi kerak bo‘lgan bayerlar va sababi — hisobot yo‘q, reyting yo‘q, yangi hisobot, 12 oydan eski reyting, tasdiqlanmagan reyting. {{ui:ratings.setRating}} tugmasi istalgan bayer uchun reyting shaklini, {{ui:limits.adt.actions.set}} — ADT shaklini ochadi; {{ui:ratings.views.register}} sahifasida barcha reytinglar, {{ui:ratings.views.adt}} sahifasida amaldagi chegaralar.
 
 {{shot:analysis-ratings}}
 

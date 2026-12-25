@@ -5,7 +5,9 @@
  * decides: the database screens, a credit analyst confirms or clears.
  */
 
-import type { UserRole } from '../../lib/roles'
+import { actsAs } from '../../lib/roleGrouping'
+import type { Acting } from '../../lib/roleGrouping'
+import { STAFF_ROLES } from '../../lib/roles'
 import type { SanctionsList } from './lists/parse'
 
 /** The views of «Санкции» (?view=); an unknown one opens the check. */
@@ -54,23 +56,23 @@ export function otherListName(listKey: string): string | null {
 }
 
 /** Who resolves a match: credit analysts (tci.resolve_sanctions_match). */
-export function mayResolveMatches(actingRole: UserRole | null | undefined): boolean {
-  return actingRole === 'credit_analyst'
+export function mayResolveMatches(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'credit_analyst')
 }
 
 /** Who imports the lists: credit analysts and admin (tci.may_import_sanctions_lists). */
-export function mayImportLists(actingRole: UserRole | null | undefined): boolean {
-  return actingRole === 'credit_analyst' || actingRole === 'admin'
+export function mayImportLists(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'credit_analyst', 'admin')
 }
 
 /** Who records beneficial owners: the information desk and credit analysts. */
-export function mayEnterOwners(actingRole: UserRole | null | undefined): boolean {
-  return actingRole === 'information_manager' || actingRole === 'credit_analyst'
+export function mayEnterOwners(actingRole: Acting): boolean {
+  return actsAs(actingRole, 'information_manager', 'credit_analyst')
 }
 
 /** Every staff member may screen a company now and use the search. */
-export function mayScreen(actingRole: UserRole | null | undefined): boolean {
-  return actingRole !== null && actingRole !== undefined && actingRole !== 'client'
+export function mayScreen(actingRole: Acting): boolean {
+  return actsAs(actingRole, ...STAFF_ROLES)
 }
 
 /** The status's tone on a badge: red for a sanction, amber for what needs a

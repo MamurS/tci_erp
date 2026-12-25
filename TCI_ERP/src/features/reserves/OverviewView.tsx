@@ -18,7 +18,7 @@ export function OverviewView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const navigate = useNavigate()
-  const { actingRole } = useAuth()
+  const { roles } = useAuth()
   const [params, setParams] = useSearchParams()
   const basis = parseBasis(params.get('basis'))
   const { data, isLoading, isError } = useReservePosition(todayIso())
@@ -41,7 +41,7 @@ export function OverviewView() {
               options={BASES.map((key) => ({ key, label: t(`reserves.basis.${key}`) }))}
               onChange={(key) => setParams({ view: 'overview', basis: key }, { replace: true })}
             />
-            {mayFixReserves(actingRole) && (
+            {mayFixReserves(roles) && (
               <Button onClick={() => setFixing(true)}>
                 <CalendarCheck2 />
                 {t('reserves.actions.fix')}

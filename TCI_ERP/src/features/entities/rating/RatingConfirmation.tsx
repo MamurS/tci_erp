@@ -16,7 +16,6 @@ import type { GradeBand } from '../../../lib/gradeScale'
 import { refusalOr } from '../../../lib/optimistic'
 import { useStaffDirectory } from '../../data/api'
 import { mayConfirmRating } from '../access'
-import type { CreditAnalysisMode } from '../../../lib/creditAnalysis'
 import { useConfirmRating } from './assessmentsApi'
 import { GradePicker } from './GradePicker'
 import type { AssessmentRow } from './assessmentsApi'
@@ -25,7 +24,6 @@ export function RatingConfirmation({
   entityId,
   current,
   bands,
-  mode,
   locale,
   proposalPending = false,
 }: {
@@ -33,7 +31,6 @@ export function RatingConfirmation({
   /** The buyer's current (latest) assessment. */
   current: AssessmentRow
   bands: GradeBand[] | undefined
-  mode: CreditAnalysisMode
   locale: string
   /** A rating proposal is waiting (0073): it is answered there, not here. */
   proposalPending?: boolean
@@ -50,7 +47,7 @@ export function RatingConfirmation({
 
   const uid = session?.user.id
   const manual = current.source === 'manual'
-  const mayConfirm = !proposalPending && mayConfirmRating(roles, mode, current, uid)
+  const mayConfirm = !proposalPending && mayConfirmRating(roles, current, uid)
   const ownRating = !current.confirmed_at && current.created_by === uid && current.created_by !== null
   const overridden = !manual && current.confirmed_at !== null && current.rating_grade !== engineGrade
   const nameOf = (id: string | null) =>

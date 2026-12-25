@@ -200,6 +200,7 @@ describe('layout contract', () => {
       'PolicyFormPage.tsx': 'the sections of the form beside the sticky reading of the terms',
       'TermsFields.tsx': 'fields inside one section of the form, not cards',
       'AssumptionsCard.tsx': 'fields of one form, not cards',
+      'TariffCard.tsx': 'the answer beside what the rate is made of, inside one card',
       'IssueAccountModal.tsx': 'fields inside one section of the form, not cards',
       'TreatyForm.tsx': 'fields inside one section of the form, not cards',
       'EndorsementForm.tsx': 'fields inside one section of the form, not cards',

@@ -112,12 +112,10 @@ export function canSeeAdt(roles: readonly UserRole[]): boolean {
   return hasRole(roles, 'admin', 'credit_underwriter', 'credit_analyst')
 }
 
-/** Credit underwriting and, since 0073, credit analysts set, disable or ban
- * an ADT, within their own authority grants for the buyer's band — admin
- * makes no business decisions (tci.require_role('credit_underwriter',
- * 'credit_analyst')). */
+/** The ADT is the credit analyst's (0122): set, disabled or banned within the
+ * analyst's own authority grants for the buyer's band. */
 export function canSetAdt(roles: readonly UserRole[]): boolean {
-  return hasRole(roles, 'credit_underwriter', 'credit_analyst')
+  return hasRole(roles, 'credit_analyst')
 }
 
 /** Only admin switches auto decisions on or off (set_auto_decision_settings). */

@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useAuth } from '../../auth/AuthContext'
+import { actsAs } from '../../lib/roleGrouping'
 import { tci } from '../../lib/supabase'
 import type { Account, AccountDue, AccountLine, ReinsurerPayment } from './accounts'
 import { REINSURANCE_READERS, savePayload } from './model'
@@ -20,8 +21,8 @@ import type {
 const ALL = ['reinsurance'] as const
 
 function useReader(): boolean {
-  const { actingRole } = useAuth()
-  return actingRole !== null && REINSURANCE_READERS.includes(actingRole)
+  const { roles } = useAuth()
+  return actsAs(roles, ...REINSURANCE_READERS)
 }
 
 /** Numerics arrive as numbers or strings, depending on their size. */
