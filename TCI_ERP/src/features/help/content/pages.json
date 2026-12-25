@@ -195,6 +195,28 @@
    ]
   }
  ],
+ "/reinsurance": [
+  {
+   "id": "commercial-reinsurance",
+   "roles": [
+    "commercial_underwriter",
+    "credit_underwriter",
+    "claims",
+    "admin"
+   ]
+  }
+ ],
+ "/reinsurance/:treatyId": [
+  {
+   "id": "commercial-reinsurance",
+   "roles": [
+    "commercial_underwriter",
+    "credit_underwriter",
+    "claims",
+    "admin"
+   ]
+  }
+ ],
  "/entities/:id/statements/new": [
   {
    "id": "analysis-statements",

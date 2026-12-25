@@ -11,6 +11,25 @@
  */
 
 export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] = [
+  // reinsurance (0109)
+  { fragment: 'treaty_lines_malformed', key: 'reinsurance.errors.linesMalformed' },
+  { fragment: 'treaty_terms_missing', key: 'reinsurance.errors.termsMissing' },
+  { fragment: 'treaty_period:', key: 'reinsurance.errors.period' },
+  { fragment: 'treaty_reinsurer_twice', key: 'reinsurance.errors.reinsurerTwice' },
+  { fragment: 'treaty_not_draft', key: 'reinsurance.errors.notDraft' },
+  { fragment: 'treaty_reference_required', key: 'reinsurance.errors.referenceRequired' },
+  { fragment: 'treaty_incomplete', key: 'reinsurance.errors.incomplete' },
+  { fragment: 'treaty_layers_gap', key: 'reinsurance.errors.layersGap' },
+  { fragment: 'treaty_panel_share', key: 'reinsurance.errors.panelShare' },
+  { fragment: 'treaty_lead', key: 'reinsurance.errors.lead' },
+  { fragment: 'treaty_reinsurer_blocked', key: 'reinsurance.errors.reinsurerBlocked' },
+  { fragment: 'treaty_overlap', key: 'reinsurance.errors.overlap' },
+  { fragment: 'treaty_ended', key: 'reinsurance.errors.ended' },
+  { fragment: 'treaty_reason_required', key: 'reinsurance.errors.reasonRequired' },
+  { fragment: 'treaty_end_date', key: 'reinsurance.errors.endDate' },
+  { fragment: 'acceptance_treaty', key: 'reinsurance.errors.acceptanceTreaty' },
+  { fragment: 'acceptance_terms', key: 'reinsurance.errors.acceptanceTerms' },
+  { fragment: 'acceptance_ended', key: 'reinsurance.errors.acceptanceEnded' },
   // submissions (0107)
   { fragment: 'submission_buyer_twice', key: 'requests.errors.buyerTwice' },
   { fragment: 'submission_buyers_required', key: 'requests.edit.needBuyer' },

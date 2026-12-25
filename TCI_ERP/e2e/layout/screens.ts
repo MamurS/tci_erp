@@ -74,6 +74,10 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/overdues/:id': { role: 'commercial' },
   '/claims': { role: 'claims' },
   '/claims/:id': { role: 'claims' },
+  '/reinsurance': {
+    skip: 'PENDING (0109): the recorded fixtures come from canonical, which holds no treaty until 0109 and 0110 are applied; re-record with the commercial demo user then. e2e/shell/reinsurance.spec.ts opens its three views and forms',
+  },
+  '/reinsurance/:treatyId': { skip: 'PENDING (0109): as /reinsurance' },
   '/contracts': { skip: REDIRECT },
   '/wording': { skip: REDIRECT },
   '/portfolio/policies': { skip: REDIRECT },

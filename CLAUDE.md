@@ -248,6 +248,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | authority routing direct / sequential (0071) | — | **to‘g‘ridan-to‘g‘ri** / **ketma-ket** — owner-approved 2026-11-02 |
 | policy endorsement (0102) | **Аддендум** — proposed by Claude, awaiting the owner | Qo‘shimcha kelishuv — proposed, awaiting the owner |
 | policy renewal (0103) | **Продление полиса** — proposed, awaiting the owner | Polisni uzaytirish — proposed, awaiting the owner |
+| reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — proposed, awaiting the owner | Qayta sug‘urtalash; Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1187,7 +1188,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables,
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1292,7 +1293,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104.sql`)
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0111.sql`)
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1403,6 +1404,15 @@ itself.
   before merge (additive; ledger text md5-identical to the file):
   `user_profiles` verified identical to a local replay before and after, the
   test's cases run with role impersonation (forced rollback)
+- [x] Outward reinsurance (migrations 0109–0111, owner 2026-12-25): treaties
+  (quota share, excess of loss per buyer, stop loss) with their reinsurers,
+  layers and special acceptances; each buyer's risk split between them and the
+  net retention; the reinsurers' part of premium and claims — «Перестрахование»
+  (`/reinsurance`, commercial underwriting writes; credit underwriting, claims
+  and admin read), and the retention beside a limit decision. See
+  **Reinsurance rules** below. `tests/db/reinsurance.sql`,
+  `e2e/shell/reinsurance.spec.ts`. Next: technical accounts, bordereaux,
+  settlement, an expiry reminder
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3587,6 +3597,38 @@ but unreleased request, «Готовим ответ»). `open_task` takes the du
 `limit_needs_decision`, `limit_escalated` and `limit_validation` from
 `limit_task_due`. The deadline is information: nothing is refused, approved or
 escalated because it passed.
+
+### Reinsurance rules (migrations 0109–0111)
+
+**It informs, it never refuses.** No limit, policy or claim is stopped by a
+treaty; `reinsurance_preflight` only shows what the decision leaves with us.
+
+**The order is the contract.** The liability on a buyer = the limit at the
+insured percentage, in UZS. The quota share takes its cession of the first
+`max_buyer_liability` (or the special acceptance's amount) of the BUYER, over
+all policies; the layers of the excess of loss then apply to what is left; the
+stop loss works on the year's net loss ratio. Above the capacity, in an
+excluded country or on longer payment terms the risk stays with us — a special
+acceptance (`reinsurance_acceptances`) lifts all three for one buyer. A missing
+rate is counted, never read as zero.
+
+**Which treaty** (`reinsurance_treaty_for`): «risks attaching» by the policy's
+inception, «losses occurring» by the loss date; a quota share is always risks
+attaching, since a policy's premium is ceded whole. One active treaty of a type
+per period (`treaty_overlap`).
+
+**An active treaty is never edited**: it is terminated from a day and a new one
+is activated. A draft may be saved unfinished; `activate_reinsurance_treaty`
+refuses it by name while terms, layers, 100% of shares or the lead lack —
+`reinsurance/model.ts activationGaps` mirrors it (contract-tested) — and a
+reinsurer under sanctions.
+
+**The figures are the database's** (`v_reinsurance_buyers`, `_premium`,
+`_claims`, `_treaties`); the screen adds rows up and draws them.
+
+**0111 alone names a deletion** (the demo unload): the owner runs
+`docs/deploy/canonical-apply-0104-0111.sql`; until then the unload refuses as a
+whole while demo treaties exist.
 
 ### The analytics service in production (Phase 3d)
 

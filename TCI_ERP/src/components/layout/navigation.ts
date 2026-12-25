@@ -88,6 +88,13 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/claims',
     roles: ['admin', 'claims', 'commercial_underwriter', 'credit_underwriter'],
   },
+  // «Перестрахование» (0109): commercial underwriting keeps the treaties; the
+  // desks whose risk and losses they carry read them.
+  {
+    key: 'reinsurance',
+    path: '/reinsurance',
+    roles: ['admin', 'commercial_underwriter', 'credit_underwriter', 'claims'],
+  },
   // «Управление данными» (0054): the information manager's desk — requests
   // for companies and statements, data freshness, clients' proposed buyers.
   // Anyone on staff FILES a request (from a search or a company card); only

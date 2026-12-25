@@ -54,6 +54,9 @@ const OverdueDetailPage = lazyPage(overdue, 'OverdueDetailPage')
 const claims = () => import('./features/claims')
 const ClaimsPage = lazyPage(claims, 'ClaimsPage')
 const ClaimDetailPage = lazyPage(claims, 'ClaimDetailPage')
+const reinsurance = () => import('./features/reinsurance')
+const ReinsuranceSection = lazyPage(reinsurance, 'ReinsuranceSection')
+const TreatyPage = lazyPage(reinsurance, 'TreatyPage')
 const contractDrafts = () => import('./features/contracts')
 const ContractViewPage = lazyPage(contractDrafts, 'ContractViewPage')
 const ContractEditPage = lazyPage(contractDrafts, 'ContractEditPage')
@@ -191,6 +194,8 @@ export default function App() {
                 {/* «Кредитный анализ › Сектора» (0085): sector grades and country risk. */}
                 <Route path="sectors" element={<SectorsSection />} />
                 <Route path="sectors/:sectorId" element={<SectorPage />} />
+                <Route path="reinsurance" element={<ReinsuranceSection />} />
+                <Route path="reinsurance/:treatyId" element={<TreatyPage />} />
                 <Route path="sanctions" element={<SanctionsSection />} />
                 <Route path="policies" element={<PoliciesSection />} />
                 <Route path="policies/new" element={<PolicyFormPage />} />

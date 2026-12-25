@@ -30,6 +30,7 @@ import {
 import { preflight } from './authority'
 import { shareChanges } from './decisionForm'
 import { AuthorityMeter, GroupMeter } from './DecisionMeters'
+import { RetentionNote } from '../reinsurance/RetentionNote'
 import { PaymentTermsField } from './PaymentTermsField'
 import { fourEyesNoticeKey, fourEyesRefusal } from './fourEyes'
 import { outcomeTone } from './machine'
@@ -292,6 +293,13 @@ export function CommercialStageSection({
             <div className="flex flex-col gap-5 rounded-xl bg-slate-50 p-4 sm:p-5">
               {check && <AuthorityMeter check={check} currency={limit.currency_code} />}
               <GroupMeter preflight={groupCheck} />
+              <RetentionNote
+                entityId={request.entity_id}
+                scopeId={request.policy_id ?? request.insurance_request_id}
+                amount={amountValid ? parsedAmount : null}
+                currency={limit.currency_code}
+                terms={terms ? Number(terms) : limit.payment_terms_days}
+              />
             </div>
           )}
 

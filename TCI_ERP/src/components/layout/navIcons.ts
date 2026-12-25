@@ -16,6 +16,7 @@ import {
   Settings,
   ShieldAlert,
   ShieldCheck,
+  Umbrella,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -32,6 +33,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   declarations: ClipboardList,
   overdues: AlarmClock,
   claims: FileWarning,
+  reinsurance: Umbrella,
   data: DatabaseZap,
   admin: Settings,
   help: CircleHelp,

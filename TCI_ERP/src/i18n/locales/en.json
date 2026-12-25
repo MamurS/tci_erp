@@ -17,6 +17,7 @@
     "policies": "Policies",
     "declarations": "Declarations",
     "claims": "Claims",
+    "reinsurance": "Reinsurance",
     "admin": "Admin",
     "entities": "Companies",
     "requests": "Submissions",
@@ -8625,7 +8626,8 @@
       "credit": "Ratings and limits",
       "policies": "Policies, premium and offers",
       "claims": "Overdues and claims",
-      "agenda": "Agenda and events"
+      "agenda": "Agenda and events",
+      "reinsurance": "Reinsurance"
     },
     "admin": {
       "title": "Demo data",
@@ -8920,6 +8922,265 @@
       "hint": "The rest of the system works and what was saved on other screens is safe. If it happens again, tell your administrator which page it was.",
       "retry": "Try again",
       "reload": "Reload the page"
+    }
+  },
+  "reinsurance": {
+    "subtitle": "What reinsurers take and what stays with the company",
+    "views": {
+      "treaties": "Treaties",
+      "buyers": "Retention by buyer",
+      "claims": "Shares of claims"
+    },
+    "figures": {
+      "net": "Net retention",
+      "ceded": "Ceded to reinsurers",
+      "largest": "Largest retention",
+      "attention": "Buyers outside the programme"
+    },
+    "kinds": {
+      "quota_share": "Quota share",
+      "excess_of_loss": "Excess of loss",
+      "stop_loss": "Stop loss"
+    },
+    "kindHints": {
+      "quota_share": "Reinsurers take the same share of every risk and its premium.",
+      "excess_of_loss": "They pay on one buyer above the amount we bear ourselves.",
+      "stop_loss": "They pay once the whole book's loss ratio for the year passes a threshold."
+    },
+    "bases": {
+      "losses_occurring": "Losses occurring",
+      "risks_attaching": "Risks attaching"
+    },
+    "basisHints": {
+      "losses_occurring": "The treaty answers for losses that happen in its period.",
+      "risks_attaching": "The treaty answers for policies that start in its period."
+    },
+    "states": {
+      "draft": "Draft",
+      "upcoming": "Upcoming",
+      "active": "Active",
+      "expired": "Expired",
+      "terminated": "Terminated",
+      "discarded": "Discarded"
+    },
+    "split": {
+      "quotaShare": "Quota share",
+      "excess": "Excess of loss",
+      "net": "Net retention"
+    },
+    "columns": {
+      "treaty": "Treaty",
+      "terms": "Terms",
+      "period": "Period",
+      "cededPremium": "Ceded premium",
+      "cededLosses": "Share of losses",
+      "state": "Status",
+      "buyer": "Buyer",
+      "split": "How it is split",
+      "net": "Retention",
+      "claim": "Claim",
+      "lossDate": "Loss date",
+      "incurred": "Incurred loss",
+      "netOf": "of {{gross}}"
+    },
+    "reasons": {
+      "overCapacity": "Above capacity",
+      "excludedCountry": "Country excluded",
+      "excludedTerms": "Payment terms too long",
+      "unattached": "No treaty"
+    },
+    "actions": {
+      "new": "New treaty",
+      "edit": "Edit draft",
+      "activate": "Activate treaty",
+      "terminate": "Terminate treaty",
+      "discard": "Discard draft",
+      "accept": "Special acceptance",
+      "endAcceptance": "Close acceptance"
+    },
+    "treaties": {
+      "hint": "Reinsurers' premium and losses are counted on active treaties.",
+      "empty": "No reinsurance treaties yet",
+      "emptyHint": "Add the first treaty to see how much of each buyer's risk stays with the company.",
+      "panel": "{{lead}} and {{others}} more"
+    },
+    "termsLine": {
+      "quota_share": "{{cession}} of the risk, up to {{capacity}} a buyer",
+      "excess_of_loss": "From {{from}} to {{to}} a buyer",
+      "stop_loss": "Loss ratio from {{from}} to {{to}}"
+    },
+    "buyers": {
+      "hint": "Active limits at the insured percentage, in UZS.",
+      "asking_one": "{{count}} buyer is outside the programme",
+      "asking_other": "{{count}} buyers are outside the programme",
+      "askingHint": "The company bears this part itself. It can be passed on by a special acceptance agreed with the reinsurers.",
+      "empty": "No active limits",
+      "emptyHint": "Buyers appear here once limits on them are approved."
+    },
+    "claims": {
+      "hint": "Each claim's loss and who bears it, in the policy currency.",
+      "empty": "No claims with a loss yet",
+      "emptyHint": "Once a payment is approved, the reinsurers' share appears here."
+    },
+    "fields": {
+      "kind": "Type of treaty",
+      "name": "Name",
+      "period_from": "Starts",
+      "period_to": "Last day",
+      "basis": "What the treaty answers for",
+      "cession_pct": "Reinsurers' share",
+      "max_buyer_liability": "Capacity per buyer",
+      "commission_pct": "Ceding commission",
+      "sl_attachment_pct": "Loss ratio threshold",
+      "sl_limit_pct": "Limit above the threshold",
+      "max_payment_terms_days": "Payment terms up to",
+      "excluded_countries": "Excluded countries",
+      "addCountry": "Add a country",
+      "removeCountry": "Remove {{country}}",
+      "notes": "Note",
+      "reinsurer": "Reinsurer",
+      "share": "Share",
+      "lead": "Lead"
+    },
+    "hints": {
+      "cession_pct": "Per cent of every risk and premium",
+      "max_buyer_liability": "The treaty takes nothing above it",
+      "commission_pct": "Per cent of the ceded premium returned to us",
+      "sl_attachment_pct": "Per cent of the net premium",
+      "sl_limit_pct": "How many per cent above it are paid",
+      "max_payment_terms_days": "Empty means no limit"
+    },
+    "layers": {
+      "title": "Layers",
+      "name": "Layer {{number}}",
+      "reach": "{{limit}} above {{retention}}",
+      "upTo": "up to {{amount}}",
+      "retention": "Retention",
+      "layer_limit": "Layer limit",
+      "deposit_premium": "Deposit premium",
+      "rate_pct": "Rate on net premium",
+      "reinstatements": "Reinstatements",
+      "reinstatementsHint": "Empty means no limit",
+      "add": "Add a layer",
+      "remove": "Remove layer {{number}}",
+      "price": "{{rate}}, at least {{deposit}}",
+      "unlimited": "Reinstated without limit",
+      "restored_one": "{{count}} reinstatement",
+      "restored_other": "{{count}} reinstatements"
+    },
+    "form": {
+      "newTitle": "New reinsurance treaty",
+      "editTitle": "Treaty draft",
+      "treaty": "Treaty",
+      "terms": "Terms",
+      "exclusions": "What the treaty does not take",
+      "exclusionsHint": "Without a special acceptance this risk stays with the company.",
+      "panel": "Reinsurers",
+      "panelHint": "The shares add up to 100% and one of them leads.",
+      "addReinsurer": "Add a reinsurer",
+      "removeReinsurer": "Remove reinsurer",
+      "placed": "100% placed",
+      "leftToPlace": "{{share}} left to place",
+      "overPlaced": "{{share}} too much placed",
+      "needed": "Enter the name and the period",
+      "beforeActive": "Before it can be activated:",
+      "complete": "Complete: the treaty can be activated",
+      "save": "Save draft"
+    },
+    "gaps": {
+      "terms": "fill in the terms",
+      "layers": "add a layer",
+      "layersGap": "each layer must start where the one below ends",
+      "panel": "name the reinsurers",
+      "share": "the shares must add up to 100%",
+      "lead": "choose the lead"
+    },
+    "meaning": {
+      "title": "What it means",
+      "oneBuyer": "With {{amount}} at risk on one buyer:",
+      "reinsurers": "Reinsurers take",
+      "capacity": "Everything above {{amount}} stays with us unless specially accepted.",
+      "stopLoss": "If the year's losses pass {{from}} of the net premium, reinsurers pay what is above it, up to {{to}}.",
+      "fill": "Fill in the terms to see an example"
+    },
+    "page": {
+      "notFound": "Treaty not found",
+      "back": "Back to the treaties",
+      "commission": "Commission to us",
+      "netLossRatio": "Net loss ratio",
+      "cost": "Cost of protection",
+      "costHint": "Premium less commission and share of losses",
+      "onceActive": "If activated now",
+      "ended": {
+        "terminated": "Terminated, last day {{date}}",
+        "discarded": "Draft discarded"
+      }
+    },
+    "activate": {
+      "title": "Activate the treaty",
+      "hint": "An active treaty is not edited: to change the terms, terminate it and activate a new one.",
+      "reference": "Reference of the signed treaty"
+    },
+    "acceptance": {
+      "title": "Special acceptance",
+      "hint": "The reinsurers' consent to one buyer beyond the treaty",
+      "list": "Special acceptances",
+      "none": "No buyers agreed separately.",
+      "amount": "Accepted amount",
+      "from": "From",
+      "to": "Last day",
+      "reference": "Reinsurers' confirmation",
+      "referenceHint": "The number or the date of the letter",
+      "note": "Comment",
+      "save": "Record acceptance"
+    },
+    "end": {
+      "terminate": {
+        "title": "Terminate the treaty",
+        "hint": "Whatever belongs to the period up to the last day stays with this treaty.",
+        "confirm": "Terminate treaty"
+      },
+      "discard": {
+        "title": "Discard the treaty draft",
+        "hint": "The draft stays in the list with the reason.",
+        "confirm": "Discard draft"
+      },
+      "acceptance": {
+        "title": "Close the special acceptance",
+        "hint": "From tomorrow the treaty's own terms apply to the buyer again.",
+        "confirm": "Close acceptance"
+      },
+      "lastDay": "Last day in force",
+      "reason": "Reason"
+    },
+    "note": {
+      "title": "Retention after reinsurance",
+      "of": "of",
+      "before": "On this buyer today:",
+      "overCapacity": "Above the treaty's capacity, stays with us:",
+      "excludedCountry": "The country is excluded, stays with us:",
+      "excludedTerms": "Payment terms are longer than the treaty allows, stays with us:",
+      "unattached": "Falls under no treaty, stays with us:"
+    },
+    "errors": {
+      "linesMalformed": "The treaty was sent incorrectly. Reload the page and try again.",
+      "termsMissing": "Enter the treaty's name, type, period and currency.",
+      "period": "The last day must be after the start.",
+      "reinsurerTwice": "A reinsurer is on the panel twice.",
+      "notDraft": "Only a draft can be changed.",
+      "referenceRequired": "Enter the reference of the signed treaty.",
+      "incomplete": "Fill in all the terms of this type of treaty.",
+      "layersGap": "Each layer must start where the one below it ends.",
+      "panelShare": "The reinsurers' shares must add up to exactly 100%.",
+      "lead": "Choose one lead.",
+      "reinsurerBlocked": "A reinsurer or its country is under sanctions, so the treaty cannot be activated.",
+      "overlap": "A treaty of the same type already covers part of this period.",
+      "ended": "The treaty is already over.",
+      "reasonRequired": "Say why.",
+      "endDate": "The last day must lie within the treaty period.",
+      "acceptanceTreaty": "A special acceptance needs an active quota share or excess of loss.",
+      "acceptanceTerms": "Enter the amount, the period and the reinsurers' confirmation.",
+      "acceptanceEnded": "This acceptance is already closed."
     }
   }
 }

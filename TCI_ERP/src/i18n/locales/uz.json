@@ -17,6 +17,7 @@
     "policies": "Polislar",
     "declarations": "Deklaratsiyalar",
     "claims": "Sug‘urta da’volari",
+    "reinsurance": "Qayta sug‘urtalash",
     "admin": "Administratsiya",
     "entities": "Tashkilotlar",
     "requests": "Sug‘urta arizalari",
@@ -8625,7 +8626,8 @@
       "credit": "Reytinglar va limitlar",
       "policies": "Polislar, mukofot va takliflar",
       "claims": "Muddati o‘tganlar va da’volar",
-      "agenda": "Kun tartibi va hodisalar"
+      "agenda": "Kun tartibi va hodisalar",
+      "reinsurance": "Qayta sug‘urtalash"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -8920,6 +8922,265 @@
       "hint": "Tizimning qolgan qismi ishlayapti, boshqa ekranlarda saqlangan ma’lumotlar joyida. Xato takrorlansa, u qaysi sahifada chiqqanini administratorga ayting.",
       "retry": "Qayta urinish",
       "reload": "Sahifani qayta yuklash"
+    }
+  },
+  "reinsurance": {
+    "subtitle": "Qayta sug‘urtalovchilarga nima berilgani va kompaniyada nima qolishi",
+    "views": {
+      "treaties": "Qayta sug‘urtalash shartnomalari",
+      "buyers": "Bayerlar bo‘yicha ushlab qolish",
+      "claims": "Da‘volardagi ulushlar"
+    },
+    "figures": {
+      "net": "O‘zida ushlab qolish",
+      "ceded": "Qayta sug‘urtalovchilarga berilgan",
+      "largest": "Eng katta ushlab qolish",
+      "attention": "Dasturdan tashqari bayerlar"
+    },
+    "kinds": {
+      "quota_share": "Kvota shartnomasi",
+      "excess_of_loss": "Zarar ekssedenti",
+      "stop_loss": "Stop-loss"
+    },
+    "kindHints": {
+      "quota_share": "Qayta sug‘urtalovchilar har bir qaltislik va mukofotning bir xil foizini oladi.",
+      "excess_of_loss": "Bitta bayer bo‘yicha biz ko‘taradigan summadan ortig‘ini to‘laydi.",
+      "stop_loss": "Yillik portfel zararliligi chegaradan oshganda to‘laydi."
+    },
+    "bases": {
+      "losses_occurring": "Zarar sanasi bo‘yicha",
+      "risks_attaching": "Polis boshlangan sana bo‘yicha"
+    },
+    "basisHints": {
+      "losses_occurring": "Shartnoma o‘z davrida yuz bergan zararlar uchun javob beradi.",
+      "risks_attaching": "Shartnoma o‘z davrida boshlangan polislar uchun javob beradi."
+    },
+    "states": {
+      "draft": "Qoralama",
+      "upcoming": "Hali boshlanmagan",
+      "active": "Amalda",
+      "expired": "Muddati tugagan",
+      "terminated": "To‘xtatilgan",
+      "discarded": "Rad etilgan"
+    },
+    "split": {
+      "quotaShare": "Kvota",
+      "excess": "Ekssedent",
+      "net": "O‘zida ushlab qolish"
+    },
+    "columns": {
+      "treaty": "Shartnoma",
+      "terms": "Shartlar",
+      "period": "Davr",
+      "cededPremium": "Berilgan mukofot",
+      "cededLosses": "Zararlardagi ulush",
+      "state": "Holat",
+      "buyer": "Bayer",
+      "split": "Qanday bo‘lingan",
+      "net": "Ushlab qolish",
+      "claim": "Da‘vo",
+      "lossDate": "Zarar sanasi",
+      "incurred": "Ko‘rilgan zarar",
+      "netOf": "jami {{gross}}"
+    },
+    "reasons": {
+      "overCapacity": "Sig‘imdan ortiq",
+      "excludedCountry": "Mamlakat istisno",
+      "excludedTerms": "To‘lov muddati uzun",
+      "unattached": "Shartnoma yo‘q"
+    },
+    "actions": {
+      "new": "Yangi shartnoma",
+      "edit": "Qoralamani o‘zgartirish",
+      "activate": "Amalga kiritish",
+      "terminate": "Shartnomani to‘xtatish",
+      "discard": "Qoralamani rad etish",
+      "accept": "Maxsus aksept",
+      "endAcceptance": "Akseptni yopish"
+    },
+    "treaties": {
+      "hint": "Qayta sug‘urtalovchilar mukofoti va zararlari amaldagi shartnomalar bo‘yicha hisoblanadi.",
+      "empty": "Qayta sug‘urtalash shartnomalari hali yo‘q",
+      "emptyHint": "Birinchi shartnomani qo‘shing — har bir bayer bo‘yicha kompaniyada qancha qaltislik qolishi ko‘rinadi.",
+      "panel": "{{lead}} va yana {{others}}"
+    },
+    "termsLine": {
+      "quota_share": "Qaltislikning {{cession}}, bir bayerga {{capacity}} gacha",
+      "excess_of_loss": "Bir bayerga {{from}} dan {{to}} gacha",
+      "stop_loss": "Zararlilik {{from}} dan {{to}} gacha"
+    },
+    "buyers": {
+      "hint": "Amaldagi limitlar qoplash foizi bilan, so‘mda.",
+      "asking_one": "{{count}} bayer dasturdan tashqarida",
+      "asking_other": "{{count}} bayer dasturdan tashqarida",
+      "askingHint": "Bu qismni kompaniya o‘zi ko‘taradi. Uni qayta sug‘urtalovchilar bilan maxsus aksept orqali berish mumkin.",
+      "empty": "Amaldagi limitlar yo‘q",
+      "emptyHint": "Bayerlar limitlar tasdiqlangach shu yerda chiqadi."
+    },
+    "claims": {
+      "hint": "Har bir da‘vo zarari va uni kim ko‘tarishi, polis valyutasida.",
+      "empty": "Zararli da‘volar hali yo‘q",
+      "emptyHint": "To‘lov tasdiqlangach, bu yerda qayta sug‘urtalovchilar ulushi chiqadi."
+    },
+    "fields": {
+      "kind": "Shartnoma turi",
+      "name": "Nomi",
+      "period_from": "Boshlanishi",
+      "period_to": "Oxirgi kun",
+      "basis": "Shartnoma nima uchun javob beradi",
+      "cession_pct": "Qayta sug‘urtalovchilar ulushi",
+      "max_buyer_liability": "Bir bayerga sig‘im",
+      "commission_pct": "Qayta sug‘urtalash komissiyasi",
+      "sl_attachment_pct": "Zararlilik chegarasi",
+      "sl_limit_pct": "Chegaradan yuqori limit",
+      "max_payment_terms_days": "To‘lov muddati ko‘pi bilan",
+      "excluded_countries": "Istisno mamlakatlar",
+      "addCountry": "Mamlakat qo‘shish",
+      "removeCountry": "Olib tashlash: {{country}}",
+      "notes": "Izoh",
+      "reinsurer": "Qayta sug‘urtalovchi",
+      "share": "Ulush",
+      "lead": "Yetakchi"
+    },
+    "hints": {
+      "cession_pct": "Har bir qaltislik va mukofotning foizi",
+      "max_buyer_liability": "Shartnoma bundan ortig‘ini olmaydi",
+      "commission_pct": "Berilgan mukofotning bizga qaytadigan foizi",
+      "sl_attachment_pct": "Sof mukofotga nisbatan foizda",
+      "sl_limit_pct": "Chegaradan yuqori necha foiz to‘lanadi",
+      "max_payment_terms_days": "Bo‘sh — cheklovsiz"
+    },
+    "layers": {
+      "title": "Qatlamlar",
+      "name": "{{number}}-qatlam",
+      "reach": "{{retention}} dan yuqori {{limit}}",
+      "upTo": "{{amount}} gacha",
+      "retention": "Prioritet",
+      "layer_limit": "Qatlam limiti",
+      "deposit_premium": "Depozit mukofoti",
+      "rate_pct": "Sof mukofotdan stavka",
+      "reinstatements": "Tiklashlar",
+      "reinstatementsHint": "Bo‘sh — cheklovsiz",
+      "add": "Qatlam qo‘shish",
+      "remove": "{{number}}-qatlamni olib tashlash",
+      "price": "{{rate}}, kamida {{deposit}}",
+      "unlimited": "Cheklovsiz tiklanadi",
+      "restored_one": "{{count}} marta tiklash",
+      "restored_other": "{{count}} marta tiklash"
+    },
+    "form": {
+      "newTitle": "Yangi qayta sug‘urtalash shartnomasi",
+      "editTitle": "Shartnoma qoralamasi",
+      "treaty": "Shartnoma",
+      "terms": "Shartlar",
+      "exclusions": "Shartnoma nimani olmaydi",
+      "exclusionsHint": "Maxsus akseptsiz bunday qaltislik kompaniyada qoladi.",
+      "panel": "Qayta sug‘urtalovchilar",
+      "panelHint": "Ulushlar jami 100%, ishtirokchilardan biri — yetakchi.",
+      "addReinsurer": "Qayta sug‘urtalovchi qo‘shish",
+      "removeReinsurer": "Qayta sug‘urtalovchini olib tashlash",
+      "placed": "100% joylashtirilgan",
+      "leftToPlace": "Joylashtirish kerak: {{share}}",
+      "overPlaced": "{{share}} ortiqcha joylashtirilgan",
+      "needed": "Nomi va davrini kiriting",
+      "beforeActive": "Amalga kiritishdan oldin:",
+      "complete": "Hammasi to‘ldirilgan, shartnomani amalga kiritish mumkin",
+      "save": "Qoralamani saqlash"
+    },
+    "gaps": {
+      "terms": "shartlarni to‘ldirish",
+      "layers": "qatlam qo‘shish",
+      "layersGap": "har bir qatlam oldingisi tugagan joydan boshlanishi kerak",
+      "panel": "qayta sug‘urtalovchilarni ko‘rsatish",
+      "share": "ulushlar jami 100% bo‘lishi kerak",
+      "lead": "yetakchini tanlash"
+    },
+    "meaning": {
+      "title": "Bu nimani anglatadi",
+      "oneBuyer": "Bitta bayer bo‘yicha {{amount}} qaltislik ostida bo‘lsa:",
+      "reinsurers": "Qayta sug‘urtalovchilar oladi",
+      "capacity": "{{amount}} dan ortig‘i maxsus aksept bo‘lmasa bizda qoladi.",
+      "stopLoss": "Yillik zararlar sof mukofotning {{from}} dan oshsa, ortig‘ini {{to}} gacha qayta sug‘urtalovchilar to‘laydi.",
+      "fill": "Shartlarni to‘ldiring — bu yerda misol chiqadi"
+    },
+    "page": {
+      "notFound": "Shartnoma topilmadi",
+      "back": "Shartnomalarga qaytish",
+      "commission": "Bizga komissiya",
+      "netLossRatio": "Sof zararlilik",
+      "cost": "Himoya qiymati",
+      "costHint": "Mukofotdan komissiya va zararlardagi ulush ayirilgan",
+      "onceActive": "Hozir amalga kiritilsa",
+      "ended": {
+        "terminated": "To‘xtatilgan, oxirgi kun {{date}}",
+        "discarded": "Qoralama rad etilgan"
+      }
+    },
+    "activate": {
+      "title": "Shartnomani amalga kiritish",
+      "hint": "Amaldagi shartnoma tahrirlanmaydi: shartlarni o‘zgartirish uchun u to‘xtatiladi va yangisi kiritiladi.",
+      "reference": "Imzolangan shartnoma raqami"
+    },
+    "acceptance": {
+      "title": "Maxsus aksept",
+      "hint": "Qayta sug‘urtalovchilarning bayerni shartnoma shartlaridan ortiq olishga roziligi",
+      "list": "Maxsus akseptlar",
+      "none": "Alohida kelishilgan bayerlar yo‘q.",
+      "amount": "Qabul qilingan summa",
+      "from": "Boshlanishi",
+      "to": "Oxirgi kun",
+      "reference": "Qayta sug‘urtalovchilar tasdig‘i",
+      "referenceHint": "Xat raqami yoki sanasi",
+      "note": "Izoh",
+      "save": "Akseptni yozish"
+    },
+    "end": {
+      "terminate": {
+        "title": "Shartnomani to‘xtatish",
+        "hint": "Oxirgi kungacha bo‘lgan davrga tegishli hammasi shu shartnomada qoladi.",
+        "confirm": "Shartnomani to‘xtatish"
+      },
+      "discard": {
+        "title": "Shartnoma qoralamasini rad etish",
+        "hint": "Qoralama sababi bilan ro‘yxatda qoladi.",
+        "confirm": "Qoralamani rad etish"
+      },
+      "acceptance": {
+        "title": "Maxsus akseptni yopish",
+        "hint": "Ertadan boshlab bayerga yana shartnoma shartlari qo‘llanadi.",
+        "confirm": "Akseptni yopish"
+      },
+      "lastDay": "Amal qilishning oxirgi kuni",
+      "reason": "Sabab"
+    },
+    "note": {
+      "title": "Qayta sug‘urtalashdan keyin ushlab qolish",
+      "of": "/",
+      "before": "Hozir shu bayer bo‘yicha:",
+      "overCapacity": "Shartnoma sig‘imidan ortiq, bizda qoladi:",
+      "excludedCountry": "Mamlakat shartnomadan istisno, bizda qoladi:",
+      "excludedTerms": "To‘lov muddati shartnomadagidan uzun, bizda qoladi:",
+      "unattached": "Hech bir shartnomaga kirmaydi, bizda qoladi:"
+    },
+    "errors": {
+      "linesMalformed": "Shartnoma tarkibi noto‘g‘ri yuborildi. Sahifani yangilab, qayta urining.",
+      "termsMissing": "Shartnoma nomi, turi, davri va valyutasini kiriting.",
+      "period": "Oxirgi kun boshlanishidan keyin bo‘lishi kerak.",
+      "reinsurerTwice": "Bitta qayta sug‘urtalovchi ikki marta ko‘rsatilgan.",
+      "notDraft": "Faqat qoralamani o‘zgartirish mumkin.",
+      "referenceRequired": "Imzolangan shartnoma raqamini kiriting.",
+      "incomplete": "Bu turdagi shartnomaning barcha shartlarini to‘ldiring.",
+      "layersGap": "Har bir qatlam oldingisi tugagan joydan boshlanishi kerak.",
+      "panelShare": "Qayta sug‘urtalovchilar ulushlari jami roppa-rosa 100% bo‘lishi kerak.",
+      "lead": "Bitta yetakchini tanlang.",
+      "reinsurerBlocked": "Qayta sug‘urtalovchi yoki uning mamlakati sanksiyalar ostida: shartnomani kiritib bo‘lmaydi.",
+      "overlap": "Bu davrning bir qismida shu turdagi shartnoma allaqachon amalda.",
+      "ended": "Shartnoma allaqachon tugagan.",
+      "reasonRequired": "Sababini yozing.",
+      "endDate": "Oxirgi kun shartnoma davri ichida bo‘lishi kerak.",
+      "acceptanceTreaty": "Maxsus aksept faqat amaldagi kvota shartnomasi yoki zarar ekssedentiga bo‘ladi.",
+      "acceptanceTerms": "Summa, davr va qayta sug‘urtalovchilar tasdig‘ini kiriting.",
+      "acceptanceEnded": "Bu aksept allaqachon yopilgan."
     }
   }
 }

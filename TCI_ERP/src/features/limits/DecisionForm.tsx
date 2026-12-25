@@ -43,6 +43,7 @@ import { preflight } from './authority'
 import { DecisionBar } from './DecisionBar'
 import { CONDITION_TEMPLATES, quickAmounts, VALIDITY_MONTHS, validityEnd, validityPreset } from './decisionForm'
 import { AuthorityMeter, GroupMeter } from './DecisionMeters'
+import { RetentionNote } from '../reinsurance/RetentionNote'
 import { outcomeTone } from './machine'
 import { SuggestedLimit } from './SuggestedLimit'
 import { CONDITION_TYPES } from './types'
@@ -280,6 +281,13 @@ export function DecisionForm({
         />
         {check && <AuthorityMeter check={check} currency={currency} />}
         <GroupMeter preflight={groupCheck} />
+        <RetentionNote
+          entityId={request.entity_id}
+          scopeId={request.policy_id ?? request.insurance_request_id}
+          amount={needsAmount && amountValid ? parsedAmount : null}
+          currency={currency}
+          terms={request.requested_payment_terms_days}
+        />
         {/* The rating the decision rests on sets the band, so the authority. */}
         <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 text-small text-slate-700">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

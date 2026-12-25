@@ -103,6 +103,8 @@ export const LABEL_SETS = {
   /** A buyer's auto decision threshold (0061): active / suspended / replaced / disabled. */
   adtStatus: { keys: ['limits.adt.statuses.*'], chars: 14, kind: 'badge' },
   requestStatus: { keys: ['requests.statuses.*'], chars: 25, kind: 'badge' },
+  treatyState: { keys: ['reinsurance.states.*'], chars: 17, kind: 'badge' },
+  acceptAction: { keys: ['reinsurance.actions.accept'], chars: 18, kind: 'button' },
   claimStatus: { keys: ['claims.statuses.*'], chars: 21, kind: 'badge' },
   claimVerdict: { keys: ['claims.verdicts.*'], chars: 16, kind: 'badge' },
   overdueStatus: { keys: ['overdues.statuses.*'], chars: 30, kind: 'badge' },
