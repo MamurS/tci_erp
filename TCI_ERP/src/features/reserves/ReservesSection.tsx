@@ -82,8 +82,8 @@ function Figures() {
         tone="inverse"
         icon={<Umbrella />}
         label={t('reserves.figures.ceded')}
-        {...uzs(estimate.ceded)}
-        meta={t('reserves.basis.estimate')}
+        {...uzs(statutory.ceded)}
+        meta={t('reserves.basis.statutory')}
       />
       <KpiCard
         tone="inverse"
