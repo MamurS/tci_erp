@@ -1412,7 +1412,13 @@ itself.
   and admin read), and the retention beside a limit decision. See
   **Reinsurance rules** below. `tests/db/reinsurance.sql`,
   `e2e/shell/reinsurance.spec.ts`. Next: technical accounts, bordereaux,
-  settlement, an expiry reminder
+  settlement, an expiry reminder. **Canonical: 0109–0110 applied
+  2026-12-25** at merge (ledger texts md5-identical to the files): the
+  functions and views they rely on verified identical to a local replay of 0108
+  first, every new object identical to a replay of 0110 afterwards; a shorter
+  smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
+  rollback). 0111 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0111.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
