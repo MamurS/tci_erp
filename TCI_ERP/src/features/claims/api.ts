@@ -228,6 +228,8 @@ function useInvalidateClaims() {
   return (claimId?: string) => {
     void qc.invalidateQueries({ queryKey: ['claims'], predicate: (q) => claimQueryAffected(q.queryKey, claimId) })
     void qc.invalidateQueries({ queryKey: ['agenda', 'tasks'] })
+    // What is held for the claim moves with it (0117).
+    void qc.invalidateQueries({ queryKey: ['reserves'] })
     // Approving suspends the buyer's limit.
     void qc.invalidateQueries({ queryKey: ['limits'] })
   }

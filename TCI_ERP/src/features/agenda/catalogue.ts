@@ -125,6 +125,8 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   reinsurance_account_due: 'auto',
   reinsurance_payment_due: 'auto',
   reinsurance_treaty_ending: 'auto',
+  // The day's reserves are calculated (0117).
+  reserve_valuation_due: 'auto',
 }
 
 /** Mirrors tci.complete_task's guard (as 0060 restates it): it refuses
@@ -230,6 +232,8 @@ export function taskLink(
       return `/reinsurance/${task.object_id}`
     case 'reinsurance_account':
       return `/reinsurance/accounts/${task.object_id}`
+    case 'reserve_valuation':
+      return '/reserves?view=valuations'
     case 'sector':
       return `/sectors/${task.object_id}`
     case 'country_risk_override':

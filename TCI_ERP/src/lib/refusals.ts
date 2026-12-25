@@ -41,6 +41,17 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'reinsurance_payment_terms', key: 'reinsurance.errors.paymentTerms' },
   { fragment: 'reinsurance_payment_exceeds', key: 'reinsurance.errors.paymentExceeds' },
   { fragment: 'reinsurance_payment_reversed', key: 'reinsurance.errors.paymentReversed' },
+  // reserves (0117)
+  { fragment: 'estimate_reason_required', key: 'reserves.errors.estimateReason' },
+  { fragment: 'estimate_loss_status', key: 'reserves.errors.estimateLossStatus' },
+  { fragment: 'estimate_recovery_unpaid', key: 'reserves.errors.estimateRecoveryUnpaid' },
+  { fragment: 'estimate_amount', key: 'reserves.errors.amount' },
+  { fragment: 'valuation_day', key: 'reserves.errors.day' },
+  { fragment: 'valuation_exists', key: 'reserves.errors.exists' },
+  { fragment: 'valuation_rate_missing', key: 'reserves.errors.rateMissing' },
+  { fragment: 'valuation_reason_required', key: 'reserves.errors.reason' },
+  { fragment: 'valuation_not_cancellable', key: 'reserves.errors.notCancellable' },
+  { fragment: 'reserve_assumptions_invalid', key: 'reserves.errors.assumptions' },
   // submissions (0107)
   { fragment: 'submission_buyer_twice', key: 'requests.errors.buyerTwice' },
   { fragment: 'submission_buyers_required', key: 'requests.edit.needBuyer' },

@@ -250,6 +250,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | policy renewal (0103) | **Продление полиса** — proposed, awaiting the owner | Polisni uzaytirish — proposed, awaiting the owner |
 | reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — proposed, awaiting the owner | Qayta sug‘urtalash; Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — proposed, awaiting the owner |
 | technical account with a reinsurer (0113) | **Технический счёт**; Сальдо, Бордеро рисков / убытков, Доля в выплатах / возвратах, Сторнировать — proposed, awaiting the owner | Texnik hisob; Qoldiq, Qaltisliklar / Zararlar bordereosi, Storno qilish — proposed, awaiting the owner |
+| reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — proposed, awaiting the owner | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1189,7 +1190,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113),
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1294,7 +1295,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0115.sql`)
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0119.sql`)
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1419,7 +1420,7 @@ itself.
   first, every new object identical to a replay of 0110 afterwards; a shorter
   smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
   rollback). 0111 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0115.sql`)
+  (`docs/deploy/canonical-apply-0104-0119.sql`)
 - [x] Settling with the reinsurers (migrations 0112–0115, owner 2026-12-25):
   a technical account per treaty and quarter (premium, commission, shares of
   claims paid and of recoveries, other items), each reinsurer's part of its
@@ -1433,7 +1434,16 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0110 first and of 0114 afterwards; a shorter smoke than the DB test run with
   role impersonation (forced rollback). 0115 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0115.sql`)
+  (`docs/deploy/canonical-apply-0104-0119.sql`)
+- [x] Loss reserves (migrations 0116–0119, owner 2026-12-25): for any day the
+  unearned premium, reported claims, overdue accounts without a claim, losses
+  not reported and handling costs, on two bases side by side — the Regulation
+  on insurance reserves No. 1882 and our own estimate — with the reinsurers'
+  part of each; the calculation kept for a reporting day and whether it was
+  enough; the claims desk's estimate on the claim page; «Резервы»
+  (`/reserves`), the assumptions in Admin › Резервы. See **Reserve rules**
+  below. `tests/db/reserves.sql`, `e2e/shell/reserves.spec.ts`. Next: tariff
+  calculation, receivables, regulator reporting
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3648,7 +3658,7 @@ reinsurer under sanctions.
 `_claims`, `_treaties`); the screen adds rows up and draws them.
 
 **0111 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0115.sql`; until then the unload refuses as a
+`docs/deploy/canonical-apply-0104-0119.sql`; until then the unload refuses as a
 whole while demo treaties exist.
 
 ### Reinsurance account rules (migrations 0112–0115)
@@ -3679,6 +3689,41 @@ reversed, never edited, and never exceed what is open.
 **`set jit = off`** stands on the three reading functions: views over views look
 dear to the planner, and compiling took 11 s for a 0.04 s query. Look for the
 same before blaming a slow new view.
+
+### Reserve rules (migrations 0116–0119)
+
+**Two bases, never one figure.** `reserve_items(day)` gives every line on both:
+*statutory* — Regulation No. 1882 (credit insurance = class 14, SECOND
+accounting group): the whole base premium until the policy has expired, the
+largest possible payment of an undecided claim, ≥ 10 % of the last twelve
+months' premium for losses not reported, ≤ 3 % for handling, nothing for an
+overdue account without a claim; *estimate* — premium still to be earned, the
+handler's estimate or the calculated indemnity, an overdue account at a
+probability by its age, the expected loss ratio over the usual delay.
+
+**It informs, it never refuses.** No decision, claim or policy reads a reserve.
+Expected recoveries stand apart and never reduce one.
+
+**A past day uses what is known now about events up to that day** (a claim
+filed later was unreported, a payment made later was still owed), so a day is
+kept once and not recalculated: `fix_reserve_valuation` (commercial
+underwriting, at most 200 days back, never before a kept one, refused without a
+rate) freezes the lines, the rates and the assumptions; only the latest is
+cancelled, with a reason. `reserve_runoff()` compares each with what was paid
+and is still expected on losses up to its day.
+
+**An estimate is a row that is replaced** (`claim_estimates`, the claims desk):
+an undecided or disputed claim takes a loss estimate, a paid one an expected
+recovery; both empty = back to the calculation. An approved claim is reserved at
+what is still unpaid.
+
+**The assumptions are admin's** (`workflow_settings.reserve_assumptions`,
+`set_reserve_assumptions`; `reserves/model.ts assumptionsValid` mirrors the
+check). The defaults — 50 % loss ratio, six months' delay, 10 / 25 / 50 / 75 %
+by age — are starting values without the company's own statistics behind them.
+
+**0119 alone names a deletion** (the demo unload): the owner runs
+`docs/deploy/canonical-apply-0104-0119.sql`.
 
 ### The analytics service in production (Phase 3d)
 

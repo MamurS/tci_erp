@@ -34,12 +34,12 @@ export const WORKSPACES: readonly Workspace[] = [
   {
     key: 'commercial',
     role: 'commercial_underwriter',
-    items: ['policies', 'requests', 'limits', 'declarations', 'overdues', 'claims', 'reinsurance'],
+    items: ['policies', 'requests', 'limits', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
   },
   {
     key: 'credit',
     role: 'credit_underwriter',
-    items: ['limits', 'sectors', 'requests', 'overdues', 'declarations', 'claims', 'reinsurance'],
+    items: ['limits', 'sectors', 'requests', 'overdues', 'declarations', 'claims', 'reinsurance', 'reserves'],
   },
   // «Кредитный анализ» (0069): rating buyers and confirming ratings — the
   // analysis views of «Кредитные лимиты», never the decision queue.
@@ -50,14 +50,14 @@ export const WORKSPACES: readonly Workspace[] = [
     role: 'sales',
     items: ['requests', 'policies', 'limits', 'declarations', 'overdues'],
   },
-  { key: 'claims', role: 'claims', items: ['claims', 'overdues', 'reinsurance'] },
+  { key: 'claims', role: 'claims', items: ['claims', 'overdues', 'reinsurance', 'reserves'] },
   { key: 'data', role: 'information_manager', items: ['data'] },
   // Admin is a technical role since 0063 — it decides nothing — but still
   // opens the business registers to look after the data, read-only there.
   {
     key: 'admin',
     role: 'admin',
-    items: ['admin', 'policies', 'requests', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'data'],
+    items: ['admin', 'policies', 'requests', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves', 'data'],
   },
 ]
 

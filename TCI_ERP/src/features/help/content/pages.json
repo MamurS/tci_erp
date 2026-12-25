@@ -239,6 +239,28 @@
    ]
   }
  ],
+ "/reserves": [
+  {
+   "id": "commercial-reserves",
+   "roles": [
+    "commercial_underwriter",
+    "claims",
+    "credit_underwriter",
+    "admin"
+   ]
+  }
+ ],
+ "/reserves/:valuationId": [
+  {
+   "id": "commercial-reserves",
+   "roles": [
+    "commercial_underwriter",
+    "claims",
+    "credit_underwriter",
+    "admin"
+   ]
+  }
+ ],
  "/entities/:id/statements/new": [
   {
    "id": "analysis-statements",

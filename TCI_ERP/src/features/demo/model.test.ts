@@ -4,6 +4,7 @@ import WORLDS from '../../../supabase/migrations/0096_demo_worlds.sql?raw'
 import ENDORSEMENTS from '../../../supabase/migrations/0102_policy_endorsements.sql?raw'
 import ACCOUNTS from '../../../supabase/migrations/0113_reinsurance_accounts.sql?raw'
 import REINSURANCE from '../../../supabase/migrations/0109_reinsurance.sql?raw'
+import RESERVES from '../../../supabase/migrations/0117_reserves.sql?raw'
 import SEED from '../../../supabase/migrations/0097_demo_seed.sql?raw'
 import {
   DEMO_AREAS,
@@ -33,8 +34,10 @@ describe('demo areas mirror the migration', () => {
     // 0109 and 0113 the reinsurance tables
     const reinsurance = [...DEMO_AREAS.reinsurance]
     for (const table of reinsurance) expect(REINSURANCE + ACCOUNTS).toContain(`create table tci.${table} (`)
-    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance].sort())
-    expect(grouped).toHaveLength(74)
+    const reserves = [...DEMO_AREAS.reserves]
+    for (const table of reserves) expect(RESERVES).toContain(`create table tci.${table} (`)
+    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance, ...reserves].sort())
+    expect(grouped).toHaveLength(77)
   })
 
   it('name the rules the database enforces', () => {
@@ -58,6 +61,7 @@ describe('counts', () => {
       { area: 'policies', rows: 6 },
       { area: 'claims', rows: 1 },
       { area: 'reinsurance', rows: 0 },
+      { area: 'reserves', rows: 0 },
       { area: 'agenda', rows: 75 },
     ])
     expect(totalRows(counts)).toBe(100)

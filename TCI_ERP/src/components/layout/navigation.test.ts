@@ -36,6 +36,7 @@ describe('role → screen map', () => {
       'overdues',
       'claims',
       'reinsurance',
+      'reserves',
     ])
     expect(screens(['commercial_underwriter'])).toEqual([
       'dashboard',
@@ -49,6 +50,7 @@ describe('role → screen map', () => {
       'overdues',
       'claims',
       'reinsurance',
+      'reserves',
     ])
     // Sales chases declarations (the declaration_due tasks are theirs) and
     // sees the overdue queue, but does not accept or dispute.
@@ -73,6 +75,7 @@ describe('role → screen map', () => {
       'overdues',
       'claims',
       'reinsurance',
+      'reserves',
     ])
   })
 
@@ -102,6 +105,7 @@ describe('role → screen map', () => {
       'overdues',
       'claims',
       'reinsurance',
+      'reserves',
     ])
   })
 
@@ -138,6 +142,8 @@ describe('route guard', () => {
   it('grants exactly what the sidebar shows', () => {
     expect(canAccessPath(['claims'], '/claims')).toBe(true)
     expect(canAccessPath(['claims'], '/reinsurance/rt-1')).toBe(true)
+    expect(canAccessPath(['claims'], '/reserves/rv-1')).toBe(true)
+    expect(canAccessPath(['sales'], '/reserves')).toBe(false)
     expect(canAccessPath(['sales'], '/reinsurance')).toBe(false)
     expect(canAccessPath(['client'], '/reinsurance')).toBe(false)
     expect(canAccessPath(['claims'], '/limits')).toBe(false)

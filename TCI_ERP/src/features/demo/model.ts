@@ -89,6 +89,7 @@ export const DEMO_AREAS = {
     'reinsurance_account_lines',
     'reinsurance_payments',
   ],
+  reserves: ['claim_estimates', 'reserve_valuations', 'reserve_valuation_lines'],
   agenda: ['tasks', 'task_comments', 'task_transfers', 'workflow_events'],
 } as const
 
