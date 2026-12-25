@@ -80,6 +80,8 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/reinsurance/:treatyId': { skip: 'PENDING (0109): as /reinsurance' },
   '/reinsurance/accounts/:accountId': { skip: 'PENDING (0113): as /reinsurance; e2e/shell/reinsurance.spec.ts opens it at 1440 and 390 px' },
   '/reinsurance/accounts/:accountId/print': { skip: 'one printed A4 page: no table or list (e2e/shell/reinsurance.spec.ts opens it)' },
+  '/reserves': { skip: 'PENDING (0117): the recorded fixtures come from canonical; e2e/shell/reserves.spec.ts opens every view at 1440 and 390 px' },
+  '/reserves/:valuationId': { skip: 'PENDING (0117): as /reserves' },
   '/contracts': { skip: REDIRECT },
   '/wording': { skip: REDIRECT },
   '/portfolio/policies': { skip: REDIRECT },

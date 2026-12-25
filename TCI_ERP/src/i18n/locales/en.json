@@ -18,6 +18,7 @@
     "declarations": "Declarations",
     "claims": "Claims",
     "reinsurance": "Reinsurance",
+    "reserves": "Reserves",
     "admin": "Admin",
     "entities": "Companies",
     "requests": "Submissions",
@@ -3930,7 +3931,8 @@
       "country_risk_import": "OECD list import",
       "policy_endorsement": "Endorsement",
       "reinsurance_treaty": "Reinsurance treaty",
-      "reinsurance_account": "Technical account"
+      "reinsurance_account": "Technical account",
+      "reserve_valuation": "Reporting day"
     },
     "taskTypes": {
       "buyer_needs_entity": "Identify buyer",
@@ -3989,7 +3991,8 @@
       "policy_renewal_due": "Policy renewal",
       "reinsurance_account_due": "Account to the reinsurers",
       "reinsurance_payment_due": "Settlement with the reinsurers",
-      "reinsurance_treaty_ending": "A reinsurance treaty is ending"
+      "reinsurance_treaty_ending": "A reinsurance treaty is ending",
+      "reserve_valuation_due": "Reserves not calculated"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -4069,7 +4072,8 @@
       "policy_renewal_due": "Renew policy {{policy_number}}: it ends on {{expiry_date}}",
       "reinsurance_account_due": "Prepare the account of “{{treaty}}” for the period to {{period_to}}",
       "reinsurance_payment_due": "Settle account {{account_number}}: due {{due_date}}",
-      "reinsurance_treaty_ending": "“{{treaty}}” ends on {{expiry_date}} with no successor"
+      "reinsurance_treaty_ending": "“{{treaty}}” ends on {{expiry_date}} with no successor",
+      "reserve_valuation_due": "Calculate the reserves as of {{as_of}}"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -4141,7 +4145,8 @@
       "data": "Data",
       "contracts": "Contracts",
       "policies": "Policies",
-      "reinsurance": "Reinsurance"
+      "reinsurance": "Reinsurance",
+      "reserves": "Reserves"
     },
     "buckets": {
       "overdue": "Overdue",
@@ -4181,7 +4186,8 @@
       "country": "Country",
       "sanctions": "Sanctions",
       "policy": "Policy",
-      "reinsurance": "Reinsurance"
+      "reinsurance": "Reinsurance",
+      "reserves": "Reserves"
     },
     "due": {
       "days_one": "{{count}} day",
@@ -4316,7 +4322,8 @@
       "sanctions_list_due": "Import the sanctions lists",
       "reinsurance_account_due": "Account to the reinsurers",
       "reinsurance_payment_due": "Settlement with the reinsurers",
-      "reinsurance_treaty_ending": "A reinsurance treaty is ending"
+      "reinsurance_treaty_ending": "A reinsurance treaty is ending",
+      "reserve_valuation_due": "Reserves not calculated"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -4427,7 +4434,8 @@
       "policy_renewal_due": "The policy ends soon and has no renewal. Prepare one, or record that it is not renewed.",
       "reinsurance_account_due": "A quarter of the treaty is over and the reinsurers have no account for it.",
       "reinsurance_payment_due": "The account is due or late. Record the payment once the money is sent or received.",
-      "reinsurance_treaty_ending": "After that day new risks stay with the company. Prepare the next treaty of the same kind."
+      "reinsurance_treaty_ending": "After that day new risks stay with the company. Prepare the next treaty of the same kind.",
+      "reserve_valuation_due": "The quarter is over and no reserve calculation is kept for its last day."
     },
     "dest": {
       "opens": "Opens",
@@ -8643,7 +8651,8 @@
       "policies": "Policies, premium and offers",
       "claims": "Overdues and claims",
       "agenda": "Agenda and events",
-      "reinsurance": "Reinsurance"
+      "reinsurance": "Reinsurance",
+      "reserves": "Reserves"
     },
     "admin": {
       "title": "Demo data",
@@ -9339,6 +9348,192 @@
       "recovered": "Recovered",
       "incurred": "Incurred",
       "share": "Reinsurers’ share"
+    }
+  },
+  "reserves": {
+    "subtitle": "What the company still has to pay: by the regulation and by our estimate",
+    "loadFailed": "The reserves could not be calculated. Refresh the page.",
+    "views": {
+      "overview": "Overview",
+      "claims": "By claim",
+      "policies": "By policy",
+      "valuations": "Calculations"
+    },
+    "basis": {
+      "label": "How to calculate",
+      "statutory": "By regulation",
+      "estimate": "Our estimate"
+    },
+    "basisHint": {
+      "statutory": "Under the Regulation on insurance reserves No. 1882: credit insurance, second accounting group.",
+      "estimate": "What we actually expect to pay: from the premium earned, the claim estimates and the age of the overdue accounts."
+    },
+    "figures": {
+      "statutory": "Reserve by regulation, net",
+      "estimate": "Our estimate, net",
+      "ceded": "Reinsurers’ part",
+      "last": "Last calculation"
+    },
+    "components": {
+      "unearned": "Unearned premium (UPR)",
+      "reported": "Reported claims (RBNS)",
+      "notified": "Overdue accounts, no claim yet",
+      "ibnr": "Losses not reported (IBNR)",
+      "handling": "Claims handling costs",
+      "recovery": "Expected recoveries"
+    },
+    "short": {
+      "unearned": "UPR",
+      "ibnr": "IBNR"
+    },
+    "explain": {
+      "statutory": {
+        "unearned": "the whole premium of a policy until it has expired",
+        "reported": "for each claim the largest possible payment; once approved, what is still unpaid",
+        "notified": "the regulation asks for a reserve on claims only",
+        "ibnr": "a percentage of the last 12 months’ premium",
+        "handling": "a percentage of the reported claims"
+      },
+      "estimate": {
+        "unearned": "premium for the time still to run",
+        "reported": "the claims handler’s estimate, or the calculated indemnity without one",
+        "notified": "the covered amount, weighted by how long the payment is overdue",
+        "ibnr": "the expected loss ratio over the months claims have not arrived for yet",
+        "handling": "a percentage of the reported claims and overdue accounts"
+      }
+    },
+    "columns": {
+      "component": "Reserve",
+      "gross": "Total",
+      "ceded": "Reinsurers",
+      "net": "Our part",
+      "change": "Change",
+      "total": "Total",
+      "claim": "Claim",
+      "buyer": "Buyer",
+      "lossDate": "Loss date",
+      "cededEstimate": "Reinsurers, of the estimate",
+      "lineBasis": "How estimated",
+      "policy": "Policy",
+      "policyholder": "Policyholder",
+      "written": "Premium",
+      "earned": "Earned",
+      "asOf": "As of",
+      "valuation": "Reserve calculation",
+      "runOff": "Was it enough",
+      "currency": "Currency",
+      "rate": "Rate to UZS"
+    },
+    "inUzs": "Amounts in UZS at the rate of the calculation date.",
+    "comparedWith": "The change is against the calculation as of {{date}}.",
+    "recoveryApart": "Expected recoveries of {{amount}} are shown apart: they do not reduce the reserve.",
+    "empty": "Nothing to reserve yet",
+    "emptyHint": "Reserves appear once the first policy is in force.",
+    "lineBasis": {
+      "premium": "From the premium",
+      "approved": "Approved for payment",
+      "handler": "Handler’s estimate",
+      "calculated": "Calculated indemnity",
+      "claimed": "Amount claimed",
+      "dispute": "Declined, disputed",
+      "overdue": "Age of the overdue"
+    },
+    "claims": {
+      "hint": "Every claim and overdue account that needs money, in its own currency.",
+      "overdue": "Overdue",
+      "recovery": "we expect {{amount}} back",
+      "empty": "No open losses",
+      "emptyHint": "Claims filed and overdue accounts reported by policyholders appear here."
+    },
+    "policies": {
+      "hint": "Premium still to be earned and losses we do not know about yet. Amounts in the policy currency.",
+      "empty": "No policies in force"
+    },
+    "valuations": {
+      "hint": "A calculation for a reporting day is kept and never changes. Later you see whether it was enough.",
+      "empty": "No calculations yet",
+      "emptyHint": "Keep the first one for the last day of the quarter just ended.",
+      "cancelled": "Cancelled",
+      "kept": "Kept",
+      "cancelledOn": "Calculation cancelled {{date}}",
+      "notFound": "Calculation not found",
+      "back": "To the calculations",
+      "asOf": "Reserves as of {{date}}",
+      "components": "What the reserve is made of"
+    },
+    "runOff": {
+      "enough": "to spare",
+      "short": "short",
+      "explain": "The reserve for losses was {{reserved}}. Since then {{paid}} has been paid on them and {{remaining}} is still expected."
+    },
+    "actions": {
+      "fix": "Calculate for a date",
+      "cancel": "Cancel the calculation"
+    },
+    "fix": {
+      "title": "Reserves for a date",
+      "description": "Check the amounts. A calculation you keep never changes.",
+      "dayHint": "Usually the last day of a quarter",
+      "note": "Note",
+      "grossAndCeded": "{{gross}} in total, reinsurers {{ceded}}",
+      "confirm": "Keep the calculation"
+    },
+    "cancel": {
+      "title": "Cancel the reserve calculation?",
+      "hint": "It stays in the list, marked «Cancelled». A new one can then be made for that date.",
+      "reason": "Reason"
+    },
+    "claim": {
+      "title": "Reserve",
+      "edit": "Change the estimate",
+      "editTitle": "Claim estimate",
+      "loss": "What we will most likely pay",
+      "lossHint": "No more than the {{amount}} claimed. Empty: as calculated.",
+      "recovery": "What we expect back",
+      "recoveryHint": "Our part of the recovery only. Empty: nothing expected.",
+      "reason": "What the estimate rests on",
+      "reasonHint": "Stays in the claim’s history",
+      "save": "Save the estimate"
+    },
+    "assumptions": {
+      "title": "Reserve assumptions",
+      "hint": "Every new calculation uses them. Calculations already kept hold on to theirs.",
+      "used": "Assumptions of this calculation",
+      "rule": "Review the assumptions once a year against your own statistics.",
+      "acquisition_pct": "Intermediary commission",
+      "prevention_pct": "Preventive measures",
+      "handling_pct": "Claims handling costs",
+      "ibnr_min_pct": "IBNR of the annual premium",
+      "loss_ratio_pct": "Expected loss ratio",
+      "reporting_lag_months": "Claims delay, months",
+      "overdue_pct": "Probability an overdue account is paid as a claim",
+      "hints": {
+        "acquisition_pct": "deducted from the premium",
+        "prevention_pct": "transfers to their reserve, deducted from the premium",
+        "handling_pct": "no more than 3%",
+        "ibnr_min_pct": "no less than 10%",
+        "loss_ratio_pct": "claims paid to premium earned",
+        "reporting_lag_months": "1 to 12: how long after shipment a claim usually arrives",
+        "overdue_pct": "The longer a buyer does not pay, the likelier the claim."
+      },
+      "ages": {
+        "0": "up to 30 days",
+        "1": "31–90 days",
+        "2": "91–180 days",
+        "3": "over 180 days"
+      }
+    },
+    "errors": {
+      "estimateReason": "Say what the estimate rests on.",
+      "estimateLossStatus": "An approved claim is reserved at what is still unpaid; it needs no estimate.",
+      "estimateRecoveryUnpaid": "Nothing has been paid on this claim yet, so nothing can come back.",
+      "amount": "The amount must be between zero and the amount claimed.",
+      "day": "Choose a day no later than today and no more than 200 days ago.",
+      "exists": "A calculation for this day or a later one is already kept.",
+      "rateMissing": "One of the currencies has no exchange rate for that day. Add the rate and try again.",
+      "reason": "Give a reason.",
+      "notCancellable": "Only the latest calculation can be cancelled.",
+      "assumptions": "Check the values: percentages from 0 to 100, handling no more than 3%, IBNR no less than 10%, probabilities rising with age."
     }
   }
 }

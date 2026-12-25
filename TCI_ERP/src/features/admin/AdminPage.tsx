@@ -20,8 +20,9 @@ import { SecurityTab } from './SecurityTab'
 import { UsersRolesTab } from './UsersRolesTab'
 import { useAdminUsers } from './api'
 import { DemoDataTab } from '../demo'
+import { ReserveAssumptionsCard } from '../reserves/AssumptionsCard'
 
-type TabKey = 'users' | 'authorities' | 'risk' | 'tiers' | 'security' | 'demo'
+type TabKey = 'users' | 'authorities' | 'risk' | 'tiers' | 'reserves' | 'security' | 'demo'
 
 export function AdminPage() {
   const { t } = useTranslation()
@@ -34,6 +35,7 @@ export function AdminPage() {
     requested === 'authorities' ||
     requested === 'risk' ||
     requested === 'tiers' ||
+    requested === 'reserves' ||
     requested === 'security' ||
     requested === 'demo'
       ? requested
@@ -59,6 +61,7 @@ export function AdminPage() {
             { key: 'authorities', label: t('admin.tabs.authorities') },
             { key: 'risk', label: t('admin.tabs.risk') },
             { key: 'tiers', label: t('admin.tabs.tiers') },
+            { key: 'reserves', label: t('nav.reserves') },
             { key: 'security', label: t('admin.tabs.security') },
             { key: 'demo', label: t('admin.tabs.demo') },
           ]}
@@ -98,6 +101,8 @@ export function AdminPage() {
         {activeTab === 'risk' && <RiskTab />}
         {/* Policyholder tier thresholds (0094). */}
         {activeTab === 'tiers' && <TierThresholdsCard />}
+        {/* What the reserves assume (0117). */}
+        {activeTab === 'reserves' && <ReserveAssumptionsCard />}
         {activeTab === 'security' && <SecurityTab />}
         {/* Demo data: load, check, unload (0096–0097). */}
         {activeTab === 'demo' && <DemoDataTab />}

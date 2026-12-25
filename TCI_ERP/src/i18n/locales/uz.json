@@ -18,6 +18,7 @@
     "declarations": "Deklaratsiyalar",
     "claims": "Sug‘urta da’volari",
     "reinsurance": "Qayta sug‘urtalash",
+    "reserves": "Zaxiralar",
     "admin": "Administratsiya",
     "entities": "Tashkilotlar",
     "requests": "Sug‘urta arizalari",
@@ -3930,7 +3931,8 @@
       "country_risk_import": "IHTT ro‘yxati importi",
       "policy_endorsement": "Qo‘shimcha kelishuv",
       "reinsurance_treaty": "Qayta sug‘urtalash shartnomasi",
-      "reinsurance_account": "Texnik hisob"
+      "reinsurance_account": "Texnik hisob",
+      "reserve_valuation": "Hisobot kuni"
     },
     "taskTypes": {
       "buyer_needs_entity": "Bayerni aniqlash",
@@ -3989,7 +3991,8 @@
       "policy_renewal_due": "Polisni uzaytirish",
       "reinsurance_account_due": "Qayta sug‘urtalovchilarga hisob",
       "reinsurance_payment_due": "Qayta sug‘urtalovchilar bilan hisob-kitob",
-      "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti"
+      "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti",
+      "reserve_valuation_due": "Zaxiralar hisoblanmagan"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -4069,7 +4072,8 @@
       "policy_renewal_due": "{{policy_number}} polisini uzaytiring: u {{expiry_date}} da tugaydi",
       "reinsurance_account_due": "«{{treaty}}» shartnomasi bo‘yicha {{period_to}} gacha davr hisobini tayyorlang",
       "reinsurance_payment_due": "{{account_number}} hisobini yoping: muddat {{due_date}}",
-      "reinsurance_treaty_ending": "«{{treaty}}» shartnomasi {{expiry_date}} da tugaydi, keyingisi yo‘q"
+      "reinsurance_treaty_ending": "«{{treaty}}» shartnomasi {{expiry_date}} da tugaydi, keyingisi yo‘q",
+      "reserve_valuation_due": "{{as_of}} sanasiga zaxiralarni hisoblang"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -4141,7 +4145,8 @@
       "data": "Ma’lumotlar",
       "contracts": "Shartnomalar",
       "policies": "Polislar",
-      "reinsurance": "Qayta sug‘urtalash"
+      "reinsurance": "Qayta sug‘urtalash",
+      "reserves": "Zaxiralar"
     },
     "buckets": {
       "overdue": "Muddati o‘tgan",
@@ -4181,7 +4186,8 @@
       "country": "Mamlakat",
       "sanctions": "Sanksiyalar",
       "policy": "Polis",
-      "reinsurance": "Qayta sug‘urta"
+      "reinsurance": "Qayta sug‘urta",
+      "reserves": "Zaxiralar"
     },
     "due": {
       "days_one": "{{count}} kun",
@@ -4316,7 +4322,8 @@
       "sanctions_list_due": "Sanksiya ro‘yxatlarini import qilish",
       "reinsurance_account_due": "Qayta sug‘urtalovchilarga hisob",
       "reinsurance_payment_due": "Qayta sug‘urtalovchilar bilan hisob-kitob",
-      "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti"
+      "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti",
+      "reserve_valuation_due": "Zaxiralar hisoblanmagan"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -4427,7 +4434,8 @@
       "policy_renewal_due": "Polis tez orada tugaydi, uzaytirish esa yo‘q. Uzaytirishni tayyorlang yoki polis uzaytirilmasligini belgilang.",
       "reinsurance_account_due": "Shartnoma bo‘yicha chorak tugadi, qayta sug‘urtalovchilar esa hali hisob olmagan.",
       "reinsurance_payment_due": "Hisob muddati yaqinlashdi yoki o‘tdi. Pul yuborilgach yoki olingach, to‘lovni yozing.",
-      "reinsurance_treaty_ending": "Shu kundan keyin yangi qaltisliklar kompaniyada qoladi. Shu turdagi keyingi shartnomani tayyorlang."
+      "reinsurance_treaty_ending": "Shu kundan keyin yangi qaltisliklar kompaniyada qoladi. Shu turdagi keyingi shartnomani tayyorlang.",
+      "reserve_valuation_due": "Chorak tugadi, lekin uning oxirgi kuniga zaxiralar hisobi hali saqlanmagan."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -8643,7 +8651,8 @@
       "policies": "Polislar, mukofot va takliflar",
       "claims": "Muddati o‘tganlar va da’volar",
       "agenda": "Kun tartibi va hodisalar",
-      "reinsurance": "Qayta sug‘urtalash"
+      "reinsurance": "Qayta sug‘urtalash",
+      "reserves": "Zaxiralar"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -9339,6 +9348,192 @@
       "recovered": "Undirilgan",
       "incurred": "Ko‘rilgan zarar",
       "share": "Qayta sug‘urtalovchilar ulushi"
+    }
+  },
+  "reserves": {
+    "subtitle": "Kompaniya yana qancha to‘lashi kerak: nizom bo‘yicha va o‘z bahomiz bo‘yicha",
+    "loadFailed": "Zaxiralarni hisoblab bo‘lmadi. Sahifani yangilang.",
+    "views": {
+      "overview": "Umumiy ko‘rinish",
+      "claims": "Da’volar bo‘yicha",
+      "policies": "Polislar bo‘yicha",
+      "valuations": "Hisob-kitoblar"
+    },
+    "basis": {
+      "label": "Qanday hisoblash",
+      "statutory": "Nizom bo‘yicha",
+      "estimate": "Bizning bahomiz"
+    },
+    "basisHint": {
+      "statutory": "Sug‘urta zaxiralari to‘g‘risidagi 1882-son Nizom bo‘yicha: kredit sug‘urtasi, ikkinchi hisob guruhi.",
+      "estimate": "Amalda qancha to‘lashni kutyapmiz: ishlab topilgan mukofot, da’volar bahosi va to‘lov kechikkan muddat bo‘yicha."
+    },
+    "figures": {
+      "statutory": "Nizom bo‘yicha zaxira, netto",
+      "estimate": "Bizning bahomiz, netto",
+      "ceded": "Qayta sug‘urtalovchilar ulushi",
+      "last": "Oxirgi hisob-kitob"
+    },
+    "components": {
+      "unearned": "Ishlab topilmagan mukofot",
+      "reported": "Bildirilgan zararlar",
+      "notified": "Da’vosiz kechikkan to‘lovlar",
+      "ibnr": "Bildirilmagan zararlar",
+      "handling": "Da’volarni ko‘rib chiqish xarajatlari",
+      "recovery": "Kutilayotgan qaytarishlar"
+    },
+    "short": {
+      "unearned": "Ishlab topilmagan mukofot",
+      "ibnr": "Bildirilmagan zararlar"
+    },
+    "explain": {
+      "statutory": {
+        "unearned": "polis tugaguncha uning butun mukofoti",
+        "reported": "har bir da’vo bo‘yicha eng katta ehtimoliy to‘lov, tasdiqlangach — to‘lanmagan qoldiq",
+        "notified": "nizom faqat da’volar bo‘yicha zaxira talab qiladi",
+        "ibnr": "oxirgi 12 oy mukofotidan foiz",
+        "handling": "bildirilgan zararlardan foiz"
+      },
+      "estimate": {
+        "unearned": "hali o‘tmagan muddat uchun mukofot",
+        "reported": "xodimning da’vo bo‘yicha bahosi, u bo‘lmasa to‘lov hisobi",
+        "notified": "to‘lov qancha kechikkanini hisobga olgan holda qoplangan summa",
+        "ibnr": "da’volar hali kelmagan oylar uchun kutilayotgan zararlilik",
+        "handling": "bildirilgan zararlar va kechikkan to‘lovlardan foiz"
+      }
+    },
+    "columns": {
+      "component": "Zaxira",
+      "gross": "Jami",
+      "ceded": "Qayta sug‘urtalovchilar",
+      "net": "Bizning qism",
+      "change": "O‘zgarish",
+      "total": "Jami",
+      "claim": "Da’vo",
+      "buyer": "Bayer",
+      "lossDate": "Zarar sanasi",
+      "cededEstimate": "Qayta sug‘urtalovchilar, bahodan",
+      "lineBasis": "Qanday baholangan",
+      "policy": "Polis",
+      "policyholder": "Sug‘urtalanuvchi",
+      "written": "Mukofot",
+      "earned": "Ishlab topilgan",
+      "asOf": "Sanaga",
+      "valuation": "Zaxiralar hisobi",
+      "runOff": "Zaxira yetdimi",
+      "currency": "Valyuta",
+      "rate": "UZS kursi"
+    },
+    "inUzs": "Summalar hisob-kitob sanasidagi kurs bo‘yicha UZSda.",
+    "comparedWith": "O‘zgarish {{date}} sanasidagi hisobga nisbatan.",
+    "recoveryApart": "Kutilayotgan qaytarishlar {{amount}} alohida ko‘rsatilgan: ular zaxirani kamaytirmaydi.",
+    "empty": "Hozircha zaxira qilinadigan narsa yo‘q",
+    "emptyHint": "Zaxiralar birinchi polis kuchga kirganda paydo bo‘ladi.",
+    "lineBasis": {
+      "premium": "Mukofot bo‘yicha",
+      "approved": "To‘lovga tasdiqlangan",
+      "handler": "Xodim bahosi",
+      "calculated": "To‘lov hisobi bo‘yicha",
+      "claimed": "Da’vo summasi bo‘yicha",
+      "dispute": "Rad etilgan, nizo bor",
+      "overdue": "Kechikish muddati bo‘yicha"
+    },
+    "claims": {
+      "hint": "Pul talab qiladigan har bir da’vo va kechikkan to‘lov, o‘z valyutasida.",
+      "overdue": "Kechikkan to‘lov",
+      "recovery": "{{amount}} qaytishini kutyapmiz",
+      "empty": "Yopilmagan zararlar yo‘q",
+      "emptyHint": "Bu yerda topshirilgan da’volar va sug‘urtalanuvchilar xabar bergan kechikkan to‘lovlar ko‘rinadi."
+    },
+    "policies": {
+      "hint": "Hali ishlab topiladigan mukofot va biz hozircha bilmaydigan zararlar. Summalar polis valyutasida.",
+      "empty": "Amaldagi polislar yo‘q"
+    },
+    "valuations": {
+      "hint": "Hisobot kuniga qilingan hisob saqlanadi va boshqa o‘zgarmaydi. Keyinroq u yetgan-yetmagani ko‘rinadi.",
+      "empty": "Hisob-kitoblar hali yo‘q",
+      "emptyHint": "Birinchi hisobni tugagan chorakning oxirgi kuniga saqlang.",
+      "cancelled": "Bekor qilingan",
+      "kept": "Saqlangan",
+      "cancelledOn": "Hisob {{date}} da bekor qilingan",
+      "notFound": "Hisob topilmadi",
+      "back": "Hisob-kitoblarga",
+      "asOf": "{{date}} sanasidagi zaxiralar",
+      "components": "Zaxira nimadan iborat"
+    },
+    "runOff": {
+      "enough": "ortib qoldi",
+      "short": "yetmadi",
+      "explain": "Zararlar uchun zaxira {{reserved}} edi. Shundan beri ular bo‘yicha {{paid}} to‘landi, yana {{remaining}} kutilmoqda."
+    },
+    "actions": {
+      "fix": "Sanaga hisoblash",
+      "cancel": "Hisobni bekor qilish"
+    },
+    "fix": {
+      "title": "Sanaga zaxiralar hisobi",
+      "description": "Summalarni tekshiring. Saqlangan hisob boshqa o‘zgarmaydi.",
+      "dayHint": "Odatda chorakning oxirgi kuni",
+      "note": "Izoh",
+      "grossAndCeded": "jami {{gross}}, qayta sug‘urtalovchilar {{ceded}}",
+      "confirm": "Hisobni saqlash"
+    },
+    "cancel": {
+      "title": "Zaxiralar hisobi bekor qilinsinmi?",
+      "hint": "Hisob ro‘yxatda «Bekor qilingan» belgisi bilan qoladi. Shu sanaga yangisini qilish mumkin bo‘ladi.",
+      "reason": "Sabab"
+    },
+    "claim": {
+      "title": "Zaxira",
+      "edit": "Bahoni o‘zgartirish",
+      "editTitle": "Da’vo bahosi",
+      "loss": "Ehtimol qancha to‘laymiz",
+      "lossHint": "Da’vo qilingan {{amount}} dan ko‘p emas. Bo‘sh — hisob bo‘yicha.",
+      "recovery": "Qancha qaytishini kutyapmiz",
+      "recoveryHint": "Faqat qaytarishdagi bizning qism. Bo‘sh — hech narsa kutilmaydi.",
+      "reason": "Baho nimaga asoslangan",
+      "reasonHint": "Da’vo tarixida qoladi",
+      "save": "Bahoni saqlash"
+    },
+    "assumptions": {
+      "title": "Zaxiralar uchun taxminlar",
+      "hint": "Har bir yangi hisob shular bo‘yicha qilinadi. Saqlangan hisoblarda avvalgilari qoladi.",
+      "used": "Shu hisobning taxminlari",
+      "rule": "Taxminlarni yiliga bir marta o‘z statistikangiz bilan tekshiring.",
+      "acquisition_pct": "Vositachilar komissiyasi",
+      "prevention_pct": "Oldini olish tadbirlari",
+      "handling_pct": "Da’volarni ko‘rib chiqish xarajatlari",
+      "ibnr_min_pct": "Bildirilmagan zararlar, yillik mukofotdan",
+      "loss_ratio_pct": "Kutilayotgan zararlilik",
+      "reporting_lag_months": "Da’volar kechikishi, oy",
+      "overdue_pct": "Kechikkan to‘lov bo‘yicha to‘lash ehtimoli",
+      "hints": {
+        "acquisition_pct": "mukofotdan chegiriladi",
+        "prevention_pct": "ularning zaxirasiga ajratma, mukofotdan chegiriladi",
+        "handling_pct": "3% dan ko‘p emas",
+        "ibnr_min_pct": "10% dan kam emas",
+        "loss_ratio_pct": "to‘lovlarning ishlab topilgan mukofotga nisbati",
+        "reporting_lag_months": "1 dan 12 gacha: jo‘natishdan keyin da’vo odatda qancha vaqtda keladi",
+        "overdue_pct": "Bayer qancha uzoq to‘lamasa, da’vo ehtimoli shuncha yuqori."
+      },
+      "ages": {
+        "0": "30 kungacha",
+        "1": "31–90 kun",
+        "2": "91–180 kun",
+        "3": "180 kundan ko‘p"
+      }
+    },
+    "errors": {
+      "estimateReason": "Baho nimaga asoslanganini yozing.",
+      "estimateLossStatus": "Tasdiqlangan da’vo bo‘yicha zaxira to‘lanmagan qoldiqqa teng, baho kerak emas.",
+      "estimateRecoveryUnpaid": "Bu da’vo bo‘yicha hali hech narsa to‘lanmagan, qaytadigan narsa yo‘q.",
+      "amount": "Summa noldan da’vo qilingan summagacha bo‘lishi kerak.",
+      "day": "Bugundan kech bo‘lmagan va 200 kundan oldin bo‘lmagan kunni tanlang.",
+      "exists": "Shu yoki undan keyingi kunga hisob allaqachon saqlangan.",
+      "rateMissing": "Bu sanada valyutalardan birining kursi yo‘q. Kursni qo‘shing va qaytaring.",
+      "reason": "Sababni yozing.",
+      "notCancellable": "Faqat oxirgi hisobni bekor qilish mumkin.",
+      "assumptions": "Qiymatlarni tekshiring: foizlar 0 dan 100 gacha, xarajatlar 3% dan ko‘p emas, bildirilmagan zararlar 10% dan kam emas, ehtimol muddat bilan o‘sadi."
     }
   }
 }

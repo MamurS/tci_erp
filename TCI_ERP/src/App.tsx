@@ -59,6 +59,9 @@ const ReinsuranceSection = lazyPage(reinsurance, 'ReinsuranceSection')
 const TreatyPage = lazyPage(reinsurance, 'TreatyPage')
 const ReinsuranceAccountPage = lazyPage(reinsurance, 'AccountPage')
 const ReinsuranceAccountPrintPage = lazyPage(reinsurance, 'AccountPrintPage')
+const reserves = () => import('./features/reserves')
+const ReservesSection = lazyPage(reserves, 'ReservesSection')
+const ValuationPage = lazyPage(reserves, 'ValuationPage')
 const contractDrafts = () => import('./features/contracts')
 const ContractViewPage = lazyPage(contractDrafts, 'ContractViewPage')
 const ContractEditPage = lazyPage(contractDrafts, 'ContractEditPage')
@@ -202,6 +205,8 @@ export default function App() {
                 <Route path="reinsurance" element={<ReinsuranceSection />} />
                 <Route path="reinsurance/:treatyId" element={<TreatyPage />} />
                 <Route path="reinsurance/accounts/:accountId" element={<ReinsuranceAccountPage />} />
+                <Route path="reserves" element={<ReservesSection />} />
+                <Route path="reserves/:valuationId" element={<ValuationPage />} />
                 <Route path="sanctions" element={<SanctionsSection />} />
                 <Route path="policies" element={<PoliciesSection />} />
                 <Route path="policies/new" element={<PolicyFormPage />} />

@@ -404,6 +404,11 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
     action: 'review',
     crumbs: [{ key: 'nav.reinsurance' }, { text: String(lead.params?.treaty ?? '') }],
   }),
+  reserve_valuation_due: () => ({
+    path: '/reserves?view=valuations',
+    action: 'open',
+    crumbs: [{ key: 'nav.reserves' }],
+  }),
   country_downgrade_review: () => ({
     path: '/sectors?view=countries',
     action: 'review',

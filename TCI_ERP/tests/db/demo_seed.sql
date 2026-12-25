@@ -24,7 +24,7 @@ insert into tci.user_profiles (user_id, full_name, must_change_password)
 select u.id, 'DS ' || split_part(u.email, '@', 1), false from auth.users u where u.email like 'ds-%@t'
 on conflict (user_id) do update set must_change_password = false;
 insert into tci.fx_rates (currency_code, rate_date, rate_to_uzs, source)
-select c, current_date - 1, r, 'manual' from (values ('USD', 12650), ('EUR', 13750), ('GBP', 16300)) v(c, r)
+select c, current_date - 400, r, 'manual' from (values ('USD', 12650), ('EUR', 13750), ('GBP', 16300)) v(c, r)
 on conflict do nothing;
 select set_config('tci.internal_call', '', true);
 

@@ -12,6 +12,7 @@ import type { TabDef } from '../../components/ui'
 import { todayIso } from '../../components/ui/dateEntry'
 import { GroupChip } from '../groups'
 import { ClaimAssessmentTab } from './ClaimAssessmentTab'
+import { ClaimReserveCard } from '../reserves/ClaimReserveCard'
 import { ClaimCasePanel } from './ClaimCasePanel'
 import { ClaimDocumentsTab } from './ClaimDocumentsTab'
 import { ClaimHistoryTab } from './ClaimHistoryTab'
@@ -109,7 +110,7 @@ export function ClaimDetailPage() {
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         {/* On a phone the figure and the next step come first. */}
-        <aside className="order-1 min-w-0 xl:sticky xl:top-20 xl:order-3 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
+        <aside className="order-1 min-w-0 xl:sticky xl:top-20 xl:order-3 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto space-y-5">
           <ClaimCasePanel
             claim={claim}
             roles={roles}
@@ -118,6 +119,7 @@ export function ClaimDetailPage() {
             checks={checks}
             missing={missing}
           />
+          <ClaimReserveCard claim={claim} />
         </aside>
         <div className="order-2 min-w-0 xl:order-1 xl:col-span-2">
           <Tabs tabs={tabs} active={active} onChange={(key) => setParams({ tab: key })} />

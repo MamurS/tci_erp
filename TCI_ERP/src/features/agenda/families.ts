@@ -8,7 +8,7 @@
 
 import type { TaskType } from './types'
 
-export const FAMILIES = ['premium', 'limits', 'claims', 'declarations', 'groups', 'submissions', 'policies', 'contracts', 'reinsurance', 'data'] as const
+export const FAMILIES = ['premium', 'limits', 'claims', 'declarations', 'groups', 'submissions', 'policies', 'contracts', 'reinsurance', 'reserves', 'data'] as const
 export type Family = (typeof FAMILIES)[number]
 
 export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
@@ -22,6 +22,7 @@ export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
   reinsurance_account_due: 'reinsurance',
   reinsurance_payment_due: 'reinsurance',
   reinsurance_treaty_ending: 'reinsurance',
+  reserve_valuation_due: 'reserves',
 
   limit_needs_decision: 'limits',
   limit_escalated: 'limits',
@@ -95,6 +96,7 @@ export const TAGS = [
   'policy',
   'contract',
   'reinsurance',
+  'reserves',
   'data',
   'sector',
   'country',
@@ -156,6 +158,7 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
   reinsurance_account_due: 'reinsurance',
   reinsurance_payment_due: 'reinsurance',
   reinsurance_treaty_ending: 'reinsurance',
+  reserve_valuation_due: 'reserves',
   contract_review: 'contract',
   offer_viewed: 'submission',
   offer_expiring: 'submission',
@@ -180,6 +183,7 @@ export const TAG_TONE: Readonly<Record<Tag, 'neutral' | 'warn' | 'neg'>> = {
   policy: 'neutral',
   contract: 'neutral',
   reinsurance: 'neutral',
+  reserves: 'neutral',
   data: 'neutral',
   sector: 'neutral',
   country: 'neutral',

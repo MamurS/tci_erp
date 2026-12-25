@@ -93,6 +93,8 @@ export const TASK_TYPES = [
   'reinsurance_account_due',
   'reinsurance_payment_due',
   'reinsurance_treaty_ending',
+  // A quarter is over and its reserves are not calculated (0116–0117)
+  'reserve_valuation_due',
 ] as const
 
 export type TaskType = (typeof TASK_TYPES)[number]
@@ -140,6 +142,8 @@ export type TaskObjectType =
   // a reinsurance treaty and a technical account of it (0113)
   | 'reinsurance_treaty'
   | 'reinsurance_account'
+  // a reporting day whose reserves are not calculated yet (0117)
+  | 'reserve_valuation'
 
 export interface Task {
   id: string
