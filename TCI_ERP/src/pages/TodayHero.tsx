@@ -88,7 +88,7 @@ export function TodayHero() {
           </figure>
         </div>
         {/* Label, figure and note each on one line across the tiles. */}
-        <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(8.5rem*var(--ui-text,1))),1fr))] gap-3 phone:grid-cols-2 [&>[data-kpi]]:row-span-3 [&>[data-kpi]]:grid [&>[data-kpi]]:grid-rows-subgrid [&>[data-kpi]]:gap-y-1 [&>[data-kpi]]:py-2.5 [&_[data-kpi-icon]]:hidden">
+        <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(8.5rem*var(--ui-text,1))),1fr))] gap-3 phone:grid-cols-2 [&>[data-kpi]]:row-span-3 [&>[data-kpi]]:grid [&>[data-kpi]]:grid-rows-subgrid [&>[data-kpi]]:gap-y-1 [&>[data-kpi]]:py-2 [&_[data-kpi-icon]]:hidden">
           <RoleKpis role={roles[0]} />
         </div>
       </div>
