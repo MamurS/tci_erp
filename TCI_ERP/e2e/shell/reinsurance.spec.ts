@@ -1,5 +1,5 @@
 /**
- * Reinsurance (0109): the three views, a treaty's page, the treaty form filled
+ * Reinsurance (0109, 0113): its views, an account issued, paid and printed, a treaty's page, the treaty form filled
  * in by a person, a special acceptance asked from a buyer's row — at 1440 px
  * and on a phone, with nothing past the edge of the window. The arguments the
  * database gets are read back. The network is SEALED.
@@ -57,6 +57,32 @@ const CLAIMS: Row[] = [
   },
 ]
 
+const SHARES = [
+  { entity_id: 'r1', name: 'Alpenrueck Re AG', country_code: 'CH', share_pct: 60, is_lead: true, balance: -21840, paid: 0, outstanding: -21840 },
+  { entity_id: 'r2', name: 'Rheinfels Rueck SE', country_code: 'DE', share_pct: 40, is_lead: false, balance: -14560, paid: -14560, outstanding: 0 },
+]
+const ACCOUNT: Row = {
+  id: 'a1', account_number: 'RA-2026-0001', treaty_id: 'qs', treaty_number: 'RT-2026-0001', treaty_name: 'Quota share 2026', kind: 'quota_share',
+  treaty_reference: 'QS-1', period_from: '2026-01-01', period_to: '2026-03-31', currency_code: 'USD', due_on: '2026-05-01', note: null,
+  bordereaux: {
+    risks: [{ policy_number: 'TCI-2026-0001', policyholder: 'Samarkand Textile', buyer: 'Caspian Construction LLP', country_code: 'KZ', limit: 150000,
+      currency_code: 'USD', insured_percentage: 90, payment_terms_days: 60, liability: 135000, ceded: 54000 }],
+    losses: [{ claim_number: 'CL-2026-0001', policy_number: 'TCI-2026-0001', buyer: 'Caspian Construction LLP', loss_date: '2026-02-01', status: 'approved',
+      currency_code: 'USD', incurred: 200000, paid: 100000, outstanding: 100000, recovered: 0, share: 80000 }],
+  },
+  issued_at: '2026-04-01T08:00:00Z', cancelled_at: null, cancel_reason: null, premium: 4800, commission: 1200, claims_paid: 40000, recoveries: 0, other: 0,
+  balance: -36400, paid: -14560, outstanding: -21840, shares: SHARES, state: 'overdue', may_cancel: false,
+}
+const item = (over: Row): Row => ({
+  id: String(over.item), policy_id: 'p1', claim_id: null, entity_id: 'h1', policy_number: 'TCI-2026-0001', claim_number: null, entity_name: 'Samarkand Textile',
+  description: null, currency_code: 'USD', previous: 0, rate: 1, ...over,
+})
+const LINES = [
+  item({ item: 'premium', to_date: 4800, amount: 4800, amount_treaty: 4800 }),
+  item({ item: 'commission', to_date: 1200, amount: 1200, amount_treaty: 1200 }),
+  item({ item: 'claim_paid', claim_id: 'c1', claim_number: 'CL-2026-0001', entity_name: 'Caspian Construction LLP', to_date: 40000, amount: 40000, amount_treaty: 40000 }),
+]
+
 async function open(browser: Browser, size: (typeof WIDTHS)[number], path: string) {
   const fixture = loadFixture('commercial')!
   const recorded = replay(fixture)
@@ -67,6 +93,18 @@ async function open(browser: Browser, size: (typeof WIDTHS)[number], path: strin
     lang: 'ru',
     user: fixture.user,
     respond: (r) => {
+      if (r.resource === 'reinsurance_next_period') return { json: [{ period_from: '2026-04-01', period_to: '2026-06-30' }] }
+      if (r.resource === 'reinsurance_account_items') return { json: LINES }
+      if (r.resource === 'v_reinsurance_accounts') return { json: [ACCOUNT] }
+      if (r.resource === 'v_reinsurance_account_lines') return { json: LINES }
+      if (r.resource === 'v_reinsurance_payments')
+        return {
+          json: [{ id: 'y1', account_id: 'a1', entity_id: 'r2', entity_name: 'Rheinfels Rueck SE', amount: 14560, paid_on: '2026-04-20', reference: 'SWIFT 7', reverses_id: null, reversed: false }],
+        }
+      if (r.resource === 'v_reinsurance_accounts_due')
+        return {
+          json: [{ treaty_id: 'qs', treaty_number: 'RT-2026-0001', treaty_name: 'Quota share 2026', kind: 'quota_share', currency_code: 'USD', period_from: '2026-04-01', period_to: '2026-06-30', send_by: '2026-07-30' }],
+        }
       if (r.rpc && /reinsurance/.test(r.resource)) {
         sent.push({ fn: r.resource, body: JSON.parse(r.body ?? '{}') as Row })
         return { json: { id: 'qs' } }
@@ -160,6 +198,60 @@ for (const size of WIDTHS) {
       fn: 'add_reinsurance_acceptance',
       body: { p_treaty_id: 'qs', p_entity_id: 'b1', p_max_liability: 400000, p_currency: 'USD', p_valid_to: '2026-12-31', p_reference: 'Письмо 12' },
     })
+    await context.close()
+  })
+
+  test(`an account issued, paid and printed at ${size.width}px`, async ({ browser }) => {
+    const { context, page, sent } = await open(browser, size, '/reinsurance?view=accounts')
+    await expect(page.getByText('отправить до')).toBeVisible()
+    await expect(page.locator('tbody tr').first()).toContainText('RA-2026-0001')
+    await expect(page.locator('tbody tr').first()).toContainText('платят нам')
+    await fits(page)
+    await shot(page, `ri-accounts-${size.width}`)
+
+    await page.getByRole('button', { name: 'Подготовить счёт' }).click()
+    const form = page.getByRole('dialog')
+    const balance = form.locator('[data-account-balance]')
+    await expect(balance).toContainText('36,400.00 USD')
+    await form.getByRole('button', { name: 'Добавить строку' }).click()
+    await form.getByLabel('За что').fill('Банковские расходы')
+    await expect(form.getByRole('button', { name: 'Выставить счёт' })).toBeDisabled()
+    await form.getByLabel('Сумма').fill('-500')
+    await expect(balance).toContainText('36,900.00 USD')
+    await expect(balance).toContainText('22,140.00 USD')
+    await fits(page)
+    await shot(page, `ri-issue-${size.width}`)
+    await form.getByRole('button', { name: 'Выставить счёт' }).click()
+    await expect(form).toHaveCount(0)
+    expect(sent.at(-1)).toMatchObject({
+      fn: 'issue_reinsurance_account',
+      body: { p_treaty_id: 'qs', p_to: '2026-06-30', p_other: [{ description: 'Банковские расходы', amount: -500 }] },
+    })
+
+    await page.goto('/reinsurance/accounts/a1')
+    await expect(page.getByRole('heading', { name: 'RA-2026-0001' })).toBeVisible()
+    await expect(page.getByText('Бордеро рисков')).toBeVisible()
+    await fits(page)
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/ri-account-${size.width}.png`, fullPage: true })
+    await page.getByRole('button', { name: 'Записать оплату' }).click()
+    const pay = page.getByRole('dialog')
+    await expect(pay.getByLabel('Сумма')).toHaveValue('21,840')
+    await pay.getByLabel('Сумма').fill('30000')
+    await expect(pay).toContainText('Сумма больше, чем осталось оплатить.')
+    await pay.getByLabel('Сумма').fill('21840')
+    await pay.getByLabel('Платёжный документ').fill('SWIFT 9')
+    await fits(page)
+    await shot(page, `ri-pay-${size.width}`)
+    await pay.getByRole('button', { name: 'Записать оплату' }).click()
+    await expect(pay).toHaveCount(0)
+    expect(sent.at(-1)).toMatchObject({ fn: 'record_reinsurance_payment', body: { p_account_id: 'a1', p_entity_id: 'r1', p_amount: 21840, p_reference: 'SWIFT 9' } })
+
+    // The document is in English unless another language is asked for.
+    await page.goto('/reinsurance/accounts/a1/print')
+    await expect(page.getByRole('heading', { name: 'Technical account RA-2026-0001' })).toBeVisible()
+    await expect(page.getByText('due from the reinsurers')).toBeVisible()
+    await fits(page)
+    await shot(page, `ri-print-${size.width}`)
     await context.close()
   })
 }

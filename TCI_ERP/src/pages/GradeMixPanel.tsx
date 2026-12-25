@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { gradeSolid, Segmented, Skeleton } from '../components/ui'
+import { gradeSoft, Segmented, Skeleton } from '../components/ui'
 import { useLatestGrades } from '../features/entities/api'
 import { formatAmount, formatCompact } from '../lib/format'
 import { tci } from '../lib/supabase'
@@ -29,13 +29,13 @@ export function GradeMixPanel() {
   const mix = gradeMix(grades.data?.values() ?? [])
   const total = mix.reduce((sum, row) => sum + row.count, 0)
   const exposure = gradeExposure(grades.data ?? new Map<string, string>(), exposures.data ?? [])
-  const rows =
-    measure === 'count'
-      ? mix.map((row) => ({ grade: row.grade, value: row.count }))
-      : exposure.rows.map((row) => ({ grade: row.grade, value: row.amount }))
-  const max = Math.max(1, ...rows.map((row) => row.value))
+  const rows = mix.map((row, i) => ({ ...row, amount: exposure.rows[i]?.amount ?? 0 }))
+  const valueOf = (row: (typeof rows)[number]) => (measure === 'count' ? row.count : row.amount)
+  const max = Math.max(1, ...rows.map(valueOf))
   // Exposure is offered only to whoever may read it (RLS): an error hides it.
   const exposureAvailable = !exposures.isError
+  const emphasis = (key: 'count' | 'exposure') =>
+    key === measure ? 'font-semibold text-slate-900' : 'text-slate-700'
   return (
     <BoardPanel
       title={t('dashboard.gradeMix')}
@@ -75,28 +75,39 @@ export function GradeMixPanel() {
             {rows.map((row) => (
               <li
                 key={row.grade}
-                className="grid grid-cols-[2.5rem_minmax(0,1fr)_4.5rem] items-center gap-3"
+                className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-2"
               >
                 <span className="text-small font-semibold text-slate-700">{row.grade}</span>
-                <span className="h-3 overflow-hidden rounded-full bg-slate-100">
+                {/* Both figures stand in the bar, always at the same place: the
+                    switch changes only how long the colour is. */}
+                <span className="relative flex min-h-8 items-center justify-between gap-3 overflow-hidden rounded-lg bg-slate-100 px-3 py-1 text-small tabular-nums">
                   <span
-                    className={`block h-full rounded-full ${gradeSolid(row.grade)}`}
-                    style={{ width: `${(row.value / max) * 100}%` }}
+                    aria-hidden
+                    data-bar={row.grade}
+                    className={`absolute inset-y-0 left-0 rounded-lg ${gradeSoft(row.grade)}`}
+                    style={{ width: `${(valueOf(row) / max) * 100}%` }}
                   />
-                </span>
-                <span
-                  className="text-right text-small text-slate-600 tabular-nums"
-                  title={measure === 'exposure' ? `${formatAmount(row.value, locale)} UZS` : undefined}
-                >
-                  {measure === 'count' ? formatAmount(row.value, locale) : formatCompact(row.value, locale, 1)}
+                  <span className={`relative whitespace-nowrap ${emphasis('count')}`}>
+                    {t('dashboard.board.buyers', { count: row.count })}
+                  </span>
+                  {exposureAvailable && (
+                    <span
+                      className={`relative whitespace-nowrap ${emphasis('exposure')}`}
+                      title={`${formatAmount(row.amount, locale)} UZS`}
+                    >
+                      {row.amount > 0 ? formatCompact(row.amount, locale, 1) : '—'}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}
           </ul>
-          {measure === 'exposure' && (
+          {exposureAvailable && (
             <p className="text-caption text-slate-500">
               {exposure.unrated > 0
-                ? t('dashboard.gradeMixUnrated', { amount: formatCompact(exposure.unrated, locale, 1) })
+                ? t('dashboard.gradeMixUnrated', {
+                    amount: formatCompact(exposure.unrated, locale, 1),
+                  })
                 : t('dashboard.gradeMixUzs')}
             </p>
           )}

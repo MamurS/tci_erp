@@ -1,9 +1,9 @@
 /** One treaty (/reinsurance/:id): its figures, its terms, the reinsurers and
- * the special acceptances; a draft is edited and activated here. */
+ * the special acceptances, the accounts sent; a draft is edited and activated here. */
 
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { CircleCheck } from 'lucide-react'
 
 import { useAuth } from '../../auth/AuthContext'
@@ -22,6 +22,7 @@ import {
   Modal,
   Panel,
   PanelGrid,
+  SectionTitle,
   Spinner,
   Table,
   Truncate,
@@ -39,9 +40,11 @@ import { refusalOr } from '../../lib/optimistic'
 import { useCountryName } from '../portfolio/useCountryName'
 import { AcceptanceModal } from './AcceptanceModal'
 import { EndModal } from './EndModal'
-import { useAcceptances, useActivateTreaty, useTreaties } from './api'
+import { useAcceptances, useAccounts, useActivateTreaty, useTreaties } from './api'
 import { activationGaps, mayWriteReinsurance, treatyCost } from './model'
 import type { Acceptance, Treaty } from './model'
+import { AccountsTable } from './AccountsView'
+import { IssueAccountModal } from './IssueAccountModal'
 import { LayerTower, TreatyStateBadge } from './parts'
 import { TreatyForm } from './TreatyForm'
 
@@ -54,6 +57,12 @@ export function TreatyPage() {
   const { data: acceptances } = useAcceptances()
   const [open, setOpen] = useState<'edit' | 'activate' | 'end' | 'accept' | null>(null)
   const [ending, setEnding] = useState<Acceptance | null>(null)
+  const { data: accounts } = useAccounts()
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  // ?account=new — an Agenda reminder leads straight to the account.
+  const issuing = params.get('account') === 'new'
+  const setIssuing = (on: boolean) => setParams(on ? { account: 'new' } : {}, { replace: true })
   if (isLoading) return <Spinner label={t('common.loading')} />
   const treaty = data?.find((r) => r.id === treatyId)
   if (!treaty)
@@ -76,6 +85,7 @@ export function TreatyPage() {
   const running = treaty.status === 'active' && treaty.state !== 'expired'
   const gaps = activationGaps(treaty)
   const own = (acceptances ?? []).filter((a) => a.treaty_id === treaty.id)
+  const sent = (accounts ?? []).filter((a) => a.treaty_id === treaty.id)
   const uzs = (v: number | null) => (v === null ? EM_DASH : `${formatCompact(v, locale)} UZS`)
   const cost = treatyCost(treaty)
 
@@ -261,6 +271,37 @@ export function TreatyPage() {
         </section>
       )}
 
+      {(treaty.status === 'active' || treaty.status === 'terminated') && (
+        <section className="mt-6">
+          <SectionTitle
+            className="mb-3"
+            actions={
+              writer && (
+                <Button variant="secondary" onClick={() => setIssuing(true)}>
+                  {t('reinsurance.actions.prepareAccount')}
+                </Button>
+              )
+            }
+          >
+            {t('reinsurance.accounts.list')}
+          </SectionTitle>
+          {sent.length === 0 ? (
+            <Card className="px-5 py-4 text-small text-slate-600">
+              {t('reinsurance.accounts.noneOnTreaty')}
+            </Card>
+          ) : (
+            <AccountsTable id="reinsurance-treaty-accounts" rows={sent} />
+          )}
+        </section>
+      )}
+
+      {issuing && writer && (
+        <IssueAccountModal
+          treatyId={treaty.id}
+          onClose={() => setIssuing(false)}
+          onIssued={(id) => void navigate(`/reinsurance/accounts/${id}`)}
+        />
+      )}
       {open === 'edit' && <TreatyForm treaty={treaty} onClose={() => setOpen(null)} />}
       {open === 'activate' && <ActivateModal treaty={treaty} onClose={() => setOpen(null)} />}
       {open === 'accept' && <AcceptanceModal treatyId={treaty.id} onClose={() => setOpen(null)} />}

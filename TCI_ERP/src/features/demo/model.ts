@@ -85,6 +85,9 @@ export const DEMO_AREAS = {
     'reinsurance_treaty_layers',
     'reinsurance_treaty_participants',
     'reinsurance_acceptances',
+    'reinsurance_accounts',
+    'reinsurance_account_lines',
+    'reinsurance_payments',
   ],
   agenda: ['tasks', 'task_comments', 'task_transfers', 'workflow_events'],
 } as const

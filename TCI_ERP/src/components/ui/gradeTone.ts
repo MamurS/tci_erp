@@ -24,6 +24,18 @@ const GRADE_SOLID: Record<string, string> = {
   D: 'bg-grade-d',
 }
 
+/** The soft fill of a grade, for a bar that carries its own text: dark ink
+ * reads on it as well as on the grey track beside it. */
+const GRADE_SOFT: Record<string, string> = {
+  A1: 'bg-grade-a1-line',
+  A2: 'bg-grade-a2-line',
+  B1: 'bg-grade-b1-line',
+  B2: 'bg-grade-b2-line',
+  C1: 'bg-grade-c1-line',
+  C2: 'bg-grade-c2-line',
+  D: 'bg-grade-d-line',
+}
+
 /** The scale's grade a code belongs to: A1 … D, or a family letter's first
  * grade for a bare «A» … «C». */
 export function gradeKey(grade: string): string | null {
@@ -47,4 +59,9 @@ export function gradeColor(grade: string): string {
 export function gradeSolid(grade: string): string {
   const key = gradeKey(grade)
   return key ? GRADE_SOLID[key] : 'bg-slate-400'
+}
+
+export function gradeSoft(grade: string): string {
+  const key = gradeKey(grade)
+  return key ? GRADE_SOFT[key] : 'bg-slate-200'
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import WORLDS from '../../../supabase/migrations/0096_demo_worlds.sql?raw'
 import ENDORSEMENTS from '../../../supabase/migrations/0102_policy_endorsements.sql?raw'
+import ACCOUNTS from '../../../supabase/migrations/0113_reinsurance_accounts.sql?raw'
 import REINSURANCE from '../../../supabase/migrations/0109_reinsurance.sql?raw'
 import SEED from '../../../supabase/migrations/0097_demo_seed.sql?raw'
 import {
@@ -29,11 +30,11 @@ describe('demo areas mirror the migration', () => {
     expect(new Set(grouped).size).toBe(grouped.length)
     // 0102 adds the endorsements to 0096's list
     expect(ENDORSEMENTS).toContain("'''policies'', ''policy_endorsements'', ''policy_status_history'''")
-    // 0109 the reinsurance tables
+    // 0109 and 0113 the reinsurance tables
     const reinsurance = [...DEMO_AREAS.reinsurance]
-    for (const table of reinsurance) expect(REINSURANCE).toContain(`create table tci.${table} (`)
+    for (const table of reinsurance) expect(REINSURANCE + ACCOUNTS).toContain(`create table tci.${table} (`)
     expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance].sort())
-    expect(grouped).toHaveLength(71)
+    expect(grouped).toHaveLength(74)
   })
 
   it('name the rules the database enforces', () => {

@@ -2,7 +2,7 @@
 id: commercial-reinsurance
 title: Reinsurance
 roles: [commercial_underwriter, credit_underwriter, claims, admin]
-pages: ["/reinsurance", "/reinsurance/:treatyId"]
+pages: ["/reinsurance", "/reinsurance/:treatyId", "/reinsurance/accounts/:accountId", "/reinsurance/accounts/:accountId/print"]
 order: 9
 ---
 
@@ -42,6 +42,19 @@ The quota share applies first, then the excess of loss to what is left.
 The {{ui:reinsurance.views.buyers}} tab lists first the buyers whose risk stays with us: the amount is above the capacity, the country is excluded or the payment terms are too long. If the reinsurers agree to take such a buyer, press {{ui:reinsurance.actions.accept}} and record the amount, the period and the number of their letter.
 
 When you decide a limit, {{ui:reinsurance.note.title}} is shown under the group's bar. It is a hint and does not stop the decision.
+
+## Settling with the reinsurers
+
+{{ui:reinsurance.views.accounts}} shows which quarters wait for an account, what is open with each reinsurer, and every account issued. A finished quarter also puts a task in your Agenda.
+
+1. On the treaty's page or in the tab, press {{ui:reinsurance.actions.prepareAccount}}.
+2. Check the lines: premium, commission, the share of claims paid and of recoveries. The application works them out and takes only what earlier accounts did not carry.
+3. Add other items if needed, such as the premium of a stop loss.
+4. {{ui:reinsurance.issue.confirm}}. The account gets its number, and the risk and loss bordereaux are kept with it.
+5. On the account's page {{ui:reinsurance.actions.printAccount}} opens the document for the reinsurers; the bordereaux go to Excel.
+6. Once the money is sent or received, press {{ui:reinsurance.actions.pay}} beside the reinsurer.
+
+An issued account never changes. The latest account of a treaty can be cancelled while nothing is paid on it. A wrong payment is reversed and stays in the history.
 
 ## Common mistakes
 

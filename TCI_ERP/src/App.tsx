@@ -57,6 +57,8 @@ const ClaimDetailPage = lazyPage(claims, 'ClaimDetailPage')
 const reinsurance = () => import('./features/reinsurance')
 const ReinsuranceSection = lazyPage(reinsurance, 'ReinsuranceSection')
 const TreatyPage = lazyPage(reinsurance, 'TreatyPage')
+const ReinsuranceAccountPage = lazyPage(reinsurance, 'AccountPage')
+const ReinsuranceAccountPrintPage = lazyPage(reinsurance, 'AccountPrintPage')
 const contractDrafts = () => import('./features/contracts')
 const ContractViewPage = lazyPage(contractDrafts, 'ContractViewPage')
 const ContractEditPage = lazyPage(contractDrafts, 'ContractEditPage')
@@ -118,6 +120,9 @@ export default function App() {
         <Route path="policies/contracts/:draftId/print" element={<ContractPrintPage />} />
         {/* An endorsement on paper, for the policyholder's signature (0102). */}
         <Route path="policies/:id/endorsements/:endorsementId/print" element={<EndorsementPrintPage />} />
+        {/* A technical account for the reinsurers (0113); RLS returns nothing
+            to anyone but the desks that read reinsurance. */}
+        <Route path="reinsurance/accounts/:accountId/print" element={<ReinsuranceAccountPrintPage />} />
         {/* A commercial offer on paper (0058); the role guard of /requests is
             not needed here — RLS returns nothing to anyone else. */}
         <Route path="requests/offers/:offerId/print" element={<OfferPrintPage />} />
@@ -196,6 +201,7 @@ export default function App() {
                 <Route path="sectors/:sectorId" element={<SectorPage />} />
                 <Route path="reinsurance" element={<ReinsuranceSection />} />
                 <Route path="reinsurance/:treatyId" element={<TreatyPage />} />
+                <Route path="reinsurance/accounts/:accountId" element={<ReinsuranceAccountPage />} />
                 <Route path="sanctions" element={<SanctionsSection />} />
                 <Route path="policies" element={<PoliciesSection />} />
                 <Route path="policies/new" element={<PolicyFormPage />} />

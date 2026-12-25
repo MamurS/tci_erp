@@ -8,7 +8,7 @@
 
 import type { TaskType } from './types'
 
-export const FAMILIES = ['premium', 'limits', 'claims', 'declarations', 'groups', 'submissions', 'policies', 'contracts', 'data'] as const
+export const FAMILIES = ['premium', 'limits', 'claims', 'declarations', 'groups', 'submissions', 'policies', 'contracts', 'reinsurance', 'data'] as const
 export type Family = (typeof FAMILIES)[number]
 
 export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
@@ -18,6 +18,10 @@ export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
 
   endorsement_answered: 'policies',
   policy_renewal_due: 'policies',
+
+  reinsurance_account_due: 'reinsurance',
+  reinsurance_payment_due: 'reinsurance',
+  reinsurance_treaty_ending: 'reinsurance',
 
   limit_needs_decision: 'limits',
   limit_escalated: 'limits',
@@ -90,6 +94,7 @@ export const TAGS = [
   'submission',
   'policy',
   'contract',
+  'reinsurance',
   'data',
   'sector',
   'country',
@@ -148,6 +153,9 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
   sanctions_list_due: 'sanctions',
   endorsement_answered: 'policy',
   policy_renewal_due: 'policy',
+  reinsurance_account_due: 'reinsurance',
+  reinsurance_payment_due: 'reinsurance',
+  reinsurance_treaty_ending: 'reinsurance',
   contract_review: 'contract',
   offer_viewed: 'submission',
   offer_expiring: 'submission',
@@ -171,6 +179,7 @@ export const TAG_TONE: Readonly<Record<Tag, 'neutral' | 'warn' | 'neg'>> = {
   submission: 'neutral',
   policy: 'neutral',
   contract: 'neutral',
+  reinsurance: 'neutral',
   data: 'neutral',
   sector: 'neutral',
   country: 'neutral',

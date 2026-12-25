@@ -203,6 +203,15 @@ export function rowFacts(
     case 'policy_renewal_due':
       facts.push(ref, str(p.expiry_date) ? t('agenda.facts.endsOn', { date: formatDate(p.expiry_date as string, locale) }) : null)
       break
+    case 'reinsurance_payment_due':
+      facts.push(
+        money(p.amount, p.currency, locale),
+        t(p.we_pay ? 'reinsurance.direction.we_pay' : 'reinsurance.direction.they_pay'),
+      )
+      break
+    case 'reinsurance_treaty_ending':
+      facts.push(str(p.expiry_date) ? t('agenda.facts.endsOn', { date: formatDate(p.expiry_date as string, locale) }) : null)
+      break
     case 'declaration_due':
     case 'declaration_overdue':
       facts.push(ref)

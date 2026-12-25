@@ -121,6 +121,10 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   // (0102); a renewal or the decision not to renew closes the reminder (0103).
   endorsement_answered: 'manual',
   policy_renewal_due: 'auto',
+  // An account sent, a balance settled, a successor prepared (0113).
+  reinsurance_account_due: 'auto',
+  reinsurance_payment_due: 'auto',
+  reinsurance_treaty_ending: 'auto',
 }
 
 /** Mirrors tci.complete_task's guard (as 0060 restates it): it refuses
@@ -222,6 +226,10 @@ export function taskLink(
       const policyId = task.params?.policy_id
       return typeof policyId === 'string' ? `/policies/${policyId}?tab=endorsements` : null
     }
+    case 'reinsurance_treaty':
+      return `/reinsurance/${task.object_id}`
+    case 'reinsurance_account':
+      return `/reinsurance/accounts/${task.object_id}`
     case 'sector':
       return `/sectors/${task.object_id}`
     case 'country_risk_override':

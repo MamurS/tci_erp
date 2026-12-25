@@ -3928,7 +3928,9 @@
       "country_risk_override": "Mamlakatning ichki toifasi",
       "country_risk_list": "IHTT mamlakatlar ro‘yxati",
       "country_risk_import": "IHTT ro‘yxati importi",
-      "policy_endorsement": "Qo‘shimcha kelishuv"
+      "policy_endorsement": "Qo‘shimcha kelishuv",
+      "reinsurance_treaty": "Qayta sug‘urtalash shartnomasi",
+      "reinsurance_account": "Texnik hisob"
     },
     "taskTypes": {
       "buyer_needs_entity": "Bayerni aniqlash",
@@ -3984,7 +3986,10 @@
       "sanctions_match_review": "Ehtimoliy sanksiyaviy moslik",
       "sanctions_list_due": "Import qilinadigan sanksiya ro‘yxatlari",
       "endorsement_answered": "Qo‘shimcha kelishuvga javob",
-      "policy_renewal_due": "Polisni uzaytirish"
+      "policy_renewal_due": "Polisni uzaytirish",
+      "reinsurance_account_due": "Qayta sug‘urtalovchilarga hisob",
+      "reinsurance_payment_due": "Qayta sug‘urtalovchilar bilan hisob-kitob",
+      "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -4061,7 +4066,10 @@
       "adt_review_sanctions_match": "{{entity_name}} bayerining ADT to‘xtatildi: ehtimoliy sanksiyaviy moslik tekshiruvni kutmoqda",
       "endorsement_answered_agreed": "Sug‘urtalanuvchi {{policy_number}} polisiga {{number}}-son qo‘shimcha kelishuvga rozi bo‘ldi",
       "endorsement_answered_declined": "Sug‘urtalanuvchi {{policy_number}} polisiga {{number}}-son qo‘shimcha kelishuvni rad etdi",
-      "policy_renewal_due": "{{policy_number}} polisini uzaytiring: u {{expiry_date}} da tugaydi"
+      "policy_renewal_due": "{{policy_number}} polisini uzaytiring: u {{expiry_date}} da tugaydi",
+      "reinsurance_account_due": "«{{treaty}}» shartnomasi bo‘yicha {{period_to}} gacha davr hisobini tayyorlang",
+      "reinsurance_payment_due": "{{account_number}} hisobini yoping: muddat {{due_date}}",
+      "reinsurance_treaty_ending": "«{{treaty}}» shartnomasi {{expiry_date}} da tugaydi, keyingisi yo‘q"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -4132,7 +4140,8 @@
       "submissions": "Arizalar",
       "data": "Ma’lumotlar",
       "contracts": "Shartnomalar",
-      "policies": "Polislar"
+      "policies": "Polislar",
+      "reinsurance": "Qayta sug‘urtalash"
     },
     "buckets": {
       "overdue": "Muddati o‘tgan",
@@ -4171,7 +4180,8 @@
       "sector": "Sektor",
       "country": "Mamlakat",
       "sanctions": "Sanksiyalar",
-      "policy": "Polis"
+      "policy": "Polis",
+      "reinsurance": "Qayta sug‘urta"
     },
     "due": {
       "days_one": "{{count}} kun",
@@ -4303,7 +4313,10 @@
       "oecd_review_due": "IHTT ro‘yxatini tekshirish",
       "country_downgrade_review": "Mamlakat yomonlashdi — bayerlarni qayta ko‘rib chiqish",
       "sanctions_match_review": "Ehtimoliy sanksiyaviy moslik",
-      "sanctions_list_due": "Sanksiya ro‘yxatlarini import qilish"
+      "sanctions_list_due": "Sanksiya ro‘yxatlarini import qilish",
+      "reinsurance_account_due": "Qayta sug‘urtalovchilarga hisob",
+      "reinsurance_payment_due": "Qayta sug‘urtalovchilar bilan hisob-kitob",
+      "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -4411,7 +4424,10 @@
       "oecd_review_due_none": "IHTT mamlakat riski ro‘yxati hali import qilinmagan, shuning uchun mamlakat riski qarorlarda hozircha hisobga olinmaydi. oecd.org dan joriy PDF faylini yuklab oling va Administratsiya › Risklar bo‘limida import qiling.",
       "sanctions_match_review": "Skrining rasmiy sanksiya ro‘yxatlaridagi shaxslar bilan ehtimoliy mosliklarni topdi: {{count}} — tashkilotning o‘zi, egasi bo‘lgan tashkilot yoki uning ortidagi shaxs. Ma’lumotlarni (ro‘yxatdan o‘tish raqami, manzil, tug‘ilgan sana) solishtiring va har bir moslikni izoh bilan tasdiqlang yoki yolg‘on deb belgilang. Shu paytgacha bu bayerga limit ma’qullanmaydi va avtoqaror qabul qilinmaydi.",
       "sanctions_list_due": "Majburiy sanksiya ro‘yxati yo‘q yoki u {{days}} kundan oldin e’lon qilingan. Amaldagi faylni nashr etuvchidan yuklab oling va Sanksiyalar › Ro‘yxatlar bo‘limida import qiling — nazoratdagi barcha tashkilotlar u bo‘yicha tekshiriladi.",
-      "policy_renewal_due": "Polis tez orada tugaydi, uzaytirish esa yo‘q. Uzaytirishni tayyorlang yoki polis uzaytirilmasligini belgilang."
+      "policy_renewal_due": "Polis tez orada tugaydi, uzaytirish esa yo‘q. Uzaytirishni tayyorlang yoki polis uzaytirilmasligini belgilang.",
+      "reinsurance_account_due": "Shartnoma bo‘yicha chorak tugadi, qayta sug‘urtalovchilar esa hali hisob olmagan.",
+      "reinsurance_payment_due": "Hisob muddati yaqinlashdi yoki o‘tdi. Pul yuborilgach yoki olingach, to‘lovni yozing.",
+      "reinsurance_treaty_ending": "Shu kundan keyin yangi qaltisliklar kompaniyada qoladi. Shu turdagi keyingi shartnomani tayyorlang."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -8929,7 +8945,8 @@
     "views": {
       "treaties": "Qayta sug‘urtalash shartnomalari",
       "buyers": "Bayerlar bo‘yicha ushlab qolish",
-      "claims": "Da‘volardagi ulushlar"
+      "claims": "Da‘volardagi ulushlar",
+      "accounts": "Hisob-kitoblar"
     },
     "figures": {
       "net": "O‘zida ushlab qolish",
@@ -8981,7 +8998,18 @@
       "claim": "Da‘vo",
       "lossDate": "Zarar sanasi",
       "incurred": "Ko‘rilgan zarar",
-      "netOf": "jami {{gross}}"
+      "netOf": "jami {{gross}}",
+      "account": "Texnik hisob",
+      "balance": "Qoldiq",
+      "outstanding": "Qolgan",
+      "dueOn": "To‘lov muddati",
+      "line": "Qator",
+      "toDate": "Shartnoma boshidan",
+      "previous": "Oldingi hisoblarda",
+      "thisAccount": "Shu hisobda",
+      "inBalance": "Qoldiqda, {{currency}}",
+      "part": "Qoldiqdagi ulush",
+      "paid": "To‘langan"
     },
     "reasons": {
       "overCapacity": "Sig‘imdan ortiq",
@@ -8996,7 +9024,12 @@
       "terminate": "Shartnomani to‘xtatish",
       "discard": "Qoralamani rad etish",
       "accept": "Maxsus aksept",
-      "endAcceptance": "Akseptni yopish"
+      "endAcceptance": "Akseptni yopish",
+      "prepareAccount": "Hisob tayyorlash",
+      "printAccount": "Chop etish",
+      "cancelAccount": "Hisobni qaytarib olish",
+      "pay": "To‘lovni yozish",
+      "reversePayment": "Storno qilish"
     },
     "treaties": {
       "hint": "Qayta sug‘urtalovchilar mukofoti va zararlari amaldagi shartnomalar bo‘yicha hisoblanadi.",
@@ -9180,7 +9213,132 @@
       "endDate": "Oxirgi kun shartnoma davri ichida bo‘lishi kerak.",
       "acceptanceTreaty": "Maxsus aksept faqat amaldagi kvota shartnomasi yoki zarar ekssedentiga bo‘ladi.",
       "acceptanceTerms": "Summa, davr va qayta sug‘urtalovchilar tasdig‘ini kiriting.",
-      "acceptanceEnded": "Bu aksept allaqachon yopilgan."
+      "acceptanceEnded": "Bu aksept allaqachon yopilgan.",
+      "accountTreaty": "Hisob faqat amalga kiritilgan shartnoma bo‘yicha tayyorlanadi.",
+      "accountPeriod": "Davr oldingi hisobdan keyin darhol boshlanib, bugundan oldin tugashi kerak.",
+      "accountDue": "To‘lov muddati bugun yoki undan keyin bo‘lishi kerak.",
+      "accountOther": "Har bir boshqa qatorda nom va summa bo‘lishi kerak.",
+      "accountRateMissing": "Valyutalardan birining kursi yo‘q: uni qo‘shib, qayta urinib ko‘ring.",
+      "accountNotCancellable": "Faqat shartnomaning oxirgi hisobini, to‘lov bo‘lmaguncha, qaytarib olish mumkin.",
+      "paymentTerms": "Summa, bugundan kech bo‘lmagan sana va to‘lov hujjatini kiriting.",
+      "paymentExceeds": "Summa qolgan to‘lovdan ko‘p.",
+      "paymentReversed": "Bu to‘lov allaqachon storno qilingan."
+    },
+    "accountStates": {
+      "open": "To‘lanmagan",
+      "part_paid": "Qisman to‘langan",
+      "overdue": "Muddati o‘tgan",
+      "settled": "To‘langan",
+      "cancelled": "Qaytarib olingan"
+    },
+    "direction": {
+      "we_pay": "biz to‘laymiz",
+      "they_pay": "bizga to‘lashadi",
+      "even": "hisob teng"
+    },
+    "printDirection": {
+      "we_pay": "qayta sug‘urtalovchilarga to‘lanadi",
+      "they_pay": "qayta sug‘urtalovchilardan olinadi",
+      "even": "hisob teng"
+    },
+    "items": {
+      "premium": "Mukofot",
+      "commission": "Qayta sug‘urtalash komissiyasi",
+      "claim_paid": "To‘lovlardagi ulush",
+      "recovery": "Undirilgan summadagi ulush",
+      "other": "Boshqa"
+    },
+    "accounts": {
+      "hint": "Har bir hisobda faqat oldingilarida bo‘lmagan summalar ko‘rsatiladi.",
+      "due": "Tayyorlash vaqti keldi",
+      "dueHint": "Chorak tugagan, hisob esa hali yo‘q",
+      "nothingDue": "Barcha tugagan choraklar bo‘yicha hisob bor.",
+      "sendBy": "{{date}} gacha yuborish",
+      "open": "Qayta sug‘urtalovchilar bilan yopilmagan",
+      "openHint": "Barcha hisoblar bo‘yicha",
+      "nothingOpen": "Barcha hisoblar to‘langan.",
+      "empty": "Hisoblar hali yo‘q",
+      "emptyHint": "Birinchi hisob amaldagi shartnoma bo‘yicha chorak tugagach tayyorlanadi.",
+      "list": "Hisoblar",
+      "noneOnTreaty": "Bu shartnoma bo‘yicha hali hisob bo‘lmagan.",
+      "wholeTreaty": "Shartnoma bo‘yicha umumiy",
+      "notFound": "Hisob topilmadi",
+      "back": "Hisob-kitoblarga",
+      "backToAccount": "Hisobga qaytish",
+      "cancelledOn": "Hisob {{date}} da qaytarib olingan",
+      "issuedOn": "Hisob sanasi"
+    },
+    "issue": {
+      "title": "Qayta sug‘urtalovchilarga texnik hisob",
+      "final": "Chiqarilgan hisob o‘zgarmaydi. Oxirgisini to‘lov bo‘lmaguncha qaytarib olish mumkin.",
+      "otherHalf": "Har bir boshqa qatorda nom va summa bo‘lishi kerak",
+      "confirm": "Hisobni chiqarish",
+      "tooEarly": "Yangi davr {{date}} da boshlangan va hali tugamagan: hisob tayyorlashga erta.",
+      "missingRates": "Kurs yo‘q: {{currencies}}. Hisobni chiqarish uchun kursni qo‘shing.",
+      "period": "Davr va to‘lov muddati",
+      "from": "Davr boshi",
+      "fromHint": "Oldingi hisobdan keyin darhol",
+      "to": "Davrning oxirgi kuni",
+      "dueOn": "To‘lov muddati",
+      "lines": "Nimadan tashkil topgan",
+      "linesHint": "Davr oxiridagi mukofot, to‘lovlar va undirilgan summalar, oldingi hisoblardagi summalar chegirilgan.",
+      "noLines": "Bu davrda hech narsa o‘zgarmagan.",
+      "otherHint": "Stop-loss mukofoti, bank xarajatlari va kelishilgan boshqa summalar. Musbat — biz to‘laymiz, manfiy — bizning foydamizga.",
+      "otherName": "Nima uchun",
+      "otherAmount": "Summa",
+      "otherAdd": "Qator qo‘shish",
+      "otherRemove": "Qatorni olib tashlash",
+      "shares": "Har bir qayta sug‘urtalovchining ulushi"
+    },
+    "payment": {
+      "toThem": "Qayta sug‘urtalovchiga to‘lov",
+      "fromThem": "Qayta sug‘urtalovchidan to‘lov",
+      "save": "To‘lovni yozish",
+      "amount": "Summa",
+      "left": "Qolgan: {{amount}}",
+      "paidOn": "To‘lov sanasi",
+      "reference": "To‘lov hujjati",
+      "referenceHint": "To‘lov topshirig‘i yoki ko‘chirma raqami",
+      "list": "To‘lovlar",
+      "reversed": "Storno qilingan",
+      "reversal": "Storno"
+    },
+    "cancelAccount": {
+      "title": "Hisobni qaytarib olish",
+      "hint": "Uning qatorlari keyingi hisobga yana kiradi. Hisob sababi bilan ro‘yxatda qoladi.",
+      "confirm": "Hisobni qaytarib olish"
+    },
+    "reversePayment": {
+      "title": "To‘lovni storno qilish",
+      "hint": "To‘lov tarixda qoladi, summa esa yana to‘lanmagan bo‘ladi.",
+      "confirm": "To‘lovni storno qilish"
+    },
+    "bordereaux": {
+      "risks": "Qaltisliklar bordereosi",
+      "risksHint": "{{date}} dagi shartnoma ostidagi limitlar",
+      "noRisks": "Hisob kunida shartnoma ostida limit bo‘lmagan.",
+      "losses": "Zararlar bordereosi",
+      "lossesHint": "Shartnoma bo‘yicha barcha da’volar, hali to‘lanmagani bilan",
+      "noLosses": "Shartnoma bo‘yicha da’volar yo‘q.",
+      "buyer": "Bayer",
+      "country": "Mamlakat",
+      "policy": "Polis",
+      "policyholder": "Sug‘urtalanuvchi",
+      "limit": "Limit",
+      "currency": "Valyuta",
+      "insured": "Qoplash foizi",
+      "insuredShort": "Qoplash",
+      "terms": "To‘lov muddati, kun",
+      "liability": "Qaltislik ostida",
+      "ceded": "Topshirilgan",
+      "claim": "Da’vo",
+      "lossDate": "Zarar sanasi",
+      "status": "Holat",
+      "paid": "To‘langan",
+      "outstanding": "To‘lanishi kerak",
+      "recovered": "Undirilgan",
+      "incurred": "Ko‘rilgan zarar",
+      "share": "Qayta sug‘urtalovchilar ulushi"
     }
   }
 }

@@ -3928,7 +3928,9 @@
       "country_risk_override": "Internal country category",
       "country_risk_list": "OECD country list",
       "country_risk_import": "OECD list import",
-      "policy_endorsement": "Endorsement"
+      "policy_endorsement": "Endorsement",
+      "reinsurance_treaty": "Reinsurance treaty",
+      "reinsurance_account": "Technical account"
     },
     "taskTypes": {
       "buyer_needs_entity": "Identify buyer",
@@ -3984,7 +3986,10 @@
       "sanctions_match_review": "Possible sanctions match",
       "sanctions_list_due": "Sanctions lists to import",
       "endorsement_answered": "Answer to an endorsement",
-      "policy_renewal_due": "Policy renewal"
+      "policy_renewal_due": "Policy renewal",
+      "reinsurance_account_due": "Account to the reinsurers",
+      "reinsurance_payment_due": "Settlement with the reinsurers",
+      "reinsurance_treaty_ending": "A reinsurance treaty is ending"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -4061,7 +4066,10 @@
       "adt_review_sanctions_match": "{{entity_name}}'s ADT is suspended: a possible sanctions match waits for review",
       "endorsement_answered_agreed": "The policyholder agreed to endorsement No. {{number}} of policy {{policy_number}}",
       "endorsement_answered_declined": "The policyholder declined endorsement No. {{number}} of policy {{policy_number}}",
-      "policy_renewal_due": "Renew policy {{policy_number}}: it ends on {{expiry_date}}"
+      "policy_renewal_due": "Renew policy {{policy_number}}: it ends on {{expiry_date}}",
+      "reinsurance_account_due": "Prepare the account of “{{treaty}}” for the period to {{period_to}}",
+      "reinsurance_payment_due": "Settle account {{account_number}}: due {{due_date}}",
+      "reinsurance_treaty_ending": "“{{treaty}}” ends on {{expiry_date}} with no successor"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -4132,7 +4140,8 @@
       "submissions": "Submissions",
       "data": "Data",
       "contracts": "Contracts",
-      "policies": "Policies"
+      "policies": "Policies",
+      "reinsurance": "Reinsurance"
     },
     "buckets": {
       "overdue": "Overdue",
@@ -4171,7 +4180,8 @@
       "sector": "Sector",
       "country": "Country",
       "sanctions": "Sanctions",
-      "policy": "Policy"
+      "policy": "Policy",
+      "reinsurance": "Reinsurance"
     },
     "due": {
       "days_one": "{{count}} day",
@@ -4303,7 +4313,10 @@
       "oecd_review_due": "Check the OECD list",
       "country_downgrade_review": "Country downgrade — review the buyers",
       "sanctions_match_review": "Possible sanctions match",
-      "sanctions_list_due": "Import the sanctions lists"
+      "sanctions_list_due": "Import the sanctions lists",
+      "reinsurance_account_due": "Account to the reinsurers",
+      "reinsurance_payment_due": "Settlement with the reinsurers",
+      "reinsurance_treaty_ending": "A reinsurance treaty is ending"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -4411,7 +4424,10 @@
       "oecd_review_due_none": "No OECD country risk list has been imported, so country risk does not apply to decisions yet. Download the current PDF from oecd.org and import it in Admin › Risk.",
       "sanctions_match_review": "Screening found {{count}} possible match(es) with a party on an official sanctions list — the company itself, a company above it or a person behind it. Compare the details (registration, address, date of birth) and confirm or clear each one with a note. Until then no limit on this buyer is approved and no auto decision is made.",
       "sanctions_list_due": "A required sanctions list is missing or was published more than {{days}} days ago. Download the current file from the publisher and import it in Sanctions › Lists; every company kept screened is then screened against it.",
-      "policy_renewal_due": "The policy ends soon and has no renewal. Prepare one, or record that it is not renewed."
+      "policy_renewal_due": "The policy ends soon and has no renewal. Prepare one, or record that it is not renewed.",
+      "reinsurance_account_due": "A quarter of the treaty is over and the reinsurers have no account for it.",
+      "reinsurance_payment_due": "The account is due or late. Record the payment once the money is sent or received.",
+      "reinsurance_treaty_ending": "After that day new risks stay with the company. Prepare the next treaty of the same kind."
     },
     "dest": {
       "opens": "Opens",
@@ -8929,7 +8945,8 @@
     "views": {
       "treaties": "Treaties",
       "buyers": "Retention by buyer",
-      "claims": "Shares of claims"
+      "claims": "Shares of claims",
+      "accounts": "Settlements"
     },
     "figures": {
       "net": "Net retention",
@@ -8981,7 +8998,18 @@
       "claim": "Claim",
       "lossDate": "Loss date",
       "incurred": "Incurred loss",
-      "netOf": "of {{gross}}"
+      "netOf": "of {{gross}}",
+      "account": "Technical account",
+      "balance": "Balance",
+      "outstanding": "Outstanding",
+      "dueOn": "Settle by",
+      "line": "Line",
+      "toDate": "Since the treaty began",
+      "previous": "In earlier accounts",
+      "thisAccount": "In this account",
+      "inBalance": "In the balance, {{currency}}",
+      "part": "Part of the balance",
+      "paid": "Paid"
     },
     "reasons": {
       "overCapacity": "Above capacity",
@@ -8996,7 +9024,12 @@
       "terminate": "Terminate treaty",
       "discard": "Discard draft",
       "accept": "Special acceptance",
-      "endAcceptance": "Close acceptance"
+      "endAcceptance": "Close acceptance",
+      "prepareAccount": "Prepare an account",
+      "printAccount": "Print",
+      "cancelAccount": "Cancel the account",
+      "pay": "Record payment",
+      "reversePayment": "Reverse"
     },
     "treaties": {
       "hint": "Reinsurers' premium and losses are counted on active treaties.",
@@ -9180,7 +9213,132 @@
       "endDate": "The last day must lie within the treaty period.",
       "acceptanceTreaty": "A special acceptance needs an active quota share or excess of loss.",
       "acceptanceTerms": "Enter the amount, the period and the reinsurers' confirmation.",
-      "acceptanceEnded": "This acceptance is already closed."
+      "acceptanceEnded": "This acceptance is already closed.",
+      "accountTreaty": "Only a treaty that was activated is accounted for.",
+      "accountPeriod": "The period starts right after the last account and ends before today.",
+      "accountDue": "The day to settle by is today or later.",
+      "accountOther": "Every other item needs a name and an amount.",
+      "accountRateMissing": "One of the currencies has no exchange rate: add it and try again.",
+      "accountNotCancellable": "Only the latest account of a treaty is cancelled, while nothing is paid on it.",
+      "paymentTerms": "Enter an amount, a date not after today and a payment reference.",
+      "paymentExceeds": "The amount is more than is outstanding.",
+      "paymentReversed": "This payment is already reversed."
+    },
+    "accountStates": {
+      "open": "Open",
+      "part_paid": "Part paid",
+      "overdue": "Overdue",
+      "settled": "Settled",
+      "cancelled": "Cancelled"
+    },
+    "direction": {
+      "we_pay": "we pay",
+      "they_pay": "they pay us",
+      "even": "even"
+    },
+    "printDirection": {
+      "we_pay": "due to the reinsurers",
+      "they_pay": "due from the reinsurers",
+      "even": "even"
+    },
+    "items": {
+      "premium": "Premium",
+      "commission": "Reinsurance commission",
+      "claim_paid": "Share of claims paid",
+      "recovery": "Share of recoveries",
+      "other": "Other items"
+    },
+    "accounts": {
+      "hint": "Each account carries only what the earlier ones did not.",
+      "due": "Time to prepare",
+      "dueHint": "The quarter is over and has no account yet",
+      "nothingDue": "Every finished quarter has its account.",
+      "sendBy": "send by {{date}}",
+      "open": "Open with the reinsurers",
+      "openHint": "Across all accounts",
+      "nothingOpen": "All accounts are settled.",
+      "empty": "No accounts yet",
+      "emptyHint": "The first is prepared once a quarter of a treaty in force is over.",
+      "list": "Accounts",
+      "noneOnTreaty": "This treaty has no accounts yet.",
+      "wholeTreaty": "The treaty as a whole",
+      "notFound": "Account not found",
+      "back": "To the settlements",
+      "backToAccount": "Back to the account",
+      "cancelledOn": "Cancelled on {{date}}",
+      "issuedOn": "Date of account"
+    },
+    "issue": {
+      "title": "Technical account to the reinsurers",
+      "final": "An issued account never changes. The latest can be cancelled while nothing is paid on it.",
+      "otherHalf": "Every other item needs a name and an amount",
+      "confirm": "Issue the account",
+      "tooEarly": "The next period began on {{date}} and is not over: too early for an account.",
+      "missingRates": "No exchange rate for {{currencies}}. Add it to issue the account.",
+      "period": "Period and payment",
+      "from": "Start of the period",
+      "fromHint": "Right after the previous account",
+      "to": "Last day of the period",
+      "dueOn": "Settle by",
+      "lines": "What it is made of",
+      "linesHint": "Premium, claims paid and recoveries on the last day, less what earlier accounts carried.",
+      "noLines": "Nothing changed in this period.",
+      "otherHint": "Stop loss premium, bank charges and whatever else was agreed. Plus: we owe it; minus: in our favour.",
+      "otherName": "What for",
+      "otherAmount": "Amount",
+      "otherAdd": "Add an item",
+      "otherRemove": "Remove the item",
+      "shares": "Each reinsurer’s part"
+    },
+    "payment": {
+      "toThem": "Payment to the reinsurer",
+      "fromThem": "Payment from the reinsurer",
+      "save": "Record payment",
+      "amount": "Amount",
+      "left": "{{amount}} outstanding",
+      "paidOn": "Paid on",
+      "reference": "Payment reference",
+      "referenceHint": "Number of the transfer or statement",
+      "list": "Payments",
+      "reversed": "Reversed",
+      "reversal": "Reversal"
+    },
+    "cancelAccount": {
+      "title": "Cancel the account",
+      "hint": "Its lines go into the next account again. The account stays in the list with the reason.",
+      "confirm": "Cancel the account"
+    },
+    "reversePayment": {
+      "title": "Reverse the payment",
+      "hint": "The payment stays in the history and the amount is open again.",
+      "confirm": "Reverse the payment"
+    },
+    "bordereaux": {
+      "risks": "Risk bordereau",
+      "risksHint": "Limits under the treaty on {{date}}",
+      "noRisks": "No limits were under the treaty on the day of the account.",
+      "losses": "Loss bordereau",
+      "lossesHint": "Every claim on the treaty, the unpaid part included",
+      "noLosses": "No claims on the treaty.",
+      "buyer": "Buyer",
+      "country": "Country",
+      "policy": "Policy",
+      "policyholder": "Policyholder",
+      "limit": "Limit",
+      "currency": "Currency",
+      "insured": "Insured percentage",
+      "insuredShort": "Insured",
+      "terms": "Payment terms, days",
+      "liability": "At risk",
+      "ceded": "Ceded",
+      "claim": "Claim",
+      "lossDate": "Loss date",
+      "status": "Status",
+      "paid": "Paid",
+      "outstanding": "To be paid",
+      "recovered": "Recovered",
+      "incurred": "Incurred",
+      "share": "Reinsurers’ share"
     }
   }
 }

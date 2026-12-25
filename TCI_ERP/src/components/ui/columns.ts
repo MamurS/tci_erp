@@ -20,8 +20,8 @@ export type ColumnWidth = string
 export const COL = {
   /** The main text column: takes the width left over, cuts with a tooltip. */
   fill: 'fill',
-  /** 05 окт. 2026 / 05-okt 2026 / 05 Oct 2026 */
-  date: '7.75rem',
+  /** 05 окт. 2026 / 01 февр. 2026 / 05-okt 2026 / 05 Oct 2026 */
+  date: '8.25rem',
   /** A date and a time: 05 окт. 2026, 17:02 */
   moment: '10.5rem',
   /** 05 окт. 2026 — 05 окт. 2027 */
@@ -104,6 +104,8 @@ export const LABEL_SETS = {
   adtStatus: { keys: ['limits.adt.statuses.*'], chars: 14, kind: 'badge' },
   requestStatus: { keys: ['requests.statuses.*'], chars: 25, kind: 'badge' },
   treatyState: { keys: ['reinsurance.states.*'], chars: 17, kind: 'badge' },
+  reinsuranceAccount: { keys: ['reinsurance.accountStates.*'], chars: 18, kind: 'badge' },
+  payReinsurer: { keys: ['reinsurance.actions.pay', 'reinsurance.actions.reversePayment'], chars: 15, kind: 'button' },
   acceptAction: { keys: ['reinsurance.actions.accept'], chars: 18, kind: 'button' },
   claimStatus: { keys: ['claims.statuses.*'], chars: 21, kind: 'badge' },
   claimVerdict: { keys: ['claims.verdicts.*'], chars: 16, kind: 'badge' },
