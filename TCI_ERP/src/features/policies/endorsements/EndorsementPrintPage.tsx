@@ -72,9 +72,9 @@ export function EndorsementPrintPage() {
         ) : (
           <article
             data-paper
-            className="mx-auto max-w-[52rem] bg-white p-6 text-body text-slate-900 shadow-card sm:p-12 print:max-w-none print:p-0 print:shadow-none"
+            className="mx-auto max-w-[52rem] bg-white p-6 text-body text-slate-800 shadow-card sm:p-12 print:max-w-none print:p-0 print:shadow-none"
           >
-            <h1 className="text-title font-semibold text-slate-900">{title}</h1>
+            <h1 className="text-title font-semibold text-slate-800">{title}</h1>
             <p className="mt-1 text-small text-slate-600">
               {doc.t(endorsement.status === 'agreed' ? 'policies.endorsements.holds' : 'policies.endorsements.proposedFor', {
                 date: formatDate(endorsement.in_force_from ?? endorsement.effective_date, lang),

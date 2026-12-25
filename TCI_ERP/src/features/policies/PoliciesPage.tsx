@@ -19,10 +19,10 @@ import {
   labelCol,
   LinkButton,
   LinkRow,
+  QuickView,
   QuickViewButton,
   RowActions,
   SelectCheckbox,
-  SidePanel,
   SkeletonRows,
   Table,
   TableSettings,
@@ -43,7 +43,7 @@ import { searchRows } from '../../lib/pageSearch'
 /** The number column also holds the row's selection box; the period sits on
  * two lines (from, to), so the register still fits a laptop with the
  * selection and the quick view added. */
-const COLUMNS = ['11rem', COL.fill, '8.75rem', labelCol('policyStatus'), COL.money, actionsCol([], 1)]
+const COLUMNS = ['12.75rem', COL.fill, '8.75rem', labelCol('policyStatus'), '10.75rem', actionsCol([], 1)]
 
 export function PoliciesPage() {
   const { t, i18n } = useTranslation()
@@ -246,15 +246,16 @@ export function PoliciesPage() {
         </Button>
       </BulkBar>
 
-      <SidePanel
-        open={peek !== undefined}
-        title={peek?.policy_number}
+      <QuickView
+        shown={peek?.id ?? null}
+        ids={filteredIds}
+        onShow={setPeekId}
+        title={peek?.policy_number ?? ''}
         meta={peek && <Badge tone={statusTone(peek.status)}>{t(`policies.statuses.${peek.status}`)}</Badge>}
-        onClose={() => setPeekId(null)}
         footer={peek && <LinkButton to={`/policies/${peek.id}`}>{t('policies.quickView.openPolicy')}</LinkButton>}
       >
         {peek && <PolicyTerms policy={peek} />}
-      </SidePanel>
+      </QuickView>
     </div>
   )
 }

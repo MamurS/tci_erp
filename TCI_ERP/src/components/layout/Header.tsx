@@ -60,7 +60,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
   useDismiss(menuOpen, [menuRef, popupRef], () => setMenuOpen(false))
 
   return (
-    <header data-brand-surface className="sheet-corner sticky top-0 z-sticky flex h-16 items-center gap-3 bg-frame px-4 text-white sm:gap-4 sm:px-6">
+    <header className="sticky top-0 z-sticky flex h-16 items-center gap-3 bg-frame/80 px-4 backdrop-blur-xl text-slate-800 sm:gap-4 sm:px-6">
       {/* 20px in and centred 32px down — the toggle's one position. */}
       {toggleSlot === 'spacer' && <span aria-hidden className="-ml-1 size-9 shrink-0" />}
       {toggleSlot === 'button' && (
@@ -82,10 +82,10 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
           // Shrinks before the search and the menu do: a long section name
           // (uz, at a large text size) is cut with an ellipsis, never pushing
           // the user menu off the screen.
-          className="hidden min-w-0 items-center gap-2 text-body font-semibold text-white/85 hover:text-white md:flex xl:shrink-0"
+          className="hidden min-w-0 items-center gap-2 text-body font-semibold text-slate-700 hover:text-slate-800 md:flex xl:shrink-0"
           title={t(`nav.${section.key}`)}
         >
-          <SectionIcon className="size-[1.125rem] shrink-0 text-white/70" strokeWidth={2} />
+          <SectionIcon className="size-[1.125rem] shrink-0 text-slate-600" strokeWidth={2} />
           <span className="truncate">{t(`nav.${section.key}`)}</span>
         </Link>
       )}
@@ -105,7 +105,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
           onClick={() => setMenuOpen((v) => !v)}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
-          className="flex items-center gap-3 rounded-md py-1 pr-2 pl-1 transition-colors hover:bg-white/10"
+          className="flex items-center gap-3 rounded-md py-1 pr-2 pl-1 transition-colors hover:bg-white/70"
         >
           <span className="flex size-8 items-center justify-center rounded-full bg-accent-600 text-caption font-semibold text-white">
             {initials(email)}
@@ -113,9 +113,9 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
           {/* The name and role need the room of a wide screen; below `2xl` the
               avatar and the menu carry them (and the size follows the text size). */}
           <span className="hidden max-w-[13.75rem] flex-col items-start leading-tight 2xl:flex">
-            <span className="w-full truncate text-small font-semibold text-white">{email}</span>
+            <span className="w-full truncate text-small font-semibold text-slate-800">{email}</span>
             {/* The acting role (0063): what the database answers for now. */}
-            <span className="w-full truncate text-caption text-white/65" data-testid="acting-role">
+            <span className="w-full truncate text-caption text-slate-600" data-testid="acting-role">
               {actingRole
                 ? heldRoles.length > 1
                   ? t('roles.actingAs', { role: t(`roles.${actingRole}`) })
@@ -123,7 +123,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
                 : t('roles.unassigned')}
             </span>
           </span>
-          <ChevronDown className="size-4 text-slate-400" />
+          <ChevronDown className="size-4 text-slate-500" />
         </button>
 
         {menuOpen && place && (
@@ -137,13 +137,13 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
             >
               <div className="border-b border-slate-100 px-4 py-3">
                 <div className="truncate text-small font-semibold text-slate-800">{email}</div>
-                <div className="mt-0.5 text-caption leading-snug text-slate-500">
+                <div className="mt-0.5 text-caption leading-snug text-slate-600">
                   {actingRole
                     ? t('roles.actingAs', { role: t(`roles.${actingRole}`) })
                     : t('roles.unassigned')}
                 </div>
                 {heldRoles.length > 1 && (
-                  <div className="mt-1 text-caption leading-snug text-slate-500">
+                  <div className="mt-1 text-caption leading-snug text-slate-600">
                     {t('roles.held', { roles: heldRoles.map((r) => t(`roles.${r}`)).join(', ') })}
                   </div>
                 )}
@@ -166,7 +166,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center gap-3 px-4 py-2 text-small text-slate-700 hover:bg-slate-50"
               >
-                <UserRound className="size-4 text-slate-400" />
+                <UserRound className="size-4 text-slate-500" />
                 {t('account.title')}
               </Link>
               {/* The acting role's guided tour, again (features/tour). */}
@@ -180,7 +180,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
                 }}
                 className="flex w-full items-center gap-3 px-4 py-2 text-small text-slate-700 hover:bg-slate-50"
               >
-                <Compass className="size-4 text-slate-400" />
+                <Compass className="size-4 text-slate-500" />
                 {t('tour.ui.takeTour')}
               </button>
               <button
@@ -189,7 +189,7 @@ export function Header({ searchRef, toggleSlot, onShowSidebar, sidebarId }: Head
                 onClick={() => void signOut()}
                 className="flex w-full items-center gap-3 px-4 py-2 text-small text-slate-700 hover:bg-slate-50"
               >
-                <LogOut className="size-4 text-slate-400" />
+                <LogOut className="size-4 text-slate-500" />
                 {t('auth.signOut')}
               </button>
             </div>

@@ -94,7 +94,7 @@ export function ChoiceCards<K extends string>({
               </span>
             )}
             <span className={`flex min-w-0 flex-col ${o.description ? '' : 'justify-center'}`}>
-              <span className="text-body font-semibold text-slate-900">{o.title}</span>
+              <span className="text-body font-semibold text-slate-800">{o.title}</span>
               {o.description && <span className="text-caption text-slate-600">{o.description}</span>}
             </span>
           </label>
@@ -210,7 +210,7 @@ export function GradeRail({
               className={`relative flex h-10 w-full flex-col items-center justify-center overflow-hidden rounded-lg text-body font-semibold ring-1 transition-colors ring-inset peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-500 ${
                 on
                   ? `${gradeBadgeTone(code)} outline-2 outline-offset-1 outline-slate-900`
-                  : `bg-white text-slate-700 ring-slate-300 ${off ? '' : 'group-hover:bg-slate-50 group-hover:text-slate-900 group-hover:ring-slate-500'}`
+                  : `bg-white text-slate-700 ring-slate-300 ${off ? '' : 'group-hover:bg-slate-50 group-hover:text-slate-800 group-hover:ring-slate-500'}`
               }`}
             >
               {code}

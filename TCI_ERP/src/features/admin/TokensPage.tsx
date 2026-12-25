@@ -168,7 +168,7 @@ export function TokensPage() {
               <span className="text-caption text-slate-500 tabular-nums">
                 text-{name} · {size} / {lineHeight}
               </span>
-              <span style={{ fontSize: size, lineHeight }} className={name === 'headline' || name === 'display' ? 'font-display font-bold text-accent-700' : 'text-slate-900'}>
+              <span style={{ fontSize: size, lineHeight }} className={name === 'headline' || name === 'display' ? 'font-display font-bold text-accent-700' : 'text-slate-800'}>
                 {GLYPHS}
               </span>
             </div>

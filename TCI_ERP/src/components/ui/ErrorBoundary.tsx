@@ -46,7 +46,7 @@ function Failure({ page, onRetry }: { page?: boolean; onRetry: () => void }) {
       <div className="flex items-start gap-3">
         <AlertTriangle aria-hidden className="mt-0.5 size-5 shrink-0 text-warn-500" />
         <div className="min-w-0">
-          <p className="text-body font-semibold text-slate-900">
+          <p className="text-body font-semibold text-slate-800">
             {t(page ? 'errors.render.page' : 'errors.render.panel')}
           </p>
           <p className="mt-1 text-small text-slate-600">{t('errors.render.hint')}</p>

@@ -41,7 +41,7 @@ export function NoAccessPage() {
       <p className="text-headline" aria-hidden>
         🔒
       </p>
-      <h1 className="mt-3 text-title font-semibold text-slate-900">{t('access.denied')}</h1>
+      <h1 className="mt-3 text-title font-semibold text-slate-800">{t('access.denied')}</h1>
       <p className="mt-2 text-small text-slate-500">
         {others.length > 0 ? t('access.otherRoleOpens') : t('access.deniedHint')}
       </p>

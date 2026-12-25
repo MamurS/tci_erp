@@ -83,7 +83,7 @@ export function RegistryPanel({
                   className="flex items-start justify-between gap-4 border-b border-slate-100 py-3 text-small first:pt-0 last:border-b-0"
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-slate-900">{record.name}</p>
+                    <p className="font-medium text-slate-800">{record.name}</p>
                     <p className="mt-0.5 text-slate-500">
                       {[
                         record.country_code,

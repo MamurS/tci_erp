@@ -354,7 +354,7 @@ export function TourOverlay({ tour, onClose }: TourOverlayProps) {
           <div className="text-caption font-medium text-slate-500 tabular-nums">
             {t('tour.ui.step', { n: position.n, total: position.of })}
           </div>
-          <h2 id={titleId} className="text-lead font-semibold text-slate-900">
+          <h2 id={titleId} className="text-lead font-semibold text-slate-800">
             {t(step.titleKey)}
           </h2>
           <div id={textId} className="flex flex-col gap-3">

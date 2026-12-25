@@ -67,7 +67,7 @@ export function RequestLimitModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Send />}
       open={open}
       onClose={onClose}
@@ -83,11 +83,11 @@ export function RequestLimitModal({
         </>
       }
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="form-row">
         <Field label={t('limits.fields.buyer')}>
           <EntityPicker value={entityId} onChange={setBuyerId} exclude={excludedBuyerIds} allowRequest autoFocus />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('limits.fields.requestedAmount')}>
             <AmountInput value={amount} onChange={setAmount} suffix={policy.currency_code} />
           </Field>

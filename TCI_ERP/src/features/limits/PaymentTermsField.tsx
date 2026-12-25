@@ -24,7 +24,7 @@ export function PaymentTermsField({
   const { t } = useTranslation()
   const offered = USUAL_TERMS.filter((n) => max === null || n <= max)
   return (
-    <FieldGroup label={label} hint={hint}>
+    <FieldGroup column label={label} hint={hint}>
       <AmountInput
         decimals={0}
         value={value}

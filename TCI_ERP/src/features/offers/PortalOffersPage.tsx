@@ -136,7 +136,7 @@ export function PortalOfferPage() {
 
   return (
     <div>
-      <Link to="/portal/offers" className="mb-3 inline-flex items-center gap-2 text-small text-slate-600 hover:text-slate-900">
+      <Link to="/portal/offers" className="mb-3 inline-flex items-center gap-2 text-small text-slate-600 hover:text-slate-800">
         <ArrowLeft className="size-4" />
         {t('offers.portal.back')}
       </Link>

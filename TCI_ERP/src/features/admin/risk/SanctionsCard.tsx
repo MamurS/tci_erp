@@ -339,12 +339,11 @@ function AddFlagModal({
 
   return (
     <>
-      <Modal
+      <Modal size="form"
         icon={<FilePlus2 />}
         open={open && !confirming}
         title={t('admin.risk.sanctions.addTitle')}
         onClose={close}
-        wide
         footer={
           <>
             <Button variant="secondary" onClick={close}>
@@ -385,7 +384,7 @@ function AddFlagModal({
             <EntityPicker value={entityId} onChange={setEntityId} invalid={show('target')} />
           </Field>
         )}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('admin.risk.sanctions.columns.regime')}>
             <Select value={regime} onChange={(e) => setRegime(e.target.value as SanctionRegime)}>
               {SANCTION_REGIMES.map((r) => (

@@ -71,10 +71,9 @@ export function UploadTemplateModal({ open, onClose }: { open: boolean; onClose:
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Upload />}
       open={open}
-      wide
       title={t('wording.upload.title')}
       onClose={() => {
         reset()
@@ -95,7 +94,7 @@ export function UploadTemplateModal({ open, onClose }: { open: boolean; onClose:
         </>
       }
     >
-      <div className="grid gap-3">
+      <div className="form-row">
         {/* The browser's own file input speaks the browser's language
             («Choose File · No file chosen» in a Russian interface): it stays
             hidden, and a button in ours opens it. */}
@@ -150,7 +149,7 @@ export function UploadTemplateModal({ open, onClose }: { open: boolean; onClose:
         <Field label={t('wording.fields.name')}>
           <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={200} />
         </Field>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="form-row">
           <Field label={t('wording.fields.language')}>
             <Select value={language} onChange={(e) => setLanguage(e.target.value)}>
               {TEMPLATE_LANGUAGES.map((code) => (

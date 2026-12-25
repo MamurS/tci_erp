@@ -43,6 +43,17 @@ export type UiTextScale = (typeof UI_TEXT_SCALES)[number]
 /** Larger than the tokens as designed («the text at 100 % is too small»). */
 export const DEFAULT_UI_TEXT_SCALE: UiTextScale = 110
 
+/** What «100 %» draws on a screen, against the type tokens (owner, 2026-12-25:
+ * «тексты и цифры сделать крупными»): running text 14 → 15.4 px, and 17 px at the default 110 %. One factor, so
+ * every box and column that holds text grows with it. Paper stays at the
+ * tokens. */
+export const TEXT_BASE = 1.1
+
+/** The factor of a text size on a screen (`--ui-text`). */
+export function textFactor(text: UiTextScale): number {
+  return Math.round(text * TEXT_BASE) / 100
+}
+
 const TEXT_STORAGE_KEY = 'tci-erp-ui-text'
 
 export function isUiTextScale(value: unknown): value is UiTextScale {
@@ -92,12 +103,26 @@ function readCachedText(): UiTextScale {
 function paint() {
   if (typeof document === 'undefined') return
   const scale = pinned ?? current
-  const text = pinned === null ? currentText : 100
+  const text = pinned === null ? textFactor(currentText) : 1
   const root = document.documentElement
+  const resized = root.style.fontSize !== `${scale}%`
   root.style.fontSize = `${scale}%`
   root.dataset.uiScale = String(scale)
-  root.style.setProperty('--ui-text', String(text / 100))
-  root.dataset.uiText = String(text)
+  root.style.setProperty('--ui-text', String(text))
+  root.dataset.uiText = String(pinned === null ? currentText : 100)
+  if (resized) remeasure()
+}
+
+/** Chromium keeps a container query's answer when only the root font size
+ * changes, though its rem did: at 200 % the page stayed in the desktop layout
+ * until the window was resized. Closing and reopening the container (<body>)
+ * within one frame makes it measure again. */
+function remeasure() {
+  const body = document.body as HTMLElement | null
+  if (!body) return
+  body.style.setProperty('container-type', 'normal')
+  void body.offsetWidth
+  body.style.removeProperty('container-type')
 }
 
 function emit() {
@@ -155,6 +180,11 @@ export function useUiTextScaleValue(): UiTextScale {
     () => (pinned === null ? currentText : 100),
     () => DEFAULT_UI_TEXT_SCALE,
   )
+}
+
+/** `--ui-text` as a number, for the labels an SVG chart sizes itself. */
+export function useUiTextFactor(): number {
+  return useSyncExternalStore(subscribeUiScale, () => (pinned === null ? textFactor(currentText) : 1), () => 1)
 }
 
 /** Paint the cached sizes before React renders (main.tsx). */

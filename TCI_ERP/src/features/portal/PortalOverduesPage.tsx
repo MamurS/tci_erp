@@ -210,8 +210,9 @@ export function PortalOverduesPage() {
           <PortalNoMatches onClear={() => setQuery('')} />
         ) : (
           <Table
-            columns={[COL.fill, COL.money, '7.5rem', COL.moment, labelCol('portalCover'), labelCol('overdueStatus')]}
-            fillMin="5rem"
+            yields={[3, 2]}
+            columns={[COL.fill, '10.75rem', '6.75rem', COL.moment, labelCol('portalCover'), labelCol('overdueStatus')]}
+            fillMin="9rem"
           >
             <thead>
               <tr>

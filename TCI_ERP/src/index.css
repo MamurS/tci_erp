@@ -33,9 +33,6 @@
  * src/design/palette.ts (OKLCH ramps, Prompt 30); only the faces live here.
  */
 @theme {
-  /* The frame round the working sheet: menu, top bar, hero ink. The same in
-     every theme and mode. */
-  --color-frame: #0a0c1c;
   --font-sans:
     'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
@@ -117,7 +114,7 @@
     scrollbar-gutter: stable;
   }
   body {
-    @apply text-body leading-normal text-slate-900;
+    @apply text-body leading-normal text-slate-800;
     container: app / inline-size;
     background-color: var(--color-canvas);
     /* A word longer than its box (an e-mail, a generated password) breaks
@@ -128,18 +125,6 @@
   /* The app's frame continues into the reserved scrollbar gutter. */
   html {
     background-color: var(--color-frame);
-  }
-  /* The portal's header continues into the reserved scrollbar gutter
-     (PortalShell sets the class and the header's height). */
-  html.portal-root {
-    background: linear-gradient(
-        to bottom,
-        var(--color-frame) 0,
-        var(--color-frame) var(--portal-header-h, 0px),
-        var(--color-canvas) var(--portal-header-h, 0px)
-      )
-      no-repeat;
-    background-color: var(--color-canvas);
   }
   /* Chrome shows credentials it filled in on page load as a "suggested"
      value in its own small system font until the first click or key press
@@ -293,21 +278,6 @@
   background-size: 1rem;
 }
 
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateX(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* A side panel slides in from its edge: productive entrance, 150 ms. */
-@utility animate-panel-in {
-  animation: panel-in var(--duration-moderate-01) var(--ease-productive-entrance) both;
-}
-
 /* A completion moment (the Agenda cleared): the one EXPRESSIVE entrance in
    the app — 400 ms, expressive ease-out, once; nothing under reduced motion. */
 @keyframes completion-in {
@@ -375,6 +345,32 @@
   line-height: calc(--value(integer) * var(--spacing) * var(--ui-text, 1));
 }
 
+/*
+ * A form that is wide rather than tall (owner, 2026-12-25; Modal size="form"):
+ * short fields stand side by side, as many to a row as fit, and everything
+ * else — a text, a notice, a heading — takes a row of its own. `form-row`
+ * groups fields in the markup without breaking the row; `form-wide` gives a
+ * short field the whole row.
+ */
+@utility form-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(12.5rem * var(--ui-text, 1))), 1fr));
+  gap: 1.25rem 1rem;
+  align-content: start;
+  & .form-row {
+    display: contents;
+  }
+  & > *,
+  & .form-row > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  & > [data-field]:not(:has(textarea), .form-wide),
+  & .form-row > [data-field]:not(:has(textarea), .form-wide) {
+    grid-column: auto;
+  }
+}
+
 /* Paper is paper: whatever size the screen uses, print at 100 %. */
 @media print {
   html {
@@ -383,39 +379,11 @@
 }
 
 /*
- * The light on a hero band (HeroBand), the sign-in page and the report's
- * masthead: ink lit by the brand's cobalt from the right and one warm glow
- * low in the corner. Text sits on the left and on the dark part; the glows
- * are capped so white still reads at 4.5 : 1 where they are strongest.
+ * A page's band (HeroBand), the sign-in panel and the report's masthead: one
+ * soft wash of the theme's two pale tints. Dark text reads on all of it.
  */
 @utility hero-light {
-  background:
-    radial-gradient(38% 120% at 104% 118%, color-mix(in oklab, var(--color-magenta-600) 78%, transparent), transparent 72%),
-    radial-gradient(62% 170% at 88% -30%, var(--color-accent-600), transparent 74%),
-    radial-gradient(46% 130% at 36% 135%, color-mix(in oklab, var(--color-accent-700) 85%, transparent), transparent 72%),
-    linear-gradient(100deg, #0a0c1c, var(--color-accent-950, #101534) 70%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
-}
-
-/* The sheet's rounded top corners, cut out of the frame under the top bar. */
-@utility sheet-corner {
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    width: 1rem;
-    height: 1rem;
-    pointer-events: none;
-  }
-  &::before {
-    left: 0;
-    background: radial-gradient(circle at 100% 100%, transparent 1rem, var(--color-frame) calc(1rem + 0.5px));
-  }
-  &::after {
-    right: 0;
-    background: radial-gradient(circle at 0% 100%, transparent 1rem, var(--color-frame) calc(1rem + 0.5px));
-  }
+  background: linear-gradient(105deg, var(--color-accent-100), color-mix(in oklab, var(--color-accent-100), var(--color-sky-100)) 60%, var(--color-accent-50));
 }
 
 /* A shipment travelling along its route (TradeMap). */

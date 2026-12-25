@@ -490,7 +490,7 @@ export function ReportHeader({
 }) {
   return (
     <header className="rpt-head">
-      <BrandMark size="xl" inverse />
+      <BrandMark size="xl" />
       <div className="text-right">
         <div className="rpt-head-title">{t('report.title')}</div>
         <div className="rpt-head-meta">

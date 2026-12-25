@@ -30,7 +30,7 @@ export function FigureStrip({ figures }: { figures: Figure[] }) {
       {figures.map((figure, i) => (
         <div key={i} className={`flex min-w-0 flex-col gap-1 rounded-lg border px-4 py-3 ${FIGURE_TONE[figure.tone ?? 'default']}`}>
           <span className="text-small text-slate-600">{figure.label}</span>
-          <span className="flex min-w-0 flex-wrap items-center gap-2 text-title leading-tight font-semibold text-slate-900 tabular-nums">
+          <span className="flex min-w-0 flex-wrap items-center gap-2 text-title leading-tight font-semibold text-slate-800 tabular-nums">
             {figure.value}
           </span>
           {figure.sub && <span className="text-small leading-snug text-slate-700 tabular-nums">{figure.sub}</span>}

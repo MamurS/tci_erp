@@ -144,7 +144,7 @@ export function DateInput({
             setOpen(false)
           }
         }}
-        className={`num ${CONTROL_HEIGHT} w-full rounded-md border bg-white pr-9 pl-3 text-body text-slate-900 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
+        className={`num ${CONTROL_HEIGHT} w-full rounded-md border bg-white pr-9 pl-3 text-body text-slate-800 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
           bad ? 'border-neg-500' : 'border-slate-300'
         }`}
       />

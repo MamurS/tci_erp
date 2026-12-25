@@ -31,12 +31,12 @@ export function SubmissionBoard({ rows }: { rows: readonly PipelineRow[] }) {
                     data-board-card
                     className="block rounded-lg border border-slate-200 bg-white p-3 shadow-card transition-colors hover:border-accent-600 focus-visible:outline-2 focus-visible:outline-accent-500"
                   >
-                    <span className="block text-body font-semibold wrap-anywhere text-slate-900">{r.legal_entities?.name}</span>
+                    <span className="block text-body font-semibold wrap-anywhere text-slate-800">{r.legal_entities?.name}</span>
                     <span className="mt-0.5 block text-caption text-slate-500 tabular-nums">{r.request_number}</span>
                     <span className="mt-2 block text-small text-slate-700">
                       {t('requests.board.buyers', { count: r.insurance_request_buyers?.length ?? 0 })}
                       {r.requested > 0 && (
-                        <span className="num font-medium text-slate-900">
+                        <span className="num font-medium text-slate-800">
                           {' · '}
                           {formatAmount(r.requested, locale)} {r.currency_code ?? ''}
                         </span>

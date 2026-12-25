@@ -214,7 +214,7 @@ export function ContractsPage() {
               <EmptyState title={t('contracts.empty.policies')} hint={t('contracts.empty.policiesHint')} />
             )
           ) : (
-            <Table dense yields={[4]} columns={[COL.code, COL.fill, COL.period, labelCol('policyStatus'), COL.count]}>
+            <Table dense yields={[4, 2]} columns={[COL.code, COL.fill, COL.period, labelCol('policyStatus'), COL.count]}>
               <thead>
                 <tr>
                   <th>{t('policies.fields.policyNumber')}</th>
@@ -265,7 +265,7 @@ export function ContractsPage() {
               <EmptyState title={t('contracts.empty.submissions')} hint={t('contracts.empty.submissionsHint')} />
             )
           ) : (
-            <Table dense columns={[COL.code, COL.fill, labelCol('policyStructure'), labelCol('requestStatus'), COL.count]}>
+            <Table dense yields={[4, 2]} columns={[COL.code, COL.fill, labelCol('policyStructure'), labelCol('requestStatus'), COL.count]}>
               <thead>
                 <tr>
                   <th>{t('contracts.columns.submission')}</th>
@@ -312,7 +312,7 @@ export function ContractsPage() {
               <EmptyState title={t('contractDrafts.register.empty')} hint={t('contractDrafts.register.emptyHint')} />
             )
           ) : (
-            <Table dense columns={[COL.code, '13rem', COL.fill, CONTRACT_STATUS_COL, '5rem', COL.moment]}>
+            <Table dense yields={[4, 1]} columns={[COL.code, '13rem', COL.fill, CONTRACT_STATUS_COL, '5rem', COL.moment]}>
               <thead>
                 <tr>
                   <th>{t('contractDrafts.register.number')}</th>
@@ -370,7 +370,7 @@ export function ContractsPage() {
               <EmptyState title={t('contracts.empty.register')} hint={t('contracts.empty.registerHint')} />
             )
           ) : (
-            <Table dense columns={[COL.moment, '13rem', COL.fill, '8rem', actionsCol(['download'])]}>
+            <Table dense yields={[3, 0]} columns={[COL.moment, '13rem', COL.fill, '8rem', actionsCol(['download'])]}>
               <thead>
                 <tr>
                   <th>{t('wording.generate.generatedAt')}</th>

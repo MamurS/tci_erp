@@ -50,7 +50,7 @@ export function TempPasswordPanel({
           <KeyRound className="size-5" />
         </span>
         <div className="min-w-0">
-          <h3 className="text-body font-semibold text-slate-900">{t('provisioning.credentials')}</h3>
+          <h3 className="text-body font-semibold text-slate-800">{t('provisioning.credentials')}</h3>
           <p className="text-small text-slate-600">{t('provisioning.shownOnce')}</p>
         </div>
       </header>
@@ -61,7 +61,7 @@ export function TempPasswordPanel({
             <div className="min-w-0 flex-1">
               <dt className="text-caption text-slate-500">{row.label}</dt>
               <dd
-                className={`wrap-anywhere text-slate-900 select-all ${row.mono ? 'font-mono text-lead font-semibold' : 'text-body font-medium'}`}
+                className={`wrap-anywhere text-slate-800 select-all ${row.mono ? 'font-mono text-lead font-semibold' : 'text-body font-medium'}`}
               >
                 {row.value}
               </dd>

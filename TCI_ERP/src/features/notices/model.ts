@@ -73,7 +73,7 @@ export function noticeHref(notice: Pick<ClientNotice, 'kind' | 'object_id'>): st
   if (notice.kind.startsWith('premium_')) return '/portal/premium'
   if (notice.kind === 'offer_published') return `/portal/offers/${notice.object_id}`
   if (notice.kind === 'contract_shared') return '/portal/contracts'
-  return '/portal'
+  return '/portal/policies'
 }
 
 /** A critical notice is acknowledged by a click, one by one: the receipt is

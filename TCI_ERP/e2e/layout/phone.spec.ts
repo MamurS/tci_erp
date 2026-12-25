@@ -108,7 +108,7 @@ test('phone: the portal menu opens every section, the language and sign-out, and
     await expect(page.locator('header nav:visible')).toHaveCount(0)
     await page.getByRole('button', { name: 'Открыть меню' }).click()
     const menu = page.locator('#portal-menu')
-    await expect(menu.getByRole('link')).toHaveCount(10)
+    await expect(menu.getByRole('link')).toHaveCount(11)
     await expect(menu.getByRole('button', { name: 'Выйти' })).toBeVisible()
     expect((await sideways(page)).culprits).toEqual([])
     await menu.getByRole('link', { name: 'Кредитные лимиты' }).click()

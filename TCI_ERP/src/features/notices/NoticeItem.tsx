@@ -36,7 +36,7 @@ export function NoticeItem({
     <div className="flex items-start gap-3" data-notice={notice.kind}>
       <Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${tone}`} />
       <div className="min-w-0 flex-1">
-        <p className={`text-body text-slate-900 ${fresh || answer ? 'font-semibold' : 'font-medium'}`}>
+        <p className={`text-body text-slate-800 ${fresh || answer ? 'font-semibold' : 'font-medium'}`}>
           {(fresh || answer) && <span className="sr-only">{t('portal.notices.unread')}: </span>}
           {t(`portal.notices.kinds.${notice.kind}.title`, text)}
         </p>

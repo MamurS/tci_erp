@@ -35,7 +35,7 @@ export function FormSection({ icon, title, hint, children }: { icon: ReactNode; 
           {icon}
         </span>
         <div className="min-w-0">
-          <h2 className="text-body font-semibold text-slate-900">{title}</h2>
+          <h2 className="text-body font-semibold text-slate-800">{title}</h2>
           {hint && <p className="text-caption text-slate-600">{hint}</p>}
         </div>
       </header>

@@ -292,7 +292,7 @@ export function RatingStudio({
               </span>
               <div className="min-w-0">
                 <p className="text-small text-slate-500">{t('rating.scorecard.finalGrade')}</p>
-                <p className="text-lead font-semibold text-slate-900">
+                <p className="text-lead font-semibold text-slate-800">
                   {isGradeCode(final) ? t(`rating.grades.${final}.name`) : t('rating.studio.noGrade')}
                 </p>
                 <p className="text-small text-slate-600">
@@ -424,7 +424,7 @@ function PillarCard({
             {PILLAR_ICON[pillar]}
           </span>
           <div className="min-w-0">
-            <h3 className="text-body font-semibold text-slate-900">{name}</h3>
+            <h3 className="text-body font-semibold text-slate-800">{name}</h3>
             <p className="text-caption text-slate-600">{t(`rating.scorecard.pillars.${pillar}.hint`)}</p>
           </div>
         </div>
@@ -460,7 +460,7 @@ function PillarCard({
             <div key={e.key} className="min-w-0">
               <dt className="text-caption text-slate-500">{t(`rating.studio.facts.${e.key}`)}</dt>
               <dd
-                className={`num text-left text-body font-semibold ${e.value !== null && e.value < 0 ? 'text-danger-700' : 'text-slate-900'}`}
+                className={`num text-left text-body font-semibold ${e.value !== null && e.value < 0 ? 'text-danger-700' : 'text-slate-800'}`}
               >
                 <EvidenceValue fact={e} locale={locale} />
               </dd>

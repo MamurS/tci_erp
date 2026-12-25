@@ -61,7 +61,7 @@ export function PackageEditor({
   return (
     <div className="min-w-0" data-package-editor>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-body font-semibold text-slate-900">{t('requests.buyerPackage')}</h3>
+        <h3 className="text-body font-semibold text-slate-800">{t('requests.buyerPackage')}</h3>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" aria-expanded={pasting} onClick={() => setPasting((v) => !v)}>
             <ClipboardPaste />
@@ -102,7 +102,7 @@ export function PackageEditor({
             <div key={row.key} data-package-row className={`${ROW} grid items-start border-t border-slate-100 py-2 first:border-t-0`}>
               <div className="min-w-0 phone:col-span-3">
                 {row.identified ? (
-                  <p className="py-2 text-body font-medium wrap-anywhere text-slate-900">{company ?? row.proposed_name}</p>
+                  <p className="py-2 text-body font-medium wrap-anywhere text-slate-800">{company ?? row.proposed_name}</p>
                 ) : (
                   <EntityPicker
                     value={row.entity_id}
@@ -159,7 +159,7 @@ export function PackageEditor({
           </span>
           <span className="text-small text-slate-600" data-package-total>
             {t('requests.edit.total', { count: filled.length })}{' '}
-            <strong className="num font-semibold text-slate-900">
+            <strong className="num font-semibold text-slate-800">
               {formatAmount(packageTotal(rows), locale)} {currency ?? ''}
             </strong>
           </span>

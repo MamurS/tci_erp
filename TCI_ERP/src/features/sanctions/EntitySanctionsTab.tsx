@@ -162,7 +162,7 @@ function SubjectsPanel({ entityId, entityName }: { entityId: string; entityName:
               type="button"
               onClick={() => setPicked(s.name)}
               aria-pressed={name === s.name}
-              className={`min-w-0 text-left ${name === s.name ? 'font-semibold text-slate-900' : 'text-slate-800 hover:text-accent-700'}`}
+              className={`min-w-0 text-left ${name === s.name ? 'font-semibold text-slate-800' : 'text-slate-800 hover:text-accent-700'}`}
             >
               <span className="block truncate">{s.name}</span>
               <span className="text-caption font-normal text-slate-500">{t(`sanctions.subjectKind.${s.subject_kind}`)}</span>

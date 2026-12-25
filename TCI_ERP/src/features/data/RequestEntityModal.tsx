@@ -58,7 +58,7 @@ export function RequestEntityModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Send />}
       open={open}
       title={t('data.requestModal.title')}
@@ -81,7 +81,7 @@ export function RequestEntityModal({
       {result ? (
         <ResultMessage result={result} assignee={staffName(staff.data, result.assigned_to ?? null)} onClose={onClose} />
       ) : (
-        <div className="space-y-4">
+        <div className="form-row">
           <p className="text-small leading-relaxed text-slate-600">{t('data.requestModal.hint')}</p>
           {error && <Callout tone="neg" title={error} />}
           <Field label={t('data.fields.company')}>
@@ -103,7 +103,7 @@ export function RequestEntityModal({
             </Callout>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="form-row">
             <Field label={t('data.fields.country')}>
               <CountryPicker value={country || null} onChange={(code) => setCountry(code ?? '')} />
             </Field>

@@ -20,14 +20,14 @@ import { matchRanges } from './search'
 /** Tag → the classes it carries (tokens only: the scale and contrast tests read them). */
 const TAG_CLASS: Record<string, string> = {
   p: 'mt-3 first:mt-0',
-  h2: 'mt-8 scroll-mt-24 text-title font-semibold text-slate-900 first:mt-0',
-  h3: 'mt-6 scroll-mt-24 text-lead font-semibold text-slate-900',
-  h4: 'mt-4 scroll-mt-24 text-body font-semibold text-slate-900',
+  h2: 'mt-8 scroll-mt-24 text-title font-semibold text-slate-800 first:mt-0',
+  h3: 'mt-6 scroll-mt-24 text-lead font-semibold text-slate-800',
+  h4: 'mt-4 scroll-mt-24 text-body font-semibold text-slate-800',
   ol: 'mt-3 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent-700',
   ul: 'mt-3 list-disc space-y-2 pl-6 marker:text-slate-500',
   li: 'pl-1',
   strong: 'font-semibold',
-  b: 'font-semibold text-slate-900',
+  b: 'font-semibold text-slate-800',
   em: 'italic',
   code: 'rounded-sm border border-slate-200 bg-slate-100 px-1 font-mono text-small',
   kbd: 'rounded-sm border border-slate-300 bg-white px-1 font-mono text-small text-slate-700 shadow-card',

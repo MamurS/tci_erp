@@ -330,6 +330,14 @@
    ]
   }
  ],
+ "/portal/policies": [
+  {
+   "id": "portal-policies",
+   "roles": [
+    "client"
+   ]
+  }
+ ],
  "/portal/limits": [
   {
    "id": "portal-policies",

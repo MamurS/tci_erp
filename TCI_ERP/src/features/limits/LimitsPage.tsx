@@ -19,10 +19,10 @@ import {
   labelCol,
   LinkButton,
   LinkRow,
+  QuickView,
   QuickViewButton,
   RowActions,
   Segmented,
-  SidePanel,
   SkeletonRows,
   Table,
   TableSettings,
@@ -319,11 +319,12 @@ export function LimitsPage() {
         </Table>
       )}
 
-      <SidePanel
-        open={peek !== undefined}
+      <QuickView
+        shown={peek?.id ?? null}
+        ids={filtered.map((r) => r.id)}
+        onShow={setPeekId}
         title={peek?.legal_entities?.name ?? EM_DASH}
         meta={peek && statusCell(peek)}
-        onClose={() => setPeekId(null)}
         footer={peek && <LinkButton to={`/limits/${peek.id}`}>{t('limits.quickView.openRequest')}</LinkButton>}
       >
         {peek && (
@@ -389,7 +390,7 @@ export function LimitsPage() {
             )}
           </>
         )}
-      </SidePanel>
+      </QuickView>
     </div>
   )
 }

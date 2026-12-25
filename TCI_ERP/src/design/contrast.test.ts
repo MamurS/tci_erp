@@ -33,6 +33,7 @@ import {
   THEME_NAMES,
   colorTokens,
   darkColorTokens,
+  eyeCareTokens,
   worstContrastAt,
 } from './palette'
 
@@ -83,19 +84,20 @@ function classStrings(source: string): string[] {
   return out
 }
 
-/** The dark surface a light colour with no background of its own sits on:
- * the frame, a dark header bar, else a primary button. */
-function darkSurface(file: string): string {
-  // The dark frame of the application (--color-frame), the same in every theme.
-  if (/(layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher|Header)|PortalShell)\.tsx$/.test(file)) return '#0a0c1c'
-  if (/(PrintPage|ReportPage|LoginPage)\.tsx$/.test(file)) return TOKENS['accent-800']
+/** The dark surface a light colour with no background of its own sits on: a
+ * primary button. */
+function darkSurface(): string {
   return TOKENS['accent-600']
 }
 
-/** Drawn in the light colours of their theme in every mode: the brand
- * surfaces (data-brand-surface) and paper (data-paper, the print routes). */
-const LIGHT_ALWAYS =
-  /((layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher|Header)|TodayHero|PortalShell|PrintPage|ReportPage|LoginPage|HeroBand|CardStickyBar|DocRenderer|CompareView)\.tsx|entities[\\/]report[\\/][^\\/]+\.tsx)$/
+/** Files drawn on the pale tint of the frame or of a band, darker than the
+ * canvas: their dark text must read on it too. */
+const TINTED =
+  /((layout[\\/](Sidebar|SidebarToggle|WorkspaceSwitcher|Header)|TodayHero|PortalShell|LoginPage|HeroBand|KpiCard|HelpButton)\.tsx)$/
+
+/** Paper on a screen (data-paper) and the print routes: the light colours in
+ * every mode. */
+const LIGHT_ALWAYS = /((PrintPage|ReportPage|DocRenderer|CompareView)\.tsx|entities[\\/]report[\\/][^\\/]+\.tsx)$/
 
 interface Finding {
   file: string
@@ -119,7 +121,7 @@ const pairsOwnBackground = (prefix: string) => prefix.startsWith('[') || prefix 
 
 /**
  * `light`: the colours of a theme in light mode. `dark`: its dark-mode
- * colours — then every file but the brand surfaces and paper (LIGHT_ALWAYS)
+ * colours — then every file but paper (LIGHT_ALWAYS)
  * is drawn in them, and the surfaces mirror light mode's: a colour that is
  * light in light mode sits on the dark counterpart of its dark surface.
  */
@@ -165,8 +167,10 @@ function audit(
         // anything else on white and on the canvas. A translucent background shows what is under it: under light text
         // the dark surface (a chip in the sidebar), under dark text white.
         const onDark = luminance(inLight[0]) > 0.4
-        const own = last ? (last[1] < 1 ? blend(last[0], last[1], onDark ? darkSurface(file) : TOKENS.white) : last[0]) : null
-        const surfaces = own ? [own] : onDark ? [darkSurface(file)] : [TOKENS.white, TOKENS.canvas]
+        const own = last ? (last[1] < 1 ? blend(last[0], last[1], onDark ? darkSurface() : TOKENS.white) : last[0]) : null
+        const surfaces = own ? [own] : onDark ? [darkSurface()] : TINTED.test(file)
+              ? [TOKENS.white, TOKENS.canvas, TOKENS.frame, TOKENS['accent-100']]
+              : [TOKENS.white, TOKENS.canvas]
         for (const surface of surfaces) {
           const fg = color[1] < 1 ? blend(color[0], color[1], surface) : color[0]
           const ratio = contrast(fg, surface)
@@ -217,6 +221,20 @@ describe('every colour theme, light and dark, passes too (0082)', () => {
       it(`${theme} · ${mode}`, () => {
         const findings =
           mode === 'light' ? audit(light) : audit(light, darkColorTokens(theme))
+        expect(
+          findings.map((f) => `${f.file}: ${f.pair} = ${f.ratio.toFixed(2)} < ${f.need} — "${f.classes}"`),
+        ).toEqual([])
+      })
+    }
+  }
+})
+
+describe('eye care (0108) keeps every pair, in every theme and mode', () => {
+  for (const theme of THEME_NAMES) {
+    for (const mode of ['light', 'dark'] as const) {
+      it(`${theme} · ${mode}`, () => {
+        const light = eyeCareTokens(theme, 'light')
+        const findings = mode === 'light' ? audit(light) : audit(light, eyeCareTokens(theme, 'dark'))
         expect(
           findings.map((f) => `${f.file}: ${f.pair} = ${f.ratio.toFixed(2)} < ${f.need} — "${f.classes}"`),
         ).toEqual([])

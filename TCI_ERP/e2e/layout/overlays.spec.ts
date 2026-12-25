@@ -223,15 +223,15 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
-    name: 'registry row › quick view (side panel)',
+    name: 'registry row › quick view',
     fixture: 'commercial',
     path: '/entities',
-    kind: 'drawer',
+    kind: 'modal',
     open: async (page, lang) => {
       const row = page.locator('main tbody tr').first()
       await row.hover()
       await row.getByTitle(text(lang, 'ui.quickView.label')).click()
-      return page.locator('[data-side-panel]')
+      return dialog(page)
     },
   },
   {

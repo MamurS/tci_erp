@@ -104,7 +104,7 @@ function Breakdown({
           <li key={item.key}>
             <div className="flex items-baseline justify-between gap-3">
               <span className="truncate text-slate-700">{label(item.key)}</span>
-              <span className="font-medium text-slate-900 tabular-nums">{item.count}</span>
+              <span className="font-medium text-slate-800 tabular-nums">{item.count}</span>
             </div>
             <Meter share={total ? item.count / total : null} tone="accent" />
           </li>
@@ -173,7 +173,7 @@ export function PolicyPortfolioPage() {
               currencies are compared by eye. Amounts are never added ACROSS
               currencies (DESIGN.md). */}
           <Panel title={t('portfolio.policies.byCurrency')} hint={t('portfolio.policies.byCurrencyHint')}>
-            <Table dense columns={['5.5rem', '7.75rem', '9.5rem', '8.75rem', '6.5rem', '7.5rem', '7.5rem']}>
+            <Table dense yields={[4]} columns={['5.5rem', '7.75rem', '9.5rem', '8.75rem', '6.5rem', '7.5rem', '7.5rem']}>
               <thead>
                 <tr>
                   <th>{t('policies.fields.currency')}</th>
@@ -191,7 +191,7 @@ export function PolicyPortfolioPage() {
                   return (
                     <tr key={c.currency} className="[&>td]:py-3 [&>td]:align-top">
                       <td className="whitespace-nowrap">
-                        <span className="text-lead font-semibold text-slate-900">{c.currency}</span>
+                        <span className="text-lead font-semibold text-slate-800">{c.currency}</span>
                         <Sub>{t('portfolio.policies.inCurrency', { count: c.policies })}</Sub>
                       </td>
                       <td className="num">
@@ -251,7 +251,7 @@ export function PolicyPortfolioPage() {
             </div>
           </Panel>
 
-          <TableCard yields={[3]} columns={[COL.code, COL.fill, COL.date, COL.days, '10.5rem', '6.5rem']}
+          <TableCard yields={[3, 5]} columns={[COL.code, COL.fill, COL.date, COL.days, '10.5rem', '6.5rem']}
             title={t('portfolio.policies.renewals', { days: RENEWAL_WINDOW_DAYS })}
             hint={t('portfolio.policies.renewalsHint')}
             empty={renewals.length ? null : t('portfolio.policies.noRenewals')}
@@ -280,7 +280,7 @@ export function PolicyPortfolioPage() {
             ))}
           </TableCard>
 
-          <TableCard yields={[2]} columns={[COL.code, COL.fill, labelCol('policyStatus'), '10.5rem', '10.5rem', '6.5rem']}
+          <TableCard yields={[2, 3]} columns={[COL.code, COL.fill, labelCol('policyStatus'), '10.5rem', '10.5rem', '6.5rem']}
             title={t('portfolio.policies.worst')}
             empty={worst.length ? null : t('portfolio.policies.noLosses')}
             head={

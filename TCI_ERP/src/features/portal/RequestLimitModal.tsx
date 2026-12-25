@@ -136,10 +136,9 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Send />}
       open={open}
-      wide
       title={t('portal.limits.requestTitle')}
       onClose={close}
       footer={
@@ -155,22 +154,12 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
     >
       {error && <Callout tone="neg" title={error} />}
 
-      <div className="flex flex-col gap-4">
-        <Field label={t('portal.limits.policy')}>
-          <Select value={policyId} onChange={(e) => setPolicyId(e.target.value)}>
-            {policies.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.policy_number} ({p.currency_code})
-              </option>
-            ))}
-          </Select>
-        </Field>
-
+      <div className="form-row">
         {/* --- the buyer ------------------------------------------------- */}
         {picked ? (
           <FieldGroup label={t('portal.limits.buyer')}>
             <div className="flex items-center justify-between rounded-md border border-slate-300 bg-slate-50 px-3 py-2">
-              <span className="text-body font-medium text-slate-900">
+              <span className="text-body font-medium text-slate-800">
                 {picked.name}
                 {picked.registration_number && (
                   <span className="ml-2 num text-caption text-slate-500">
@@ -244,7 +233,16 @@ export function RequestLimitModal({ policies, open, onClose }: Props) {
         )}
 
         {/* --- what they want -------------------------------------------- */}
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="form-row">
+          <Field label={t('portal.limits.policy')}>
+            <Select value={policyId} onChange={(e) => setPolicyId(e.target.value)}>
+              {policies.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.policy_number} ({p.currency_code})
+                </option>
+              ))}
+            </Select>
+          </Field>
           <Field label={t('portal.limits.amount')}>
             <AmountInput
               value={amount}

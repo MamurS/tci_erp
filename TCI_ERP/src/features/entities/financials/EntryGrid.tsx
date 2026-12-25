@@ -67,7 +67,7 @@ export function EntryGrid({
     <Card className="min-w-0 overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3">
         <div className="min-w-0 flex-1 basis-60">
-          <h2 className="text-body font-semibold text-slate-900">{title}</h2>
+          <h2 className="text-body font-semibold text-slate-800">{title}</h2>
           {hint && <div className="text-caption text-slate-500">{hint}</div>}
         </div>
         <Button size="sm" variant="secondary" onClick={() => setPaste({ from: null, text: '' })}>

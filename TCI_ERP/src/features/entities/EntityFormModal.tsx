@@ -174,10 +174,9 @@ export function EntityFormModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<FilePlus2 />}
       open={open}
-      wide
       onClose={onClose}
       title={initial ? t('entities.edit') : t('entities.add')}
       footer={
@@ -193,9 +192,9 @@ export function EntityFormModal({
         </>
       }
     >
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="form-row">
         <FormSection title={t('entities.formSections.identity')}>
-          <div className="grid gap-3 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="form-row">
             <Field label={t('buyers.fields.name')} error={problem('name')}>
               <Input
                 value={name}
@@ -230,7 +229,7 @@ export function EntityFormModal({
             </div>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="form-row">
             <Field label={t('buyers.fields.country')}>
               <CountryPicker
                 value={countryCode || null}
@@ -274,7 +273,7 @@ export function EntityFormModal({
         </FormSection>
 
         <FormSection title={t('entities.formSections.profile')}>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="form-row">
             <Field label={t('buyers.fields.foundedDate')}>
               <DateInput value={foundedDate} onChange={setFoundedDate} max={todayIso()} />
             </Field>
@@ -287,13 +286,13 @@ export function EntityFormModal({
               />
             </Field>
           </div>
-          <Field label={t('policyholders.fields.address')}>
+          <Field className="form-wide" label={t('policyholders.fields.address')}>
             <Input value={address} onChange={(e) => setAddress(e.target.value)} />
           </Field>
         </FormSection>
 
         <FormSection title={t('entities.formSections.contact')}>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="form-row">
             <Field label={t('policyholders.fields.contactPerson')}>
               <Input value={contactPerson} onChange={(e) => setContactPerson(e.target.value)} />
             </Field>
@@ -301,7 +300,7 @@ export function EntityFormModal({
               <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
             </Field>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="form-row">
             <Field label={t('policyholders.fields.contactEmail')} error={problem('email')}>
               <Input
                 type="email"
@@ -310,7 +309,7 @@ export function EntityFormModal({
                 onBlur={checks.blur('email')}
               />
             </Field>
-            <Field label={t('buyers.fields.notes')}>
+            <Field className="form-wide" label={t('buyers.fields.notes')}>
               <Input value={notes} onChange={(e) => setNotes(e.target.value)} />
             </Field>
           </div>

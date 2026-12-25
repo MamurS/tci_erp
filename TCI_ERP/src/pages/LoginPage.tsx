@@ -128,20 +128,20 @@ export function LoginPage() {
     <div className="flex min-h-screen bg-white">
       {/* Brand panel: ink lit by the brand's light, and the grade scale —
           what every decision here is about — rising from the bottom. */}
-      <div data-brand-surface className="relative m-3 hidden w-[52%] max-w-[56rem] flex-col justify-between overflow-hidden rounded-xl bg-frame p-12 text-white lg:flex">
+      <div className="relative m-3 hidden w-[52%] max-w-[56rem] flex-col justify-between overflow-hidden rounded-xl p-12 text-slate-800 lg:flex">
         <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
         <GradeArc className="pointer-events-none absolute -bottom-px left-1/2 w-[88%] -translate-x-1/2" />
         <div className="relative">
           <BrandMark size="lg" inverse />
         </div>
         <div className="relative max-w-xl">
-          <div className="mb-4 text-small font-medium text-white/70">
+          <div className="mb-4 text-small font-medium text-slate-600">
             {t('app.company')}
           </div>
-          <h2 className="font-display text-display leading-[1.1] font-semibold text-white">
+          <h2 className="font-display text-display leading-[1.1] font-semibold text-slate-800">
             {t('auth.heroTitle')}
           </h2>
-          <p className="mt-4 text-lead leading-relaxed text-accent-100">{t('auth.heroText')}</p>
+          <p className="mt-4 text-lead leading-relaxed text-slate-600">{t('auth.heroText')}</p>
         </div>
         <div className="relative h-2/5" aria-hidden="true" />
       </div>
@@ -159,10 +159,10 @@ export function LoginPage() {
             <BrandMark size="md" />
           </div>
           <div>
-            <h1 className="font-display text-headline leading-tight font-bold text-slate-900">
+            <h1 className="font-display text-headline leading-tight font-bold text-slate-800">
               {t('auth.signInTitle')}
             </h1>
-            <p className="mt-1 text-body text-slate-500">{t('auth.signInSubtitle')}</p>
+            <p className="mt-1 text-body text-slate-600">{t('auth.signInSubtitle')}</p>
           </div>
 
           <Field label={t('auth.email')}>
@@ -232,7 +232,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => setHelpOpen((v) => !v)}
-              className="text-small font-medium text-accent-600 hover:text-accent-500 hover:underline"
+              className="text-small font-medium text-accent-600 hover:text-accent-600 hover:underline"
               aria-expanded={helpOpen}
             >
               {t('auth.forgotPassword')}
@@ -244,7 +244,7 @@ export function LoginPage() {
             )}
           </div>
 
-          <p className="text-center text-caption text-slate-500">{t('auth.noSelfSignup')}</p>
+          <p className="text-center text-caption text-slate-600">{t('auth.noSelfSignup')}</p>
         </form>
       </div>
       <NewVersionNotice stale={offerReload} />

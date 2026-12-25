@@ -30,7 +30,6 @@
     "title": "Asosiy menyu",
     "hide": "Menyuni yashirish",
     "show": "Menyuni ko‘rsatish",
-    "shortcutHint": "Ctrl/⌘ B — menyuni ko‘rsatish yoki yashirish · Ctrl/⌘ K — qidiruv",
     "workspace": "Ish maydoni",
     "workspaces": {
       "commercial": {
@@ -3805,6 +3804,13 @@
         "auto": "Avto"
       }
     },
+    "uiEyeCare": {
+      "title": "Ko‘zni himoya qilish",
+      "hint": "Iliq, xira ranglar: ko‘k nur va yaltirash kamroq, matn avvalgidek aniq. «Kechqurun» 19:00 dan 7:00 gacha o‘zi yoqiladi.",
+      "off": "O‘chirilgan",
+      "on": "Yoqilgan",
+      "evening": "Kechqurun"
+    },
     "uiBadgeInk": {
       "title": "Rangli belgilar",
       "hint": "Pastel: och rang va to‘q matn (odatiy). To‘yingan: to‘q rang va oq matn. Qorong‘i rejim va chop etilgan sahifalar avvalgidek ko‘rinadi.",
@@ -4745,6 +4751,7 @@
     "hideDetails": "Yig‘ish",
     "days": "{{value}} kun",
     "nav": {
+      "home": "Bosh sahifa",
       "policies": "Mening polislarim",
       "limits": "Kredit limitlari",
       "submissions": "Arizalar",
@@ -5044,7 +5051,11 @@
       "limitsMeta": "bayerlaringiz uchun tasdiqlangan",
       "nextExpiry": "Navbatdagi uzaytirish",
       "nextExpiryMeta": "amaldagi polis tugaydi",
-      "noActive": "amaldagi polis yo‘q"
+      "noActive": "amaldagi polis yo‘q",
+      "premium": "To‘lanadigan mukofot",
+      "premiumMeta": "yaqin to‘lov {{date}}",
+      "premiumNone": "to‘lovlar qolmadi",
+      "premiumLate": "bir qismi {{date}} dan muddati o‘tgan"
     },
     "timeline": {
       "title": "Ishda",
@@ -5213,6 +5224,56 @@
       "declineTitle": "{{number}}-son qo‘shimcha kelishuvni rad etish",
       "acceptHint": "Shartlar {{date}} dan o‘zgaradi. Bu sanagacha bo‘lgan jo‘natmalarga ta’sir qilmaydi.",
       "declineReason": "Sizga nima to‘g‘ri kelmaydi"
+    },
+    "groups": {
+      "cover": "Qoplama",
+      "period": "Har davrda",
+      "unpaid": "Bayer to‘lamasa",
+      "papers": "Hujjatlar"
+    },
+    "todo": {
+      "title": "Sizni kutmoqda",
+      "none": "Hozir sizdan hech narsa talab qilinmaydi.",
+      "premiumOverdue": {
+        "title": "Mukofot muddati o‘tgan: {{amount}}",
+        "hint": "{{policy}} polisi, muddati {{date}} edi",
+        "action": "To‘lov"
+      },
+      "premiumSoon": {
+        "title": "Mukofot to‘lovi yaqin: {{amount}}",
+        "hint": "{{policy}} polisi, muddati {{date}}",
+        "action": "Ko‘rish"
+      },
+      "claimInfo": {
+        "title": "{{number}} da’vosi bo‘yicha ma’lumot kerak",
+        "hint": "{{buyer}}: sug‘urtalovchi hujjat yoki izoh kutmoqda",
+        "action": "To‘ldirish"
+      },
+      "endorsement": {
+        "title": "{{number}}-qo‘shimcha kelishuv roziligingizni kutmoqda",
+        "hint": "{{date}} dan taklif qilingan",
+        "action": "Javob berish"
+      },
+      "submissionAnswer": {
+        "title": "{{number}} arizasi shartlari javobingizni kutmoqda",
+        "hint": "Qabul qiling, rad eting yoki o‘zgartirishni so‘rang",
+        "action": "Javob berish"
+      },
+      "declarationDisputed": {
+        "title": "Deklaratsiyani tuzatish kerak",
+        "hint": "{{policy}} polisi, davr oxiri {{date}}",
+        "action": "Tuzatish"
+      },
+      "claimReady": {
+        "title": "Da’vo bildirish mumkin: {{amount}}",
+        "hint": "{{buyer}}, kutish davri {{date}} da tugagan",
+        "action": "Bildirish"
+      },
+      "declarationDraft": {
+        "title": "Deklaratsiya topshirilmagan",
+        "hint": "{{policy}} polisi, davr oxiri {{date}}: qoralama saqlangan",
+        "action": "Topshirish"
+      }
     }
   },
   "declarations": {
@@ -7553,7 +7614,10 @@
       "label": "Tezkor ko‘rish",
       "open": "Tezkor ko‘rish: {{name}}",
       "openCard": "Tashkilot kartochkasini ochish",
-      "openRecord": "Ochish"
+      "openRecord": "Ochish",
+      "previous": "Oldingi qator",
+      "next": "Keyingi qator",
+      "place": "{{place}} / {{count}}"
     },
     "saved": "Saqlandi",
     "validation": {

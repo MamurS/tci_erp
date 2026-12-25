@@ -78,7 +78,7 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
           >
             <span className="flex flex-col">
               <span
-                className={`text-small ${row.key === 'decision' ? 'font-semibold text-slate-900' : 'text-slate-600'}`}
+                className={`text-small ${row.key === 'decision' ? 'font-semibold text-slate-800' : 'text-slate-600'}`}
               >
                 {row.label}
               </span>
@@ -95,7 +95,7 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
               )}
             </div>
             <span
-              className={`num text-right text-small whitespace-nowrap ${row.key === 'decision' ? 'font-semibold text-slate-900' : 'text-slate-700'}`}
+              className={`num text-right text-small whitespace-nowrap ${row.key === 'decision' ? 'font-semibold text-slate-800' : 'text-slate-700'}`}
             >
               {row.value === null ? (row.note ?? EM_DASH) : `${formatAmount(row.value, locale)} ${currency}`}
             </span>

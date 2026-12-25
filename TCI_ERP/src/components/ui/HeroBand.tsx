@@ -5,7 +5,7 @@
  * Everything else on the page is quiet, so the eye starts here.
  *
  * Children render on the band: use `KpiCard tone="inverse"` for figures and
- * light text tokens (`text-white`, `text-accent-100`) for anything else.
+ * light text tokens (`text-slate-800`, `text-slate-600`) for anything else.
  */
 
 import { useContext } from 'react'
@@ -52,7 +52,7 @@ export interface HeroStat {
 
 const DOT = {
   danger: 'bg-danger-400',
-  warning: 'bg-warning-300',
+  warning: 'bg-warning-400',
   success: 'bg-success-400',
 } as const
 
@@ -78,8 +78,7 @@ export function HeroBand({
   return (
     <section
       data-hero
-      data-brand-surface
-      className={`relative mb-6 overflow-hidden bg-frame text-white shadow-card ${compact ? 'pt-6 pb-5' : 'pt-7 pb-6'} ${BLEED[bleed]}`}
+      className={`relative mb-6 overflow-hidden text-slate-800 ${compact ? 'pt-6 pb-5' : 'pt-7 pb-6'} ${BLEED[bleed]}`}
     >
       {!plain && (
         <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
@@ -91,20 +90,20 @@ export function HeroBand({
           <div className="flex min-w-0 flex-wrap items-end gap-x-10 gap-y-4">
             <div className="min-w-0">
               {eyebrow && (
-                <div className="mb-2 text-caption font-semibold text-sky-200">
+                <div className="mb-2 text-caption font-semibold text-accent-700">
                   {eyebrow}
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-3">
                 <h1
-                  className={`min-w-0 font-display leading-tight font-semibold text-white ${compact ? 'text-headline' : 'text-display'}`}
+                  className={`min-w-0 font-display leading-tight font-semibold text-slate-800 ${compact ? 'text-headline' : 'text-display'}`}
                 >
                   {title}
                 </h1>
                 {Help && <span className="phone:hidden"><Help inverse /></span>}
                 {status}
               </div>
-              {subtitle && <div className="mt-2 text-body text-accent-100">{subtitle}</div>}
+              {subtitle && <div className="mt-2 text-body text-slate-600">{subtitle}</div>}
             </div>
             {line && children && (
               <BandFiguresContext.Provider value={line === 'detail' ? 'detail' : 'line'}>
@@ -115,8 +114,8 @@ export function HeroBand({
               <dl className="flex flex-wrap items-end gap-x-8 gap-y-3">
                 {stats.map((stat) => (
                   <div key={stat.key} className="flex flex-col gap-1">
-                    <dt className="text-caption font-medium text-accent-100">{stat.label}</dt>
-                    <dd className="flex items-center gap-2 font-display text-headline leading-none font-semibold text-white tabular-nums">
+                    <dt className="text-caption font-medium text-slate-600">{stat.label}</dt>
+                    <dd className="flex items-center gap-2 font-display text-headline leading-none font-semibold text-slate-800 tabular-nums">
                       {stat.dot && (
                         <span aria-hidden className={`size-2 rounded-full ${DOT[stat.dot]}`} />
                       )}

@@ -145,19 +145,19 @@ export function ConcentrationPanel({ scope, id }: { scope: 'policy' | 'submissio
       <dl className="grid grid-cols-2 gap-3 text-small sm:grid-cols-4">
         <div>
           <dt className="text-slate-500">{t('risk.concentration.total')}</dt>
-          <dd className="num font-semibold text-slate-900">{formatAmount(v.totalUzs, locale, 0)} UZS</dd>
+          <dd className="num font-semibold text-slate-800">{formatAmount(v.totalUzs, locale, 0)} UZS</dd>
         </div>
         <div>
           <dt className="text-slate-500">{t('risk.concentration.shareCd')}</dt>
-          <dd className="num font-semibold text-slate-900">{pct(v.shareCd)}</dd>
+          <dd className="num font-semibold text-slate-800">{pct(v.shareCd)}</dd>
         </div>
         <div>
           <dt className="text-slate-500">{t('risk.concentration.shareCat57')}</dt>
-          <dd className="num font-semibold text-slate-900">{v.byCountry ? pct(v.shareCat57) : EM_DASH}</dd>
+          <dd className="num font-semibold text-slate-800">{v.byCountry ? pct(v.shareCat57) : EM_DASH}</dd>
         </div>
         <div>
           <dt className="text-slate-500">{t('risk.concentration.threshold')}</dt>
-          <dd className="num font-semibold text-slate-900">{pct(v.warnAt)}</dd>
+          <dd className="num font-semibold text-slate-800">{pct(v.warnAt)}</dd>
         </div>
       </dl>
 

@@ -12,13 +12,15 @@ import type { UiScale, UiTextScale } from '../../lib/uiScale'
 import {
   pinPaperColours,
   setUiBadgeInk,
+  setUiEyeCare,
   setUiMode,
   setUiTheme,
   uiBadgeInkOrDefault,
+  uiEyeCareOrDefault,
   uiModeOrDefault,
   uiThemeOrDefault,
 } from '../../lib/uiTheme'
-import type { UiBadgeInk, UiMode, UiTheme } from '../../lib/uiTheme'
+import type { UiBadgeInk, UiEyeCare, UiMode, UiTheme } from '../../lib/uiTheme'
 import { tci } from '../../lib/supabase'
 
 const key = (userId: string) => ['ui-scale', userId] as const
@@ -240,6 +242,57 @@ export function useSaveUiBadgeInk() {
     },
     onSuccess: (_data, ink) => {
       if (userId) queryClient.setQueryData(badgeInkKey(userId), { ui_badge_ink: ink })
+    },
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Eye care (0108, ui_eye_care). Its own query, as the
+// theme: a database without the column leaves the default (off).
+// ---------------------------------------------------------------------------
+
+const eyeCareKey = (userId: string) => ['ui-eye-care', userId] as const
+
+/** Mounted once under the auth provider: applies the server's choice. */
+export function useUiEyeCareSync() {
+  const { session } = useAuth()
+  const userId = session?.user.id ?? null
+  const query = useQuery({
+    queryKey: eyeCareKey(userId ?? ''),
+    enabled: Boolean(userId),
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async (): Promise<{ ui_eye_care: string | null } | null> => {
+      const { data, error } = await tci()
+        .from('user_profiles')
+        .select('ui_eye_care')
+        .eq('user_id', userId!)
+        .maybeSingle()
+      if (error) throw error
+      return (data as { ui_eye_care: string | null } | null) ?? null
+    },
+  })
+  useEffect(() => {
+    if (!query.isSuccess) return
+    setUiEyeCare(uiEyeCareOrDefault(query.data?.ui_eye_care))
+  }, [query.isSuccess, query.data])
+}
+
+/** Applies at once; saves for the person. */
+export function useSaveUiEyeCare() {
+  const { session } = useAuth()
+  const userId = session?.user.id ?? null
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationKey: ['ui-eye-care', 'save'],
+    mutationFn: async (choice: UiEyeCare) => {
+      setUiEyeCare(choice)
+      if (!userId) return
+      const { error } = await tci().from('user_profiles').update({ ui_eye_care: choice }).eq('user_id', userId)
+      if (error) throw error
+    },
+    onSuccess: (_data, choice) => {
+      if (userId) queryClient.setQueryData(eyeCareKey(userId), { ui_eye_care: choice })
     },
   })
 }

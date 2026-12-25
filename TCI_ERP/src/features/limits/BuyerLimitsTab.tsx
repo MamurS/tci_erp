@@ -91,7 +91,7 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
         if (!shown.length) return null
         return (
           <Card key={chain.policyId} className="p-5">
-            <h3 className="mb-2 text-body font-semibold text-slate-900">
+            <h3 className="mb-2 text-body font-semibold text-slate-800">
               {scope?.policy ? (
                 <Link to={`/policies/${chain.policyId}`} className="text-accent-700 hover:underline">
                   {scope.title}

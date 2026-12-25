@@ -6,10 +6,12 @@
  * from these is what keeps them looking like one application.
  */
 import { AlertTriangle, CheckCircle2, Info, OctagonAlert } from 'lucide-react'
+import { useContext } from 'react'
 import type { ReactNode } from 'react'
 
 import { BadgeSizeContext } from './badgeStyles'
 import { Card } from './primitives'
+import { FactColumnsContext } from './factContext'
 import { HeroBand } from './HeroBand'
 
 // ---------------------------------------------------------------------------
@@ -42,7 +44,7 @@ export function DetailHeader({ eyebrow, title, status, meta, actions }: DetailHe
         parts.length > 0 && (
           // A part that renders nothing (a chip with no group) leaves an empty
           // span: it is hidden, and the dot is drawn only between visible ones.
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 [&_a]:text-white [&_a]:underline [&_a]:decoration-white/35 [&_a]:underline-offset-4 [&_a:hover]:decoration-white [&>span:empty]:hidden [&>span:not(:empty)~span:not(:empty)]:before:mr-2 [&>span:not(:empty)~span:not(:empty)]:before:text-white/85 [&>span:not(:empty)~span:not(:empty)]:before:content-['·']">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 [&_a]:text-accent-700 [&_a]:underline [&_a]:decoration-accent-300 [&_a]:underline-offset-4 [&_a:hover]:decoration-accent-600 [&>span:empty]:hidden [&>span:not(:empty)~span:not(:empty)]:before:mr-2 [&>span:not(:empty)~span:not(:empty)]:before:text-slate-600 [&>span:not(:empty)~span:not(:empty)]:before:content-['·']">
             {parts.map((part, i) => (
               <span key={i} className="inline-flex items-center">
                 {part}
@@ -138,6 +140,19 @@ export interface Fact {
  * of stretching each label away from its value.
  */
 export function DescriptionList({ items, columns = 1 }: { items: Fact[]; columns?: 1 | 2 }) {
+  const across = useContext(FactColumnsContext)
+  if (across)
+    return (
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(12.5rem*var(--ui-text,1))),1fr))] gap-x-8 gap-y-5">
+        {items.map((item, i) => (
+          <div key={i} className="flex min-w-0 flex-col gap-1">
+            <dt className="text-small text-slate-500">{item.label}</dt>
+            <dd className="text-body font-medium wrap-anywhere text-slate-800 tabular-nums">{item.value}</dd>
+            {item.hint && <dd className="text-caption text-slate-500">{item.hint}</dd>}
+          </div>
+        ))}
+      </dl>
+    )
   return (
     <dl className={`grid text-small ${columns === 2 ? 'gap-x-10 md:grid-cols-2' : ''}`}>
       {items.map((item, i) => (
@@ -153,7 +168,7 @@ export function DescriptionList({ items, columns = 1 }: { items: Fact[]; columns
             {item.label}
             {item.hint && <span className="mt-0.5 block text-caption text-slate-500">{item.hint}</span>}
           </dt>
-          <dd className="text-right font-medium text-slate-900 tabular-nums">{item.value}</dd>
+          <dd className="text-right font-medium text-slate-800 tabular-nums">{item.value}</dd>
         </div>
       ))}
     </dl>

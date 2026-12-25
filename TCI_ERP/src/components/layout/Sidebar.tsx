@@ -77,8 +77,8 @@ export function Sidebar({
         className={({ isActive }) =>
           `group relative flex items-center gap-3 rounded-md px-3 py-2 text-body transition-colors ${
             isActive
-              ? 'bg-white/12 font-semibold text-white'
-              : 'text-white/70 hover:bg-white/8 hover:text-white'
+              ? 'bg-white font-semibold text-accent-700 shadow-card'
+              : 'text-slate-600 hover:bg-white/70 hover:text-slate-800'
           }`
         }
       >
@@ -86,7 +86,7 @@ export function Sidebar({
         {/* A long name takes a second line; it is never cut. */}
         <span className="min-w-0 flex-1 leading-snug">{t(`nav.${item.key}`)}</span>
         {showEscalated && (
-          <Count value={escalatedCount} digits={1} className="bg-warning-100 text-warning-800 in-data-[badge-ink=white]:bg-warning-300 in-data-[badge-ink=white]:text-slate-900" title={t('limits.tabs.escalated')} />
+          <Count value={escalatedCount} digits={1} className="bg-warning-100 text-warning-800 in-data-[badge-ink=white]:bg-warning-300 in-data-[badge-ink=white]:text-slate-800" title={t('limits.tabs.escalated')} />
         )}
         {/* Overdue gets its own tone: an overdue count is a different
             statement from a busy one. Pastel like every badge (0093); the
@@ -107,8 +107,7 @@ export function Sidebar({
     <aside
       id={id}
       data-tour="sidebar"
-      data-brand-surface
-      className="flex h-full w-[calc(14.75rem*var(--ui-text,1))] flex-col bg-frame text-white"
+      className="flex h-full w-[calc(14.75rem*var(--ui-text,1))] flex-col bg-frame text-slate-800"
       aria-label={t('nav.title')}
     >
       <div className="flex h-16 shrink-0 items-center gap-2 pr-3 pl-5">
@@ -139,7 +138,7 @@ export function Sidebar({
           .filter((section) => section.items.length > 0)
           .map((section) => (
             <div key={section.key} className="mb-5 last:mb-0">
-              <div className="mb-2 px-3 text-caption font-medium text-white/60">
+              <div className="mb-2 px-3 text-caption font-medium text-slate-600">
                 {section.title}
               </div>
               <div className="flex flex-col gap-0.5">{section.items.map(renderItem)}</div>
@@ -147,9 +146,6 @@ export function Sidebar({
           ))}
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 px-5 py-3 text-caption text-white/60">
-        {t('nav.shortcutHint')}
-      </div>
     </aside>
   )
 }

@@ -27,9 +27,9 @@ import {
   LinkButton,
   LinkRow,
   PageHeader,
+  QuickView,
   QuickViewButton,
   RowActions,
-  SidePanel,
   SkeletonRows,
   Spinner,
   Table,
@@ -196,9 +196,11 @@ export function DeclarationsPage() {
         </Table>
       )}
 
-      <SidePanel
-        open={peek !== undefined}
-        title={peek && formatPeriod(peek.period_start, peek.period_end, i18n.language)}
+      <QuickView
+        shown={peek?.id ?? null}
+        ids={rows.map((d) => d.id)}
+        onShow={setPeekId}
+        title={peek ? formatPeriod(peek.period_start, peek.period_end, i18n.language) : ''}
         meta={
           peek && (
             <>
@@ -207,7 +209,6 @@ export function DeclarationsPage() {
             </>
           )
         }
-        onClose={() => setPeekId(null)}
         footer={
           peek && (
             <LinkButton to={`/declarations/${peek.id}`}>{t('declarations.quickView.openDeclaration')}</LinkButton>
@@ -215,7 +216,7 @@ export function DeclarationsPage() {
         }
       >
         {peek && <DeclarationSummary declaration={peek} />}
-      </SidePanel>
+      </QuickView>
     </div>
   )
 }

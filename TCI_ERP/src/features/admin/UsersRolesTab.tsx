@@ -167,7 +167,7 @@ export function UsersRolesTab({
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar name={u.full_name?.trim() || u.email} />
                   <div className="min-w-0">
-                    <span className="block truncate font-semibold text-slate-900">{u.full_name?.trim() || u.email}</span>
+                    <span className="block truncate font-semibold text-slate-800">{u.full_name?.trim() || u.email}</span>
                     {u.full_name?.trim() && <span className="block truncate text-caption text-slate-500">{u.email}</span>}
                   </div>
                 </div>

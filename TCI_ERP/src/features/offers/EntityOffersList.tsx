@@ -108,7 +108,7 @@ export function EntityOffersList({ entityId }: { entityId: string }) {
                     disabled={printer.busy}
                     title={`${t('offers.actions.downloadPdf')} — ${t('offers.pdfHint')}`}
                     aria-label={t('offers.actions.downloadPdfNumber', { number: o.offer_number })}
-                    className="inline-flex size-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-accent-500 disabled:opacity-50 [&_svg]:size-4"
+                    className="inline-flex size-8 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-500 disabled:opacity-50 [&_svg]:size-4"
                   >
                     <Download />
                   </button>

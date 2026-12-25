@@ -227,7 +227,7 @@ function Figure({
         ? 'text-warn-500'
         : tone === 'pos'
           ? 'text-pos-500'
-          : 'text-slate-900'
+          : 'text-slate-800'
   return (
     <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
       <p className="text-caption text-slate-500">{label}</p>

@@ -255,7 +255,7 @@ function AgencyRatingModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       icon={<Gauge />}
       open
       title={t('agencyRatings.modalTitle')}
@@ -273,7 +273,7 @@ function AgencyRatingModal({
     >
       {error && <Callout tone="neg" title={error} />}
       <p className="text-small text-slate-600">{t('agencyRatings.modalIntro')}</p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('agencyRatings.fields.agency')}>
           <Select value={agency} onChange={(e) => setAgency(e.target.value as Agency)} disabled={Boolean(from)}>
             {AGENCIES.map((a) => (
@@ -312,7 +312,7 @@ function AgencyRatingModal({
         {t('agencyRatings.withdrawnCheck')}
       </label>
       {!withdrawn && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="form-row">
           <Field label={t('agencyRatings.fields.rating')} hint={t('agencyRatings.ratingHint')} error={shown('rating')}>
             <span className="flex items-center gap-3">
               <Input className="w-32 font-mono" value={rating} maxLength={20} onChange={(e) => setRating(e.target.value)} />
@@ -331,11 +331,11 @@ function AgencyRatingModal({
           </Field>
         </div>
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('agencyRatings.fields.asOf')} hint={t('agencyRatings.asOfHint')} error={shown('asOf')}>
           <DateInput value={asOf} onChange={setAsOf} max={todayIso()} invalid={Boolean(shown('asOf'))} required />
         </Field>
-        <Field label={t('agencyRatings.fields.reference')} hint={t('agencyRatings.referenceHint')} error={shown('reference')}>
+        <Field className="form-wide" label={t('agencyRatings.fields.reference')} hint={t('agencyRatings.referenceHint')} error={shown('reference')}>
           <Input value={reference} maxLength={500} onChange={(e) => setReference(e.target.value)} />
         </Field>
       </div>

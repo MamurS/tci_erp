@@ -43,16 +43,16 @@ interface RampSpec {
  * is kept so the existing classes re-colour), `accent` the cobalt BRAND,
  * `sky` the secondary brand blue of the «TCI» logo. */
 export const RAMP_SPECS = {
-  slate: { hue: 258, chroma: 0.022, role: 'neutral — backgrounds, text, borders' },
-  accent: { hue: 268, chroma: 0.25, role: 'brand cobalt — primary actions, selection, links' },
-  sky: { hue: 236, chroma: 0.17, role: 'secondary brand — focus, highlights, chart accents' },
-  success: { hue: 155, chroma: 0.17, role: 'semantic — success, growth, approved' },
-  warning: { hue: 70, chroma: 0.17, role: 'semantic — warning, attention, due soon' },
-  danger: { hue: 27, chroma: 0.22, role: 'semantic — error, loss, overdue, declined' },
-  info: { hue: 245, chroma: 0.16, role: 'semantic — information, neutral notice' },
-  violet: { hue: 300, chroma: 0.17, role: 'data — categorical' },
-  teal: { hue: 190, chroma: 0.14, role: 'data — categorical' },
-  magenta: { hue: 345, chroma: 0.18, role: 'data — categorical' },
+  slate: { hue: 262, chroma: 0.026, role: 'neutral — backgrounds, text, borders' },
+  accent: { hue: 266, chroma: 0.15, role: 'brand periwinkle — primary actions, selection, links' },
+  sky: { hue: 232, chroma: 0.11, role: 'secondary brand — focus, highlights, chart accents' },
+  success: { hue: 160, chroma: 0.11, role: 'semantic — success, growth, approved' },
+  warning: { hue: 70, chroma: 0.12, role: 'semantic — warning, attention, due soon' },
+  danger: { hue: 22, chroma: 0.15, role: 'semantic — error, loss, overdue, declined' },
+  info: { hue: 245, chroma: 0.11, role: 'semantic — information, neutral notice' },
+  violet: { hue: 300, chroma: 0.12, role: 'data — categorical' },
+  teal: { hue: 190, chroma: 0.1, role: 'data — categorical' },
+  magenta: { hue: 345, chroma: 0.12, role: 'data — categorical' },
 } as const satisfies Record<string, RampSpec>
 
 export type RampName = keyof typeof RAMP_SPECS
@@ -95,13 +95,13 @@ export const CANVAS = solveStep(0.93, RAMP_SPECS.slate.chroma * 0.2, RAMP_SPECS.
 // ---------------------------------------------------------------------------
 
 export const GRADE_SPECS = {
-  A1: { hue: 185, chroma: 0.15 },
-  A2: { hue: 150, chroma: 0.17 },
-  B1: { hue: 125, chroma: 0.16 },
-  B2: { hue: 95, chroma: 0.16 },
-  C1: { hue: 70, chroma: 0.17 },
-  C2: { hue: 48, chroma: 0.19 },
-  D: { hue: 27, chroma: 0.22 },
+  A1: { hue: 185, chroma: 0.1 },
+  A2: { hue: 152, chroma: 0.11 },
+  B1: { hue: 125, chroma: 0.115 },
+  B2: { hue: 95, chroma: 0.12 },
+  C1: { hue: 70, chroma: 0.125 },
+  C2: { hue: 46, chroma: 0.135 },
+  D: { hue: 22, chroma: 0.155 },
 } as const
 
 export type GradeKey = keyof typeof GRADE_SPECS
@@ -202,17 +202,18 @@ export function worstContrastAt(distance: number): { ratio: number; where: strin
 // Type, space, radius, elevation, motion
 // ---------------------------------------------------------------------------
 
-/** The type scale: 12 / 13 / 14 / 16 / 20 / 28 / 36 px, in rem (the zoom
+/** The type scale: 12 / 13 / 14 / 16 / 20 / 26 / 32 px, in rem (the zoom
  * multiplies them with everything else — 0076; the text size multiplies
- * them alone — 0081, `textSized`). Name → [size, line height]. */
+ * them alone — 0081, `textSized`; on a screen «100 %» is TEXT_BASE of
+ * these, uiScale.ts; paper keeps these). Name → [size, line height]. */
 export const TYPE_SCALE = {
   caption: ['0.75rem', '1rem'],
   small: ['0.8125rem', '1.125rem'],
   body: ['0.875rem', '1.25rem'],
   lead: ['1rem', '1.5rem'],
   title: ['1.25rem', '1.75rem'],
-  headline: ['1.75rem', '2.125rem'],
-  display: ['2.25rem', '2.5rem'],
+  headline: ['1.625rem', '2rem'],
+  display: ['2rem', '2.25rem'],
 } as const
 
 /** A type token at the person's text size: `--ui-text` is set on <html>
@@ -225,12 +226,12 @@ export function textSized(size: string): string {
  * offsets). Tailwind's own spacing unit stays 0.25rem. */
 export const SPACING_STEPS = [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20] as const
 
-export const RADII = { sm: '0.375rem', md: '0.5rem', lg: '0.75rem', xl: '1rem' } as const
+export const RADII = { sm: '0.375rem', md: '0.625rem', lg: '1rem', xl: '1.5rem' } as const
 
 /** Fewer shadows: a hairline lift at rest, a soft one for overlays. */
 export const SHADOWS = {
-  card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 16px -8px rgb(15 23 42 / 0.08)',
-  pop: '0 20px 48px -12px rgb(15 23 42 / 0.22), 0 4px 12px -4px rgb(15 23 42 / 0.10)',
+  card: '0 1px 2px 0 rgb(71 85 130 / 0.04)',
+  pop: '0 16px 40px -12px rgb(71 85 130 / 0.22)',
 } as const
 
 /** Motion (IBM Carbon): productive for task work, expressive for rare
@@ -270,7 +271,7 @@ export const ALIASES: Record<string, string> = {
   'brand-blue': RAMPS.sky[400],
   'brand-orange': GRADE_COLORS.C2.solid,
   'brand-amber': RAMPS.warning[300],
-  ink: RAMPS.slate[900],
+  ink: RAMPS.slate[800],
   'ink-muted': RAMPS.slate[600],
 }
 
@@ -287,18 +288,24 @@ export const ALIASES: Record<string, string> = {
  */
 export const THEMES = {
   blue: { accent: RAMP_SPECS.accent, sky: RAMP_SPECS.sky },
-  salad: { accent: { hue: 132, chroma: 0.15 }, sky: { hue: 145, chroma: 0.17 } },
-  teal: { accent: { hue: 200, chroma: 0.11 }, sky: { hue: 215, chroma: 0.14 } },
-  plum: { accent: { hue: 330, chroma: 0.12 }, sky: { hue: 305, chroma: 0.16 } },
-  graphite: { accent: { hue: 255, chroma: 0.02 }, sky: { hue: 232, chroma: 0.17 } },
+  salad: { accent: { hue: 138, chroma: 0.1 }, sky: { hue: 150, chroma: 0.09 } },
+  teal: { accent: { hue: 200, chroma: 0.085 }, sky: { hue: 215, chroma: 0.09 } },
+  plum: { accent: { hue: 330, chroma: 0.09 }, sky: { hue: 305, chroma: 0.1 } },
+  graphite: { accent: { hue: 255, chroma: 0.02 }, sky: { hue: 232, chroma: 0.08 } },
 } as const satisfies Record<string, Record<'accent' | 'sky', Pick<RampSpec, 'hue' | 'chroma'>>>
 
 export type ThemeName = keyof typeof THEMES
 export const THEME_NAMES = Object.keys(THEMES) as ThemeName[]
 export const DEFAULT_THEME: ThemeName = 'blue'
 
-/** The veil under a dialog: the frame's ink, in every theme and mode. */
-const SCRIM = '#0a0c1c'
+/** The menu and the top bar: a pale tint of the theme's own colour. */
+function frameTint(theme: ThemeName): string {
+  const { hue, chroma } = THEMES[theme].accent
+  return solveStep(0.865, Math.min(chroma * 0.14, 0.018), hue)
+}
+
+/** The veil under a dialog: a soft slate, in every theme and mode. */
+const SCRIM = '#3a4158'
 
 /** Every colour token (the `--color-*` name without the prefix) of a theme
  * in light mode, as hex. `blue` is what the @theme block declares. */
@@ -313,6 +320,7 @@ export function colorTokens(theme: ThemeName): Record<string, string> {
   for (const [alias, hex] of Object.entries(ALIASES)) out[alias] = hex
   // The veil under a dialog or a drawer: the theme's navy, in either mode.
   out.scrim = SCRIM
+  out.frame = frameTint(theme)
   out['brand-navy'] = ramps.accent[800]
   out['brand-blue'] = ramps.sky[400]
   for (const [grade, colors] of Object.entries(GRADE_COLORS)) {
@@ -338,8 +346,9 @@ export function colorTokens(theme: ThemeName): Record<string, string> {
 
 /** The dark card surface (what white becomes) and the dark page canvas —
  * darker still, so a card lifts off the page. */
-export const DARK_SURFACE_Y = 0.011
-export const DARK_CANVAS_Y = 0.005
+export const DARK_SURFACE_Y = 0.0145
+export const DARK_CANVAS_Y = 0.0085
+const DARK_FRAME_Y = 0.011
 /** Dark mode stretches every contrast a little (ratio^1.02: 3.00 → 3.07,
  * 4.50 → 4.64), so the rounding of a colour to 8 bits near black never takes
  * a pair below its threshold. */
@@ -354,7 +363,8 @@ export function reflectColor(hex: string, surfaceY: number, stretch: number): st
   const y = luminance(hex)
   const target = Math.min(1, (surfaceY + 0.05) * Math.pow(1.05 / (y + 0.05), stretch) - 0.05)
   const { c, h } = hexToOklch(hex)
-  return solveStep(target, c, Number.isFinite(h) ? h : 0)
+  // Near black a faint tint reads as brown-grey: keep the surface's blue in it.
+  return solveStep(target, target < 0.05 && c < 0.026 ? 0.026 : c, Number.isFinite(h) ? h : 262)
 }
 
 /** A colour's dark-mode counterpart: white becomes the dark card surface. S
@@ -372,9 +382,43 @@ export function darkColorTokens(theme: ThemeName): Record<string, string> {
   for (const [name, hex] of Object.entries(light)) out[name] = darkCounterpart(hex)
   out.black = '#000000'
   out.scrim = light.scrim
-  // Page and cards are ink, not grey: the frame's hue at their luminance.
-  out.white = solveStep(DARK_SURFACE_Y, RAMP_SPECS.slate.chroma * 1.2, 272)
-  out.canvas = solveStep(DARK_CANVAS_Y, RAMP_SPECS.slate.chroma * 1.2, 272)
+  out.frame = solveStep(DARK_FRAME_Y, RAMP_SPECS.slate.chroma * 1.2, 262)
+  // Page and cards are a soft blue-grey, never black.
+  out.white = solveStep(DARK_SURFACE_Y, RAMP_SPECS.slate.chroma * 1.2, 262)
+  out.canvas = solveStep(DARK_CANVAS_Y, RAMP_SPECS.slate.chroma * 1.2, 262)
+  return out
+}
+
+/** Eye care (0108): what the white page becomes — a dimmer, warm paper, as an
+ * e-reader's or the system's night light. */
+export const EYE_CARE_Y = 0.83
+const EYE_CARE_WARMTH = [1, 0.91, 0.75] as const
+
+/** A colour under a warm light: less blue, at the luminance `y`. */
+function warm(hex: string, y: number): string {
+  const n = Number.parseInt(hex.slice(1), 16)
+  const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+  const enc = (v: number) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v, i) => enc(lin(v / 255) * EYE_CARE_WARMTH[i]))
+  const { c, h } = hexToOklch(`#${rgb.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('')}`)
+  return solveStep(y, c, Number.isFinite(h) ? h : 0)
+}
+
+/** Every colour of a theme and mode, warmer. In light mode the whole range is
+ * dimmed so that any two colours keep their contrast; in dark mode, dim
+ * already, only the light colours lose their glare. */
+export function eyeCareTokens(theme: ThemeName, mode: 'light' | 'dark'): Record<string, string> {
+  const base = mode === 'light' ? colorTokens(theme) : darkColorTokens(theme)
+  const out: Record<string, string> = {}
+  for (const [name, hex] of Object.entries(base)) {
+    const y = luminance(hex)
+    out[name] = warm(
+      hex,
+      mode === 'light' ? Math.max(0, (EYE_CARE_Y + 0.05) / Math.pow(1.05 / (y + 0.05), 1.01) - 0.05) : Math.min(y, 0.86),
+    )
+  }
+  out.black = base.black
+  out.scrim = base.scrim
   return out
 }
 
@@ -390,12 +434,10 @@ function block(selector: string, entries: [string, string][], extra: string[] = 
 /**
  * The theme and mode rules, after the @theme block: `data-theme` and
  * `data-mode` on <html> (uiTheme.ts) choose them. Dark mode is for the
- * SCREEN only — paper is always light. A brand surface
- * (`data-brand-surface`: the sidebar, the hero bands, the card's name bar,
- * the sign-in panel, the portal header) keeps the light tokens of its theme
- * in dark mode: the ink frame is the same in every theme and mode; so does a
- * document shown on screen (`data-paper`: the risk report on the Overview
- * tab, a contract), which looks like the paper it prints as.
+ * SCREEN only — paper is always light, and a document shown on screen
+ * (`data-paper`: the risk report on the Overview tab, a contract) looks like
+ * the paper it prints as. `data-eye` adds the warm eye care colours to any
+ * theme and mode; a document on screen follows them, print does not.
  */
 export function renderThemeCss(): string[] {
   const base = colorTokens(DEFAULT_THEME)
@@ -412,20 +454,31 @@ export function renderThemeCss(): string[] {
     if (theme === DEFAULT_THEME) continue
     inner.push(...block(`:root[data-mode='dark'][data-theme='${theme}']`, changed(baseDark, darkColorTokens(theme))))
   }
-  inner.push('/* A brand surface and paper keep their light colours in dark mode; paper')
-  inner.push('   also takes its own text colour, since <body> passes a computed one down. */')
+  inner.push('/* Paper keeps its light colours in dark mode and')
+  inner.push('   takes its own text colour, since <body> passes a computed one down. */')
   inner.push(
-    ...block(":root[data-mode='dark'] :is([data-brand-surface], [data-paper])", Object.entries(base), ['color-scheme: light;']),
+    ...block(":root[data-mode='dark'] [data-paper]", Object.entries(base), ['color-scheme: light;']),
   )
   inner.push(...block(":root[data-mode='dark'] [data-paper]", [], ['color: var(--color-slate-900);']))
   for (const theme of THEME_NAMES) {
     if (theme === DEFAULT_THEME) continue
     inner.push(
       ...block(
-        `:root[data-mode='dark'][data-theme='${theme}'] :is([data-brand-surface], [data-paper])`,
+        `:root[data-mode='dark'][data-theme='${theme}'] [data-paper]`,
         changed(base, colorTokens(theme)),
       ),
     )
+  }
+  inner.push('/* Eye care (0108): warmer and dimmer, at the same contrast. */')
+  const eye = (theme: ThemeName, mode: 'light' | 'dark') => {
+    const all = Object.entries(eyeCareTokens(theme, mode))
+    return theme === DEFAULT_THEME ? all : changed(eyeCareTokens(DEFAULT_THEME, mode), eyeCareTokens(theme, mode))
+  }
+  for (const theme of [DEFAULT_THEME, ...THEME_NAMES.filter((t) => t !== DEFAULT_THEME)]) {
+    const at = theme === DEFAULT_THEME ? '' : `[data-theme='${theme}']`
+    inner.push(...block(`:root[data-eye='on']${at}`, eye(theme, 'light')))
+    inner.push(...block(`:root[data-mode='dark'][data-eye='on']${at}`, eye(theme, 'dark')))
+    inner.push(...block(`:root[data-mode='dark'][data-eye='on']${at} [data-paper]`, eye(theme, 'light')))
   }
   lines.push(...inner.map((l) => (l ? `  ${l}` : l)), '}')
   return lines
@@ -448,6 +501,7 @@ export function renderTokensCss(): string {
     '  --color-current: currentColor;',
     `  --color-canvas: ${CANVAS};`,
     `  --color-scrim: ${SCRIM};`,
+    `  --color-frame: ${frameTint(DEFAULT_THEME)};`,
   ]
   for (const [name, ramp] of Object.entries(RAMPS)) {
     lines.push(`  /* ${name}: ${RAMP_SPECS[name as RampName].role} */`)

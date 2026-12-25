@@ -206,7 +206,7 @@ function SearchResults({ bundle, q, role, base }: { bundle: HelpBundle; q: strin
                 className="block rounded-lg border border-slate-200 bg-white p-4 shadow-card transition-colors hover:border-accent-300"
               >
                 <div className="text-caption text-slate-500">{h.section}</div>
-                <div className="text-lead font-semibold text-slate-900">
+                <div className="text-lead font-semibold text-slate-800">
                   <Highlighted text={h.title} marks={matchRanges(h.title, words)} />
                 </div>
                 <p className="mt-1 text-small text-slate-600">
@@ -317,7 +317,7 @@ function TopicView({ bundle, id, role, base, q }: { bundle: HelpBundle; id: stri
                 <ul className="grid gap-1 border-l border-slate-200 pl-3">
                   {h2.map((h) => (
                     <li key={h.id}>
-                      <a href={`#${h.id}`} className="text-slate-600 hover:text-slate-900">
+                      <a href={`#${h.id}`} className="text-slate-600 hover:text-slate-800">
                         {h.text}
                       </a>
                     </li>
@@ -331,7 +331,7 @@ function TopicView({ bundle, id, role, base, q }: { bundle: HelpBundle; id: stri
                 <ul className="grid gap-1 border-l border-slate-200 pl-3">
                   {related.slice(0, 12).map((rid) => (
                     <li key={rid}>
-                      <Link to={`${base}/${rid}?from=${encodeURIComponent(from ?? '')}`} className="text-slate-600 hover:text-slate-900">
+                      <Link to={`${base}/${rid}?from=${encodeURIComponent(from ?? '')}`} className="text-slate-600 hover:text-slate-800">
                         {bundle.topics[rid].title}
                       </Link>
                     </li>
@@ -358,7 +358,7 @@ function HelpHome({ bundle, lang, role, base, portal }: { bundle: HelpBundle; la
       to={`${base}/${s.id}`}
       className="rounded-lg border border-slate-200 bg-white p-4 shadow-card transition-colors hover:border-accent-300"
     >
-      <div className="font-semibold text-slate-900">{s.title}</div>
+      <div className="font-semibold text-slate-800">{s.title}</div>
       <div className="mt-1 line-clamp-2 text-small text-slate-600">{bundle.topics[s.id]?.text}</div>
     </Link>
   )
@@ -367,7 +367,7 @@ function HelpHome({ bundle, lang, role, base, portal }: { bundle: HelpBundle; la
       <PageHeader title={t('help.title')} subtitle={t('help.version', { version: bundle.version })} />
       <div className="grid max-w-5xl gap-6">
         <Card className="p-6">
-          <h2 className="text-title font-semibold text-slate-900">{t('help.welcome')}</h2>
+          <h2 className="text-title font-semibold text-slate-800">{t('help.welcome')}</h2>
           <p className="mt-2 text-body text-slate-600">{t(portal ? 'help.welcomeTextPortal' : 'help.welcomeText')}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {!portal && glossary && (
@@ -392,7 +392,7 @@ function HelpHome({ bundle, lang, role, base, portal }: { bundle: HelpBundle; la
         </Card>
         {pdfs.length > 0 && (
           <Card className="p-6" data-testid="help-pdfs">
-            <h2 className="text-lead font-semibold text-slate-900">{t('help.quickStart')}</h2>
+            <h2 className="text-lead font-semibold text-slate-800">{t('help.quickStart')}</h2>
             <p className="mt-1 text-small text-slate-600">{t('help.quickStartHint')}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {pdfs.map((r, i) => (
@@ -417,7 +417,7 @@ function HelpHome({ bundle, lang, role, base, portal }: { bundle: HelpBundle; la
         {(['mine', 'shared', 'other'] as const).map((group) =>
           groups[group].length ? (
             <section key={group}>
-              <h2 className="mb-3 text-lead font-semibold text-slate-900">
+              <h2 className="mb-3 text-lead font-semibold text-slate-800">
                 {t(group === 'mine' ? 'help.forYourRole' : group === 'shared' ? 'help.forEveryone' : 'help.otherRoles')}
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">{groups[group].map(section)}</div>

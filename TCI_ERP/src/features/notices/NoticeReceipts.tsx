@@ -19,7 +19,7 @@ export function NoticeReceipts({ requestId }: { requestId: string }) {
       <ul className="flex flex-col gap-3 text-body">
         {data.map((r) => (
           <li key={r.decision_id}>
-            <p className="text-slate-900">
+            <p className="text-slate-800">
               {t('limits.notices.reached', { date: formatMoment(r.reached_at, i18n.language) })}
             </p>
             <p className="text-small text-slate-600">

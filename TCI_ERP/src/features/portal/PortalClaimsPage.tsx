@@ -131,7 +131,7 @@ export function PortalClaimsPage() {
           <SectionTitle className="mb-3" hint={t('portal.claims.claimableHint')}>
             {t('portal.claims.claimableTitle')}
           </SectionTitle>
-          <Table columns={[COL.fill, COL.code, COL.money, '15rem', actionsCol(['fileClaim'])]}>
+          <Table yields={[1]} columns={[COL.fill, COL.code, '10.75rem', '14.5rem', actionsCol(['fileClaim'])]}>
             <thead>
               <tr>
                 <th>{t('portal.claims.fields.buyer')}</th>
@@ -178,7 +178,7 @@ export function PortalClaimsPage() {
         ) : shownClaims.length === 0 ? (
           <PortalNoMatches onClear={() => setQuery('')} />
         ) : (
-          <Table columns={[COL.code, COL.fill, COL.money, COL.money, labelCol('claimStatus'), actionsCol(['claimNextStep'], 1)]}>
+          <Table yields={[0, 2]} columns={[COL.code, COL.fill, COL.moneyShort, COL.moneyShort, labelCol('claimStatus'), actionsCol(['claimNextStep'], 1)]}>
             <thead>
               <tr>
                 <th>{t('portal.claims.fields.number')}</th>

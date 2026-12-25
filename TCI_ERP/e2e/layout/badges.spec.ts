@@ -52,8 +52,9 @@ async function settle(page: Page) {
 async function badgeProblems(page: Page, spec = SPEC_HEIGHT) {
   return page.evaluate((spec) => {
     const dpr = window.devicePixelRatio || 1
-    // The spec is in rem: 20 px / 24 px at a 16 px root.
-    const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
+    // The spec is one line of text: 20 px / 24 px at a 16 px root, times --ui-text.
+    const root = getComputedStyle(document.documentElement)
+    const scale = (parseFloat(root.fontSize) / 16) * (parseFloat(root.getPropertyValue('--ui-text')) || 1)
     const px = (v: number) => Math.round(v * dpr) / dpr
     const text = (el: Element) => ((el as HTMLElement).innerText ?? '').replace(/\s+/g, ' ').trim().slice(0, 24)
     const shown = (el: Element) => {

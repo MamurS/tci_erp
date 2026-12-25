@@ -132,7 +132,7 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
         <div className="scrollbar-thin flex min-w-0 flex-col gap-4 bg-canvas p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto">
           <section className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
             <div>
-              <h3 className="text-body font-semibold text-slate-900">{t('policies.endorsements.whichTerms')}</h3>
+              <h3 className="text-body font-semibold text-slate-800">{t('policies.endorsements.whichTerms')}</h3>
               <p className="text-caption text-slate-600">{t('policies.endorsements.newHint')}</p>
             </div>
             {CHOICES.map(({ group, terms }) => (
@@ -161,7 +161,7 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
 
           {chosen.length > 0 && (
             <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
-              <h3 className="mb-4 text-body font-semibold text-slate-900">{t('policies.endorsements.newFigures')}</h3>
+              <h3 className="mb-4 text-body font-semibold text-slate-800">{t('policies.endorsements.newFigures')}</h3>
               <div className="grid items-start gap-5 md:grid-cols-2">
                 {chosen.map((c) =>
                   c === 'max_liability' ? (
@@ -196,7 +196,7 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
 
         <aside className="scrollbar-thin flex min-w-0 flex-col gap-5 border-t border-slate-200 bg-white p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
           <section>
-            <h3 className="mb-1 text-body font-semibold text-slate-900">{t('policies.endorsements.whatChanges')}</h3>
+            <h3 className="mb-1 text-body font-semibold text-slate-800">{t('policies.endorsements.whatChanges')}</h3>
             {keys.length > 0 ? (
               <ChangesTable changes={preview} currency={policy.currency_code} t={t} locale={i18n.language} />
             ) : (
@@ -212,7 +212,7 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
             )}
           </section>
           <section className="border-t border-slate-100 pt-4">
-            <h3 className="mb-3 text-body font-semibold text-slate-900">{t('policies.endorsements.afterChange')}</h3>
+            <h3 className="mb-3 text-body font-semibold text-slate-800">{t('policies.endorsements.afterChange')}</h3>
             <TermsReading draft={draft} baseline={before} />
           </section>
         </aside>

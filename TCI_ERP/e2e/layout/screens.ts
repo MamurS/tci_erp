@@ -37,6 +37,7 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/buyers/:id/report': { skip: REDIRECT },
   '/mfa/verify': { skip: FORM },
   '/portal': { role: 'client' },
+  '/portal/policies': { role: 'client' },
   '/portal/limits': { role: 'client' },
   '/portal/declarations': { role: 'client' },
   '/portal/premium': { role: 'client' },

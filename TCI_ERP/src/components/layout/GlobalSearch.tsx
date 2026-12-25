@@ -342,7 +342,7 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-body font-medium text-slate-900">
+                  <span className="block truncate text-body font-medium text-slate-800">
                     {hit.label}
                   </span>
                   {hit.sub && (

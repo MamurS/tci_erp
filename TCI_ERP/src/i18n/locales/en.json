@@ -30,7 +30,6 @@
     "title": "Main menu",
     "hide": "Hide the menu",
     "show": "Show the menu",
-    "shortcutHint": "Ctrl/⌘ B — show or hide the menu · Ctrl/⌘ K — search",
     "workspace": "Workspace",
     "workspaces": {
       "commercial": {
@@ -3805,6 +3804,13 @@
         "auto": "Auto"
       }
     },
+    "uiEyeCare": {
+      "title": "Eye care",
+      "hint": "Warm, dimmed colours: less blue light and glare, text stays just as crisp. “Evenings” switches on by itself from 7 pm to 7 am.",
+      "off": "Off",
+      "on": "On",
+      "evening": "Evenings"
+    },
     "uiBadgeInk": {
       "title": "Coloured badges",
       "hint": "Pastel: a pale tint with dark text (the default). Bold: the darker shade with white text. Dark mode and printed documents keep their own look.",
@@ -4745,6 +4751,7 @@
     "hideDetails": "Hide",
     "days": "{{value}} days",
     "nav": {
+      "home": "Home",
       "policies": "My policies",
       "limits": "Credit limits",
       "submissions": "Submissions",
@@ -5044,7 +5051,11 @@
       "limitsMeta": "approved for your buyers",
       "nextExpiry": "Next renewal",
       "nextExpiryMeta": "an active policy ends",
-      "noActive": "no active policy"
+      "noActive": "no active policy",
+      "premium": "Premium to pay",
+      "premiumMeta": "next payment {{date}}",
+      "premiumNone": "no payments left",
+      "premiumLate": "part overdue since {{date}}"
     },
     "timeline": {
       "title": "In progress",
@@ -5213,6 +5224,56 @@
       "declineTitle": "Decline endorsement No. {{number}}",
       "acceptHint": "The terms change from {{date}}. Shipments before that date are not affected.",
       "declineReason": "What does not suit you"
+    },
+    "groups": {
+      "cover": "Cover",
+      "period": "Every period",
+      "unpaid": "If a buyer does not pay",
+      "papers": "Documents"
+    },
+    "todo": {
+      "title": "Waiting for you",
+      "none": "Nothing is needed from you right now.",
+      "premiumOverdue": {
+        "title": "Premium overdue: {{amount}}",
+        "hint": "Policy {{policy}}, was due {{date}}",
+        "action": "Payment details"
+      },
+      "premiumSoon": {
+        "title": "Premium due soon: {{amount}}",
+        "hint": "Policy {{policy}}, due {{date}}",
+        "action": "View"
+      },
+      "claimInfo": {
+        "title": "Claim {{number}} needs information",
+        "hint": "{{buyer}}: the insurer is waiting for documents or an explanation",
+        "action": "Provide"
+      },
+      "endorsement": {
+        "title": "Endorsement No. {{number}} awaits your consent",
+        "hint": "Proposed from {{date}}",
+        "action": "Answer"
+      },
+      "submissionAnswer": {
+        "title": "The terms of submission {{number}} await your answer",
+        "hint": "Accept, decline or ask for changes",
+        "action": "Answer"
+      },
+      "declarationDisputed": {
+        "title": "A declaration needs correcting",
+        "hint": "Policy {{policy}}, period to {{date}}",
+        "action": "Correct"
+      },
+      "claimReady": {
+        "title": "You can file a claim: {{amount}}",
+        "hint": "{{buyer}}, the waiting period ended {{date}}",
+        "action": "File"
+      },
+      "declarationDraft": {
+        "title": "A declaration is not filed yet",
+        "hint": "Policy {{policy}}, period to {{date}}: the draft is saved",
+        "action": "File"
+      }
     }
   },
   "declarations": {
@@ -7553,7 +7614,10 @@
       "label": "Quick view",
       "open": "Quick view: {{name}}",
       "openCard": "Open company card",
-      "openRecord": "Open"
+      "openRecord": "Open",
+      "previous": "Previous row",
+      "next": "Next row",
+      "place": "{{place}} of {{count}}"
     },
     "saved": "Saved",
     "validation": {

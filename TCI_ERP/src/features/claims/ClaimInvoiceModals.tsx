@@ -74,9 +74,8 @@ export function OverrideModal({
   }
 
   return (
-    <Modal
+    <Modal size="form"
       open
-      size="lg"
       icon={<PenLine />}
       title={t('claims.override.title', { invoice: line.invoice_number })}
       description={t('claims.override.hint')}
@@ -140,7 +139,7 @@ export function OverrideModal({
 
       <div className="rounded-xl bg-slate-50 px-4 py-3 text-small">
         <p className="text-caption text-slate-600">{t('claims.detail.systemSaid')}</p>
-        <p className="font-semibold text-slate-900">
+        <p className="font-semibold text-slate-800">
           {t(`claims.verdicts.${line.system_verdict ?? 'not_covered'}`)} · {money(system)}
         </p>
         <p className="text-slate-600">
@@ -242,9 +241,8 @@ export function InvoiceModal({
   const terms = INVOICE_TERMS.find((n) => n === reading.terms)
 
   return (
-    <Modal
+    <Modal size="form"
       open
-      size="lg"
       icon={<FileText />}
       title={t(line ? 'claims.line.edit' : 'claims.actions.addInvoice')}
       description={t('claims.invoiceForm.description')}
@@ -287,7 +285,7 @@ export function InvoiceModal({
     >
       {error && <Callout tone="neg" title={error} />}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('claims.fields.invoiceNumber')}>
           <Input autoFocus value={form.invoice_number} onChange={(e) => patch({ invoice_number: e.target.value })} />
         </Field>
@@ -337,7 +335,7 @@ export function InvoiceModal({
         </Field>
       </FieldGroup>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="form-row">
         <Field label={t('claims.fields.paidAmount')}>
           <AmountInput
             value={form.paid_amount}

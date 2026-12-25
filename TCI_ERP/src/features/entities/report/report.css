@@ -18,9 +18,9 @@
   --rpt-zebra: var(--color-slate-50);
   --rpt-line: var(--color-slate-200);
   --rpt-rule: var(--color-slate-100);
-  --rpt-pos: #2e8b3e;
-  --rpt-neg: #d62828;
-  --rpt-amber: #c27c00;
+  --rpt-pos: #2f7a5c;
+  --rpt-neg: #b54a50;
+  --rpt-amber: #96682a;
   --font-display: var(--font-document);
   font-family: var(--font-report);
   font-size: calc(0.6562rem * var(--rpt-text, 1));
@@ -39,8 +39,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.625rem 1.25rem;
-  background: #0a0c1c;
-  color: #fff;
+  background: var(--color-frame);
+  color: var(--color-slate-800);
   font-family: var(--font-sans);
 }
 
@@ -83,8 +83,8 @@
   padding: 0.6875rem 1rem;
   margin-bottom: 0.625rem;
   border-radius: 0.5rem;
-  background: linear-gradient(100deg, #0a0c1c 35%, var(--color-accent-900) 65%, var(--color-accent-600));
-  color: #fff;
+  background: linear-gradient(100deg, var(--color-accent-100), var(--color-sky-100));
+  color: var(--color-slate-800);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -96,7 +96,7 @@
   font-weight: 700;
   font-size: calc(1.045rem * var(--rpt-text, 1));
   line-height: 1;
-  color: #fff;
+  color: var(--color-slate-800);
 }
 .rpt-head-meta {
   margin-top: 0.1875rem;
@@ -329,7 +329,7 @@
   color: var(--rpt-amber);
 }
 .rpt-bullets > li.is-neutral::before {
-  background: #f2a900;
+  background: #e3bd5c;
 }
 .rpt-bullets > li.is-weakness {
   color: var(--rpt-neg);

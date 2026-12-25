@@ -1,4 +1,5 @@
 export { PortalShell } from './PortalShell'
+export { PortalHomePage } from './PortalHomePage'
 export { PortalPoliciesPage } from './PortalPoliciesPage'
 export { PortalLimitsPage } from './PortalLimitsPage'
 export { PortalSubmissionsPage } from './PortalSubmissionsPage'

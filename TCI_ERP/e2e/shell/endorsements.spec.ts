@@ -186,7 +186,7 @@ for (const [name, viewport] of [
     test.skip(!session, 'no client fixture')
     if (!session) return
     const { page, done } = session
-    await page.goto('/portal')
+    await page.goto('/portal/policies')
     await page.waitForLoadState('networkidle')
     await page.reload()
     const card = page.locator('[data-endorsement]').first()

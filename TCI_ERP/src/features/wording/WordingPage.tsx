@@ -100,7 +100,7 @@ export function WordingPage() {
         ) : !templates?.length ? (
           <EmptyState title={t('wording.templates.empty')} hint={t('wording.templates.emptyHint', WORDING_SYNTAX)} />
         ) : (
-          <Table dense columns={[COL.fill, '11rem', labelCol('policyStructure'), labelCol('wordingStatus'), COL.date, actionsCol([], 2)]}>
+          <Table dense yields={[4, 2]} columns={[COL.fill, '11rem', labelCol('policyStructure'), labelCol('wordingStatus'), COL.date, actionsCol([], 2)]}>
             <thead>
               <tr>
                 <th>{t('wording.fields.name')}</th>

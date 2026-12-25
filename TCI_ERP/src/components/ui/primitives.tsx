@@ -27,7 +27,7 @@ import { Portal } from './Overlay'
 import { useFocusTrap, useLayerZ } from './overlayHooks'
 import type { ColumnWidth } from './columns'
 import { CONTROL_HEIGHT } from './controlHeight'
-import { FILL_MIN, yieldColumns } from './columnFit'
+import { CELL_PAD, FILL_MIN, boxAtFullText, yieldColumns } from './columnFit'
 import { useUiTextScaleValue } from '../../lib/uiScale'
 import type {
   ButtonHTMLAttributes,
@@ -105,7 +105,7 @@ export function Button({
 // ---------------------------------------------------------------------------
 
 const CONTROL_CLASSES =
-  'w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 text-body text-slate-900 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-500/20 disabled:bg-slate-50 disabled:text-slate-400 in-data-invalid:border-danger-500 in-data-invalid:focus:ring-danger-500/20'
+  'w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 text-body text-slate-800 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:outline-none focus:ring-3 focus:ring-accent-500/20 disabled:bg-slate-50 disabled:text-slate-400 in-data-invalid:border-danger-500 in-data-invalid:focus:ring-danger-500/20'
 
 interface FieldProps {
   label?: string
@@ -123,7 +123,7 @@ interface FieldProps {
 export function Field({ label, hint, error, children, className = '' }: FieldProps) {
   const labelId = useId()
   return (
-    <label className={`flex min-w-0 flex-col gap-2 ${className}`} data-invalid={error ? '' : undefined}>
+    <label data-field className={`flex min-w-0 flex-col gap-2 ${className}`} data-invalid={error ? '' : undefined}>
       {label && (
         <span id={labelId} className="text-small font-medium text-slate-700">
           {label}
@@ -142,12 +142,15 @@ export function Field({ label, hint, error, children, className = '' }: FieldPro
 }
 
 /** Field for a GROUP of controls — cards, chips, a scale. Not a <label>: a
- * press on the caption of a label activates the first button inside it. */
-export function FieldGroup({ label, hint, error, children, className = '' }: FieldProps) {
+ * press on the caption of a label activates the first button inside it.
+ * `column`: one figure with its shortcuts, so in a wide form (`form-flow`)
+ * it takes one column beside the other fields, not a row of its own. */
+export function FieldGroup({ label, hint, error, children, className = '', column = false }: FieldProps & { column?: boolean }) {
   const labelId = useId()
   return (
     <div
       role="group"
+      data-field={column ? '' : undefined}
       aria-labelledby={label ? labelId : undefined}
       className={`flex min-w-0 flex-col gap-2 ${className}`}
     >
@@ -171,8 +174,8 @@ export function FieldGroup({ label, hint, error, children, className = '' }: Fie
 /** A titled group of fields in a long form: what belongs together, together. */
 export function FormSection({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-3 border-t border-slate-100 pt-4 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-1 w-full text-body font-semibold text-slate-900">{title}</legend>
+    <fieldset className="flex min-w-0 flex-col gap-3 in-data-[dialog=form]:form-flow border-t border-slate-100 pt-4 first:border-t-0 first:pt-0">
+      <legend className="float-left mb-1 w-full text-body font-semibold text-slate-800">{title}</legend>
       {hint && <p className="-mt-2 text-caption text-slate-500">{hint}</p>}
       {children}
     </fieldset>
@@ -255,7 +258,7 @@ export function SectionTitle({ children, actions, hint, rule = false, className 
         rule ? 'border-b border-slate-200 pb-2' : ''
       } ${className}`}
     >
-      <h2 className="flex items-center gap-2 text-lead leading-tight font-semibold text-slate-900">{children}</h2>
+      <h2 className="flex items-center gap-2 text-lead leading-tight font-semibold text-slate-800">{children}</h2>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
@@ -442,7 +445,7 @@ export function Segmented({ value, options, onChange, ariaLabel, tone = 'default
             aria-pressed={option.key === value}
             onClick={() => onChange(option.key)}
             className={`rounded-[5px] px-3 text-small font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
-              option.key === value ? 'bg-accent-600 text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              option.key === value ? 'bg-accent-600 text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
             } ${option.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
           >
             {option.label}
@@ -468,7 +471,7 @@ export function Segmented({ value, options, onChange, ariaLabel, tone = 'default
           className={`shrink-0 rounded-[5px] px-3 py-1 text-caption whitespace-nowrap font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:outline-none ${
             option.key === value
               ? 'bg-white text-accent-600 shadow-sm ring-1 ring-slate-200'
-              : 'text-slate-600 hover:text-slate-900'
+              : 'text-slate-600 hover:text-slate-800'
           } ${option.disabled ? 'cursor-not-allowed opacity-50' : ''}`}
         >
           {option.label}
@@ -518,7 +521,7 @@ export function PageHeader({ title, status, subtitle, actions, eyebrow, band = f
           </div>
         )}
         <div data-badge-row className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="font-display text-headline leading-tight font-semibold text-slate-900">
+          <h1 className="font-display text-headline leading-tight font-semibold text-slate-800">
             {title}
           </h1>
           <PageHelpSlot />
@@ -720,7 +723,7 @@ export function Tabs({ tabs, active, onChange, size = 'md' }: TabsProps) {
     size === 'sm'
       ? 'px-3 py-2 text-small'
       : crowded
-        ? 'px-1 py-3 text-small leading-text-5'
+        ? 'px-1 py-3 text-caption leading-text-5 xl:text-small'
         : dense
           ? 'px-2 py-3 text-body'
           : 'px-3 py-3 text-body'
@@ -729,7 +732,7 @@ export function Tabs({ tabs, active, onChange, size = 'md' }: TabsProps) {
   // never overflows vertically (which showed a stray scrollbar on Windows).
   return (
     <div
-      className={`scrollbar-thin flex ${dense ? 'gap-0.5' : 'gap-1'} overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-slate-200)]`}
+      className={`scrollbar-thin flex ${crowded ? '' : dense ? 'gap-0.5' : 'gap-1'} overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-slate-200)]`}
       role="tablist"
     >
       {tabs.map((tab) => {
@@ -767,13 +770,14 @@ export function Tabs({ tabs, active, onChange, size = 'md' }: TabsProps) {
 // Modal
 // ---------------------------------------------------------------------------
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'studio'
+export type ModalSize = 'sm' | 'md' | 'form' | 'lg' | 'xl' | 'studio'
 
 const MODAL_WIDTH: Record<ModalSize, string> = {
-  sm: 'max-w-md',
-  md: 'max-w-lg',
-  lg: 'max-w-3xl',
-  xl: 'max-w-5xl',
+  sm: 'max-w-lg',
+  md: 'max-w-2xl',
+  form: 'max-w-5xl',
+  lg: 'max-w-4xl',
+  xl: 'max-w-6xl',
   studio: 'h-full max-w-[90rem]',
 }
 
@@ -797,8 +801,9 @@ interface ModalProps {
   footer?: ReactNode
   /** Left of the buttons: what is still missing, or what will happen. */
   status?: ReactNode
-  /** sm — a question; md — a short form (the default); lg — a form in two
-   * columns; xl — a form beside its context; studio — a full workspace. */
+  /** sm — a question; md — one or two fields (the default); form — a form,
+   * wide and low: its short fields stand side by side (`form-flow`); lg — a
+   * text or a table; xl — a form beside its context; studio — a workspace. */
   size?: ModalSize
   /** The older spelling of `size="lg"`. */
   wide?: boolean
@@ -911,7 +916,7 @@ export function Modal({
               </span>
             )}
             <div className={`min-w-0 flex-1 ${icon && !description ? 'self-center' : ''}`}>
-              <h2 id={titleId} className="text-lead font-semibold text-pretty text-slate-900">
+              <h2 id={titleId} className="text-lead font-semibold text-pretty text-slate-800">
                 {title}
               </h2>
               {description && (
@@ -939,7 +944,7 @@ export function Modal({
             className={
               flush
                 ? 'flex min-h-0 flex-1 flex-col'
-                : `scrollbar-thin flex min-h-0 min-w-0 flex-col gap-5 overflow-y-auto px-5 pt-1 sm:px-6 ${footer ? 'pb-5' : 'pb-6'} ${size === 'studio' ? 'flex-1' : ''}`
+                : `scrollbar-thin ${size === 'form' ? 'form-flow' : 'flex flex-col gap-5'} min-h-0 min-w-0 overflow-y-auto px-5 pt-1 sm:px-6 ${footer ? 'pb-5' : 'pb-6'} ${size === 'studio' ? 'flex-1' : ''}`
             }
           >
             {children}
@@ -1037,9 +1042,9 @@ function titleIfCut(event: MouseEvent<HTMLTableElement>) {
 }
 
 /** A column reserves room for its text (columns.ts), so it widens with the
- * person's text size (uiScale.ts, 0081) — at 100 % text, exactly as written. */
-function textSizedWidth(width: string): string {
-  return `calc(${width} * var(--ui-text, 1))`
+ * person's text size (uiScale.ts, 0081); the cell's padding does not. */
+function textSizedWidth(width: string, pad: number, columns = 1): string {
+  return `calc(${width} * var(--ui-text, 1) - ${pad * columns}rem * (var(--ui-text, 1) - 1))`
 }
 
 /**
@@ -1092,6 +1097,7 @@ export function Table({ children, dense = false, className = '', columns, fillMi
   const tableRef = useRef<HTMLTableElement>(null)
   useStackLabels(tableRef, stackOnPhone)
   const fixed = columns !== undefined
+  const pad = dense ? CELL_PAD.dense : CELL_PAD.normal
   // Fixed layout: one line per cell, cut with an ellipsis (`:where` keeps it
   // overridable by a cell's own class, e.g. `whitespace-normal`).
   // Fixed layout: one line per body cell, cut with an ellipsis (`:where`
@@ -1119,7 +1125,7 @@ export function Table({ children, dense = false, className = '', columns, fillMi
       {id && hidden.length > 0 && <style>{hiddenColumnsCss(id, hidden)}</style>}
       <table
         ref={tableRef}
-        style={fixed ? { minWidth: textSizedWidth(tableMinWidth(visibleColumns ?? columns, fillMin)) } : undefined}
+        style={fixed ? { minWidth: textSizedWidth(tableMinWidth(visibleColumns ?? columns, fillMin), pad, (visibleColumns ?? columns).length) } : undefined}
         onMouseOver={fixed ? titleIfCut : undefined}
         className={`w-full border-collapse ${fixedCells} ${dense ? 'text-small' : 'text-body'} [&_th]:border-b [&_td.num]:whitespace-nowrap [:where(&_th)]:text-left [&_td]:border-b [&_td]:border-slate-100 [:where(&_td)]:align-middle [:where(&_tbody_tr)]:transition-colors [:where(&_tbody_tr:hover)]:bg-accent-50 [&_tbody_tr:last-child_td]:border-b-0 ${head} ${
           dense ? '[&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2' : `[&_th]:px-4 [&_td]:px-4 ${DENSITY_CELL[density]}`
@@ -1132,7 +1138,7 @@ export function Table({ children, dense = false, className = '', columns, fillMi
         {fixed && (
           <colgroup>
             {columns.map((width, i) => (
-              <col key={i} style={width === COL.fill ? undefined : { width: textSizedWidth(width) }} />
+              <col key={i} style={width === COL.fill ? undefined : { width: textSizedWidth(width, pad) }} />
             ))}
           </colgroup>
         )}
@@ -1173,7 +1179,7 @@ function useYieldedColumns(
       const rem = parseFloat(root.fontSize) || 16
       const text = parseFloat(root.getPropertyValue('--ui-text')) || 1
       const phone = document.body.clientWidth < 40 * rem
-      const next = phone ? [] : yieldColumns(cols, el.clientWidth / (rem * text), min, order, gone)
+      const next = phone ? [] : yieldColumns(cols, boxAtFullText(el.clientWidth / rem, text, cols.length - gone.length - order.length, CELL_PAD.normal), min, order, gone)
       setOut((prev) => (prev.join() === next.join() ? prev : next))
     }
     measure()

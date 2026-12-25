@@ -375,7 +375,7 @@ export function OecdImportCard() {
             <tbody>
               {history.map((h, i) => (
                 <tr key={h.id}>
-                  <td className={i === 0 ? 'font-semibold text-slate-900' : ''}>{formatDate(h.effective_date, lang)}</td>
+                  <td className={i === 0 ? 'font-semibold text-slate-800' : ''}>{formatDate(h.effective_date, lang)}</td>
                   <td>{h.file_name}</td>
                   <td className="num text-right">{h.row_count}</td>
                   <td className="text-slate-600">{h.note ?? '—'}</td>

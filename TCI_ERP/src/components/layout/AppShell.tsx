@@ -220,7 +220,6 @@ export function AppShell() {
           <div
             ref={toggleRef}
             // Above the panel it opens (the drawer layer), below any dialog.
-            data-brand-surface=""
             className="fixed top-4 left-5 z-[calc(var(--z-drawer)_+_1)]"
             onMouseEnter={schedulePeek}
             onMouseLeave={collapsed ? scheduleUnpeek : undefined}
