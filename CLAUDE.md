@@ -1399,7 +1399,10 @@ itself.
   `QuickView` is a wide card with arrows through the list, «Кратко об
   организации» opens in the page; the portal has a left menu in five groups, a
   home with «Ждёт вас» (`portal/todo.ts`) and policies on their own page
-  (`/portal/policies`). See DESIGN.md
+  (`/portal/policies`). See DESIGN.md. **Canonical: 0108 applied 2026-12-25**
+  before merge (additive; ledger text md5-identical to the file):
+  `user_profiles` verified identical to a local replay before and after, the
+  test's cases run with role impersonation (forced rollback)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
