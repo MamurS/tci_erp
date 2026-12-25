@@ -240,7 +240,7 @@ export function Combobox({
           if (!open) setEditing(false)
         }}
         onKeyDown={onKeyDown}
-        className={`${CONTROL_HEIGHT} pr-9 pl-9 ${SEARCH_FIELD_CLASS} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${
+        className={`${CONTROL_HEIGHT} ${showBadge ? 'pr-40 text-ellipsis' : 'pr-9'} pl-9 ${SEARCH_FIELD_CLASS} ${invalid ? 'border-neg-500' : 'border-slate-300'} ${
           selected && !editing ? 'font-medium' : ''
         }`}
       />

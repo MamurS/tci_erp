@@ -190,7 +190,7 @@ export function RequestDetailPage() {
               <EntityResolutionSection request={request} buyers={buyers ?? []} />
               {request.status === 'sales_confirmation' && (
                 <div id="sales-window" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
-                  <SalesWindowPanel request={request} />
+                  <SalesWindowPanel request={request} buyers={buyers ?? []} />
                 </div>
               )}
               <div id="buyers" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>

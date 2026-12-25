@@ -11,6 +11,10 @@
  */
 
 export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] = [
+  // submissions (0107)
+  { fragment: 'submission_buyer_twice', key: 'requests.errors.buyerTwice' },
+  { fragment: 'submission_buyers_required', key: 'requests.edit.needBuyer' },
+  { fragment: 'submission_closed', key: 'requests.errors.closed' },
   // declarations (0026, 0029)
   { fragment: 'a declaration cannot be submitted with no lines', key: 'declarations.errors.noLines' },
   { fragment: 'a declaration cannot go from', key: 'declarations.errors.invalidTransition' },

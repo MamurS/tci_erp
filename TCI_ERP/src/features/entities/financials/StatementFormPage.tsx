@@ -1,16 +1,18 @@
 /**
- * Full-page spreadsheet-like entry form for one financial statement:
- * header fields + balance sheet + P&L, keyboard-friendly, with live
- * non-blocking (amber) accounting-equation warnings.
+ * Entry of one financial statement: header fields and the two forms, typed
+ * line by line beside last period's figures or pasted from a spreadsheet,
+ * with the form's own arithmetic checked (amber, never blocking) and the
+ * result always in view at the bottom. `?request=` is the data request it
+ * answers: saving closes it.
  */
 
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 
-import { AmountInput, Button, Card, DateInput, Field, Input, PageHeader, PanelGrid, Segmented, Select, Spinner, LinkButton } from '../../../components/ui'
-import { amountToPlain, parseAmount } from '../../../components/ui/amount'
-import { formatAmount } from '../../../lib/format'
+import { Button, Callout, Card, DateInput, Field, Input, PageHeader, PanelGrid, Segmented, Select, Spinner, useLeaveGuard } from '../../../components/ui'
+import { useResolveRequest } from '../../data/api'
 import {
   useEntity,
   useCreateStatement,
@@ -20,8 +22,10 @@ import {
 } from '../api'
 import type { StatementHeaderInput } from '../api'
 import {
+  BALANCE_SHEET_KEYS,
   emptyBalanceSheet,
   emptyIncomeStatement,
+  INCOME_STATEMENT_KEYS,
   statementPeriodLabel,
 } from '../types'
 import type {
@@ -31,9 +35,14 @@ import type {
   StatementUnit,
 } from '../types'
 import { BALANCE_SHEET_SECTIONS, INCOME_STATEMENT_SECTIONS } from './lines'
-import type { LineDef, SectionDef } from './lines'
+import type { SectionDef } from './lines'
 import { validateBalanceSheet, validateIncomeStatement } from './validation'
 import type { ValidationWarning } from './validation'
+import { EntryBar } from './EntryBar'
+import { EntryGrid } from './EntryGrid'
+import type { EntryLine } from './EntryGrid'
+import { fillTotals, IFRS_DEDUCTIONS, IFRS_RULES, previousStatement, unitFactor } from './entryAids'
+import type { EntrySummary } from './entryAids'
 import { LocalStatementForm } from './LocalStatementForm'
 import type { LocalFormState } from './LocalStatementForm'
 import { defaultStatementCurrency } from './countryCurrency'
@@ -46,13 +55,16 @@ import {
   useUpdateLocalStatement,
 } from './localApi'
 
-/** Permissive numeric parsing: "1 234,56" and "1234.56" both accepted. */
 export function StatementFormPage() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const navigate = useNavigate()
   const { id: entityId = '', statementId } = useParams()
   const isEdit = Boolean(statementId)
+  const [params] = useSearchParams()
+  const requestId = params.get('request')
+  const resolveRequest = useResolveRequest()
+  const back = requestId ? `/data/requests/${requestId}` : `/entities/${entityId}?tab=financials`
 
   const { data: buyer } = useEntity(entityId)
   const { data: statements, isLoading } = useStatements(entityId)
@@ -69,7 +81,15 @@ export function StatementFormPage() {
   const [reportType, setReportType] = useState<'statutory' | 'management'>('statutory')
   const [fiscalYear, setFiscalYear] = useState(new Date().getFullYear() - 1)
   const [fiscalQuarter, setFiscalQuarter] = useState(1)
-  const [periodEnd, setPeriodEnd] = useState('')
+  const [chosenEnd, setPeriodEnd] = useState<string | null>(null)
+  const periodEnd = chosenEnd ?? calendarEnd(fiscalYear, kind === 'quarterly' ? fiscalQuarter : null)
+  const [dirty, setDirty] = useState(false)
+  const edited = useCallback(() => setDirty(true), [])
+  const guard = useLeaveGuard(dirty, {
+    title: t('fin.entry.leaveTitle'),
+    message: t('fin.entry.leaveBody'),
+    confirmLabel: t('fin.entry.leave'),
+  })
   const [currency, setCurrency] = useState('UZS')
   const [unit, setUnit] = useState<StatementUnit>('thousands')
   const [audited, setAudited] = useState(false)
@@ -131,6 +151,53 @@ export function StatementFormPage() {
   const bsWarnings = useMemo(() => validateBalanceSheet(bs), [bs])
   const pnlWarnings = useMemo(() => validateIncomeStatement(pnl), [pnl])
 
+  const previous = previousStatement(
+    statements ?? [],
+    {
+      id: statementId,
+      kind,
+      year: fiscalYear,
+      quarter: kind === 'quarterly' ? fiscalQuarter : null,
+      currency,
+      basis,
+      frameworkCode,
+    },
+    (id) => templateIndex?.[id],
+  )
+  const before = previous && basis === 'ifrs' ? unitFactor(previous.unit, unit) : null
+  const typed = { ...bs, ...pnl } as Record<string, number | null>
+  const totals = basis === 'ifrs' ? fillTotals(IFRS_RULES, typed) : {}
+  const summary: EntrySummary | null =
+    basis === 'local'
+      ? (localState?.summary ?? null)
+      : {
+          filled: [...BALANCE_SHEET_KEYS, ...INCOME_STATEMENT_KEYS].filter((k) => typed[k] !== null).length,
+          lines: BALANCE_SHEET_KEYS.length + INCOME_STATEMENT_KEYS.length,
+          assets: bs.total_assets,
+          funding: bs.total_equity_and_liabilities,
+          revenue: pnl.revenue,
+          netProfit: pnl.net_profit,
+          warnings: bsWarnings.length + pnlWarnings.length,
+        }
+  const putBs = (changed: Record<string, number | null>) => {
+    setBs((was) => ({ ...was, ...changed }))
+    setDirty(true)
+  }
+  const putPnl = (changed: Record<string, number | null>) => {
+    setPnl((was) => ({ ...was, ...changed }))
+    setDirty(true)
+  }
+  const fill =
+    basis === 'local'
+      ? (localState?.fill ?? null)
+      : Object.keys(totals).length
+        ? () => {
+            const part = (keys: readonly string[]) => Object.fromEntries(Object.entries(totals).filter(([k]) => keys.includes(k)))
+            putBs(part(BALANCE_SHEET_KEYS))
+            putPnl(part(INCOME_STATEMENT_KEYS))
+          }
+        : null
+
   const handleSave = async () => {
     if (!periodEnd) {
       setError(t('fin.form.periodEndRequired'))
@@ -168,7 +235,10 @@ export function StatementFormPage() {
       } else {
         await createStatement.mutateAsync({ header, balanceSheet: bs, incomeStatement: pnl })
       }
-      void navigate(`/buyers/${entityId}?tab=financials`)
+      // The statement is saved whatever happens to the request it answers:
+      // the request page still offers to close it by hand.
+      if (requestId) await resolveRequest.mutateAsync({ id: requestId, outcome: 'updated' }).catch(() => undefined)
+      void navigate(back)
     } catch (e) {
       const message = e instanceof Error ? e.message : ''
       setError(
@@ -187,25 +257,25 @@ export function StatementFormPage() {
       <PageHeader
         title={isEdit && existing ? `${t('fin.editStatement')} — ${statementPeriodLabel(existing)}` : t('fin.addStatement')}
         subtitle={
-          <Link to={`/buyers/${entityId}?tab=financials`} className="text-accent-700 hover:underline">
+          <Link to={back} className="text-accent-700 hover:underline">
             ← {buyer?.name ?? t('nav.buyers')}
           </Link>
         }
         actions={
-          <>
-            <LinkButton variant="secondary" to={`/buyers/${entityId}?tab=financials`}>
-              {t('common.cancel')}
-            </LinkButton>
-            <Button onClick={() => void handleSave()} loading={saving}>
-              {t('common.save')}
-            </Button>
-          </>
+          <Button variant="secondary" onClick={() => guard.leave(back)}>
+            {t('common.cancel')}
+          </Button>
         }
       />
 
       {error && (
-        <div className="mb-4 rounded-md border border-neg-500/30 bg-neg-50 px-4 py-3 text-small text-neg-500" role="alert">
-          {error}
+        <div className="mb-4">
+          <Callout tone="neg" title={error} />
+        </div>
+      )}
+      {requestId && (
+        <div className="mb-4">
+          <Callout tone="info" title={t('fin.entry.answersRequest')} />
         </div>
       )}
 
@@ -327,139 +397,81 @@ export function StatementFormPage() {
         <LocalStatementForm
           frameworkCode={frameworkCode ?? ''}
           existing={existing}
+          previous={previous}
+          unit={unit}
+          year={fiscalYear}
+          onEdit={edited}
           onStateChange={setLocalState}
         />
       ) : (
         <PanelGrid cols="xl:grid-cols-2">
-          <StatementSectionGrid
+          <EntryGrid
             title={t('fin.balanceSheetTitle')}
-            sections={BALANCE_SHEET_SECTIONS}
+            lines={ifrsLines(BALANCE_SHEET_SECTIONS, bsWarnings, t)}
             values={bs}
-            warnings={bsWarnings}
-            onChange={(key, value) => setBs((prev) => ({ ...prev, [key]: value }))}
+            previous={before === null ? null : multiplied(previous?.balance_sheets, before)}
+            previousLabel={previous ? statementPeriodLabel(previous) : null}
+            year={fiscalYear}
+            onChange={putBs}
+            footer={
+              bsWarnings.some((w) => w.totalKey === 'balance_equation') && (
+                <div className="border-t border-warn-500/30 bg-warn-50 px-4 py-2 text-small text-warn-500">
+                  {t('fin.warnings.balanceEquation')}
+                </div>
+              )
+            }
           />
-          <StatementSectionGrid
+          <EntryGrid
             title={t('fin.incomeStatementTitle')}
-            sections={INCOME_STATEMENT_SECTIONS}
-            values={pnl}
-            warnings={pnlWarnings}
-            onChange={(key, value) => setPnl((prev) => ({ ...prev, [key]: value }))}
             hint={t('fin.form.expensesPositiveHint')}
+            lines={ifrsLines(INCOME_STATEMENT_SECTIONS, pnlWarnings, t)}
+            values={pnl}
+            previous={before === null ? null : multiplied(previous?.income_statements, before)}
+            previousLabel={previous ? statementPeriodLabel(previous) : null}
+            year={fiscalYear}
+            onChange={putPnl}
           />
         </PanelGrid>
       )}
-    </div>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Spreadsheet-like section grid
-// ---------------------------------------------------------------------------
-
-function StatementSectionGrid<K extends string>({
-  title,
-  sections,
-  values,
-  warnings,
-  onChange,
-  hint,
-}: {
-  title: string
-  sections: SectionDef<K>[]
-  values: Record<K, number | null>
-  warnings: ValidationWarning[]
-  onChange: (key: K, value: number | null) => void
-  hint?: string
-}) {
-  const { t } = useTranslation()
-  const warningFor = (key: K) => warnings.find((w) => w.totalKey === key)
-
-  return (
-    <Card className="overflow-hidden">
-      <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
-        <h2 className="text-body font-semibold text-slate-900">{title}</h2>
-        {hint && <p className="text-caption text-slate-500">{hint}</p>}
-      </div>
-      <div>
-        {sections.map((section) => (
-          <div key={section.sectionKey}>
-            {sections.length > 1 && (
-              <div className="bg-white px-4 pt-3 pb-1 text-caption font-semibold text-slate-500">
-                {t(`fin.sections.${section.sectionKey}`)}
-              </div>
-            )}
-            {section.lines.map((line) => (
-              <LineInput
-                key={line.key}
-                line={line}
-                value={values[line.key]}
-                warning={warningFor(line.key)}
-                onChange={(v) => onChange(line.key, v)}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-      {warnings.some((w) => w.totalKey === 'balance_equation') && (
-        <div className="border-t border-warn-500/30 bg-warn-50 px-4 py-2 text-small text-warn-500">
-          {t('fin.warnings.balanceEquation')}
-        </div>
-      )}
-    </Card>
-  )
-}
-
-function LineInput<K extends string>({
-  line,
-  value,
-  warning,
-  onChange,
-}: {
-  line: LineDef<K>
-  value: number | null
-  warning: ValidationWarning | undefined
-  onChange: (value: number | null) => void
-}) {
-  const { t, i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage ?? 'en'
-  const [raw, setRaw] = useState(amountToPlain(value))
-
-  // Sync external resets (e.g. loading an existing statement).
-  useEffect(() => {
-    setRaw(amountToPlain(value))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value === null ? '' : String(value)])
-
-  const emphasis =
-    line.level === 'grand'
-      ? 'font-semibold bg-slate-50'
-      : line.level === 'subtotal'
-        ? 'font-medium bg-slate-50'
-        : ''
-
-  return (
-    <div className={`grid grid-cols-[minmax(0,1fr)_170px] items-center gap-2 border-t border-slate-100 px-4 py-1 ${emphasis}`}>
-      <div>
-        <span className="text-small text-slate-700">{t(`fin.lines.${line.key}`)}</span>
-        {warning && warning.totalKey !== 'balance_equation' && (
-          <span className="ml-2 text-caption text-warn-500">
-            {t('fin.warnings.subtotalMismatch', {
-              expected: formatAmount(warning.expected, locale),
-            })}
-          </span>
-        )}
-      </div>
-      <AmountInput
-        allowNegative
-        value={raw}
-        onChange={(plain) => {
-          setRaw(plain)
-          onChange(parseAmount(plain))
-        }}
-        className={`h-7! rounded! px-2! py-1! text-small! ${
-          warning ? 'border-warn-500/50! bg-warn-50!' : 'border-slate-200!'
-        }`}
+      <EntryBar
+        summary={summary}
+        unitLabel={`${t(`fin.units.${unit}`)}, ${currency}`}
+        saving={saving}
+        canSave={Boolean(summary?.filled) && (basis === 'ifrs' || Boolean(localState?.ready))}
+        onTotals={fill}
+        onSave={() => void handleSave()}
       />
+      {guard.dialog}
     </div>
   )
+}
+
+/** The sections of the IFRS form as lines to type in. */
+function ifrsLines<K extends string>(
+  sections: SectionDef<K>[],
+  warnings: readonly ValidationWarning[],
+  t: TFunction,
+): EntryLine[] {
+  return sections.flatMap((section) =>
+    section.lines.map((line, i): EntryLine => ({
+      key: line.key,
+      caption: t(`fin.lines.${line.key}`),
+      captions: ['en', 'ru', 'uz'].map((lng) => t(`fin.lines.${line.key}`, { lng })),
+      heading: i === 0 && sections.length > 1 ? t(`fin.sections.${section.sectionKey}`) : null,
+      total: line.level !== 'line',
+      deduction: IFRS_DEDUCTIONS.has(line.key),
+      expected: warnings.find((w) => w.totalKey === line.key)?.expected,
+    })),
+  )
+}
+
+function multiplied(values: object | null | undefined, factor: number): Record<string, number | null> {
+  return Object.fromEntries(
+    Object.entries(values ?? {}).map(([k, v]) => [k, typeof v === 'number' || (typeof v === 'string' && v !== '' && Number.isFinite(Number(v))) ? Number(v) * factor : null]),
+  )
+}
+
+/** The last day of the calendar period: offered until another is chosen. */
+function calendarEnd(year: number, quarter: number | null): string {
+  return `${year}-${['03-31', '06-30', '09-30', '12-31'][(quarter ?? 4) - 1]}`
 }

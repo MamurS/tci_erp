@@ -11,6 +11,7 @@ import { optimistic, rowAt, rowInList, updateRow } from '../../lib/optimistic'
 import { tci } from '../../lib/supabase'
 import { assigned, resolved, taken } from './optimistic'
 import type { EntityRequest, FreshnessRow, RequestResult, StaffMember } from './types'
+import type { BuyerProposal } from './worklist'
 
 const KEYS = {
   all: ['data'] as const,
@@ -229,19 +230,18 @@ export function useRegistrySearch(source: RegistrySource, query: string, country
   })
 }
 
-/** Buyers proposed by clients from the portal, waiting for a company. Shares
- * BuyerProposalsSection's query key, so resolving one updates the count. */
-export function usePendingProposalCount() {
+/** Buyers proposed by clients from the portal, waiting for a company. */
+export function useBuyerProposals() {
   return useQuery({
     queryKey: ['buyer-proposals'],
-    queryFn: async (): Promise<{ id: string }[]> => {
+    queryFn: async (): Promise<BuyerProposal[]> => {
       const { data, error } = await tci()
         .from('client_buyer_proposals')
         .select('*, policies(policy_number, legal_entities(name))')
         .eq('status', 'pending_entity')
         .order('created_at', { ascending: false })
       if (error) throw error
-      return (data ?? []) as { id: string }[]
+      return (data ?? []) as unknown as BuyerProposal[]
     },
   })
 }

@@ -822,6 +822,19 @@ switching views nor picking a grouping moves the switch.
   family panel, the history. Handled rows stay struck through until reload.
 * **Contrast**: every text ≥ 4.5:1. The amber token is not used for text.
 
+## Lists of work and entry forms (sales, data desk)
+
+- **One list per desk.** What a desk must do is one table, ordered by what
+  holds somebody else up; the kind of work is a column, never a tab. A row
+  opens the work itself, and `WorkStepper` leads to the next one.
+- **A table is pasted, never retyped.** Wherever a person may hold the rows in
+  Excel (a buyer package, a statement) the form takes them, shows what it
+  understood and what it could not place, and enters nothing until confirmed.
+- **A long form keeps its result in view**: `EntryBar` sticks to the bottom
+  with progress, the one check that matters and Save; Enter goes to the next
+  field, and last period's figure stands beside the one being typed.
+- **Leaving with unsaved input asks first**: `useLeaveGuard`.
+
 ## The risk report (`src/features/entities/report`)
 
 Two faces, one document: `useRiskReport` assembles the data,

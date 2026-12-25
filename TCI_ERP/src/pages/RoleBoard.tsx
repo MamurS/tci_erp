@@ -11,6 +11,7 @@ import type { BadgeTone } from '../components/ui/badgeStyles'
 import { todayIso } from '../components/ui/dateEntry'
 import { useAdminUsers } from '../features/admin/api'
 import { useClaims } from '../features/claims'
+import { itemLink } from '../features/data/worklist'
 import { useDataFreshness, useEntityRequests } from '../features/data/api'
 import { useDeclarations } from '../features/declarations/api'
 import { useGroupLimitStatus, useLimitQueue, useRatingWorklist } from '../features/limits/workbench/api'
@@ -605,13 +606,13 @@ function LimitsWaitingForData() {
   return (
     <ListPanel
       title={b('limitsWaiting')}
-      to="/data?view=freshness"
+      to="/data?view=queue"
       query={useLimitQueue()}
       empty={b('limitsWaitingEmpty')}
       lines={(rows) =>
         limitsWaitingForData(rows).map((r) => ({
           id: r.request_id,
-          to: `/entities/${r.buyer_entity_id}`,
+          to: itemLink(`limit:${r.request_id}`),
           title: r.buyer_name,
           meta: (r.information_gaps ?? []).map((g) => t(`limits.information.gaps.${g}`)).join(' · '),
         }))

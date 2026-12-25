@@ -28,6 +28,7 @@ import {
   Select,
   Skeleton,
   Spinner,
+  useLeaveGuard,
 } from '../../components/ui'
 import type { MenuAction } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
@@ -543,7 +544,6 @@ function EditorScreen({
   const [offerRestore, setOfferRestore] = useState(true)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [leaveTo, setLeaveTo] = useState<string | null>(null)
 
   const baseDoc = base.data?.content ?? null
   const baseJson = useMemo(() => (baseDoc ? JSON.stringify(baseDoc) : ''), [baseDoc])
@@ -565,32 +565,15 @@ function EditorScreen({
     return () => clearTimeout(handle)
   }, [working, dirty, key, draft.current_version_no])
 
-  // closing the tab with unsaved changes asks first
-  useEffect(() => {
-    if (!dirty) return
-    const onBeforeUnload = (e: BeforeUnloadEvent) => {
-      e.preventDefault()
-      e.returnValue = ''
-    }
-    window.addEventListener('beforeunload', onBeforeUnload)
-    return () => window.removeEventListener('beforeunload', onBeforeUnload)
-  }, [dirty])
-
-  // a link inside the app asks too (the browser router has no blocker)
-  useEffect(() => {
-    if (!dirty) return
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      const anchor = (e.target as HTMLElement | null)?.closest?.('a[href]') as HTMLAnchorElement | null
-      if (!anchor || anchor.target === '_blank' || anchor.origin !== window.location.origin) return
-      if (anchor.closest('[role="dialog"]')) return
-      e.preventDefault()
-      e.stopPropagation()
-      setLeaveTo(anchor.pathname + anchor.search)
-    }
-    document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
-  }, [dirty])
+  const guard = useLeaveGuard(
+    dirty,
+    {
+      title: t('contractDrafts.editor.leaveTitle'),
+      message: t('contractDrafts.editor.leaveBody'),
+      confirmLabel: t('contractDrafts.editor.leave'),
+    },
+    () => setWorking(null),
+  )
 
   // ⌘S / Ctrl+S saves (with its change note)
   useEffect(() => {
@@ -636,7 +619,7 @@ function EditorScreen({
           </span>
         </p>
         <span className="flex gap-2">
-          <Button variant="secondary" onClick={() => (dirty ? setLeaveTo(draftPath(draft.id)) : void navigate(draftPath(draft.id)))}>
+          <Button variant="secondary" onClick={() => guard.leave(draftPath(draft.id))}>
             {t('contractDrafts.actions.closeEditor')}
           </Button>
           <Button onClick={() => setSaving(true)} disabled={!dirty} title={t('contractDrafts.editor.saveShortcut')}>
@@ -720,20 +703,7 @@ function EditorScreen({
         onSave={doSave}
         onClose={() => setSaving(false)}
       />
-      <ConfirmDialog
-        open={leaveTo !== null}
-        tone="danger"
-        title={t('contractDrafts.editor.leaveTitle')}
-        message={t('contractDrafts.editor.leaveBody')}
-        confirmLabel={t('contractDrafts.editor.leave')}
-        onConfirm={() => {
-          const to = leaveTo
-          setLeaveTo(null)
-          setWorking(null)
-          if (to) void navigate(to)
-        }}
-        onCancel={() => setLeaveTo(null)}
-      />
+      {guard.dialog}
     </>
   )
 }

@@ -1352,7 +1352,28 @@ itself.
   `calculate_indemnity`, `v_claims`, `v_policy_portfolio`,
   `v_policy_liability` and mirrored by `policies/terms/model.ts`; an amount,
   where stated, wins; no minimum premium (or zero) ⇒ nothing to count from ⇒
-  no cap, and the form says so. `tests/db/max_liability.sql`
+  no cap, and the form says so. `tests/db/max_liability.sql`. **Canonical: 0106 applied 2026-12-24** before merge
+  through `apply_migration` (ledger text md5-identical to the file): the four
+  objects it rebuilds verified identical to a local replay of 0105 first and of
+  0106 afterwards, the test's three policies run with role impersonation
+  (forced rollback, counts unchanged)
+- [x] Tools of sales and of the information manager (migration 0107, owner
+  2026-12-24): a submission is started with its buyers in ONE transaction
+  (`create_insurance_request`), typed or pasted from Excel
+  (`requests/PackageEditor.tsx`, `packageRows.ts`), the package changes until
+  underwriting, the queue reads by whose turn it is or by stage
+  (`requests/pipeline.ts`), names are matched to companies in one press; the
+  data desk is ONE list of work (`data/worklist.ts`: data a limit waits for,
+  portal and submission buyers, colleagues' requests) opened and stepped
+  through in dialogs, addressable as `/data?view=queue&item=…`; statements are
+  entered beside last period's figures, pasted or read from Excel
+  (`financials/pasteStatement.ts`, `entryAids.ts`), with counted totals and a
+  bar that always says whether the balance agrees. FIX riding along: the
+  information manager was refused when linking a submission's buyer to a
+  company although the task was theirs (`resolve_request_buyer` is SECURITY
+  DEFINER now), and linking one buyer closed the task of all the others.
+  `tests/db/identify_buyers.sql`, `e2e/shell/sales-data.spec.ts`. The new
+  submission form needs 0107: apply it to canonical AT MERGE
 - [x] A new application (owner, 2026-12-24: «абсолютно новое приложение»; NO
   migration): an ink frame around a light sheet, cobalt accent, Inter
   everywhere, no capitals; the home opens with the NEXT TASK and a map of the

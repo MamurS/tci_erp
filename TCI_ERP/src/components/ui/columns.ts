@@ -156,7 +156,7 @@ export const LABEL_SETS = {
 
   // Plain-text vocabularies drawn in their own column.
   policyStructure: { keys: ['policies.structures.*'], chars: 15, kind: 'text' },
-  dataKind: { keys: ['data.kinds.*'], chars: 17, kind: 'text' },
+  dataKind: { keys: ['data.kinds.*'], chars: 18, kind: 'text' },
   ratingBand: { keys: ['rating.bands.*'], chars: 19, kind: 'text' },
 
   // Buttons in action columns (one set per button, or per group of buttons
@@ -173,6 +173,8 @@ export const LABEL_SETS = {
   edit: { keys: ['common.edit'], chars: 10, kind: 'button' },
   delete: { keys: ['common.delete'], chars: 9, kind: 'button' },
   download: { keys: ['wording.templates.download'], chars: 12, kind: 'button' },
+  /** A company with a gap: its registry fields, or its statements. */
+  fillCompany: { keys: ['data.complete.fill', 'data.complete.enter'], chars: 18, kind: 'button' },
   openDataRequest: { keys: ['data.freshness.openRequest'], chars: 15, kind: 'text' },
   /** An authority grant row: edit / grant, and save while editing. */
   grantPrimary: { keys: ['common.edit', 'admin.grant', 'common.save'], chars: 10, kind: 'button' },
