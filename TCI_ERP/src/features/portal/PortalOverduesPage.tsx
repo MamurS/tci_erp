@@ -24,11 +24,9 @@ import {
   EmptyState,
   Field,
   labelCol,
-  LinkButton,
   PageHeader,
   parseAmount,
   SectionTitle,
-  Select,
   Spinner,
   Table,
   Truncate,
@@ -38,30 +36,22 @@ import { formatAmount, formatDate, formatMoment } from '../../lib/format'
 import { searchRows } from '../../lib/pageSearch'
 import { isReportedLate, noaDeadline } from '../overdue/noa'
 import {
-  useClientDeclarableBuyers,
   useClientFileNoa,
   useClientOverdues,
-  useMyPolicies,
 } from './api'
+import { BuyerPicker } from './BuyerPicker'
+import type { PickedBuyer } from './BuyerPicker'
+import { PolicyChoice, useActivePolicy } from './PolicyChoice'
 import { PortalNoMatches, PortalSearch } from './PortalSearch'
-import type { ClientPolicy } from './types'
 import { refusalKey } from '../../lib/refusals'
 
 export function PortalOverduesPage() {
   const { t, i18n } = useTranslation()
   const locale = i18n.language
-  const { data: policies } = useMyPolicies()
   const { data: overdues, isLoading } = useClientOverdues()
   const file = useClientFileNoa()
 
-  const activePolicy = useMemo(
-    () => (policies ?? []).find((p: ClientPolicy) => p.status === 'active') ?? null,
-    [policies],
-  )
-  const { data: buyers } = useClientDeclarableBuyers(activePolicy?.id)
-  // An account can be reported only on a buyer with a credit limit in force
-  // under the policy; with none the form says so and stays inactive.
-  const noBuyers = buyers !== undefined && buyers.length === 0
+  const { policies, policy: activePolicy, choose } = useActivePolicy()
 
   // The page search over the reported accounts (PortalSearch).
   const { query, setQuery } = usePageSearch('portal-overdues')
@@ -73,13 +63,13 @@ export function PortalOverduesPage() {
     t(`overdues.statuses.${n.status}`),
     n.limit_suspended ? t('portal.overdues.suspended') : null,
   ])
-  const [buyerId, setBuyerId] = useState('')
+  const [buyer, setBuyer] = useState<PickedBuyer | null>(null)
   const [firstDue, setFirstDue] = useState('')
   const [amount, setAmount] = useState('')
   const [error, setError] = useState<string | null>(null)
 
   const today = new Date().toISOString().slice(0, 10)
-  const ready = Boolean(buyerId && firstDue && (parseAmount(amount) ?? 0) > 0)
+  const ready = Boolean(buyer && firstDue && (parseAmount(amount) ?? 0) > 0)
 
   // The deadline and the verdict, computed here so the warning appears while
   // they fill the form in. Mirrors tci.noa_deadline.
@@ -116,56 +106,48 @@ export function PortalOverduesPage() {
             {t('portal.overdues.fileTitle')}
           </SectionTitle>
 
-          {noBuyers && (
-            <div className="mb-4">
-              <Callout
-                tone="info"
-                title={t('portal.overdues.noBuyers', { policy: activePolicy.policy_number })}
-                action={
-                  <LinkButton to="/portal/limits" variant="secondary" size="sm">
-                    {t('portal.overdues.toLimits')}
-                  </LinkButton>
-                }
-              />
+          {policies.length > 1 && (
+            <div className="mb-4 max-w-md">
+              <Field label={t('portal.limits.policy')}>
+                <PolicyChoice
+                  policies={policies}
+                  value={activePolicy.id}
+                  onChange={(id) => {
+                    choose(id)
+                    setBuyer(null)
+                  }}
+                />
+              </Field>
             </div>
           )}
           <div className="grid items-end gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-            {/* A form field, not a search: a client's own buyers with a limit
-                are a short list, so the plain Select is the picker here. The
-                page's one search is the field under the header. */}
+            {/* Any buyer: one sold to under the discretionary limit is
+                reported too, and late notice costs the cover all the same. */}
             <Field label={t('limits.fields.buyer')}>
-              <Select value={buyerId} disabled={noBuyers} onChange={(e) => setBuyerId(e.target.value)}>
-                <option value="">
-                  {noBuyers ? t('portal.overdues.noBuyersOption') : t('portal.declarations.pickBuyer')}
-                </option>
-                {(buyers ?? []).map((b) => (
-                  <option key={b.entity_id} value={b.entity_id}>
-                    {b.entity_name}
-                  </option>
-                ))}
-              </Select>
+              <BuyerPicker policyId={activePolicy.id} value={buyer} onChange={setBuyer} />
             </Field>
             <Field label={t('overdues.fields.firstDueDate')}>
-              <DateInput value={firstDue} max={today} onChange={setFirstDue} disabled={noBuyers} />
+              <DateInput value={firstDue} max={today} onChange={setFirstDue} />
             </Field>
             <Field label={t('overdues.fields.overdueAmount')}>
-              <AmountInput value={amount} onChange={setAmount} suffix={activePolicy.currency_code} disabled={noBuyers} />
+              <AmountInput value={amount} onChange={setAmount} suffix={activePolicy.currency_code} />
             </Field>
             <Button
               disabled={!ready}
               loading={file.isPending}
               title={ready ? undefined : t('portal.overdues.fillToFile')}
               onClick={() => {
+                if (!buyer) return
                 setError(null)
                 void file
                   .mutateAsync({
                     policy_id: activePolicy.id,
-                    entity_id: buyerId,
+                    entity_id: buyer.id,
                     first_due_date: firstDue,
                     overdue_amount: parseAmount(amount) ?? 0,
                   })
                   .then(() => {
-                    setBuyerId('')
+                    setBuyer(null)
                     setFirstDue('')
                     setAmount('')
                   })
@@ -178,7 +160,7 @@ export function PortalOverduesPage() {
 
           {/* What filing WILL do, said once the person is actually filing
               against a buyer — not as a standing alarm on an empty form. */}
-          {(lateness || buyerId) && (
+          {(lateness || buyer?.hasLimit) && (
             <div className="mt-4 flex flex-col gap-3">
               {lateness && (
                 <Callout
@@ -190,7 +172,7 @@ export function PortalOverduesPage() {
                   }
                 />
               )}
-              {buyerId && (
+              {buyer?.hasLimit && (
                 <Callout tone="warn" title={t('portal.overdues.suspensionTitle')}>
                   {t('portal.overdues.suspensionWarning')}
                 </Callout>

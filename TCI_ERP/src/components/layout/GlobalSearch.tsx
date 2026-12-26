@@ -8,7 +8,8 @@
  * time a small list under the field shows what the LAST term finds elsewhere
  * in the system — companies, policies, claims, submissions, sections — within
  * what the acting role may open. Enter opens the one exact match; ↑↓ and
- * Enter open any; Escape closes the list, a second Escape clears the field.
+ * Enter open any; on a filtered list Enter otherwise finishes the condition,
+ * which becomes a chip; Escape closes the list, a second one clears the field.
  * Ctrl/⌘ K puts the cursor here.
  */
 
@@ -24,16 +25,16 @@ import {
   FileText,
   FileWarning,
   Search,
-  X,
 } from 'lucide-react'
 
 import { useAuth } from '../../auth/AuthContext'
-import { lastTerm, normalizeSearch } from '../../lib/pageSearch'
+import { commitRest, lastTerm, normalizeSearch } from '../../lib/pageSearch'
 import { RequestEntityModal } from '../../features/data/RequestEntityModal'
 import { matchesQuery, paletteSources, sanitizeSearchTerm } from './commandPalette'
 import type { PaletteSource } from './commandPalette'
 import { useEntitySearch, useRecordSearch } from './globalSearchApi'
-import { SEARCH_FIELD_CLASS } from '../ui/searchField'
+import { FilterField } from './FilterField'
+import { SavedViewsMenu } from './SavedViewsMenu'
 import { Portal } from '../ui/Overlay'
 import { anchoredStyle, remToPx, useAnchoredPlacement, useLayerZ } from '../ui/overlayHooks'
 import { canAccessPath, navItemsForRoles } from './navigation'
@@ -197,12 +198,15 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
 
   /** Enter without a highlighted row: the one exact match, if there is one;
    * on a page that is not filtered by the search, the first match. */
-  const enter = () => {
+  const enter = (now: string) => {
     if (cursor >= 0) return go(hits[cursor])
+    const settled = lastTerm(now) === typed
     const needle = normalizeSearch(typed)
-    const exact = hits.filter((h) => h.kind !== 'request' && normalizeSearch(h.label) === needle)
+    const exact = hits.filter((h) => settled && h.kind !== 'request' && normalizeSearch(h.label) === needle)
     if (exact.length === 1) return go(exact[0])
-    if (!scope && hits[0] && hits[0].kind !== 'request') return go(hits[0])
+    if (!scope && settled && hits[0] && hits[0].kind !== 'request') return go(hits[0])
+    // On a filtered list Enter finishes the condition: it becomes a chip.
+    if (scope) setQuery(commitRest(now))
     setOpen(false)
   }
 
@@ -225,31 +229,28 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
   // scrolls the page sideways.
   return (
     <div ref={fieldRef} className="relative mr-auto flex h-11 min-w-32 flex-1 sm:max-w-3xl" data-tour="search">
-      <Search
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 left-4 size-[1.125rem] -translate-y-1/2 text-slate-500"
-      />
-      <input
-        ref={inputRef}
-        type="search"
+      <FilterField
+        query={query}
+        onQuery={(next) => {
+          setQuery(next)
+          setOpen(true)
+          if (!next) setExpanded(false)
+        }}
+        chips={Boolean(scope)}
+        inputRef={inputRef}
+        className="w-full"
         role="combobox"
         aria-expanded={showList}
         aria-controls="global-search-list"
         aria-autocomplete="list"
         aria-label={placeholder}
         data-global-search
-        value={query}
         placeholder={placeholder}
-        onChange={(e) => {
-          setQuery(e.target.value)
-          setOpen(true)
-          if (!e.target.value) setExpanded(false)
-        }}
         onFocus={() => {
           if (typed) setOpen(true)
         }}
         onBlur={() => window.setTimeout(() => setOpen(false), 120)}
-        onKeyDown={(e) => {
+        onKeyDown={(e, now) => {
           if (e.key === 'Escape') {
             if (showList) setOpen(false)
             else if (query) setQuery('')
@@ -264,26 +265,11 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
             setCursor((c) => Math.max(-1, c - 1))
           } else if (e.key === 'Enter') {
             e.preventDefault()
-            enter()
+            enter(now)
           }
         }}
-        className={`h-11 border-slate-200 pr-11 pl-11 ${SEARCH_FIELD_CLASS}`}
+        end={scope ? <span className="contents phone:hidden"><SavedViewsMenu /></span> : undefined}
       />
-      {query && (
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => {
-            setQuery('')
-            inputRef.current?.focus()
-          }}
-          aria-label={t('search.clear')}
-          title={t('search.clear')}
-          className="absolute top-1/2 right-3 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800"
-        >
-          <X className="size-4" />
-        </button>
-      )}
       {showSummary && place && (
         <Portal layer="dropdown">
         <button

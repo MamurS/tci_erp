@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
-import { emptyingTerm, filterByTerms, normalizeSearch, parseTerms, searchRows } from './pageSearch'
+import {
+  commitRest,
+  emptyingTerm,
+  filterByTerms,
+  joinQuery,
+  lastTerm,
+  normalizeSearch,
+  parseTerms,
+  searchRows,
+  splitQuery,
+  withoutChip,
+} from './pageSearch'
 
 interface Row {
   name: string
@@ -71,5 +82,32 @@ describe('filterByTerms', () => {
 
   it('an empty query leaves every row', () => {
     expect(searchRows(ROWS, '  ', fields)).toHaveLength(ROWS.length)
+  })
+})
+
+describe('the conditions as chips', () => {
+  it('what is before the last comma is a condition, the rest is being typed', () => {
+    expect(splitQuery('Samarkand, TCI-2026, U')).toEqual({ chips: ['Samarkand', 'TCI-2026'], rest: 'U' })
+    expect(splitQuery('Samarkand,')).toEqual({ chips: ['Samarkand'], rest: '' })
+    expect(splitQuery('Samarkand')).toEqual({ chips: [], rest: 'Samarkand' })
+  })
+
+  it('typing goes through unchanged, a space inside a term included', () => {
+    for (const typed of ['S', 'New Y', 'New ', 'A, B', 'A, New '])
+      expect(joinQuery(splitQuery(typed))).toBe(typed)
+  })
+
+  it('Enter makes a condition of what is typed, once', () => {
+    expect(commitRest('A, b')).toBe('A, b,')
+    expect(splitQuery(commitRest('A, b')).chips).toEqual(['A', 'b'])
+    expect(commitRest('A, a')).toBe('A,')
+    expect(commitRest('A,')).toBe('A,')
+    expect(lastTerm(commitRest('A, b'))).toBe('')
+  })
+
+  it('a condition is taken out by itself; the list is filtered by the rest', () => {
+    expect(withoutChip('A, B, c', 0)).toBe('B, c')
+    expect(withoutChip('A,', 0)).toBe('')
+    expect(searchRows(ROWS, withoutChip('Delcreda, DE, ', 1), fields)).toHaveLength(3)
   })
 })

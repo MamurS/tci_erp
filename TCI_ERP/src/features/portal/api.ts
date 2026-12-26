@@ -214,6 +214,69 @@ export function useEntitySearch(query: string) {
   })
 }
 
+/** The registry company each pasted row means: one exact match or none (0128). */
+export function useMatchBuyers(rows: readonly { name: string; registration_number: string | null }[]) {
+  return useQuery({
+    queryKey: ['portal', 'match-buyers', rows],
+    enabled: rows.length > 0,
+    staleTime: Infinity,
+    placeholderData: (before: Map<number, EntitySearchHit> | undefined) => before,
+    queryFn: async (): Promise<Map<number, EntitySearchHit>> => {
+      const found = new Map<number, EntitySearchHit>()
+      const chunks: number[] = []
+      for (let at = 0; at < rows.length; at += MATCH_AT_ONCE) chunks.push(at)
+      await Promise.all(
+        chunks.map(async (at) => {
+          const { data, error } = await tci().rpc('client_match_buyers', { p_rows: rows.slice(at, at + MATCH_AT_ONCE) })
+          if (error) throw error
+          for (const m of (data ?? []) as unknown as (Omit<EntitySearchHit, 'id'> & { ord: number; entity_id: string })[])
+            found.set(at + m.ord - 1, { id: m.entity_id, name: m.name, country_code: m.country_code, registration_number: m.registration_number })
+        }),
+      )
+      return found
+    },
+  })
+}
+const MATCH_AT_ONCE = 200
+
+export interface LimitListRow {
+  entity_id: string | null
+  proposed_name: string | null
+  registration_number: string | null
+  amount: number
+  payment_terms_days: number | null
+}
+export interface LimitListAnswer {
+  ord: number
+  kind: 'request' | 'proposal' | 'refused'
+  reason?: string
+}
+
+/** A list of limit requests; the answer says what became of each row. */
+export function useRequestLimits() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { policyId: string; rows: LimitListRow[] }): Promise<LimitListAnswer[]> => {
+      const { data, error } = await tci().rpc('client_request_limits', { p_policy_id: input.policyId, p_rows: input.rows })
+      if (error) throw error
+      return data as unknown as LimitListAnswer[]
+    },
+    onSuccess: () => invalidatePortal(queryClient),
+  })
+}
+
+/** Several turnover lines at once, all or none. */
+export function useSaveClientLines() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { declarationId: string; rows: { entity_id: string; turnover: number }[] }) => {
+      const { error } = await tci().rpc('client_save_declaration_lines', { p_declaration_id: input.declarationId, p_rows: input.rows })
+      if (error) throw error
+    },
+    onSuccess: () => invalidatePortal(queryClient),
+  })
+}
+
 export interface RequestLimitInput {
   policyId: string
   /** Set when the buyer was picked from the registry. */

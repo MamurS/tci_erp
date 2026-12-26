@@ -99,7 +99,7 @@ export interface PastedBuyer {
 const HEAD = {
   reg: /инн|стир|stir|бин|регистр|рег\. ?ном|reg|tax|vat|inn/i,
   days: /отсроч|срок|дн|days|terms|kun|muddat/i,
-  amount: /сумм|лимит|amount|limit|summa/i,
+  amount: /сумм|лимит|оборот|отгруз|реализ|amount|limit|turnover|sales|summa|aylanma/i,
   name: /наимен|назван|байер|покупат|организац|компан|name|buyer|company|debtor|bayer|tashkilot|nomi/i,
 }
 

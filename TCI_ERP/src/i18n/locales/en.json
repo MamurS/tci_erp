@@ -5019,7 +5019,9 @@
       "actions": {
         "declarePeriod": "Declare the last period",
         "submit": "Submit declaration"
-      }
+      },
+      "noLimit": "Without a limit of its own",
+      "otherHint": "Find a buyer without a limit by name or registration number (3 characters or more)."
     },
     "overdues": {
       "title": "Overdue accounts",
@@ -5039,10 +5041,7 @@
       },
       "listTitle": "Reported overdue accounts",
       "fillToFile": "Choose the buyer and enter the due date and the amount",
-      "suspensionTitle": "This buyer’s credit limit will be suspended",
-      "noBuyers": "No buyer has an active credit limit under policy {{policy}}, so there is no account to report yet.",
-      "noBuyersOption": "No buyer with an active limit",
-      "toLimits": "Credit limits"
+      "suspensionTitle": "This buyer’s credit limit will be suspended"
     },
     "premium": {
       "title": "Premium",
@@ -5353,6 +5352,50 @@
         "hint": "Premium account as at {{date}}: agree or say what differs",
         "action": "Answer"
       }
+    },
+    "list": {
+      "open": "List from Excel",
+      "title": {
+        "limits": "Request limits as a list",
+        "declaration": "Turnover as a list"
+      },
+      "paste": "Table rows",
+      "hint": {
+        "limits": "Copy the buyers, registration numbers, amounts and payment terms in days from Excel. The order of the columns does not matter.",
+        "declaration": "Copy the buyers, registration numbers and turnover of the period from Excel. The order of the columns does not matter."
+      },
+      "template": "Download a template",
+      "file": {
+        "limits": "Limit requests",
+        "declaration": "Turnover declaration"
+      },
+      "buyer": "Buyer",
+      "amount": {
+        "limits": "Limit amount",
+        "declaration": "Turnover"
+      },
+      "count": "{{count}} of {{of}} to send",
+      "tooMany": "At most {{count}} rows at a time",
+      "send": {
+        "limits_one": "Request {{count}} limit",
+        "limits_other": "Request {{count}} limits",
+        "declaration_one": "Enter {{count}} line",
+        "declaration_other": "Enter {{count}} lines"
+      },
+      "states": {
+        "ready": "Ready",
+        "identify": "We will identify the company",
+        "amount": "No amount",
+        "twice": "Repeated in the list",
+        "open": "Already has an open request",
+        "unknown": "Not in the registry"
+      },
+      "sent_one": "{{count}} request sent",
+      "sent_other": "{{count}} requests sent",
+      "sentHint": "Underwriting will come back to you with a decision on each buyer.",
+      "refused_one": "{{count}} request not accepted",
+      "refused_other": "{{count}} requests not accepted",
+      "matchFailed": "The buyers could not be checked against the registry. Try again."
     }
   },
   "declarations": {
@@ -7724,7 +7767,18 @@
     "elsewhere_one": "{{count}} result elsewhere in the system",
     "elsewhere_few": "{{count}} results elsewhere in the system",
     "elsewhere_many": "{{count}} results elsewhere in the system",
-    "elsewhere_other": "{{count}} results elsewhere in the system"
+    "elsewhere_other": "{{count}} results elsewhere in the system",
+    "conditions": "Search conditions",
+    "addCondition": "Another condition",
+    "removeCondition": "Remove the condition “{{term}}”",
+    "views": {
+      "title": "My views",
+      "empty": "Set up the list’s search and tab, then save them here under a name of your own.",
+      "name": "Name of the view",
+      "save": "Save",
+      "remove": "Delete the view “{{name}}”",
+      "failed": "The view could not be saved. Try again."
+    }
   },
   "risk": {
     "outlook": {

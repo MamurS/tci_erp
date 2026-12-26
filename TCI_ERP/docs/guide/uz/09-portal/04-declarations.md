@@ -16,6 +16,7 @@ Aylanma deklaratsiyasi yoki mukofot badalini to‘lash muddati keldi.
 2. Limitli bayer bo‘yicha aylanma to‘liq qoplanadi; limitsiz — diskretsion limit doirasida; qolgani sug‘urtalanmaydi.
 3. Qabul qilingandan keyin deklaratsiya o‘zgarmaydi: tuzatish yangi deklaratsiya bilan topshiriladi.
 4. {{ui:portal.nav.premium}}: badallar jadvali, hisob-fakturalar va kelib tushgan to‘lovlar.
+5. Butun aylanmani birdaniga kiritish mumkin — ochiq deklaratsiyada {{ui:portal.list.open}}. Limiti yo‘q bayerni nomi yoki STIR bo‘yicha toping. Polislar bir nechta bo‘lsa, avval polisni tanlang.
 
 ## Natija
 

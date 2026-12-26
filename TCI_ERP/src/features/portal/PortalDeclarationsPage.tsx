@@ -9,6 +9,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { FileSpreadsheet } from 'lucide-react'
 
 import {
   actionsCol,
@@ -25,7 +26,6 @@ import {
   parseAmount,
   RowActions,
   SectionTitle,
-  Select,
   Spinner,
   Table,
   Truncate,
@@ -37,7 +37,6 @@ import { classifyLine } from '../declarations/coverage'
 import { lastClosedPeriodStart } from '../declarations/period'
 import type { DeclarationFrequency } from '../declarations/types'
 import {
-  useClientDeclarableBuyers,
   useClientDeclarationLines,
   useClientDeclarations,
   useMyPolicies,
@@ -46,8 +45,12 @@ import {
   useSaveClientLine,
   useSubmitClientDeclaration,
 } from './api'
+import { BuyerListModal } from './BuyerListModal'
+import { BuyerPicker } from './BuyerPicker'
+import type { PickedBuyer } from './BuyerPicker'
+import { PolicyChoice, useActivePolicy } from './PolicyChoice'
 import { PortalNoMatches, PortalSearch } from './PortalSearch'
-import type { ClientDeclaration, ClientPolicy } from './types'
+import type { ClientDeclaration } from './types'
 import { refusalKey } from '../../lib/refusals'
 
 const STATUS_TONE: Record<ClientDeclaration['status'], 'neutral' | 'accent' | 'pos' | 'warn'> =
@@ -82,10 +85,11 @@ export function PortalDeclarationsPage() {
     t(`declarations.statuses.${d.status}`),
   ])
 
-  const activePolicy = useMemo(
-    () => (policies ?? []).find((p: ClientPolicy) => p.status === 'active') ?? null,
-    [policies],
-  )
+  // A policyholder may hold several policies: the period is declared under the
+  // one picked, and an open declaration is read under its own.
+  const { policies: activePolicies, policy: activePolicy, choose } = useActivePolicy()
+  const opened = (declarations ?? []).find((d) => d.id === openId) ?? null
+  const openedPolicy = opened ? (policies ?? []).find((p) => p.id === opened.policy_id) : activePolicy
 
   const run = (p: Promise<unknown>) => {
     setError(null)
@@ -112,9 +116,12 @@ export function PortalDeclarationsPage() {
         subtitle={t('portal.declarations.subtitle')}
         actions={
           activePolicy ? (
-            <Button onClick={startPeriod} loading={open.isPending}>
-              {t('portal.declarations.actions.declarePeriod')}
-            </Button>
+            <>
+              <PolicyChoice policies={activePolicies} value={activePolicy.id} onChange={choose} />
+              <Button onClick={startPeriod} loading={open.isPending}>
+                {t('portal.declarations.actions.declarePeriod')}
+              </Button>
+            </>
           ) : undefined
         }
       />
@@ -181,10 +188,11 @@ export function PortalDeclarationsPage() {
 
       {openId && (
         <DeclarationEditor
-          declaration={(declarations ?? []).find((d) => d.id === openId) ?? null}
+          key={openId}
+          declaration={opened}
           declarationId={openId}
-          policyId={activePolicy?.id}
-          discretionaryLimit={Number(activePolicy?.discretionary_limit ?? 0)}
+          policyId={openedPolicy?.id}
+          discretionaryLimit={Number(openedPolicy?.discretionary_limit ?? 0)}
           onSubmit={() => void run(submit.mutateAsync(openId))}
           submitting={submit.isPending}
           onError={setError}
@@ -214,11 +222,11 @@ function DeclarationEditor({
   const { t, i18n } = useTranslation()
   const locale = i18n.language
   const { data: lines } = useClientDeclarationLines(declarationId)
-  const { data: buyers } = useClientDeclarableBuyers(policyId)
   const save = useSaveClientLine()
   const remove = useDeleteClientLine()
 
-  const [buyerId, setBuyerId] = useState('')
+  const [buyer, setBuyer] = useState<PickedBuyer | null>(null)
+  const [listing, setListing] = useState(false)
   const [turnover, setTurnover] = useState('')
   const ref = useRef<HTMLDivElement>(null)
   const ccy = declaration?.currency_code ?? ''
@@ -235,10 +243,9 @@ function DeclarationEditor({
   // tci.classify_declaration_line exactly.
   const preview = useMemo(() => {
     const amount = parseAmount(turnover) ?? Number.NaN
-    if (!buyerId || !Number.isFinite(amount) || amount <= 0) return null
-    const hasLimit = (buyers ?? []).some((b) => b.entity_id === buyerId)
-    return classifyLine(hasLimit, amount, discretionaryLimit)
-  }, [buyerId, turnover, buyers, discretionaryLimit])
+    if (!buyer || !Number.isFinite(amount) || amount <= 0) return null
+    return classifyLine(buyer.hasLimit, amount, discretionaryLimit)
+  }, [buyer, turnover, discretionaryLimit])
 
   return (
     <div ref={ref} className="scroll-mt-6">
@@ -321,39 +328,33 @@ function DeclarationEditor({
         {editable && (
           <div className="mt-4 space-y-3 border-t border-slate-200 pt-4">
             <div className="flex flex-wrap items-end gap-3">
-              <Field label={t('limits.fields.buyer')}>
-                <Select value={buyerId} onChange={(e) => setBuyerId(e.target.value)}>
-                  <option value="">{t('portal.declarations.pickBuyer')}</option>
-                  {(buyers ?? []).map((b) => (
-                    <option key={b.entity_id} value={b.entity_id}>
-                      {b.entity_name} · {formatAmount(Number(b.approved_amount), locale)} {b.currency_code}
-                    </option>
-                  ))}
-                </Select>
+              <Field label={t('limits.fields.buyer')} className="min-w-72 flex-1">
+                <BuyerPicker policyId={policyId} value={buyer} onChange={setBuyer} />
               </Field>
               <Field label={t('declarations.fields.insurableTurnover')}>
                 <AmountInput value={turnover} onChange={setTurnover} suffix={declaration?.currency_code} />
               </Field>
               <Button
                 variant="secondary"
-                disabled={!buyerId || !((parseAmount(turnover) ?? 0) > 0)}
+                disabled={!buyer || !((parseAmount(turnover) ?? 0) > 0)}
                 loading={save.isPending}
                 onClick={() =>
+                  buyer &&
                   void save
                     .mutateAsync({
                       declaration_id: declarationId,
-                      entity_id: buyerId,
+                      entity_id: buyer.id,
                       turnover: parseAmount(turnover) ?? 0,
                       // The line shows at once with the split it will get.
                       preview: preview
                         ? {
-                            entity_name: (buyers ?? []).find((b) => b.entity_id === buyerId)?.entity_name ?? '',
+                            entity_name: buyer.name,
                             split: preview,
                           }
                         : undefined,
                     })
                     .then(() => {
-                      setBuyerId('')
+                      setBuyer(null)
                       setTurnover('')
                     })
                     .catch((e: unknown) =>
@@ -375,19 +376,32 @@ function DeclarationEditor({
               />
             )}
 
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-between gap-3">
+              <Button variant="secondary" onClick={() => setListing(true)}>
+                <FileSpreadsheet />
+                {t('portal.list.open')}
+              </Button>
               <Button
-              onClick={onSubmit}
-              loading={submitting}
-              disabled={!lines?.length}
-              title={lines?.length ? undefined : t('portal.declarations.noLines')}
-            >
+                onClick={onSubmit}
+                loading={submitting}
+                disabled={!lines?.length}
+                title={lines?.length ? undefined : t('portal.declarations.noLines')}
+              >
                 {t('portal.declarations.actions.submit')}
               </Button>
             </div>
           </div>
         )}
       </Card>
+      {listing && declaration && (
+        <BuyerListModal
+          kind="declaration"
+          declarationId={declarationId}
+          currency={declaration.currency_code}
+          period={formatPeriod(declaration.period_start, declaration.period_end, locale)}
+          onClose={() => setListing(false)}
+        />
+      )}
     </div>
   )
 }

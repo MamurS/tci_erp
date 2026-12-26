@@ -1500,6 +1500,14 @@ itself.
   before keep their grade and `engine_version`. The tool, the figures and what
   they do not show: `credit_engine/calibration/README.md`; `export.sql` makes the
   same corpus of our own buyers. The engine's own tests now run in CI
+- [x] Small conveniences from the audit (migration 0128, 2026-12-26): search
+  conditions are chips that come off one by one, and a list is kept as a named
+  view per person (`ui_saved_views`); the portal asks for limits and enters
+  turnover as a list from Excel, declares and reports overdue on buyers under
+  the discretionary limit, and works under the policy chosen. FIXES riding
+  along: the search lost letters typed fast; with several policies the portal
+  used only the first. See **Portal list rules** below.
+  `tests/db/lists_and_views.sql`, `e2e/shell/lists.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3855,6 +3863,22 @@ suggested period are `receivables/model.ts`; the figures are the database's.
 
 **0126 alone names a deletion** (the demo unload): the owner runs
 `docs/deploy/canonical-apply-0104-0126.sql`.
+
+### Portal list rules (migration 0128)
+
+**A list is many single requests, never a way around one.**
+`client_request_limits` calls the one-request function per row and answers per
+row (request, proposal, refused with its reason): one refusal stops nothing
+else. `client_save_declaration_lines` is all or none — a half-entered turnover
+would look complete.
+
+**Matching never guesses.** `client_match_buyers` returns a company only for an
+exact registration number, or a name that fits exactly one company; anything
+else is «Определим организацию» (limits) or left out (turnover).
+`portal/buyerList.ts` holds the row states and mirrors the bounds.
+
+**The search field shows what is typed at once** and tells the URL
+(`FilterField`): a field controlled by the router loses fast letters.
 
 ### Exchange rate rules (migration 0127)
 
