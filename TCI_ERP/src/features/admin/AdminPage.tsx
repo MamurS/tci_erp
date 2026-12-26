@@ -21,9 +21,10 @@ import { UsersRolesTab } from './UsersRolesTab'
 import { useAdminUsers } from './api'
 import { DemoDataTab } from '../demo'
 import { ReserveAssumptionsCard } from '../reserves/AssumptionsCard'
+import { RatesTab } from '../rates/RatesTab'
 import { TariffAssumptionsCard } from '../tariff/AssumptionsCard'
 
-type TabKey = 'users' | 'authorities' | 'risk' | 'tiers' | 'tariff' | 'reserves' | 'security' | 'demo'
+type TabKey = 'users' | 'authorities' | 'risk' | 'rates' | 'tiers' | 'tariff' | 'reserves' | 'security' | 'demo'
 
 export function AdminPage() {
   const { t } = useTranslation()
@@ -35,6 +36,7 @@ export function AdminPage() {
   const activeTab: TabKey =
     requested === 'authorities' ||
     requested === 'risk' ||
+    requested === 'rates' ||
     requested === 'tiers' ||
     requested === 'tariff' ||
     requested === 'reserves' ||
@@ -62,6 +64,7 @@ export function AdminPage() {
             { key: 'users', label: t('admin.tabs.users') },
             { key: 'authorities', label: t('admin.tabs.authorities') },
             { key: 'risk', label: t('admin.tabs.risk') },
+            { key: 'rates', label: t('rates.title') },
             { key: 'tiers', label: t('admin.tabs.tiers') },
             { key: 'tariff', label: t('tariff.tab') },
             { key: 'reserves', label: t('nav.reserves') },
@@ -88,6 +91,7 @@ export function AdminPage() {
             />
           </div>
         )}
+        {activeTab === 'rates' && <RatesTab />}
         {activeTab === 'authorities' && (
           <div className="flex flex-col gap-5">
             {/* Auto decisions (0061) are bounded by the same authority: an

@@ -13,6 +13,7 @@ import {
   containerEnvVars,
   forwardHeaders,
   isProxyFailure,
+  ratesRequest,
 } from '../src/forward.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -104,4 +105,13 @@ test('only a non-JSON 5xx is treated as the proxy failing', () => {
   assert.equal(isProxyFailure(500, 'application/json'), false) // the service's opaque 500
   assert.equal(isProxyFailure(504, 'application/json'), false) // the service's deadline
   assert.equal(isProxyFailure(404, 'text/plain'), false)
+})
+
+test('the scheduled rates request carries the key, and there is none without it', () => {
+  assert.equal(ratesRequest(undefined), null)
+  assert.equal(ratesRequest('  '), null)
+  const request = ratesRequest(' sb_secret_x ')
+  assert.equal(request?.method, 'POST')
+  assert.equal(new URL(request?.url ?? '').pathname, '/fx/refresh')
+  assert.equal(request?.headers.get('authorization'), 'Bearer sb_secret_x')
 })

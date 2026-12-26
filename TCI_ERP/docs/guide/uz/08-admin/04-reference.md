@@ -11,6 +11,14 @@ order: 4
 - Sanksiya ro‘yxatlari: ularni kredit tahlilchilar va administrator yuklaydi, kundalik yangilanish avtomatik ishlaydi.
 - Reyting modelining sektor va mamlakat bo‘yicha tuzatishlari, konsentratsiya chegarasi.
 
+## {{ui:rates.title}}
+
+Dastur har kuni soat 06:17 va 16:47 da Markaziy bank kurslarini o‘zi oladi. Ekranda har bir valyutaning amaldagi kursi, uning o‘zgarishi va grafigi ko‘rsatiladi.
+
+- {{ui:rates.refresh}} — Markaziy bankdan darhol so‘rash va o‘tkazib yuborilgan kunlarni yuklash.
+- {{ui:rates.manual.open}} — Markaziy bankda kursi yo‘q kun uchun kurs. Amaldagi kursni qo‘lda faqat administrator kiritadi; kredit bo‘limi hisobotni qayta hisoblash uchun o‘tgan sanaga kurs kiritishi mumkin.
+- Bayramlarda Markaziy bank kurs belgilamaydi: oxirgilari amalda qoladi.
+
 ## {{ui:admin.tabs.tiers}}
 
 Sug‘urtalangan aylanma va mukofot bo‘yicha bronza, kumush, oltin va platina darajalari chegaralari.

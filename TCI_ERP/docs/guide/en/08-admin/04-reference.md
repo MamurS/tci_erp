@@ -11,6 +11,14 @@ order: 4
 - Sanctions lists: credit analysts and the administrator import them; a daily update runs automatically.
 - Rating model adjustments by sector and country, the concentration threshold.
 
+## {{ui:rates.title}}
+
+Every day at 06:17 and 16:47 Tashkent time the application takes the Central Bank's rates by itself. The screen shows the rate in use for each currency, its change and a chart.
+
+- {{ui:rates.refresh}} — ask the Central Bank at once and load the days missed.
+- {{ui:rates.manual.open}} — a rate for a day the Central Bank has none for. Only an administrator enters the rate in use by hand; the credit department may enter one for a past date to convert statements.
+- The Central Bank sets no rates on holidays: the latest ones stay in use.
+
 ## {{ui:admin.tabs.tiers}}
 
 The thresholds of the bronze, silver, gold and platinum tiers by insured turnover and premium.

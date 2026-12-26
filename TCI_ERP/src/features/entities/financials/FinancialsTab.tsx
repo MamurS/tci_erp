@@ -3,11 +3,10 @@ import type { CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { Banknote, Check, Download, Files, Plus } from 'lucide-react'
+import { Check, Download, Files, Plus } from 'lucide-react'
 
 import {
   actionsCol,
-  AmountInput,
   Badge,
   Button,
   Callout,
@@ -22,7 +21,6 @@ import {
   Table,
   Tabs,
 } from '../../../components/ui'
-import { parseAmount } from '../../../components/ui/amount'
 import { formatAmount, formatDate } from '../../../lib/format'
 import { exportFileName, exportTableToExcel } from '../../../lib/exportTable'
 import { useAuth } from '../../../auth/AuthContext'
@@ -44,7 +42,8 @@ import { buildCashFlowColumns } from './cashflow'
 import { CashFlowTable } from './CashFlowTable'
 import { convertStatements, requiredRates } from './fx'
 import type { DisplayCurrency, RateNeed } from './fx'
-import { useFxRates, useSaveManualRate } from './fxApi'
+import { ManualRateDialog } from '../../rates/ManualRateDialog'
+import { useFxRates } from './fxApi'
 import { rateKey } from './fx'
 import { frameworkShort } from './frameworkText'
 import { useFrameworks, useTemplateFrameworkIndex } from './localApi'
@@ -392,57 +391,9 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
       )}
 
       {manualNeed && (
-        <ManualRateModal need={manualNeed} onClose={() => setManualNeed(null)} />
+        <ManualRateDialog need={{ ccy: manualNeed.currency_code, date: manualNeed.rate_date }} onClose={() => setManualNeed(null)} />
       )}
     </div>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Manual FX rate entry
-// ---------------------------------------------------------------------------
-
-function ManualRateModal({ need, onClose }: { need: RateNeed; onClose: () => void }) {
-  const { t, i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage ?? 'en'
-  const [raw, setRaw] = useState('')
-  const save = useSaveManualRate()
-  const rate = parseAmount(raw) ?? Number.NaN
-  const valid = Number.isFinite(rate) && rate > 0
-
-  return (
-    <Modal
-      icon={<Banknote />}
-      open
-      onClose={onClose}
-      title={t('fin.fx.manualTitle', { ccy: need.currency_code, date: formatDate(need.rate_date, locale) })}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button
-            disabled={!valid}
-            loading={save.isPending}
-            onClick={() => {
-              void save.mutateAsync({ need, rate }).then(onClose)
-            }}
-          >
-            {t('common.save')}
-          </Button>
-        </>
-      }
-    >
-      <p className="mb-3 text-small text-slate-500">{t('fin.fx.manualHint')}</p>
-      <AmountInput
-        decimals={6}
-        value={raw}
-        onChange={setRaw}
-        suffix="UZS"
-        placeholder={t('fin.fx.manualPlaceholder', { ccy: need.currency_code })}
-        autoFocus
-      />
-    </Modal>
   )
 }
 

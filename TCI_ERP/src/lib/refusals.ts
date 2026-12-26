@@ -56,6 +56,12 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'statement_empty', key: 'receivables.errors.statementEmpty' },
   { fragment: 'statement_answered', key: 'receivables.errors.statementAnswered' },
   { fragment: 'statement_comment', key: 'receivables.errors.statementComment' },
+  // exchange rates (0127)
+  { fragment: 'fx_currency_unknown', key: 'rates.errors.currency' },
+  { fragment: 'fx_rate_invalid', key: 'rates.errors.rate' },
+  { fragment: 'fx_date_future', key: 'rates.errors.dateFuture' },
+  { fragment: 'fx_cbu_rate_exists', key: 'rates.errors.cbuExists' },
+  { fragment: 'fx_current_rate_admin_only', key: 'rates.errors.adminOnly' },
   // the tariff (0120)
   { fragment: 'tariff_assumptions_invalid', key: 'tariff.errors.assumptions' },
   // reserves (0117)

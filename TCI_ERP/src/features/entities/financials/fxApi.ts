@@ -1,8 +1,9 @@
-/** FX rates data access: tci.fx_rates cache + CBU fetch via the analytics
- * service proxy (/fx) + manual entries. */
+/** Rates at a statement's date: stored ones first, then the Central Bank's
+ * through the analytics service, which stores the whole day itself (0127). */
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 
+import { analyticsCall } from '../../../lib/provisioning'
 import { tci } from '../../../lib/supabase'
 import { rateKey } from './fx'
 import type { RateNeed } from './fx'
@@ -40,36 +41,31 @@ async function fetchStoredRates(needs: RateNeed[]): Promise<Map<string, FxRateRo
   return map
 }
 
-async function fetchCbuRate(need: RateNeed): Promise<number | null> {
+/** One day, stored by the service. Where it cannot store (the demo site has no
+ * service of its own), the single rate is still shown, just not kept. */
+async function fetchCbuDay(date: string, currencies: string[]): Promise<Record<string, number>> {
   try {
-    const response = await fetch(
-      `${ANALYTICS_URL}/fx?ccy=${encodeURIComponent(need.currency_code)}&date=${need.rate_date}`,
-    )
+    const day = await analyticsCall<{ rates_to_uzs: Record<string, number> }>(`/fx/day?date=${date}`, { method: 'POST' })
+    return day.rates_to_uzs
+  } catch {
+    const single = await Promise.all(currencies.map(async (ccy) => [ccy, await fetchCbuRate(ccy, date)] as const))
+    return Object.fromEntries(single.filter((r): r is readonly [string, number] => r[1] !== null))
+  }
+}
+
+async function fetchCbuRate(ccy: string, date: string): Promise<number | null> {
+  try {
+    const response = await fetch(`${ANALYTICS_URL}/fx?ccy=${encodeURIComponent(ccy)}&date=${date}`)
     if (!response.ok) return null
-    const body = (await response.json()) as { rate_to_uzs: number }
-    return body.rate_to_uzs
+    return ((await response.json()) as { rate_to_uzs: number }).rate_to_uzs
   } catch {
     return null
   }
 }
 
-async function cacheRate(need: RateNeed, rate: number, source: 'cbu' | 'manual'): Promise<void> {
-  await tci()
-    .from('fx_rates')
-    .upsert(
-      {
-        currency_code: need.currency_code,
-        rate_to_uzs: rate,
-        rate_date: need.rate_date,
-        source,
-      },
-      { onConflict: 'currency_code,rate_date,source' },
-    )
-}
-
 /**
  * Resolve all needed rates: stored first, then CBU via the analytics proxy
- * (caching successes). Returns the lookup map; pairs still missing need
+ * (which stores the day). Returns the lookup map; pairs still missing need
  * manual entry.
  */
 export function useFxRates(needs: RateNeed[]) {
@@ -93,27 +89,16 @@ export function useFxRates(needs: RateNeed[]) {
         else unresolved.push(need)
       }
 
+      const dates = [...new Set(unresolved.map((n) => n.rate_date))]
       await Promise.all(
-        unresolved.map(async (need) => {
-          const rate = await fetchCbuRate(need)
-          if (rate !== null) {
-            result[rateKey(need.currency_code, need.rate_date)] = rate
-            await cacheRate(need, rate, 'cbu').catch(() => undefined)
-          }
+        dates.map(async (date) => {
+          const wanted = unresolved.filter((n) => n.rate_date === date).map((n) => n.currency_code)
+          const day = await fetchCbuDay(date, wanted)
+          for (const ccy of wanted) if (day[ccy]) result[rateKey(ccy, date)] = day[ccy]
         }),
       )
       return result
     },
-  })
-}
-
-export function useSaveManualRate() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: async (input: { need: RateNeed; rate: number }) => {
-      await cacheRate(input.need, input.rate, 'manual')
-    },
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['fx'] }),
   })
 }
 

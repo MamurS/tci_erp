@@ -109,3 +109,15 @@ export function containerEnvVars(
 export function isProxyFailure(status: number, contentType: string | null): boolean {
   return status >= 500 && !(contentType ?? '').toLowerCase().includes('application/json')
 }
+
+/** The scheduled request that stores the Central Bank's rates, or null while
+ * the service key is not set. The host is a placeholder: the request goes to
+ * the container binding, never to the network. */
+export function ratesRequest(serviceKey: string | undefined): Request | null {
+  const key = (serviceKey ?? '').trim()
+  if (!key) return null
+  return new Request('http://container/fx/refresh', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${key}` },
+  })
+}

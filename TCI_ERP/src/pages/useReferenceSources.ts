@@ -1,6 +1,7 @@
 /** The outside data the decisions rest on, and whether each is current: the
  * sanctions lists, the OECD country list and the exchange rates. The lists'
- * own views say when they are stale; a rate is judged by its day. */
+ * own views say when they are stale; the rates by when the Central Bank was
+ * last asked, since it sets none on holidays. */
 
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -29,14 +30,17 @@ export function useReferenceSources(): { data: ReferenceSource[] | undefined; is
   const countries = useCountryRisk()
   const fx = useQuery({
     queryKey: ['fx-latest', 'any'],
-    queryFn: async (): Promise<string | null> => {
-      const { data, error } = await tci()
-        .from('fx_rates')
-        .select('rate_date')
-        .order('rate_date', { ascending: false })
-        .limit(1)
-      if (error) throw error
-      return ((data ?? [])[0]?.rate_date as string | undefined) ?? null
+    queryFn: async (): Promise<{ date: string | null; checked: string | null }> => {
+      const [rate, feed] = await Promise.all([
+        tci().from('fx_rates').select('rate_date').order('rate_date', { ascending: false }).limit(1),
+        tci().from('fx_feed_days').select('checked_at').order('checked_at', { ascending: false }).limit(1),
+      ])
+      if (rate.error) throw rate.error
+      if (feed.error) throw feed.error
+      return {
+        date: ((rate.data ?? [])[0]?.rate_date as string | undefined) ?? null,
+        checked: ((feed.data ?? [])[0]?.checked_at as string | undefined) ?? null,
+      }
     },
   })
   const isError = lists.isError || countries.isError || fx.isError
@@ -46,8 +50,9 @@ export function useReferenceSources(): { data: ReferenceSource[] | undefined; is
     {
       key: 'fx',
       name: t('dashboard.board.fxRates'),
-      date: fx.data,
-      state: fxState(fx.data, todayIso()),
+      date: fx.data.date,
+      state: fxState(fx.data.date, fx.data.checked, todayIso()),
+      to: '/admin?tab=rates',
     },
     ...lists.data
       .filter((l) => l.required || l.import_id !== null)
