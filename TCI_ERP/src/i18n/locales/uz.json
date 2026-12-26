@@ -797,6 +797,7 @@
       "severe_decline": "kuchli pasayish",
       "strong_decline": "sezilarli pasayish",
       "decline": "pasayish",
+      "mild_decline": "biroz pasayish",
       "growth": "o‘sish",
       "no_debt": "qarzsiz",
       "elevated": "ko‘tarilgan",

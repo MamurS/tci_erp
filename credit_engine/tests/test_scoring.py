@@ -40,12 +40,14 @@ class TestScoreTables:
 
     def test_negative_values_hit_first_band(self) -> None:
         assert NET_PROFITABILITY.score(-0.5) == (99, "deep_loss")
-        assert CURRENT_RATIO.score(-1.0) == (84, "negative")
+        assert CURRENT_RATIO.score(-1.0) == (94, "negative")
 
     def test_grade_bands(self) -> None:
         assert grade_for(5).code == "A1"
-        assert grade_for(25).code == "A2"
-        assert grade_for(40.5).code == "B2"
+        assert grade_for(30).code == "A1"
+        assert grade_for(38).code == "A2"
+        assert grade_for(46).code == "B1"
+        assert grade_for(46.5).code == "B2"
         assert grade_for(76).code == "D"
         assert grade_for(76).risk_coefficient == 0.0
 
@@ -167,7 +169,7 @@ class TestAdjustmentRules:
         )
         rating = calculate_rating(company, inputs_for(company))
         d2e = next(f for f in rating.factors if f.factor == "debt_to_equity")
-        assert d2e.weight == pytest.approx(1.0)  # base 2 halved
+        assert d2e.weight == pytest.approx(0.5)  # base 1 halved
 
 
 class TestNegativeDenominators:

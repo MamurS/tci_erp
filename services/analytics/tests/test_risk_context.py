@@ -79,16 +79,16 @@ class TestNoContextRegression:
         assert response.content + b"\n" == golden(f"credit_limit_{name}.json")
 
     def test_engine_version_is_the_bumped_one(self) -> None:
-        assert engine_version == "0.3.0"
-        assert client.get("/health").json()["engine_version"] == "0.3.0"
+        assert engine_version == "0.4.0"
+        assert client.get("/health").json()["engine_version"] == "0.4.0"
 
 
 class TestRating:
     def test_neutral_context_keeps_the_grade(self) -> None:
         plain = client.post("/rating", json=payload()).json()
         body = client.post("/rating", json=payload(risk_context=risk_context())).json()
-        assert body["grade"] == plain["grade"] == "B2"
-        assert body["base_grade"] == "B2"
+        assert body["grade"] == plain["grade"] == "B1"
+        assert body["base_grade"] == "B1"
         assert body["score"] == plain["score"]
         assert body["effective_score"] == plain["score"]
         assert [line["code"] for line in body["risk_adjustments"]] == [
@@ -100,14 +100,14 @@ class TestRating:
     def test_sector_a_notches_up(self) -> None:
         body = client.post("/rating", json=payload(risk_context=risk_context(sector_grade="A")))
         rating = body.json()
-        assert rating["base_grade"] == "B2"
-        assert rating["grade"] == "B1"
-        assert rating["grade_label_key"] == "grade.good"
-        assert grade_for(rating["effective_score"]).code == "B1"
+        assert rating["base_grade"] == "B1"
+        assert rating["grade"] == "A2"
+        assert rating["grade_label_key"] == "grade.very_good"
+        assert grade_for(rating["effective_score"]).code == "A2"
 
     def test_sector_d_notches_down(self) -> None:
         body = client.post("/rating", json=payload(risk_context=risk_context(sector_grade="D")))
-        assert body.json()["grade"] == "C2"
+        assert body.json()["grade"] == "C1"
 
     def test_country_7_caps_at_c1(self) -> None:
         body = client.post(
@@ -118,7 +118,7 @@ class TestRating:
             "code": "grade_cap",
             "cap_grade": "C1",
             "cap_sources": ["country"],
-            "from_grade": "B1",
+            "from_grade": "A2",
             "to_grade": "C1",
         }
 
@@ -134,8 +134,8 @@ class TestRating:
         zero = risk_context(sector_grade=None, country_category=0, adjustments=table)
         a = client.post("/rating", json=payload(risk_context=unclassified)).json()
         b = client.post("/rating", json=payload(risk_context=zero)).json()
-        assert a["grade"] == "C1"
-        assert b["grade"] == "B1"
+        assert a["grade"] == "B2"
+        assert b["grade"] == "A2"
         assert a["risk_adjustments"][0]["country_key"] == "unclassified"
         assert a["risk_adjustments"][0]["country_category"] is None
 
@@ -171,20 +171,20 @@ class TestCreditLimit:
         plain = self.limit(None)
         body = self.limit(risk_context())
         assert body["suggested_limit"] == plain["suggested_limit"]
-        assert body["base_grade"] == body["grade"] == "B2"
+        assert body["base_grade"] == body["grade"] == "B1"
 
     def test_upgrade_raises_the_limit(self) -> None:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="A"))
-        assert body["grade"] == "B1"
+        assert body["grade"] == "A2"
         assert body["trace"][0]["components"]["risk_coefficient"] == 1.0
         assert body["suggested_limit"] > plain["suggested_limit"]
 
     def test_downgrade_lowers_the_limit(self) -> None:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="C"))
-        assert body["grade"] == "C1"
-        assert body["trace"][0]["components"]["risk_coefficient"] == 0.4
+        assert body["grade"] == "B2"
+        assert body["trace"][0]["components"]["risk_coefficient"] == 0.7
         assert body["suggested_limit"] < plain["suggested_limit"]
 
     def test_cap_drives_the_limit(self) -> None:

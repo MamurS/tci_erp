@@ -1489,8 +1489,17 @@ itself.
   сейчас» and a rate typed by hand. FIX riding along: whoever writes ratings
   could store a "Central Bank" rate of their own and so move every authority.
   See **Exchange rate rules** below. `tests/db/cbu_rates.sql`,
-  `e2e/shell/rates.spec.ts`. **Canonical: not applied yet** — at merge. The
+  `e2e/shell/rates.spec.ts`. **Canonical: 0127 applied 2026-12-26 AT MERGE**
+  (ledger text md5-identical to the file; functions and policies identical to a
+  local replay; smoke with role impersonation and a forced rollback). The
   regulator's reports planned next were dropped by the owner the same day
+- [x] The rating model calibrated (credit_engine 0.4.0, 2026-12-26; NO
+  migration): measured on 122,000 public company-years with known failures,
+  then the weights, three tables, the bounds of A1 / A2 / B1 (30 / 38 / 46; A1
+  could not be reached before) and the limit coefficients moved. Ratings stored
+  before keep their grade and `engine_version`. The tool, the figures and what
+  they do not show: `credit_engine/calibration/README.md`; `export.sql` makes the
+  same corpus of our own buyers. The engine's own tests now run in CI
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)

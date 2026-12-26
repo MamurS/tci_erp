@@ -42,7 +42,7 @@ Development:
 
 ```bash
 uv sync            # create venv, install deps
-uv run pytest      # 58 tests
+uv run pytest
 uv run ruff check .
 uv run mypy        # strict
 ```
@@ -66,11 +66,11 @@ weighted average:
 
 | Factor | Base weight | Factor | Base weight |
 |---|---|---|---|
-| equity_ratio | 8 | current_ratio | 3 |
-| net_profitability | 7 | revenue_usd (scale) | 3 |
-| interest_coverage | 6 | total_assets_dynamic | 3 |
-| revenue_dynamic | 5 | debt_to_equity | 2 |
-| debt_to_ebit | 4 | cash_conversion_cycle | 2 |
+| equity_ratio | 9 | current_ratio | 6 |
+| net_profitability | 9 | revenue_usd (scale) | 3 |
+| interest_coverage | 5 | total_assets_dynamic | 5 |
+| revenue_dynamic | 5 | debt_to_equity | 1 |
+| debt_to_ebit | 2 | cash_conversion_cycle | 2 |
 | | | interest_coverage_dynamic | 2 |
 | | | debt_to_assets | 1 |
 | | | age_years | 1 |
@@ -102,9 +102,9 @@ Grade bands (aligned with the limit model's risk coefficients):
 
 | Score | Grade | RC | | Score | Grade | RC |
 |---|---|---|---|---|---|---|
-| ≤10 | A1 | 1.5 | | ≤55 | B2 | 0.7 |
-| ≤25 | A2 | 1.2 | | ≤65 | C1 | 0.4 |
-| ≤40 | B1 | 1.0 | | ≤75 | C2 | 0.15 |
+| ≤30 | A1 | 1.2 | | ≤55 | B2 | 0.7 |
+| ≤38 | A2 | 1.0 | | ≤65 | C1 | 0.4 |
+| ≤46 | B1 | 0.85 | | ≤75 | C2 | 0.15 |
 | | | | | >75 | D | 0 — no credit |
 
 #### Sector grade and country risk category (`risk_context.py`, since 0.2.0)
@@ -244,6 +244,9 @@ live limits to preserve):
 11. Debt over a negative EBIT or negative equity takes the worst score of its
     table (since 0.3.0; legacy read the ratio below zero as "minimal debt",
     better than any solvent borrower). Without debt nothing changes.
+12. The weights, three tables and the grade bounds are calibrated on known
+    failures (since 0.4.0, `calibration/README.md`): the legacy A1 could not
+    be reached by any company, and the fastest growth was scored the best.
 
 ## FastAPI service (`credit_engine_api`)
 
