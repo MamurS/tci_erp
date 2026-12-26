@@ -1478,8 +1478,11 @@ itself.
   премии» (`/premium`; the bank statements moved there from «Полисы»). FIXES
   riding along: additional premium could be neither billed nor paid; a
   corrected declaration's premium counted twice. See **Premium account rules**
-  below. `tests/db/receivables.sql`, `e2e/shell/premium.spec.ts`. **Canonical: not applied yet** — 0123–0125 at merge,
-  0126 by the owner (`docs/deploy/canonical-apply-0104-0126.sql`)
+  below. `tests/db/receivables.sql`, `e2e/shell/premium.spec.ts`. **Canonical: 0123–0125 applied
+  2026-12-26 AT MERGE** (ledger texts md5-identical to the files; every function
+  identical to a local replay before and after; smoke with role impersonation
+  and a forced rollback); 0126 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [x] The Central Bank's rates by themselves (migration 0127, owner 2026-12-26):
   the analytics service takes them twice a day and fills the days missed;
   Admin › «Курсы валют» shows the rate in use, its move, a chart, «Обновить
