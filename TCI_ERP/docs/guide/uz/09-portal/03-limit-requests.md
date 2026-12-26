@@ -17,6 +17,7 @@ Yangi bayerga limit yoki avvalgi bayerga boshqa limit kerak.
 3. Anderrayting so‘rovni ishga olmaguncha uni **o‘zgartirish** mumkin — {{ui:portal.limits.change.action}} — summa, muddat yoki asoslash.
 4. Shundan keyin o‘zgartirish — bu almashtirish: oldingi so‘rov qaytarib olinadi va bir vaqtda yangisi yuboriladi.
 5. Istalgan ochiq so‘rovni **qaytarib olish** mumkin — {{ui:portal.limits.change.withdraw}}.
+6. Birdaniga ko‘p bayer — {{ui:portal.list.open}}: jadval qatorlarini qo‘ying yoki faylni oching. Yuborishdan oldin har bir qator bilan nima bo‘lishi ko‘rinadi.
 
 ## Natija
 

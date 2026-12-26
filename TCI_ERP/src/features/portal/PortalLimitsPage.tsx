@@ -10,7 +10,7 @@
  * as «0 USD» with a validity date: a policyholder who takes it for a live
  * limit keeps shipping on cover that no longer exists. */
 
-import { Files, Undo2 } from 'lucide-react'
+import { Files, FileSpreadsheet, Undo2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -46,6 +46,7 @@ import {
   useMyPolicies,
   useWithdrawLimitRequest,
 } from './api'
+import { BuyerListModal } from './BuyerListModal'
 import { ChangeLimitRequestModal } from './ChangeLimitRequestModal'
 import { PortalNoMatches, PortalSearch } from './PortalSearch'
 import { RequestLimitModal } from './RequestLimitModal'
@@ -75,6 +76,7 @@ export function PortalLimitsPage() {
 
   const [historyFor, setHistoryFor] = useState<ClientLimit | null>(null)
   const [asking, setAsking] = useState(false)
+  const [listing, setListing] = useState(false)
   const [changing, setChanging] = useState<ClientLimitRequest | null>(null)
   const [withdrawing, setWithdrawing] = useState<ClientLimitRequest | null>(null)
   const [withdrawReason, setWithdrawReason] = useState('')
@@ -155,14 +157,25 @@ export function PortalLimitsPage() {
         title={t('portal.limits.title')}
         subtitle={t('portal.limits.subtitle')}
         actions={
-          <Button
-            data-tour="portal-request-limit"
-            disabled={!activePolicies.length}
-            title={activePolicies.length ? undefined : t('portal.limits.needsActivePolicy')}
-            onClick={() => setAsking(true)}
-          >
-            {t('portal.limits.request')}
-          </Button>
+          <>
+            <Button
+              variant="secondary"
+              disabled={!activePolicies.length}
+              title={activePolicies.length ? undefined : t('portal.limits.needsActivePolicy')}
+              onClick={() => setListing(true)}
+            >
+              <FileSpreadsheet />
+              {t('portal.list.open')}
+            </Button>
+            <Button
+              data-tour="portal-request-limit"
+              disabled={!activePolicies.length}
+              title={activePolicies.length ? undefined : t('portal.limits.needsActivePolicy')}
+              onClick={() => setAsking(true)}
+            >
+              {t('portal.limits.request')}
+            </Button>
+          </>
         }
       />
 
@@ -335,6 +348,7 @@ export function PortalLimitsPage() {
       </Card>
 
       {asking && <RequestLimitModal policies={activePolicies} open onClose={() => setAsking(false)} />}
+      {listing && <BuyerListModal kind="limits" policies={activePolicies} onClose={() => setListing(false)} />}
       {changing && changeMode(changing) && (
         <ChangeLimitRequestModal
           request={changing}

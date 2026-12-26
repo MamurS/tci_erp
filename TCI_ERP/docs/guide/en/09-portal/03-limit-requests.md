@@ -17,6 +17,7 @@ You need a limit on a new buyer, or a different limit on a known one.
 3. While underwriting has not taken the request, you can **change** it — {{ui:portal.limits.change.action}} — the amount, the terms or the justification.
 4. After that, a change is a replacement: the old request is withdrawn and a new one sent at the same time.
 5. Any open request can be **withdrawn** — {{ui:portal.limits.change.withdraw}}.
+6. Many buyers at once — {{ui:portal.list.open}}: paste the table rows or open a file. Each row shows what will happen to it before anything is sent.
 
 ## Result
 

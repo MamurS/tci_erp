@@ -13,6 +13,11 @@ There is **one search field** — in the top bar. It searches the whole system a
 2. Type a company name, a policy, claim or submission number, a registration number or a country.
 3. Separate several terms with commas — they apply in order, each narrowing what the previous left: "Samarkand, TCI-2026, UZ".
 4. Pick a result from the list, or press <kbd>Enter</kbd> to filter the open page.
+5. A finished term becomes a chip in the field: its cross removes that one only, <kbd>Backspace</kbd> in an empty field removes the last.
+
+## My views
+
+Keep a list you come back to under a name of your own: the bookmark at the end of the field › {{ui:search.views.save}}. A view remembers the terms and the list's tab, only you see it, and it is there on any computer.
 
 ## Rules
 

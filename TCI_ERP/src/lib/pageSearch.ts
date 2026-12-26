@@ -109,3 +109,35 @@ export function lastTerm(query: string): string {
   const parts = query.split(',')
   return (parts[parts.length - 1] ?? '').trim()
 }
+
+/** A query as it is shown in the field: the finished conditions, each its own
+ * chip, and the text still being typed after the last comma. */
+export interface QueryParts {
+  chips: string[]
+  rest: string
+}
+
+export function splitQuery(query: string): QueryParts {
+  const parts = query.split(',')
+  const rest = (parts.pop() ?? '').trimStart()
+  return { chips: parts.map((p) => p.trim()).filter(Boolean), rest }
+}
+
+/** Back to one query. A comma after the last chip keeps it a chip. */
+export function joinQuery({ chips, rest }: QueryParts): string {
+  return chips.length ? `${chips.join(', ')}, ${rest}`.trimEnd() + (rest.endsWith(' ') ? ' ' : '') : rest
+}
+
+/** What is typed becomes a condition of its own (Enter). */
+export function commitRest(query: string): string {
+  const { chips, rest } = splitQuery(query)
+  const term = rest.trim()
+  if (!term) return query
+  const known = chips.some((c) => normalizeSearch(c) === normalizeSearch(term))
+  return joinQuery({ chips: known ? chips : [...chips, term], rest: '' })
+}
+
+export function withoutChip(query: string, index: number): string {
+  const { chips, rest } = splitQuery(query)
+  return joinQuery({ chips: chips.filter((_, i) => i !== index), rest })
+}

@@ -5019,7 +5019,9 @@
       "actions": {
         "declarePeriod": "O‘tgan davrni deklaratsiya qilish",
         "submit": "Deklaratsiyani topshirish"
-      }
+      },
+      "noLimit": "Alohida limitsiz",
+      "otherHint": "Limiti yo‘q bayerni nomi yoki STIR bo‘yicha toping (kamida 3 belgi)."
     },
     "overdues": {
       "title": "Muddati o‘tgan qarzlar",
@@ -5039,10 +5041,7 @@
       },
       "listTitle": "Bildirilgan muddati o‘tgan qarzlar",
       "fillToFile": "Bayerni tanlang, muddat va summani kiriting",
-      "suspensionTitle": "Bu bayerning kredit limiti to‘xtatiladi",
-      "noBuyers": "{{policy}} polisi bo‘yicha amaldagi kredit limitiga ega bayer yo‘q, shu sababli hozircha muddati o‘tgan qarz haqida xabar beriladigan bayer yo‘q.",
-      "noBuyersOption": "Amaldagi limitga ega bayer yo‘q",
-      "toLimits": "Kredit limitlari"
+      "suspensionTitle": "Bu bayerning kredit limiti to‘xtatiladi"
     },
     "premium": {
       "title": "Sug‘urta mukofoti",
@@ -5353,6 +5352,50 @@
         "hint": "{{date}} holatiga mukofot hisob-kitobi: rozilik bering yoki farqni ko‘rsating",
         "action": "Javob berish"
       }
+    },
+    "list": {
+      "open": "Excel ro‘yxati",
+      "title": {
+        "limits": "Limitlarni ro‘yxat bilan so‘rash",
+        "declaration": "Aylanmani ro‘yxat bilan kiritish"
+      },
+      "paste": "Jadval qatorlari",
+      "hint": {
+        "limits": "Exceldan bayerlar, STIR, summalar va kunlardagi to‘lov muddatini nusxalang. Ustunlar tartibi muhim emas.",
+        "declaration": "Exceldan bayerlar, STIR va davr aylanmasini nusxalang. Ustunlar tartibi muhim emas."
+      },
+      "template": "Namunani yuklab olish",
+      "file": {
+        "limits": "Limit so‘rovlari",
+        "declaration": "Aylanma deklaratsiyasi"
+      },
+      "buyer": "Bayer",
+      "amount": {
+        "limits": "Limit summasi",
+        "declaration": "Aylanma"
+      },
+      "count": "Yuborishga tayyor: {{count}} / {{of}}",
+      "tooMany": "Bir martada ko‘pi bilan {{count}} qator",
+      "send": {
+        "limits_one": "{{count}} ta limit so‘rash",
+        "limits_other": "{{count}} ta limit so‘rash",
+        "declaration_one": "{{count}} qatorni kiritish",
+        "declaration_other": "{{count}} qatorni kiritish"
+      },
+      "states": {
+        "ready": "Tayyor",
+        "identify": "Tashkilotni aniqlaymiz",
+        "amount": "Summa yo‘q",
+        "twice": "Ro‘yxatda takrorlangan",
+        "open": "Ochiq so‘rov allaqachon bor",
+        "unknown": "Reestrda yo‘q"
+      },
+      "sent_one": "{{count}} ta so‘rov yuborildi",
+      "sent_other": "{{count}} ta so‘rov yuborildi",
+      "sentHint": "Anderrayting har bir bayer bo‘yicha qaror bilan sizga qaytadi.",
+      "refused_one": "{{count}} ta so‘rov qabul qilinmadi",
+      "refused_other": "{{count}} ta so‘rov qabul qilinmadi",
+      "matchFailed": "Bayerlarni reestr bilan solishtirib bo‘lmadi. Qayta urinib ko‘ring."
     }
   },
   "declarations": {
@@ -7724,7 +7767,18 @@
     "elsewhere_one": "Boshqa bo‘limlarda {{count}} ta natija",
     "elsewhere_few": "Boshqa bo‘limlarda {{count}} ta natija",
     "elsewhere_many": "Boshqa bo‘limlarda {{count}} ta natija",
-    "elsewhere_other": "Boshqa bo‘limlarda {{count}} ta natija"
+    "elsewhere_other": "Boshqa bo‘limlarda {{count}} ta natija",
+    "conditions": "Qidiruv shartlari",
+    "addCondition": "Yana bir shart",
+    "removeCondition": "«{{term}}» shartini olib tashlash",
+    "views": {
+      "title": "Mening ko‘rinishlarim",
+      "empty": "Ro‘yxat qidiruvi va bo‘limini sozlang, so‘ng ularni shu yerda o‘z nomingiz bilan saqlang.",
+      "name": "Ko‘rinish nomi",
+      "save": "Saqlash",
+      "remove": "«{{name}}» ko‘rinishini o‘chirish",
+      "failed": "Ko‘rinishni saqlab bo‘lmadi. Qayta urinib ko‘ring."
+    }
   },
   "risk": {
     "outlook": {
