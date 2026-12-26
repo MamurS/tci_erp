@@ -29,6 +29,7 @@ export const NOTICE_KINDS = [
   'claim_paid',
   'premium_invoiced',
   'premium_overdue',
+  'premium_statement',
   'offer_published',
   'contract_shared',
 ] as const
@@ -46,6 +47,7 @@ export interface NoticeParams {
   to?: string | null
   due?: string | null
   claim?: string | null
+  statement?: string | null
   invoice?: string | null
   offer?: string | null
   contract?: string | null
@@ -70,6 +72,7 @@ export function noticeHref(notice: Pick<ClientNotice, 'kind' | 'object_id'>): st
   if (notice.kind.startsWith('limit_')) return '/portal/limits'
   if (notice.kind.startsWith('declaration_')) return '/portal/declarations'
   if (notice.kind.startsWith('claim_')) return '/portal/claims'
+  if (notice.kind === 'premium_statement') return `/portal/premium/statements/${notice.object_id}`
   if (notice.kind.startsWith('premium_')) return '/portal/premium'
   if (notice.kind === 'offer_published') return `/portal/offers/${notice.object_id}`
   if (notice.kind === 'contract_shared') return '/portal/contracts'
@@ -103,6 +106,7 @@ export function noticeText(notice: ClientNotice, locale: string): Record<string,
     due: day(p.due),
     claim: p.claim ?? '',
     invoice: p.invoice ?? '',
+    statement: p.statement ?? '',
     offer: p.offer ?? '',
     contract: p.contract ?? '',
     number: p.number === null || p.number === undefined ? '' : String(p.number),
@@ -123,6 +127,7 @@ const DETAIL_NEEDS: Partial<Record<NoticeKind, string>> = {
   claim_partially_approved: 'amount',
   claim_paid: 'amount',
   premium_invoiced: 'due',
+  premium_statement: 'amount',
   offer_published: 'until',
 }
 

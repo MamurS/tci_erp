@@ -146,7 +146,7 @@ function CommercialKpis({ short = false }: { short?: boolean }) {
     <>
       {!short && <Tile to="/policies?view=registry" icon={FileText} k="activePolicies" value={f?.active} />}
       <Tile to="/policies?view=overview" icon={CalendarClock} k="expiring" value={f?.expiring} />
-      <Tile to="/policies?view=payments" icon={Wallet} k="premiumOverdue" value={f?.premiumOverdue} />
+      <Tile to="/premium?view=debtors" icon={Wallet} k="premiumOverdue" value={f?.premiumOverdue} />
       {!short && <ClaimsTile />}
       {!short && <PremiumKpi />}
     </>

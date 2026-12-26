@@ -34,7 +34,7 @@ export function InvoiceDialog({
   policyId: string
   policyNumber: string
   currency: string
-  instalment: PremiumInstalment
+  instalment: Pick<PremiumInstalment, 'id' | 'sequence' | 'due_date' | 'amount'>
   onClose: () => void
   onError: (message: string) => void
 }) {

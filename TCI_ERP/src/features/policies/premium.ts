@@ -39,6 +39,9 @@ export interface PremiumInstalment {
   id: string
   policy_id: string
   sequence: number
+  /** An additional bill for premium earned above the schedule (0124); absent
+   * where the database has no 0124 yet. */
+  origin?: 'schedule' | 'additional'
   due_date: string
   amount: number
   status: InstalmentStatus
@@ -59,7 +62,7 @@ export interface PremiumInstalment {
 export interface PremiumPayment {
   id: string
   policy_id: string
-  kind: 'payment' | 'reversal'
+  kind: 'payment' | 'reversal' | 'refund'
   amount: number
   currency_code: string
   payment_date: string
@@ -221,4 +224,14 @@ export function primaryAction(
 /** A payment can be reversed once; a reversal never. */
 export function isReversible(payment: Pick<PremiumPayment, 'id' | 'kind'>, all: readonly Pick<PremiumPayment, 'reverses_id'>[]): boolean {
   return payment.kind === 'payment' && !all.some((p) => p.reverses_id === payment.id)
+}
+
+/** The badge of an instalment, wherever one is listed. */
+export const INSTALMENT_TONE: Record<DerivedStatus, 'neutral' | 'accent' | 'pos' | 'warn' | 'neg'> = {
+  pending: 'neutral',
+  invoiced: 'accent',
+  partially_paid: 'warn',
+  paid: 'pos',
+  overdue: 'neg',
+  cancelled: 'neutral',
 }

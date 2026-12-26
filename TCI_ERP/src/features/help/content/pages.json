@@ -261,6 +261,36 @@
    ]
   }
  ],
+ "/premium": [
+  {
+   "id": "commercial-premium",
+   "roles": [
+    "commercial_underwriter",
+    "sales",
+    "admin"
+   ]
+  }
+ ],
+ "/premium/statements/:statementId": [
+  {
+   "id": "commercial-premium",
+   "roles": [
+    "commercial_underwriter",
+    "sales",
+    "admin"
+   ]
+  }
+ ],
+ "/premium/statements/:statementId/print": [
+  {
+   "id": "commercial-premium",
+   "roles": [
+    "commercial_underwriter",
+    "sales",
+    "admin"
+   ]
+  }
+ ],
  "/ratings": [
   {
    "id": "analysis-daily",
@@ -493,6 +523,22 @@
  "/portal/notices": [
   {
    "id": "portal-notices",
+   "roles": [
+    "client"
+   ]
+  }
+ ],
+ "/portal/premium/statements/:statementId": [
+  {
+   "id": "portal-statements",
+   "roles": [
+    "client"
+   ]
+  }
+ ],
+ "/portal/premium/statements/:statementId/print": [
+  {
+   "id": "portal-statements",
    "roles": [
     "client"
    ]

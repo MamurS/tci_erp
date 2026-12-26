@@ -94,7 +94,7 @@ export function usePremiumEntries(policyId: string | undefined) {
     enabled: Boolean(policyId),
     queryFn: async (): Promise<PremiumEntry[]> => {
       const { data, error } = await tci()
-        .from('premium_entries')
+        .from('v_premium_entries')
         .select('*')
         .eq('policy_id', policyId!)
         .order('computed_at')
@@ -111,6 +111,7 @@ function settle(qc: QueryClient, policyId: string, rows: PremiumInstalment[] | u
   void qc.invalidateQueries({ queryKey: PREMIUM_KEYS.premium(policyId) })
   void qc.invalidateQueries({ queryKey: PREMIUM_KEYS.payments(policyId) })
   void qc.invalidateQueries({ queryKey: PREMIUM_KEYS.all })
+  void qc.invalidateQueries({ queryKey: ['receivables'] })
   void qc.invalidateQueries({ queryKey: AGENDA_TASKS })
 }
 

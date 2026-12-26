@@ -116,6 +116,7 @@ export const LABEL_SETS = {
   dataStatus: { keys: ['data.statuses.*'], chars: 32, kind: 'badge' },
   wordingStatus: { keys: ['wording.statuses.*'], chars: 9, kind: 'badge' },
   instalmentStatus: { keys: ['premium.instalmentStatuses.*'], chars: 22, kind: 'badge' },
+  premiumStatement: { keys: ['receivables.statuses.*'], chars: 16, kind: 'badge' },
   bankLineStatus: { keys: ['premium.bank.statuses.*'], chars: 18, kind: 'badge' },
   /** The primary button of an instalment row (invoice, or record a payment). */
   premiumAction: { keys: ['premium.actions.invoice', 'premium.actions.recordPayment'], chars: 20, kind: 'button' },

@@ -5,21 +5,14 @@
  * owed (0056: derived from the payments, oldest first) — read-only. */
 
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 import { Badge, COL, Callout, Card, EmptyState, KeyFigures, PageHeader, SectionTitle, Spinner, Table, labelCol } from '../../components/ui'
-import { EM_DASH, formatAmount, formatDate, formatRate } from '../../lib/format'
-import { isBelowMinimum } from '../policies/premium'
-import type { DerivedStatus } from '../policies/premium'
+import { EM_DASH, formatAmount, formatDate, formatPeriod, formatRate } from '../../lib/format'
+import { INSTALMENT_TONE, isBelowMinimum } from '../policies/premium'
+import { useStatements } from '../receivables/api'
+import { BalanceWords, StatementBadge } from '../receivables/parts'
 import { useClientInstalments, useClientPremium } from './api'
-
-const STATUS_TONE: Record<DerivedStatus, 'neutral' | 'accent' | 'pos' | 'warn' | 'neg'> = {
-  pending: 'neutral',
-  invoiced: 'accent',
-  partially_paid: 'warn',
-  paid: 'pos',
-  overdue: 'neg',
-  cancelled: 'neutral',
-}
 
 /** № · Due · Amount · Paid · Outstanding · Status (fixed). */
 const COLUMNS = ['3.5rem', COL.date, COL.money, COL.money, COL.money, labelCol('instalmentStatus')] as const
@@ -29,6 +22,7 @@ export function PortalPremiumPage() {
   const locale = i18n.language
   const { data: premiums, isLoading } = useClientPremium()
   const { data: instalments } = useClientInstalments()
+  const { data: statements } = useStatements(true)
 
   if (isLoading) return <Spinner label={t('common.loading')} />
   const header = <PageHeader title={t('portal.premium.title')} subtitle={t('portal.premium.subtitle')} />
@@ -45,6 +39,34 @@ export function PortalPremiumPage() {
   return (
     <div className="space-y-8">
       {header}
+
+      {!!statements?.length && (
+        <section data-statements>
+          <SectionTitle className="mb-3">{t('portal.premium.statements')}</SectionTitle>
+          <Card className="overflow-hidden">
+            <ul className="divide-y divide-slate-100">
+              {statements.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    to={`/portal/premium/statements/${s.id}`}
+                    className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-500"
+                  >
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-center gap-2 font-medium text-slate-800">
+                        {s.statement_number} <StatementBadge status={s.status} />
+                      </span>
+                      <span className="block text-small text-slate-600">{formatPeriod(s.period_from, s.period_to, locale)}</span>
+                    </span>
+                    <span className="sm:text-end">
+                      <BalanceWords value={s.closing_balance} currency={s.currency_code} client />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </section>
+      )}
 
       {premiums.map((p) => {
         const below = isBelowMinimum(Number(p.earned_premium), Number(p.minimum_premium))
@@ -115,7 +137,7 @@ export function PortalPremiumPage() {
                             : undefined
                         }
                       >
-                        <Badge tone={STATUS_TONE[i.derived_status]}>{t(`premium.instalmentStatuses.${i.derived_status}`)}</Badge>
+                        <Badge tone={INSTALMENT_TONE[i.derived_status]}>{t(`premium.instalmentStatuses.${i.derived_status}`)}</Badge>
                       </td>
                     </tr>
                   ))}

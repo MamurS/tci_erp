@@ -253,6 +253,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — proposed, awaiting the owner | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — proposed, awaiting the owner |
 | tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
 | credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
+| premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — proposed, awaiting the owner | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1192,7 +1193,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120),
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120, 80 since 0124),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1297,7 +1298,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0121.sql`)
+  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1422,7 +1423,7 @@ itself.
   first, every new object identical to a replay of 0110 afterwards; a shorter
   smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
   rollback). 0111 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0121.sql`)
+  (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [x] Settling with the reinsurers (migrations 0112–0115, owner 2026-12-25):
   a technical account per treaty and quarter (premium, commission, shares of
   claims paid and of recoveries, other items), each reinsurer's part of its
@@ -1436,7 +1437,7 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0110 first and of 0114 afterwards; a shorter smoke than the DB test run with
   role impersonation (forced rollback). 0115 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0121.sql`)
+  (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [x] Loss reserves (migrations 0116–0119, owner 2026-12-25): for any day the
   unearned premium, reported claims, overdue accounts without a claim, losses
   not reported and handling costs, on two bases side by side — the Regulation
@@ -1450,22 +1451,36 @@ itself.
   every tci function and reinsurance view verified identical to a local replay
   of 0115 first, functions, policies and reserve views identical to one of 0119
   afterwards; a smoke with role impersonation (forced rollback). 0119 waits for
-  the owner (`docs/deploy/canonical-apply-0104-0121.sql`)
+  the owner (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [x] The tariff (migrations 0120–0121, owner 2026-12-25): what a submission,
   a policy draft, a renewal or an endorsement should cost — the recommended
   rate built from the buyers' grades, the turnover, the terms and the
   policyholder's own losses — beside the rate being typed, with its working and
   the calculations kept; the assumptions in Admin › Тариф. See **Tariff rules**
   below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables,
-  regulator reporting. 0121 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0121.sql`)
+  regulator reporting. **Canonical: 0120 applied
+  2026-12-25** before merge (functions identical to a local replay before and
+  after; smoke with a forced rollback); 0121 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [x] The analyst's section and joined roles (migration 0122, owner 2026-12-25):
   «Кредитные рейтинги» with the rating and ADT tools for credit analysts,
   limits for underwriters; admin joins or separates the underwriting roles
   (Admin › Пользователи и роли), and joined roles work in one workspace. See
   **Role grouping rules** below. `tests/db/role_grouping.sql`,
   `e2e/shell/ratings.spec.ts`. The home's chart by grade shows one measure, its
-  total in the link
+  total in the link. **Canonical: 0122 applied 2026-12-25 AT MERGE** (ledger text
+  md5-identical to the file; functions, policies and views identical to a local
+  replay; smoke with role impersonation and a forced rollback, counts unchanged)
+- [x] Premium accounts (migrations 0123–0126, owner 2026-12-26): who owes what
+  premium and since when, contacts and promises, the premium earned above the
+  minimum billed at last, money returned on an annulled policy, and the
+  reconciliation statement answered in the portal or on paper — «Расчёты по
+  премии» (`/premium`; the bank statements moved there from «Полисы»). FIXES
+  riding along: additional premium could be neither billed nor paid; a
+  corrected declaration's premium counted twice. See **Premium account rules**
+  below. `tests/db/receivables.sql`, `e2e/shell/premium.spec.ts`. Next:
+  regulator reporting. **Canonical: not applied yet** — 0123–0125 at merge,
+  0126 by the owner (`docs/deploy/canonical-apply-0104-0126.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3695,7 +3710,7 @@ reinsurer under sanctions.
 `_claims`, `_treaties`); the screen adds rows up and draws them.
 
 **0111 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0121.sql`; until then the unload refuses as a
+`docs/deploy/canonical-apply-0104-0126.sql`; until then the unload refuses as a
 whole while demo treaties exist.
 
 ### Reinsurance account rules (migrations 0112–0115)
@@ -3760,7 +3775,7 @@ check). The defaults — 50 % loss ratio, six months' delay, 10 / 25 / 50 / 75 %
 by age — are starting values without the company's own statistics behind them.
 
 **0119 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0121.sql`.
+`docs/deploy/canonical-apply-0104-0126.sql`.
 
 ### Tariff rules (migrations 0120–0121)
 
@@ -3789,6 +3804,38 @@ the day): by hand, at the end of the commercial review, at a policy's start.
 **The assumptions are admin's** (`set_tariff_assumptions`). The defaults are
 starting values without the company's own statistics behind them; the sector and
 country loadings are those of 0085.
+
+### Premium account rules (migrations 0123–0126)
+
+**It informs, it never refuses.** No cover is suspended and no limit refused
+because premium is late.
+
+**Owed from the invoice, or from the due date** where that comes first or no
+invoice was made. Balance = billed − received: above zero the policyholder
+owes. An annulled policy bills nothing, so what was paid on it is to be
+returned (`v_premium_to_return`, `record_premium_refund` — a payment row of kind
+`refund`, never an edit).
+
+**Only the declaration in force earns** (`v_premium_entries`): every reader of
+earned premium goes through it, never the table — a correction leaves the old
+entry behind.
+
+**Additional premium is an instalment** with `origin = 'additional'`; it is
+allocated, reminded of and paid like any other. A later higher minimum premium
+(0102) is lowered by it. `cancel_premium_instalment` is for a policy that ended
+or an additional bill.
+
+**A statement is frozen when issued**, one waiting per policyholder and
+currency; the policyholder answers in the portal, or commercial underwriting /
+sales records the paper answer. Disputed ⇒ a task; it is cancelled and a new
+one prepared, never edited.
+
+**Who**: commercial underwriting bills, refunds and issues; sales reads and
+records contacts and paper answers; admin reads. Debtors, ages and the
+suggested period are `receivables/model.ts`; the figures are the database's.
+
+**0126 alone names a deletion** (the demo unload): the owner runs
+`docs/deploy/canonical-apply-0104-0126.sql`.
 
 ### The analytics service in production (Phase 3d)
 

@@ -8,6 +8,7 @@ export type TodoKind =
   | 'premiumOverdue'
   | 'claimInfo'
   | 'endorsement'
+  | 'premiumStatement'
   | 'submissionAnswer'
   | 'declarationDisputed'
   | 'claimReady'
@@ -48,6 +49,7 @@ export interface TodoFacts {
     superseded: boolean
   }[]
   instalments: readonly { id: string; policy_id: string; due_date: string; outstanding: number; overdue: boolean; derived_status: string }[]
+  statements: readonly { id: string; statement_number: string; status: string; period_to: string }[]
   premiums: readonly { policy_id: string; policy_number: string; currency_code: string }[]
 }
 
@@ -56,6 +58,7 @@ export const TODO_ORDER: readonly TodoKind[] = [
   'premiumOverdue',
   'claimInfo',
   'endorsement',
+  'premiumStatement',
   'submissionAnswer',
   'declarationDisputed',
   'claimReady',
@@ -91,6 +94,9 @@ export function portalTodos(facts: TodoFacts, now: Date): PortalTodo[] {
   for (const e of facts.endorsements)
     if (e.status === 'proposed')
       out.push({ id: `e-${e.id}`, kind: 'endorsement', to: '/portal/policies', late: false, params: { number: String(e.endorsement_number) }, date: e.effective_date })
+  for (const s of facts.statements)
+    if (s.status === 'issued')
+      out.push({ id: `a-${s.id}`, kind: 'premiumStatement', to: `/portal/premium/statements/${s.id}`, late: false, params: { number: s.statement_number }, date: s.period_to })
   for (const s of facts.submissions)
     if (s.status === 'client_review')
       out.push({ id: `s-${s.id}`, kind: 'submissionAnswer', to: '/portal/submissions', late: false, params: { number: s.request_number } })

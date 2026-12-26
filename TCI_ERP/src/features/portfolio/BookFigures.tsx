@@ -107,7 +107,7 @@ export function PolicyBookFigures() {
         label={t('portfolio.policies.overduePolicies')}
         value={formatAmount(overdue, locale)}
         meta={t('portfolio.policies.overduePoliciesHint')}
-        to="/policies?view=payments"
+        to="/premium?view=debtors"
       />
     </>
   )

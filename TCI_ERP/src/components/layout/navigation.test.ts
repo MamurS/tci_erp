@@ -46,6 +46,7 @@ describe('role → screen map', () => {
       'limits',
       'sanctions',
       'policies',
+      'premium',
       'declarations',
       'overdues',
       'claims',
@@ -62,6 +63,7 @@ describe('role → screen map', () => {
       'limits',
       'sanctions',
       'policies',
+      'premium',
       'declarations',
       'overdues',
     ])
@@ -101,6 +103,7 @@ describe('role → screen map', () => {
       'limits',
       'sanctions',
       'policies',
+      'premium',
       'declarations',
       'overdues',
       'claims',

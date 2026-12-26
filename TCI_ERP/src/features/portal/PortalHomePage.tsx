@@ -26,6 +26,7 @@ import {
 import { AnswerBy } from './AnswerBy'
 import { awaitsAnswer, TIMELINE_STEPS, timelineStep, waitsOnYou } from './timelines'
 import type { TimelineKind } from './timelines'
+import { useStatements } from '../receivables/api'
 import { portalTodos } from './todo'
 
 const NEXT_STEPS: readonly { key: string; path: string; icon: LucideIcon }[] = [
@@ -108,7 +109,8 @@ function YourTurn() {
   const declarations = useClientDeclarations()
   const instalments = useClientInstalments()
   const premiums = useClientPremium()
-  const queries = [submissions, claims, claimable, endorsements, declarations, instalments, premiums]
+  const statements = useStatements(true)
+  const queries = [submissions, claims, claimable, endorsements, declarations, instalments, premiums, statements]
   if (queries.some((q) => q.isLoading)) return <div aria-hidden className="h-28 animate-pulse rounded-lg bg-white/70" />
   const todos = portalTodos(
     {
@@ -119,6 +121,7 @@ function YourTurn() {
       declarations: declarations.data ?? [],
       instalments: instalments.data ?? [],
       premiums: premiums.data ?? [],
+      statements: statements.data ?? [],
     },
     new Date(),
   )

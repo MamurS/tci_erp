@@ -36,7 +36,7 @@ const JOINED: Record<Exclude<RoleGrouping, 'separate'>, Omit<Workspace, 'role'>>
   },
   underwriting: {
     key: 'underwriting',
-    items: ['requests', 'ratings', 'limits', 'policies', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
+    items: ['requests', 'ratings', 'limits', 'policies', 'premium', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
   },
 }
 
@@ -48,7 +48,7 @@ export const WORKSPACES: readonly Workspace[] = [
   {
     key: 'commercial',
     role: 'commercial_underwriter',
-    items: ['policies', 'requests', 'limits', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
+    items: ['policies', 'requests', 'premium', 'limits', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
   },
   {
     key: 'credit',
@@ -62,7 +62,7 @@ export const WORKSPACES: readonly Workspace[] = [
   {
     key: 'sales',
     role: 'sales',
-    items: ['requests', 'policies', 'limits', 'declarations', 'overdues'],
+    items: ['requests', 'policies', 'premium', 'limits', 'declarations', 'overdues'],
   },
   { key: 'claims', role: 'claims', items: ['claims', 'overdues', 'reinsurance', 'reserves'] },
   { key: 'data', role: 'information_manager', items: ['data'] },
@@ -71,7 +71,7 @@ export const WORKSPACES: readonly Workspace[] = [
   {
     key: 'admin',
     role: 'admin',
-    items: ['admin', 'policies', 'requests', 'ratings', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves', 'data'],
+    items: ['admin', 'policies', 'premium', 'requests', 'ratings', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves', 'data'],
   },
 ]
 

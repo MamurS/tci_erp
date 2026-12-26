@@ -60,6 +60,12 @@ const ReinsuranceSection = lazyPage(reinsurance, 'ReinsuranceSection')
 const TreatyPage = lazyPage(reinsurance, 'TreatyPage')
 const ReinsuranceAccountPage = lazyPage(reinsurance, 'AccountPage')
 const ReinsuranceAccountPrintPage = lazyPage(reinsurance, 'AccountPrintPage')
+const receivables = () => import('./features/receivables')
+const PremiumSection = lazyPage(receivables, 'PremiumSection')
+const PremiumStatementPage = lazyPage(receivables, 'StatementPage')
+const PremiumStatementPrintPage = lazyPage(receivables, 'StatementPrintPage')
+const PortalStatementPage = lazyPage(receivables, 'PortalStatementPage')
+const PortalStatementPrintPage = lazyPage(receivables, 'PortalStatementPrintPage')
 const reserves = () => import('./features/reserves')
 const ReservesSection = lazyPage(reserves, 'ReservesSection')
 const ValuationPage = lazyPage(reserves, 'ValuationPage')
@@ -127,6 +133,8 @@ export default function App() {
         {/* A technical account for the reinsurers (0113); RLS returns nothing
             to anyone but the desks that read reinsurance. */}
         <Route path="reinsurance/accounts/:accountId/print" element={<ReinsuranceAccountPrintPage />} />
+        {/* A premium reconciliation statement on paper (0124); RLS as above. */}
+        <Route path="premium/statements/:statementId/print" element={<PremiumStatementPrintPage />} />
         {/* A commercial offer on paper (0058); the role guard of /requests is
             not needed here — RLS returns nothing to anyone else. */}
         <Route path="requests/offers/:offerId/print" element={<OfferPrintPage />} />
@@ -139,12 +147,14 @@ export default function App() {
           <Route element={<RequireMfa />}>
           <Route element={<PortalRedirect />}>
             <Route path="portal/offers/:offerId/print" element={<PortalOfferPrintPage />} />
+            <Route path="portal/premium/statements/:statementId/print" element={<PortalStatementPrintPage />} />
             <Route path="portal" element={<PortalShell />}>
               <Route index element={<PortalHomePage />} />
               <Route path="policies" element={<PortalPoliciesPage />} />
               <Route path="limits" element={<PortalLimitsPage />} />
               <Route path="declarations" element={<PortalDeclarationsPage />} />
               <Route path="premium" element={<PortalPremiumPage />} />
+              <Route path="premium/statements/:statementId" element={<PortalStatementPage />} />
               <Route path="overdues" element={<PortalOverduesPage />} />
               <Route path="claims" element={<PortalClaimsPage />} />
               <Route path="submissions" element={<PortalSubmissionsPage />} />
@@ -207,6 +217,8 @@ export default function App() {
                 <Route path="reinsurance" element={<ReinsuranceSection />} />
                 <Route path="reinsurance/:treatyId" element={<TreatyPage />} />
                 <Route path="reinsurance/accounts/:accountId" element={<ReinsuranceAccountPage />} />
+                <Route path="premium" element={<PremiumSection />} />
+                <Route path="premium/statements/:statementId" element={<PremiumStatementPage />} />
                 <Route path="reserves" element={<ReservesSection />} />
                 <Route path="reserves/:valuationId" element={<ValuationPage />} />
                 <Route path="sanctions" element={<SanctionsSection />} />

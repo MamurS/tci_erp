@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Umbrella,
   PiggyBank,
+  WalletCards,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -36,6 +37,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   overdues: AlarmClock,
   claims: FileWarning,
   reinsurance: Umbrella,
+  premium: WalletCards,
   reserves: PiggyBank,
   data: DatabaseZap,
   admin: Settings,

@@ -7,7 +7,7 @@
  */
 
 import { lazy } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { SectionPage } from '../../components/ui'
@@ -19,7 +19,6 @@ import type { PolicyView } from './views'
 
 const ContractsPage = lazy(() => import('../wording').then((m) => ({ default: m.ContractsPage })))
 const WordingPage = lazy(() => import('../wording').then((m) => ({ default: m.WordingPage })))
-const PaymentsView = lazy(() => import('./payments/PaymentsView').then((m) => ({ default: m.PaymentsView })))
 const PolicyPortfolioPage = lazy(() =>
   import('../portfolio').then((m) => ({ default: m.PolicyPortfolioPage })),
 )
@@ -40,6 +39,9 @@ export function PoliciesSection() {
       { replace: true },
     )
 
+  // The bank statements' old address (0056); ?import= goes along.
+  if (params.get('view') === 'payments') return <Navigate to={`/premium?${params.toString()}`} replace />
+
   const tabs = policyViewsFor(roles).map((key) => ({ key, label: t(`policies.views.${key}`) }))
 
   return (
@@ -54,8 +56,6 @@ export function PoliciesSection() {
     >
       {view === 'overview' ? (
         <PolicyPortfolioPage />
-      ) : view === 'payments' ? (
-        <PaymentsView />
       ) : view === 'contracts' ? (
         <ContractsPage />
       ) : view === 'templates' ? (
