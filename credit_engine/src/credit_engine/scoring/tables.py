@@ -1,8 +1,10 @@
 """Calibrated scoring tables and weights of the rating model.
 
 These values are the domain knowledge inherited from the legacy Fineye
-grade calculator (grade_calculator.py:40-253) and preserved verbatim, with
-one correction (0.3.0): debt over a NEGATIVE denominator, see below.
+grade calculator (grade_calculator.py:40-253), kept but for
+these corrections: debt over a NEGATIVE denominator (0.3.0, see below) and
+the calibration of 0.4.0 - three tables, the weights and the grade bounds -
+measured on two public bankruptcy datasets (calibration/README.md).
 Scale: 1..100, LOWER IS BETTER.
 
 Each table is an ordered sequence of (inclusive_upper_bound, score, band_key)
@@ -65,14 +67,18 @@ EQUITY_RATIO = ScoreTable(
     ),
 )
 
+#: 0.4.0: the legacy 40..84 understated how much liquidity tells.
 CURRENT_RATIO = ScoreTable(
     "current_ratio",
     (
-        (0.0, 84, "negative"),
-        (0.5, 74, "critical"),
-        (1.0, 64, "low"),
-        (2.0, 54, "adequate"),
-        (INF, 40, "high"),
+        (0.0, 94, "negative"),
+        (0.5, 86, "critical"),
+        (0.75, 78, "very_low"),
+        (1.0, 70, "low"),
+        (1.25, 60, "moderate"),
+        (2.0, 50, "adequate"),
+        (3.0, 40, "high"),
+        (INF, 30, "very_high"),
     ),
 )
 
@@ -99,14 +105,17 @@ INTEREST_COVERAGE_DYNAMIC = ScoreTable(
     ),
 )
 
+#: 0.4.0: a small decline is not a large one, and assets growing by more than
+#: half in a year fail more often than those growing steadily.
 TOTAL_ASSETS_DYNAMIC = ScoreTable(
     "total_assets_dynamic",
     (
-        (-0.99, 99, "collapse"),
-        (-0.50, 90, "severe_decline"),
-        (-0.30, 80, "strong_decline"),
-        (0.0, 70, "decline"),
-        (INF, 50, "growth"),
+        (-0.50, 95, "severe_decline"),
+        (-0.30, 88, "strong_decline"),
+        (-0.10, 75, "decline"),
+        (0.0, 58, "mild_decline"),
+        (0.5, 35, "growth"),
+        (INF, 50, "exceptional_growth"),
     ),
 )
 
@@ -218,6 +227,8 @@ REVENUE_USD = ScoreTable(
     ),
 )
 
+#: 0.4.0: the best growth is 10-50%; above that the failure rate rises again
+#: (legacy scored the fastest growth 10, the best of all).
 REVENUE_DYNAMIC = ScoreTable(
     "revenue_dynamic",
     (
@@ -225,12 +236,12 @@ REVENUE_DYNAMIC = ScoreTable(
         (-0.3, 90, "severe_drop"),
         (-0.1, 79, "drop"),
         (-0.02, 69, "mild_drop"),
-        (0.02, 59, "stagnation"),
-        (0.1, 49, "modest_growth"),
-        (0.2, 39, "growth"),
-        (0.4, 27, "strong_growth"),
-        (0.5, 17, "very_strong_growth"),
-        (INF, 10, "exceptional_growth"),
+        (0.02, 55, "stagnation"),
+        (0.1, 40, "modest_growth"),
+        (0.2, 30, "growth"),
+        (0.5, 30, "strong_growth"),
+        (1.0, 45, "very_strong_growth"),
+        (INF, 55, "exceptional_growth"),
     ),
 )
 
@@ -262,23 +273,25 @@ AGE_YEARS = ScoreTable(
 )
 
 
-#: Base weights, inherited from the legacy `ml` vector [7,8,1,3,3,6,2,2,2,3,1,4,5].
+#: Base weights: the legacy `ml` vector [7,8,1,3,3,6,2,2,2,3,1,4,5] as calibrated
+#: in 0.4.0 (profit, equity, liquidity and assets up; debt/EBIT, coverage and
+#: debt/equity, which repeat one another, down).
 #: Unlike the legacy list-duplication trick, these are honest weights in a
 #: weighted average. `total_assets_dynamic` (weight 3) was scored but silently
 #: dropped from the legacy sum - here it participates as designed.
 BASE_WEIGHTS: dict[str, float] = {
-    "net_profitability": 7,
-    "equity_ratio": 8,
+    "net_profitability": 9,
+    "equity_ratio": 9,
     "debt_to_assets": 1,
-    "total_assets_dynamic": 3,
-    "current_ratio": 3,
-    "interest_coverage": 6,
+    "total_assets_dynamic": 5,
+    "current_ratio": 6,
+    "interest_coverage": 5,
     "interest_coverage_dynamic": 2,
-    "debt_to_equity": 2,
+    "debt_to_equity": 1,
     "cash_conversion_cycle": 2,
     "revenue_usd": 3,
     "age_years": 1,
-    "debt_to_ebit": 4,
+    "debt_to_ebit": 2,
     "revenue_dynamic": 5,
 }
 
@@ -316,12 +329,15 @@ class GradeBandDef:
     risk_coefficient: float
 
 
-#: Grade bands aligned with the Basel-style risk-coefficient table of the
-#: legacy credit limit calculator.
+#: Grade bands and the limit model's risk coefficients. The legacy bounds of the
+#: three best grades (10 / 25 / 40) could not be reached: a flawless company
+#: scores about 20, so 0.1% of companies were rated A. Since 0.4.0 they sit
+#: where the observed failure rate steps; B2 and worse are unchanged. The
+#: coefficients moved with them, so that a score keeps about the same limit.
 GRADE_BANDS: tuple[GradeBandDef, ...] = (
-    GradeBandDef("A1", "grade.excellent", 10, 1.5),
-    GradeBandDef("A2", "grade.very_good", 25, 1.2),
-    GradeBandDef("B1", "grade.good", 40, 1.0),
+    GradeBandDef("A1", "grade.excellent", 30, 1.2),
+    GradeBandDef("A2", "grade.very_good", 38, 1.0),
+    GradeBandDef("B1", "grade.good", 46, 0.85),
     GradeBandDef("B2", "grade.acceptable", 55, 0.7),
     GradeBandDef("C1", "grade.weak", 65, 0.4),
     GradeBandDef("C2", "grade.very_weak", 75, 0.15),

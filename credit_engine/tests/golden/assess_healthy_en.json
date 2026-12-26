@@ -3,15 +3,15 @@
   "assessed_year": 2025,
   "currency": "USD",
   "rating": {
-    "score": 42.7,
-    "grade": "B2",
-    "grade_label_key": "grade.acceptable",
+    "score": 41.0,
+    "grade": "B1",
+    "grade_label_key": "grade.good",
     "factors": [
       {
         "factor": "net_profitability",
         "value": 0.1125,
         "score": 39.0,
-        "weight": 7.0,
+        "weight": 9.0,
         "status": "scored",
         "band_label": "good",
         "note": null
@@ -20,7 +20,7 @@
         "factor": "equity_ratio",
         "value": 0.5,
         "score": 54.0,
-        "weight": 8.0,
+        "weight": 9.0,
         "status": "scored",
         "band_label": "acceptable",
         "note": null
@@ -37,8 +37,8 @@
       {
         "factor": "total_assets_dynamic",
         "value": 0.08695652173913043,
-        "score": 50.0,
-        "weight": 3.0,
+        "score": 35.0,
+        "weight": 5.0,
         "status": "scored",
         "band_label": "growth",
         "note": null
@@ -46,8 +46,8 @@
       {
         "factor": "current_ratio",
         "value": 2.0,
-        "score": 54.0,
-        "weight": 3.0,
+        "score": 50.0,
+        "weight": 6.0,
         "status": "scored",
         "band_label": "adequate",
         "note": null
@@ -56,7 +56,7 @@
         "factor": "interest_coverage",
         "value": 8.666666666666666,
         "score": 17.0,
-        "weight": 6.0,
+        "weight": 5.0,
         "status": "scored",
         "band_label": "very_high",
         "note": null
@@ -74,7 +74,7 @@
         "factor": "debt_to_equity",
         "value": 0.6,
         "score": 49.0,
-        "weight": 2.0,
+        "weight": 1.0,
         "status": "scored",
         "band_label": "moderate",
         "note": null
@@ -110,7 +110,7 @@
         "factor": "debt_to_ebit",
         "value": 1.1538461538461537,
         "score": 49.0,
-        "weight": 4.0,
+        "weight": 2.0,
         "status": "scored",
         "band_label": "low",
         "note": null
@@ -118,7 +118,7 @@
       {
         "factor": "revenue_dynamic",
         "value": 0.1111111111111111,
-        "score": 39.0,
+        "score": 30.0,
         "weight": 5.0,
         "status": "scored",
         "band_label": "growth",
@@ -130,19 +130,19 @@
     "warnings": []
   },
   "limit": {
-    "recommended_limit": 4340000.0,
+    "recommended_limit": 5270000.0,
     "currency": "USD",
     "model_used": "benchmark",
     "models": [
       {
         "model": "benchmark",
-        "limit": 4340000.0,
+        "limit": 5270000.0,
         "currency": "USD",
         "components": {
-          "risk_coefficient": 0.7,
+          "risk_coefficient": 0.85,
           "material_capital": 24000000.0,
-          "working_capital_component": 1680000.0,
-          "trade_component": 7000000.0,
+          "working_capital_component": 2040000.0,
+          "trade_component": 8500000.0,
           "dso_days": 45.625
         },
         "reasons": []
@@ -331,18 +331,6 @@
   ],
   "findings": [
     {
-      "code": "factor.equity_ratio",
-      "section": "factors",
-      "severity": "neutral",
-      "params": {
-        "factor": "equity_ratio",
-        "value": 0.5,
-        "score": 54.0,
-        "weight": 8.0,
-        "band": "acceptable"
-      }
-    },
-    {
       "code": "factor.net_profitability",
       "section": "factors",
       "severity": "strength",
@@ -350,8 +338,32 @@
         "factor": "net_profitability",
         "value": 0.1125,
         "score": 39.0,
-        "weight": 7.0,
+        "weight": 9.0,
         "band": "good"
+      }
+    },
+    {
+      "code": "factor.equity_ratio",
+      "section": "factors",
+      "severity": "neutral",
+      "params": {
+        "factor": "equity_ratio",
+        "value": 0.5,
+        "score": 54.0,
+        "weight": 9.0,
+        "band": "acceptable"
+      }
+    },
+    {
+      "code": "factor.current_ratio",
+      "section": "factors",
+      "severity": "neutral",
+      "params": {
+        "factor": "current_ratio",
+        "value": 2.0,
+        "score": 50.0,
+        "weight": 6.0,
+        "band": "adequate"
       }
     },
     {
@@ -362,7 +374,7 @@
         "factor": "interest_coverage",
         "value": 8.666666666666666,
         "score": 17.0,
-        "weight": 6.0,
+        "weight": 5.0,
         "band": "very_high"
       }
     },
@@ -373,21 +385,21 @@
       "params": {
         "factor": "revenue_dynamic",
         "value": 0.1111111111111111,
-        "score": 39.0,
+        "score": 30.0,
         "weight": 5.0,
         "band": "growth"
       }
     },
     {
-      "code": "factor.debt_to_ebit",
+      "code": "factor.total_assets_dynamic",
       "section": "factors",
-      "severity": "neutral",
+      "severity": "strength",
       "params": {
-        "factor": "debt_to_ebit",
-        "value": 1.1538461538461537,
-        "score": 49.0,
-        "weight": 4.0,
-        "band": "low"
+        "factor": "total_assets_dynamic",
+        "value": 0.08695652173913043,
+        "score": 35.0,
+        "weight": 5.0,
+        "band": "growth"
       }
     },
     {
@@ -403,42 +415,6 @@
       }
     },
     {
-      "code": "factor.total_assets_dynamic",
-      "section": "factors",
-      "severity": "neutral",
-      "params": {
-        "factor": "total_assets_dynamic",
-        "value": 0.08695652173913043,
-        "score": 50.0,
-        "weight": 3.0,
-        "band": "growth"
-      }
-    },
-    {
-      "code": "factor.current_ratio",
-      "section": "factors",
-      "severity": "neutral",
-      "params": {
-        "factor": "current_ratio",
-        "value": 2.0,
-        "score": 54.0,
-        "weight": 3.0,
-        "band": "adequate"
-      }
-    },
-    {
-      "code": "factor.debt_to_equity",
-      "section": "factors",
-      "severity": "neutral",
-      "params": {
-        "factor": "debt_to_equity",
-        "value": 0.6,
-        "score": 49.0,
-        "weight": 2.0,
-        "band": "moderate"
-      }
-    },
-    {
       "code": "factor.cash_conversion_cycle",
       "section": "factors",
       "severity": "neutral",
@@ -448,6 +424,18 @@
         "score": 49.0,
         "weight": 2.0,
         "band": "average"
+      }
+    },
+    {
+      "code": "factor.debt_to_ebit",
+      "section": "factors",
+      "severity": "neutral",
+      "params": {
+        "factor": "debt_to_ebit",
+        "value": 1.1538461538461537,
+        "score": 49.0,
+        "weight": 2.0,
+        "band": "low"
       }
     },
     {
@@ -487,11 +475,23 @@
       }
     },
     {
+      "code": "factor.debt_to_equity",
+      "section": "factors",
+      "severity": "neutral",
+      "params": {
+        "factor": "debt_to_equity",
+        "value": 0.6,
+        "score": 49.0,
+        "weight": 1.0,
+        "band": "moderate"
+      }
+    },
+    {
       "code": "limit.recommended",
       "section": "limit",
       "severity": "info",
       "params": {
-        "limit": 4340000.0,
+        "limit": 5270000.0,
         "currency": "USD",
         "model": "benchmark"
       }
@@ -501,7 +501,7 @@
     "income_statement": "Revenue for 2025 amounted to 80.0M USD and increased by 11.1% year-over-year. Gross profit amounted to 20.0M USD and grew sharply by 66.7%. Selling and administrative expenses totaled 7.0M USD (8.8% of revenue). Gross margin was 25.0%, operating margin 16.2%. Interest expenses amounted to 1.5M USD. The company closed the period with a net profit of 9.0M USD (11.2% of revenue).",
     "balance_sheet": "Total assets stood at 50.0M USD and increased by 8.7% over the year. Non-current assets make up 40.0% of total assets, current assets 60.0%. Current assets include inventories of 8.0M USD, receivables of 10.0M USD and cash of 5.0M USD. Equity amounted to 25.0M USD, financing 50.0% of the balance sheet. Total interest-bearing debt was 15.0M USD (30.0% of assets). Accounts payable stood at 6.0M USD. Net working capital is positive at 15.0M USD.",
     "financial_ratios": "Current ratio is 2.00 (adequate), interest coverage is 8.67x (very high), debt to EBIT is 1.15x (low), the cash conversion cycle is 58 days (average). Return on equity is 36.0%, return on assets 18.0%.",
-    "conclusion": "The credit rating is 43 on a 1-100 scale (lower is better), grade B2 - Acceptable. Key strengths: interest coverage, company age, net profitability. Recommended credit limit: 4.3M USD."
+    "conclusion": "The credit rating is 41 on a 1-100 scale (lower is better), grade B1 - Good. Key strengths: interest coverage, company age, revenue trend. Recommended credit limit: 5.3M USD."
   },
   "language": "en"
 }

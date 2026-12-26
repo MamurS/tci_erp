@@ -1,6 +1,6 @@
 [project]
 name = "credit-engine"
-version = "0.3.0"
+version = "0.4.0"
 description = "Credit rating, credit limit and financial analysis engine for TCI ERP (Mosaic Insurance Group). Pure domain library: no I/O, no DB, no HTTP."
 requires-python = ">=3.12"
 dependencies = [
@@ -32,6 +32,7 @@ packages = ["src/credit_engine", "src/credit_engine_api"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 asyncio_mode = "auto"
 console_output_style = "count"
 

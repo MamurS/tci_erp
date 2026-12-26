@@ -24,6 +24,18 @@ A buyer has no grade, new statements have arrived or the grade is stale.
 
 The {{term:grade|grade}} comes into force — and with it the {{term:rating-band|rating band}} that sets the authority for limit decisions.
 
+How well the grade separates sound companies from weak ones was checked on public bankruptcy data (the US and Poland, 122 thousand statements). Bankruptcies in the following year:
+
+| Grade | US | Poland |
+|---|---|---|
+| A1–A2 | under 0.1% | 1–1.5% |
+| B1–B2 | 0.1–0.2% | 2–2.5% |
+| C1 | 0.5% | 5% |
+| C2 | 1.4% | 11% |
+| D | 3% | 32% |
+
+Read the order of the grades, not the percentages: these are other markets. The data says nothing of late payment without bankruptcy.
+
 ## Common mistakes
 
 - **A grade above the group rating.** When the group has a rating, no member's grade may be better: the system lowers a calculated grade and refuses a proposal above it.

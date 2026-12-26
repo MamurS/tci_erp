@@ -33,7 +33,7 @@ class TestBenchmarkModel:
         assert result.model_used == "benchmark"
         bench = next(m for m in result.models if m.model == "benchmark")
         rc = bench.components["risk_coefficient"]
-        assert rc == 1.0  # B1 band
+        assert rc == 1.2  # A1 band
         # material capital = equity - intangibles (NOT all non-current assets)
         assert bench.components["material_capital"] == pytest.approx(24_000_000)
         expected_a = 24_000_000 * 0.1 * rc

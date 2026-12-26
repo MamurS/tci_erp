@@ -24,6 +24,18 @@ Bayerda reyting yo‘q, yangi hisobot keldi yoki reyting eskirgan.
 
 {{term:grade|Reyting}} kuchga kiradi — va u bilan limitlar bo‘yicha qarorlar vakolati hisoblanadigan {{term:rating-band|reyting diapazoni}}.
 
+Reyting ishonchli tashkilotlarni ishonchsizlaridan qanchalik ajratishi bankrotlik bo‘yicha ochiq ma’lumotlarda tekshirilgan (AQSh va Polsha, 122 ming hisobot). Keyingi yilda bankrot bo‘lganlar ulushi:
+
+| Reyting | AQSh | Polsha |
+|---|---|---|
+| A1–A2 | 0,1% dan kam | 1–1,5% |
+| B1–B2 | 0,1–0,2% | 2–2,5% |
+| C1 | 0,5% | 5% |
+| C2 | 1,4% | 11% |
+| D | 3% | 32% |
+
+Foizlar emas, pog‘onalar tartibi muhim: bular boshqa bozorlar. Bankrotliksiz kechikkan to‘lovlarni bu ma’lumotlar ko‘rsatmaydi.
+
 ## Ko‘p uchraydigan xatolar
 
 - **Guruh reytingidan yuqori reyting.** Guruhning reytingi bo‘lsa, ishtirokchining reytingi undan yaxshi bo‘lishi mumkin emas: tizim hisoblangan reytingni pasaytiradi va undan yuqori taklifni rad etadi.
