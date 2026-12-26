@@ -601,9 +601,8 @@
       "manualHint": "MB bu sana uchun kurs bermaydi. 1 birlik valyuta uchun so‘m miqdorini kiriting — kurs qo‘lda kiritilgan sifatida saqlanadi.",
       "footnote": "Qo‘llangan kurslar",
       "growthFootnote": "O‘sish sur’atlari hisobot valyutasida hisoblangan",
-      "manualPlaceholder": "1 {{ccy}} = ? UZS",
       "missingTitle": "Bu davrlarda «—»: ularning sanalariga {{ccy}} kursi yo‘q",
-      "missingBody": "Har bir davr o‘zining yakuniy sanasidagi O‘zbekiston Markaziy banki kursi bo‘yicha qayta hisoblanadi. Kurslarni tahliliy xizmat yuklaydi, u hali ishga tushirilmagan, shuning uchun faqat qo‘lda kiritilgan kurslar mavjud. Kursni kiritish uchun sanani bosing — u hamma uchun saqlanadi. O‘sish sur’atlari har doim hisobot valyutasida hisoblanadi, shuning uchun ular ko‘rinadi."
+      "missingBody": "Har bir davr o‘zining yakuniy sanasidagi Markaziy bank kursi bo‘yicha qayta hisoblanadi. Odatda kurs o‘zi yuklanadi; bo‘lmasa, sanani bosib kiriting — u hamma uchun saqlanadi. O‘sish sur’atlari har doim hisobot valyutasida hisoblanadi, shuning uchun ular ko‘rinadi."
     },
     "cashflow": {
       "header": "Pul oqimi (bilvosita usul)",
@@ -9974,5 +9973,53 @@
       "nobody": "hisob-kitob yopilgan"
     },
     "ofAmount": "jami {{amount}}"
+  },
+  "rates": {
+    "title": "Valyuta kurslari",
+    "hint": "Valyuta birligi uchun so‘m. Vakolatlar, guruh limitlari, avtoqarorlar, zaxiralar va tarif bugun amalda bo‘lgan kurs bo‘yicha hisoblanadi.",
+    "checked": "Markaziy bankdan {{moment}} da so‘ralgan. Oxirgi kurslar sanasi: {{date}}.",
+    "neverChecked": "Markaziy bankdan hali so‘ralmagan: avval kiritilgan kurslar amalda.",
+    "refresh": "Hozir yangilash",
+    "silent": "Kurslar uch kundan ortiq yangilanmagan. «Hozir yangilash» tugmasini bosing; yordam bermasa, kursni qo‘lda kiriting.",
+    "loadFailed": "Kurslarni yuklab bo‘lmadi",
+    "serviceDown": "Tahlil xizmati javob bermayapti. Bir daqiqadan keyin urinib ko‘ring.",
+    "refreshFailed": "Markaziy bank javob bermadi. Avvalgi kurslar amalda qoladi.",
+    "refreshed_one": "Kurslar yangilandi: {{count}} kun yuklandi.",
+    "refreshed_other": "Kurslar yangilandi: {{count}} kun yuklandi.",
+    "refreshedPartly_one": "{{count}} kun yuklandi, qoldi: {{left}}. Qolgani o‘zi yoki tugma orqali yuklanadi.",
+    "refreshedPartly_other": "{{count}} kun yuklandi, qoldi: {{left}}. Qolgani o‘zi yoki tugma orqali yuklanadi.",
+    "columns": {
+      "currency": "Valyuta",
+      "rate": "Kurs, UZS",
+      "move": "O‘zgarish",
+      "date": "Kurs sanasi"
+    },
+    "chart": {
+      "title": "{{ccy}} — {{name}}",
+      "period": "Grafik davri",
+      "periods": {
+        "90": "3 oy",
+        "365": "Yil",
+        "730": "2 yil"
+      },
+      "empty": "Hozircha ko‘rsatadigan narsa yo‘q",
+      "emptyHint": "Kamida ikki kunlik kurslar yuklangach, grafik paydo bo‘ladi."
+    },
+    "manual": {
+      "open": "Qo‘lda kiritish",
+      "title": "Kursni qo‘lda kiritish",
+      "hint": "Markaziy bankda kursi yo‘q kun uchun. Bugungi kurs darhol amalga kiradi.",
+      "date": "Sana",
+      "rate": "1 {{ccy}} uchun so‘m",
+      "save": "Kursni saqlash",
+      "badge": "qo‘lda"
+    },
+    "errors": {
+      "currency": "Bunday valyuta ma’lumotnomada yo‘q",
+      "rate": "Kurs noldan katta bo‘lishi kerak",
+      "dateFuture": "Kelajakdagi sana uchun kurs kiritib bo‘lmaydi",
+      "cbuExists": "Bu sana uchun Markaziy bank kursi bor, aynan u qo‘llanadi",
+      "adminOnly": "Bu kurs amaldagi kursga aylanadi, shuning uchun uni administrator kiritadi"
+    }
   }
 }

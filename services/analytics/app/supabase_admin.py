@@ -10,6 +10,7 @@ general-purpose escape hatch on purpose.
 
 from __future__ import annotations
 
+import hmac
 import os
 from typing import Any
 
@@ -151,6 +152,21 @@ class SupabaseAdmin:
                 params=params,
             )
         self._raise_for_status(response)
+
+    async def rpc(self, function: str, args: dict[str, Any]) -> Any:
+        """Call a tci function with the service key (0127: the rates feed)."""
+        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+            response = await client.post(
+                f"{self.url}/rest/v1/rpc/{function}",
+                headers=self._rest_headers(),
+                json=args,
+            )
+        self._raise_for_status(response)
+        return response.json()
+
+    def is_service_key(self, candidate: str) -> bool:
+        """Whether a bearer token is our own key: the Worker's schedule."""
+        return hmac.compare_digest(candidate.encode(), self._key.encode())
 
     # -- auth admin ---------------------------------------------------------
 

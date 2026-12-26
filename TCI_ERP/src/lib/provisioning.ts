@@ -75,7 +75,8 @@ function parseError(status: number, body: unknown): ProvisioningError {
   return new ProvisioningError(status, 'unknown', typeof detail === 'string' ? detail : '')
 }
 
-async function call<T>(path: string, init: RequestInit): Promise<T> {
+/** A call to the analytics service as the signed-in person. */
+export async function analyticsCall<T>(path: string, init: RequestInit): Promise<T> {
   const headers = await authHeader()
   let response: Response
   try {
@@ -100,18 +101,18 @@ async function call<T>(path: string, init: RequestInit): Promise<T> {
 }
 
 export function createUser(input: CreateUserInput): Promise<ProvisionedUser> {
-  return call<ProvisionedUser>('/users', { method: 'POST', body: JSON.stringify(input) })
+  return analyticsCall<ProvisionedUser>('/users', { method: 'POST', body: JSON.stringify(input) })
 }
 
 export function resetUserPassword(userId: string): Promise<ProvisionedUser> {
-  return call<ProvisionedUser>(`/users/${userId}/reset-password`, { method: 'POST' })
+  return analyticsCall<ProvisionedUser>(`/users/${userId}/reset-password`, { method: 'POST' })
 }
 
 export function setUserDisabled(
   userId: string,
   disabled: boolean,
 ): Promise<{ user_id: string; disabled: boolean }> {
-  return call(`/users/${userId}/${disabled ? 'disable' : 'enable'}`, { method: 'POST' })
+  return analyticsCall(`/users/${userId}/${disabled ? 'disable' : 'enable'}`, { method: 'POST' })
 }
 
 /** Is provisioning usable right now? Drives the service-unavailable state.

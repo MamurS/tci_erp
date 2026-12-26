@@ -176,13 +176,14 @@ export function staleData(rows: readonly FreshnessRow[]): FreshnessRow[] {
 // Administration ------------------------------------------------------------
 
 /** A rate older than this makes authorities and exposures wrong. */
-export const FX_STALE_DAYS = 7
+export const FX_STALE_DAYS = 3
 
 export type SourceState = 'missing' | 'stale' | 'current'
 
-export function fxState(latest: string | null, today: string): SourceState {
+export function fxState(latest: string | null, checkedAt: string | null, today: string): SourceState {
   if (!latest) return 'missing'
-  return (Date.parse(today) - Date.parse(latest)) / 86_400_000 > FX_STALE_DAYS ? 'stale' : 'current'
+  const seen = checkedAt?.slice(0, 10) ?? latest
+  return (Date.parse(today) - Date.parse(seen)) / 86_400_000 > FX_STALE_DAYS ? 'stale' : 'current'
 }
 
 interface AccountRow {

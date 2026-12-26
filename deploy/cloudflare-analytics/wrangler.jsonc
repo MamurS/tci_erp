@@ -33,6 +33,12 @@
 	"observability": {
 		"enabled": true
 	},
+	// The Central Bank's exchange rates (src/index.ts `scheduled`), in UTC:
+	// 06:17 in Tashkent, before the working day, and 16:47, after the next
+	// day's rates are set. A repeated run changes nothing.
+	"triggers": {
+		"crons": ["17 1 * * *", "47 11 * * *"]
+	},
 	"containers": [
 		{
 			"class_name": "AnalyticsContainer",

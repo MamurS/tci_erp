@@ -35,6 +35,7 @@ const EXTRA: Record<string, unknown> = {
     list_key, required: true, import_id: ID(40 + i), published_at: day(-10 * i), stale: i === 3,
   })),
   v_country_risk: [{ country_code: 'DE', latest_import_effective: day(-60), latest_import_at: day(-59), import_stale: false }],
+  fx_feed_days: [],
   fx_rates: [{ currency_code: 'USD', rate_to_uzs: 12650, rate_date: day(-200), source: 'manual' }],
 }
 

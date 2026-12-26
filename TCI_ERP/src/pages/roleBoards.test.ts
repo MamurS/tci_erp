@@ -128,10 +128,13 @@ it('orders data requests: mine, nobody’s, colleagues’', () => {
 })
 
 describe('administration', () => {
-  it('judges an exchange rate by its day', () => {
-    expect(fxState(null, '2026-12-24')).toBe('missing')
-    expect(fxState('2026-12-17', '2026-12-24')).toBe('current')
-    expect(fxState('2026-12-16', '2026-12-24')).toBe('stale')
+  it('judges exchange rates by the last check, and by their day without one', () => {
+    expect(fxState(null, null, '2026-12-24')).toBe('missing')
+    expect(fxState('2026-12-17', null, '2026-12-24')).toBe('stale')
+    expect(fxState('2026-12-22', null, '2026-12-24')).toBe('current')
+    // The New Year holidays: an old rate, checked this morning.
+    expect(fxState('2026-12-30', '2027-01-09T01:17:00Z', '2027-01-09')).toBe('current')
+    expect(fxState('2026-12-30', '2027-01-04T01:17:00Z', '2027-01-09')).toBe('stale')
   })
 
   it('counts accounts, disabled ones apart', () => {

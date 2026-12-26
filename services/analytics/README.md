@@ -409,7 +409,9 @@ Supabase is mocked throughout — the suite never touches a real project.
 - `POST /rating` — IFRS statement data + buyer meta → score, grade, component breakdown
 - `POST /credit-limit` — rating result + financials → suggested limit with calculation trace
 - `GET /grade-scale` — grade zone boundaries (single source of truth for the UI)
-- `GET /fx?ccy=&date=` — CBU rate proxy (their API sends no CORS headers)
+- `GET /fx?ccy=&date=` — one Central Bank rate, stored nowhere
+- `POST /fx/refresh` — store every day still due (`tci.fx_days_due`), at most 60 per call; called by the Worker's schedule (`wrangler.jsonc` `triggers.crons`, 06:17 and 16:47 in Tashkent) with the service key, and by «Обновить сейчас» with a staff token
+- `POST /fx/day?date=` — store one day (a statement's date) and answer its rates
 
 ### Company registries
 

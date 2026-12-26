@@ -601,9 +601,8 @@
       "manualHint": "CBU has no rate for this date. Enter UZS per 1 unit of the currency; it will be saved as a manual rate.",
       "footnote": "Rates applied",
       "growthFootnote": "Growth rates are calculated in the statement currency",
-      "manualPlaceholder": "1 {{ccy}} = ? UZS",
       "missingTitle": "Those periods show «—»: there is no {{ccy}} rate for their dates",
-      "missingBody": "Each period is converted at the Central Bank of Uzbekistan's rate on its own closing date. Rates are fetched automatically by the analytics service, which is not running yet, so only the rates someone has entered are available. Click a date to enter its rate — it is kept for everyone. Growth rates are always computed in the statement's own currency, which is why they still show."
+      "missingBody": "Each period is converted at the Central Bank's rate on its own closing date. The rate normally loads by itself; if it is missing, click the date and enter it — it is kept for everyone. Growth rates are always computed in the statement's own currency, which is why they still show."
     },
     "cashflow": {
       "header": "Cash flow (indirect method)",
@@ -9974,5 +9973,53 @@
       "nobody": "settled"
     },
     "ofAmount": "of {{amount}}"
+  },
+  "rates": {
+    "title": "Exchange rates",
+    "hint": "Soums per unit of the currency. Authority, group limits, auto decisions, reserves and the tariff are counted at the rate in use today.",
+    "checked": "The Central Bank was asked on {{moment}}. The latest rates are of {{date}}.",
+    "neverChecked": "The Central Bank has not been asked yet: the rates entered earlier are in use.",
+    "refresh": "Update now",
+    "silent": "The rates have not been updated for more than three days. Press “Update now”; if that does not help, enter the rate by hand.",
+    "loadFailed": "The rates could not be loaded",
+    "serviceDown": "The analytics service does not answer. Try again in a minute.",
+    "refreshFailed": "The Central Bank did not answer. The earlier rates stay in use.",
+    "refreshed_one": "Rates updated: {{count}} day loaded.",
+    "refreshed_other": "Rates updated: {{count}} days loaded.",
+    "refreshedPartly_one": "{{count}} day loaded, {{left}} to go. The rest loads by itself or with the button.",
+    "refreshedPartly_other": "{{count}} days loaded, {{left}} to go. The rest loads by itself or with the button.",
+    "columns": {
+      "currency": "Currency",
+      "rate": "Rate, UZS",
+      "move": "Change",
+      "date": "Rate date"
+    },
+    "chart": {
+      "title": "{{ccy}} — {{name}}",
+      "period": "Chart period",
+      "periods": {
+        "90": "3 months",
+        "365": "Year",
+        "730": "2 years"
+      },
+      "empty": "Nothing to show yet",
+      "emptyHint": "The chart appears once the rates of at least two days are loaded."
+    },
+    "manual": {
+      "open": "Enter by hand",
+      "title": "Enter a rate by hand",
+      "hint": "For a day the Central Bank has no rate for. A rate for today comes into use at once.",
+      "date": "For the date",
+      "rate": "Soums per 1 {{ccy}}",
+      "save": "Save rate",
+      "badge": "by hand"
+    },
+    "errors": {
+      "currency": "This currency is not in the reference list",
+      "rate": "The rate must be above zero",
+      "dateFuture": "A rate cannot be entered for a future date",
+      "cbuExists": "There is already a Central Bank rate for this date, and it is the one in use",
+      "adminOnly": "This rate would become the one in use, so an administrator enters it"
+    }
   }
 }

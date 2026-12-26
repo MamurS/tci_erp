@@ -1446,7 +1446,7 @@ itself.
   enough; the claims desk's estimate on the claim page; «Резервы»
   (`/reserves`), the assumptions in Admin › Резервы. See **Reserve rules**
   below. `tests/db/reserves.sql`, `e2e/shell/reserves.spec.ts`. Next: tariff
-  calculation, receivables, regulator reporting. **Canonical: 0116–0118
+  calculation, receivables. **Canonical: 0116–0118
   applied 2026-12-25** before merge (ledger texts md5-identical to the files):
   every tci function and reinsurance view verified identical to a local replay
   of 0115 first, functions, policies and reserve views identical to one of 0119
@@ -1457,8 +1457,8 @@ itself.
   rate built from the buyers' grades, the turnover, the terms and the
   policyholder's own losses — beside the rate being typed, with its working and
   the calculations kept; the assumptions in Admin › Тариф. See **Tariff rules**
-  below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables,
-  regulator reporting. **Canonical: 0120 applied
+  below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables.
+  **Canonical: 0120 applied
   2026-12-25** before merge (functions identical to a local replay before and
   after; smoke with a forced rollback); 0121 waits for the owner
   (`docs/deploy/canonical-apply-0104-0126.sql`)
@@ -1478,9 +1478,19 @@ itself.
   премии» (`/premium`; the bank statements moved there from «Полисы»). FIXES
   riding along: additional premium could be neither billed nor paid; a
   corrected declaration's premium counted twice. See **Premium account rules**
-  below. `tests/db/receivables.sql`, `e2e/shell/premium.spec.ts`. Next:
-  regulator reporting. **Canonical: not applied yet** — 0123–0125 at merge,
-  0126 by the owner (`docs/deploy/canonical-apply-0104-0126.sql`)
+  below. `tests/db/receivables.sql`, `e2e/shell/premium.spec.ts`. **Canonical: 0123–0125 applied
+  2026-12-26 AT MERGE** (ledger texts md5-identical to the files; every function
+  identical to a local replay before and after; smoke with role impersonation
+  and a forced rollback); 0126 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0126.sql`)
+- [x] The Central Bank's rates by themselves (migration 0127, owner 2026-12-26):
+  the analytics service takes them twice a day and fills the days missed;
+  Admin › «Курсы валют» shows the rate in use, its move, a chart, «Обновить
+  сейчас» and a rate typed by hand. FIX riding along: whoever writes ratings
+  could store a "Central Bank" rate of their own and so move every authority.
+  See **Exchange rate rules** below. `tests/db/cbu_rates.sql`,
+  `e2e/shell/rates.spec.ts`. **Canonical: not applied yet** — at merge. The
+  regulator's reports planned next were dropped by the owner the same day
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3836,6 +3846,26 @@ suggested period are `receivables/model.ts`; the figures are the database's.
 
 **0126 alone names a deletion** (the demo unload): the owner runs
 `docs/deploy/canonical-apply-0104-0126.sql`.
+
+### Exchange rate rules (migration 0127)
+
+**Only the service writes a Central Bank rate** (`record_cbu_rates`, service
+role; no API role writes `fx_rates`). A person types a rate through
+`save_manual_fx_rate`, never over a Central Bank one; the credit desk only for a
+date BEFORE the latest rate held — one that would become current moves every
+authority in UZS and is admin's.
+
+**The schedule is the Worker's** (`triggers.crons`), proved by the service key it
+already holds: no new secret. Each run asks for today and for every day without
+an answer (`fx_days_due`, newest first, back to 31 December of the year before
+last), at most 60. On a weekend the Central Bank answers with the last rates and
+their own date: they are stored under the day ASKED, its date in `fx_feed_days`.
+
+**A rate ten times off the nearest one held refuses the whole day**: a changed
+format must stop, not reprice the book.
+
+**Stale means not CHECKED for three days**, not an old rate: none are set on
+holidays.
 
 ### The analytics service in production (Phase 3d)
 
