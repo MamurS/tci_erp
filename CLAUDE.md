@@ -1507,7 +1507,10 @@ itself.
   the discretionary limit, and works under the policy chosen. FIXES riding
   along: the search lost letters typed fast; with several policies the portal
   used only the first. See **Portal list rules** below.
-  `tests/db/lists_and_views.sql`, `e2e/shell/lists.spec.ts`
+  `tests/db/lists_and_views.sql`, `e2e/shell/lists.spec.ts`. **Canonical: 0128
+  applied 2026-12-26 AT MERGE** (ledger text md5-identical to the file; functions
+  identical to a local replay, the owner-run demo unload aside; smoke with role
+  impersonation and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
