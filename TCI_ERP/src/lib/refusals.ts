@@ -41,6 +41,21 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'reinsurance_payment_terms', key: 'reinsurance.errors.paymentTerms' },
   { fragment: 'reinsurance_payment_exceeds', key: 'reinsurance.errors.paymentExceeds' },
   { fragment: 'reinsurance_payment_reversed', key: 'reinsurance.errors.paymentReversed' },
+  // premium receivables (0124)
+  { fragment: 'additional_nothing', key: 'receivables.errors.additionalNothing' },
+  { fragment: 'additional_due', key: 'receivables.errors.additionalDue' },
+  { fragment: 'instalment_has_payment', key: 'receivables.errors.billHasPayment' },
+  { fragment: 'instalment_still_owed', key: 'receivables.errors.billStillOwed' },
+  { fragment: 'refund_amount', key: 'receivables.errors.refundAmount' },
+  { fragment: 'refund_reference', key: 'receivables.errors.refundReference' },
+  { fragment: 'followup_entity', key: 'receivables.errors.followupEntity' },
+  { fragment: 'followup_note', key: 'receivables.errors.followupNote' },
+  { fragment: 'followup_dates', key: 'receivables.errors.followupDates' },
+  { fragment: 'statement_period', key: 'receivables.errors.statementPeriod' },
+  { fragment: 'statement_waiting', key: 'receivables.errors.statementWaiting' },
+  { fragment: 'statement_empty', key: 'receivables.errors.statementEmpty' },
+  { fragment: 'statement_answered', key: 'receivables.errors.statementAnswered' },
+  { fragment: 'statement_comment', key: 'receivables.errors.statementComment' },
   // the tariff (0120)
   { fragment: 'tariff_assumptions_invalid', key: 'tariff.errors.assumptions' },
   // reserves (0117)

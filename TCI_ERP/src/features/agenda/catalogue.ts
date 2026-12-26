@@ -127,6 +127,10 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   reinsurance_treaty_ending: 'auto',
   // The day's reserves are calculated (0117).
   reserve_valuation_due: 'auto',
+  // Billed, contacted again or paid, the statement cancelled (0124).
+  additional_premium_due: 'auto',
+  premium_promise_broken: 'auto',
+  premium_statement_disputed: 'auto',
 }
 
 /** Mirrors tci.complete_task's guard (as 0060 restates it): it refuses
@@ -201,8 +205,8 @@ export function taskLink(
       // A buyer a client proposed from the portal: resolved on the data desk.
       return itemLink(`proposal:${task.object_id}`)
     case 'bank_statement_import':
-      // The import's lines are resolved in Полисы › Платежи.
-      return `/policies?view=payments&import=${task.object_id}`
+      // The import's lines are resolved in Расчёты по премии › Банковские выписки.
+      return `/premium?view=payments&import=${task.object_id}`
     case 'contract_draft':
       return `/policies/contracts/${task.object_id}`
     case 'commercial_offer': {
@@ -232,6 +236,8 @@ export function taskLink(
       return `/reinsurance/${task.object_id}`
     case 'reinsurance_account':
       return `/reinsurance/accounts/${task.object_id}`
+    case 'premium_statement':
+      return `/premium/statements/${task.object_id}`
     case 'reserve_valuation':
       return '/reserves?view=valuations'
     case 'sector':

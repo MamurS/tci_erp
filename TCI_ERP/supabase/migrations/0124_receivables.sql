@@ -23,6 +23,12 @@
 --   * an annulled policy bills nothing; what was paid on it is to be returned.
 --   * nothing here suspends cover or refuses a limit: it informs.
 --   * a statement is frozen when it is issued; a correction is a new one.
+--
+-- Agenda (no cron; the first two are lazy, refresh_receivable_tasks):
+--
+--   additional_premium_due      commercial_underwriter   AUTO once it is billed
+--   premium_promise_broken      whoever recorded it      AUTO on a new contact, or once paid
+--   premium_statement_disputed  commercial_underwriter   AUTO once the statement is cancelled
 
 -- ---------------------------------------------------------------------------
 -- 1. Only the declaration in force earns premium
@@ -552,11 +558,13 @@ end $$;
 -- ---------------------------------------------------------------------------
 
 create view tci.v_premium_statements with (security_invoker = true) as
-  select s.*, e.name as entity_name from tci.premium_statements s join tci.legal_entities e on e.id = s.entity_id;
+  select s.*, e.name as entity_name, (select i.legal_name from tci.insurer_profile i) as insurer_name
+    from tci.premium_statements s join tci.legal_entities e on e.id = s.entity_id;
 
 create view tci.v_client_premium_statements as
   select s.id, s.statement_number, s.entity_id, e.name as entity_name, s.currency_code, s.period_from, s.period_to, s.figures,
-         s.closing_balance, s.note, s.status, s.issued_at, s.answered_at, s.their_balance, s.their_comment
+         s.closing_balance, s.note, s.status, s.issued_at, s.answered_at, s.their_balance, s.their_comment,
+         (select i.legal_name from tci.insurer_profile i) as insurer_name
     from tci.premium_statements s join tci.legal_entities e on e.id = s.entity_id
    where tci.has_role('client') and s.status <> 'cancelled' and s.entity_id in (select tci.my_client_entities());
 comment on view tci.v_client_premium_statements is

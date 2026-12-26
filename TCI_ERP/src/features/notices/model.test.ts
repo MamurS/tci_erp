@@ -5,6 +5,7 @@ import ru from '../../i18n/locales/ru.json'
 import uz from '../../i18n/locales/uz.json'
 import MIGRATION from '../../../supabase/migrations/0100_client_notices.sql?raw'
 import RENEWAL from '../../../supabase/migrations/0103_policy_renewal.sql?raw'
+import RECEIVABLES from '../../../supabase/migrations/0124_receivables.sql?raw'
 import { NOTICE_KINDS, hasDetail, needsAnswer, noticeHref, noticeText, readOnOpen } from './model'
 import type { ClientNotice, NoticeKind } from './model'
 
@@ -32,6 +33,9 @@ describe('client notices', () => {
     for (const status of ['info_requested', ...claims![1].split(', ').map((s) => s.replace(/'/g, ''))]) sent.add(`claim_${status}`)
     // 0103 adds the endorsements and the renewal
     for (const m of RENEWAL.matchAll(/'((?:endorsement|policy)_(?:proposed|agreed|renewed))', '(?:important|info)'/g)) sent.add(m[1]!)
+    // 0124 adds the reconciliation statement of premium
+    expect(RECEIVABLES).toContain("'premium_statement', 'important'")
+    sent.add('premium_statement')
     expect([...sent].sort()).toEqual([...NOTICE_KINDS].sort())
   })
 

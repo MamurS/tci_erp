@@ -75,7 +75,8 @@
     "sectors": "Sektorlar va mamlakat riski toifalari",
     "sanctions": "Sanksiyalar",
     "help": "Yordam",
-    "ratings": "Kredit reytinglari"
+    "ratings": "Kredit reytinglari",
+    "premium": "Mukofot hisob-kitoblari"
   },
   "auth": {
     "signInTitle": "Tizimga kirish",
@@ -1807,8 +1808,7 @@
       "registry": "Polislar reyestri",
       "contracts": "Shartnomalar",
       "templates": "Shartnoma shablonlari",
-      "overview": "Umumiy ko‘rinish",
-      "payments": "To‘lovlar"
+      "overview": "Umumiy ko‘rinish"
     },
     "sectionSubtitle": "Tijorat anderrayterining vositalari: portfel, polislar reyestri, shartnoma loyihalari va ular tuziladigan shablonlar.",
     "eyebrow": "Savdo krediti sug‘urtasi polisi",
@@ -4024,7 +4024,10 @@
       "reinsurance_account_due": "Qayta sug‘urtalovchilarga hisob",
       "reinsurance_payment_due": "Qayta sug‘urtalovchilar bilan hisob-kitob",
       "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti",
-      "reserve_valuation_due": "Zaxiralar hisoblanmagan"
+      "reserve_valuation_due": "Zaxiralar hisoblanmagan",
+      "additional_premium_due": "Qo‘shimcha mukofot",
+      "premium_promise_broken": "To‘lov va’dasi bajarilmagan",
+      "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -4105,7 +4108,10 @@
       "reinsurance_account_due": "«{{treaty}}» shartnomasi bo‘yicha {{period_to}} gacha davr hisobini tayyorlang",
       "reinsurance_payment_due": "{{account_number}} hisobini yoping: muddat {{due_date}}",
       "reinsurance_treaty_ending": "«{{treaty}}» shartnomasi {{expiry_date}} da tugaydi, keyingisi yo‘q",
-      "reserve_valuation_due": "{{as_of}} sanasiga zaxiralarni hisoblang"
+      "reserve_valuation_due": "{{as_of}} sanasiga zaxiralarni hisoblang",
+      "additional_premium_due": "{{policy_number}} polisi bo‘yicha {{amount}} qo‘shimcha mukofotga hisob bering",
+      "premium_promise_broken": "{{entity_name}}: {{promised_on}} gacha va’da qilingan to‘lov kelmadi",
+      "premium_statement_disputed": "{{entity_name}} {{statement_number}} solishtirma dalolatnomasiga rozi emas"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -4355,7 +4361,10 @@
       "reinsurance_account_due": "Qayta sug‘urtalovchilarga hisob",
       "reinsurance_payment_due": "Qayta sug‘urtalovchilar bilan hisob-kitob",
       "reinsurance_treaty_ending": "Qayta sug‘urtalash shartnomasi tugayapti",
-      "reserve_valuation_due": "Zaxiralar hisoblanmagan"
+      "reserve_valuation_due": "Zaxiralar hisoblanmagan",
+      "additional_premium_due": "Qo‘shimcha mukofot",
+      "premium_promise_broken": "To‘lov va’dasi bajarilmagan",
+      "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -4467,7 +4476,10 @@
       "reinsurance_account_due": "Shartnoma bo‘yicha chorak tugadi, qayta sug‘urtalovchilar esa hali hisob olmagan.",
       "reinsurance_payment_due": "Hisob muddati yaqinlashdi yoki o‘tdi. Pul yuborilgach yoki olingach, to‘lovni yozing.",
       "reinsurance_treaty_ending": "Shu kundan keyin yangi qaltisliklar kompaniyada qoladi. Shu turdagi keyingi shartnomani tayyorlang.",
-      "reserve_valuation_due": "Chorak tugadi, lekin uning oxirgi kuniga zaxiralar hisobi hali saqlanmagan."
+      "reserve_valuation_due": "Chorak tugadi, lekin uning oxirgi kuniga zaxiralar hisobi hali saqlanmagan.",
+      "additional_premium_due": "Deklaratsiyalar bo‘yicha mukofot hisob berilganidan ko‘p.",
+      "premium_promise_broken": "Va’da qilingan muddat o‘tdi, qarz esa qoldi. Yana bog‘laning.",
+      "premium_statement_disputed": "Sug‘urtalanuvchi farqni ko‘rsatdi. Aniqlab, yangi dalolatnoma tayyorlang."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -5035,7 +5047,8 @@
     "premium": {
       "title": "Sug‘urta mukofoti",
       "subtitle": "Qancha to‘lashingiz va bu qanday hisoblangani.",
-      "empty": "Sug‘urta mukofoti ma‘lumotlari hali yo‘q"
+      "empty": "Sug‘urta mukofoti ma‘lumotlari hali yo‘q",
+      "statements": "Solishtirma dalolatnomalar"
     },
     "claims": {
       "title": "Sug‘urta da’volari",
@@ -5263,6 +5276,10 @@
         "endorsement_agreed": {
           "title": "{{number}}-son qo‘shimcha kelishuv kelishildi",
           "detail": "Yangi shartlar {{from}} dan amal qiladi."
+        },
+        "premium_statement": {
+          "title": "{{statement}} solishtirma dalolatnomasi javobingizni kutmoqda",
+          "detail": "{{until}} holatiga qoldiq: {{amount}}."
         }
       }
     },
@@ -5330,6 +5347,11 @@
         "title": "Deklaratsiya topshirilmagan",
         "hint": "{{policy}} polisi, davr oxiri {{date}}: qoralama saqlangan",
         "action": "Topshirish"
+      },
+      "premiumStatement": {
+        "title": "{{number}} solishtirma dalolatnomasi javobingizni kutmoqda",
+        "hint": "{{date}} holatiga mukofot hisob-kitobi: rozilik bering yoki farqni ko‘rsating",
+        "action": "Javob berish"
       }
     }
   },
@@ -5526,11 +5548,12 @@
       "title": "To‘lovlar",
       "hint": "Faqat qo‘shiladi: xato storno bilan tuzatiladi, tahrirlanmaydi.",
       "empty": "Hozircha to‘lovlar yo‘q",
-      "emptyHint": "Tushgan pulni «To‘lovni kiritish» tugmasi bilan kiriting yoki «Polislar › To‘lovlar» bo‘limida bank ko‘chirmasini yuklang.",
+      "emptyHint": "Tushgan pulni «To‘lovni kiritish» tugmasi bilan kiriting yoki «Mukofot hisob-kitoblari › Bank ko‘chirmalari» bo‘limida ko‘chirmani yuklang.",
       "reversal": "Storno",
       "reversalOf": "{{date}} dagi to‘lov stornosi",
       "reversed": "Storno qilingan",
-      "migrated": "«To‘langan» belgisidan ko‘chirilgan"
+      "migrated": "«To‘langan» belgisidan ko‘chirilgan",
+      "refund": "Sug‘urtalanuvchiga qaytarildi"
     },
     "reverse": {
       "title": "{{amount}} lik to‘lovni storno qilish",
@@ -8685,7 +8708,8 @@
       "agenda": "Kun tartibi va hodisalar",
       "reinsurance": "Qayta sug‘urtalash",
       "reserves": "Zaxiralar",
-      "tariff": "Tarif"
+      "tariff": "Tarif",
+      "receivables": "Mukofot hisob-kitoblari"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -9734,5 +9758,221 @@
       "empty": "Hech bir bayerda ADT yo‘q",
       "emptyHint": "Chegarani yuqoridagi tugma bilan belgilang: u kichik so‘rovlar darhol hal qilinishi uchun kerak."
     }
+  },
+  "receivables": {
+    "views": {
+      "debtors": "Qarzdorlar",
+      "bills": "Hisoblar",
+      "additional": "Qo‘shimcha mukofot",
+      "statements": "Solishtirma dalolatnomalar",
+      "payments": "Bank ko‘chirmalari"
+    },
+    "figures": {
+      "owed": "Olinadigan mukofot",
+      "overdue": "Shundan muddati o‘tgan",
+      "older": "90 kundan ko‘p kechikkan",
+      "unbilled": "Hali hisob berilmagan"
+    },
+    "buckets": {
+      "not_due": "Muddati kelmagan",
+      "d30": "30 kungacha",
+      "d60": "31–60 kun",
+      "d90": "61–90 kun",
+      "older": "90 kundan ko‘p"
+    },
+    "columns": {
+      "age": "Qarz muddati",
+      "outstanding": "To‘lanmagan",
+      "overdue": "Muddati o‘tgan",
+      "oldest": "Eng eskisi",
+      "late": "Kechikish",
+      "promise": "Va’da, aloqa",
+      "document": "Hujjat",
+      "date": "Sana",
+      "billed": "Hisoblangan",
+      "received": "To‘langan",
+      "balance": "Qoldiq",
+      "statement": "Solishtirma dalolatnoma",
+      "period": "Davr",
+      "issuedOn": "Yuborilgan"
+    },
+    "fields": {
+      "payBy": "To‘lov muddati"
+    },
+    "notInvoiced": "Hisob berilmagan",
+    "owedBy": {
+      "policyholder": "sug‘urtalanuvchi qarzdor",
+      "insurer": "biz qarzdormiz",
+      "nobody": "hisob-kitob yopilgan"
+    },
+    "channels": {
+      "call": "Qo‘ng‘iroq",
+      "email": "Elektron xat",
+      "letter": "Rasmiy xat",
+      "meeting": "Uchrashuv"
+    },
+    "statuses": {
+      "issued": "Javob kutilmoqda",
+      "confirmed": "Tasdiqlangan",
+      "disputed": "Kelishilmagan",
+      "cancelled": "Qaytarib olingan"
+    },
+    "lineKinds": {
+      "bill": "Hisob",
+      "payment": "To‘lov",
+      "reversal": "To‘lov stornosi",
+      "refund": "Qaytarish"
+    },
+    "debtors": {
+      "hint": "Eng katta muddati o‘tgan qarz yuqorida. Hisoblar va aloqalar tarixini ko‘rish uchun satrni bosing.",
+      "byAge": "Qarz muddati bo‘yicha",
+      "pressAge": "Qarzdorlarni saralash uchun muddatni bosing",
+      "empty": "Mukofot bo‘yicha qarz yo‘q",
+      "emptyHint": "To‘lanmagan hisobi bor sug‘urtalanuvchilar shu yerda ko‘rinadi.",
+      "bills": "Hisoblar",
+      "policies_one": "{{count}} polis",
+      "policies_other": "{{count}} polis"
+    },
+    "bills": {
+      "hint": "Pul kutilayotgan barcha hisoblar, eng eskisidan boshlab."
+    },
+    "toReturn": {
+      "title": "Sug‘urtalanuvchiga qaytariladi",
+      "hint": "Tegishlisidan ko‘p olingan: polis annulyatsiya qilingan yoki hisob qaytarib olingan."
+    },
+    "additional": {
+      "hint": "Deklaratsiyalar bo‘yicha aylanma hisob berilganidan ko‘p mukofot berdi. Farqqa hisob berish kerak.",
+      "unbilled": "Hisob berilishi kerak",
+      "period": "Davr",
+      "final": "Davr yakuni",
+      "running": "Polis amalda",
+      "until": "{{date}} gacha",
+      "empty": "Qo‘shimcha hisoblash kerak emas",
+      "emptyHint": "Ishlab topilgan mukofotning hammasiga hisob berilgan.",
+      "title": "Qo‘shimcha mukofot: {{amount}}",
+      "explain": "Polis bo‘yicha {{due}} tegishli, {{billed}} ga hisob berilgan. Farqqa alohida hisob beriladi.",
+      "submit": "Hisob berish",
+      "mark": "Qo‘shimcha mukofot",
+      "open": "Qo‘shimcha hisob berish",
+      "of": "{{total}} dan {{billed}} hisob berilgan"
+    },
+    "refund": {
+      "open": "Qaytarishni kiritish",
+      "title": "Mukofotni qaytarish",
+      "hint": "Pul yuborilgach kiriting: ko‘rsatilgan summa sug‘urtalanuvchi oldidagi qarzni kamaytiradi.",
+      "most": "Ko‘pi bilan {{amount}}",
+      "submit": "Qaytarishni kiritish"
+    },
+    "followup": {
+      "open": "Aloqani yozish",
+      "title": "Qarz bo‘yicha aloqa",
+      "submit": "Yozib qo‘yish",
+      "channel": "Qanday bog‘lanildi",
+      "contactedOn": "Qachon",
+      "promisedOn": "To‘lashni va’da qilgan sana",
+      "promisedHint": "O‘z vaqtida to‘lanmasa, vazifa kun tartibiga qaytadi",
+      "note": "Nimaga kelishildi",
+      "notePlaceholder": "Kim bilan gaplashildi, kechikish sababi, nima va’da qilindi",
+      "journal": "Aloqalar tarixi",
+      "none": "Qarz bo‘yicha hali aloqa bo‘lmagan.",
+      "promised": "{{date}} gacha va’da",
+      "broken": "To‘lanmagan"
+    },
+    "cancelBill": {
+      "title": "Hisobni qaytarib olish",
+      "hint": "Hisob qarzdan chiqariladi. Yozuv va sababi saqlanadi.",
+      "submit": "Hisobni qaytarib olish"
+    },
+    "cancelStatement": {
+      "title": "Dalolatnomani qaytarib olish",
+      "hint": "Sug‘urtalanuvchi bu dalolatnomani ko‘rmaydi. Keyin yangisini tayyorlash mumkin.",
+      "submit": "Dalolatnomani qaytarib olish"
+    },
+    "statements": {
+      "hint": "Dalolatnoma davrda hisoblangan va to‘langan hamma narsani ko‘rsatadi. Sug‘urtalanuvchi shaxsiy kabinetda yoki qog‘ozda javob beradi.",
+      "prepare": "Dalolatnoma tayyorlash",
+      "showAll": "Hammasini ko‘rsatish",
+      "empty": "Solishtirma dalolatnomalar hali yo‘q",
+      "emptyHint": "Sug‘urtalanuvchi bilan hisob-kitobni solishtirish uchun birinchisini tayyorlang."
+    },
+    "issue": {
+      "title": "Solishtirma dalolatnoma",
+      "hint": "Yuborilgach raqamlar o‘zgarmaydi",
+      "from": "Davr boshi",
+      "to": "Davr oxiri",
+      "note": "Sug‘urtalanuvchi uchun izoh",
+      "choose": "Sug‘urtalanuvchini tanlang, davrdagi barcha hisob va to‘lovlar shu yerda chiqadi.",
+      "waiting": "Bu valyutadagi {{number}} dalolatnomasi hali yopilmagan.",
+      "submit": "Sug‘urtalanuvchiga yuborish"
+    },
+    "statement": {
+      "opening": "Boshlang‘ich qoldiq",
+      "closing": "Yakuniy qoldiq",
+      "notFound": "Dalolatnoma topilmadi",
+      "back": "Hisob-kitoblarga",
+      "print": "Chop etish",
+      "confirmed": "{{date}} da tasdiqlangan",
+      "disputed": "Kelishilmagan, javob {{date}} da",
+      "cancelled": "{{date}} da qaytarib olingan",
+      "difference": "Sug‘urtalanuvchi ma’lumotiga ko‘ra qoldiq {{theirs}}, farq {{difference}}."
+    },
+    "answer": {
+      "agree": "Roziman",
+      "agreeHint": "{{amount}} qoldig‘i to‘g‘ri",
+      "disagree": "Rozi emasman",
+      "disagreeHint": "Farq bor, nimadaligini yozing",
+      "balanceHint": "Bilsangiz: minus sug‘urtalovchi qarzini bildiradi",
+      "comment": "Izoh",
+      "commentRequired": "Nima mos kelmayapti",
+      "submitAgree": "Qoldiqni tasdiqlash",
+      "submitDisagree": "Farqni yuborish",
+      "client": {
+        "title": "Dalolatnoma bo‘yicha javobingiz",
+        "ask": "Hisob-kitobni solishtirib, javob bering",
+        "hint": "Qoldiqni o‘z hisobingiz bilan solishtiring.",
+        "balance": "Sizdagi qoldiq"
+      },
+      "paper": {
+        "title": "Sug‘urtalanuvchining qog‘ozdagi javobi",
+        "open": "Javobni kiritish",
+        "balance": "Ulardagi qoldiq"
+      }
+    },
+    "print": {
+      "title": "Hisob-kitoblar solishtirma dalolatnomasi",
+      "back": "Dalolatnomaga",
+      "intro": "{{insurer}} va {{policyholder}} ko‘rsatilgan davr uchun sug‘urta mukofoti bo‘yicha hisob-kitoblarni solishtirdi.",
+      "policyholder": "{{date}} holatiga qarz {{amount}}. Qarzdor: {{policyholder}}, kreditor: {{insurer}}.",
+      "insurer": "{{date}} holatiga qarz {{amount}}. Qarzdor: {{insurer}}, kreditor: {{policyholder}}.",
+      "nobody": "{{date}} holatiga tomonlarning bir-biridan qarzi yo‘q.",
+      "answer": "Ma’lumotlar hisobingiz bilan mos kelmasa, farqni ko‘rsatib, dalolatnomani qaytaring.",
+      "signature": "Lavozim, imzo, sana, muhr"
+    },
+    "errors": {
+      "additionalNothing": "Bu polis bo‘yicha ishlab topilgan mukofotning hammasiga hisob berilgan.",
+      "additionalDue": "To‘lov muddati hisob sanasidan oldin bo‘lmaydi.",
+      "billHasPayment": "Hisobni qaytarib bo‘lmaydi: polis bo‘yicha olingan pul uni ham qoplaydi.",
+      "billStillOwed": "Faqat bekor qilingan polis hisobi yoki ortiqcha qo‘shimcha hisob qaytarib olinadi.",
+      "refundAmount": "Qaytariladigan summa ortiqchadan ko‘p bo‘lmaydi.",
+      "refundReference": "To‘lov hujjati raqamini kiriting.",
+      "followupEntity": "Bu tashkilotda polis yo‘q.",
+      "followupNote": "Nimaga kelishilganini yozing.",
+      "followupDates": "Aloqa kelajakda, va’da o‘tmishda bo‘lmaydi.",
+      "statementPeriod": "Davr bugundan kech tugamasligi kerak.",
+      "statementWaiting": "Bu valyutadagi oldingi dalolatnoma hali yopilmagan.",
+      "statementEmpty": "Bu davrda hech narsa hisoblanmagan va to‘lanmagan.",
+      "statementAnswered": "Bu dalolatnoma endi javob kutmayapti. Sahifani yangilang.",
+      "statementComment": "Nima mos kelmayotganini yozing."
+    },
+    "days_one": "{{count}} kun",
+    "days_other": "{{count}} kun",
+    "missingRates_one": "{{count}} hisobsiz: kurs yo‘q",
+    "missingRates_other": "{{count}} hisobsiz: kurs yo‘q",
+    "owedByClient": {
+      "policyholder": "siz qarzdorsiz",
+      "insurer": "sug‘urtalovchi qarzdor",
+      "nobody": "hisob-kitob yopilgan"
+    },
+    "ofAmount": "jami {{amount}}"
   }
 }

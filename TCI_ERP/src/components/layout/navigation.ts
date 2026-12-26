@@ -74,6 +74,9 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/policies',
     roles: ['admin', 'sales', 'commercial_underwriter', 'client'],
   },
+  // «Расчёты по премии» (0124): commercial underwriting bills and settles;
+  // sales talks to the policyholder; admin reads.
+  { key: 'premium', path: '/premium', roles: ['admin', 'sales', 'commercial_underwriter'] },
   {
     key: 'declarations',
     path: '/declarations',

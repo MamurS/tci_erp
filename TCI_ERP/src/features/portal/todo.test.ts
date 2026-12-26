@@ -5,7 +5,7 @@ import { PORTAL_NAV_GROUPS, PORTAL_NAV_ITEMS } from './navigation'
 import { portalTodos, TODO_ORDER } from './todo'
 import type { TodoFacts } from './todo'
 
-const NONE: TodoFacts = { submissions: [], claims: [], claimable: [], endorsements: [], declarations: [], instalments: [], premiums: [] }
+const NONE: TodoFacts = { submissions: [], claims: [], claimable: [], endorsements: [], declarations: [], instalments: [], premiums: [], statements: [] }
 const NOW = new Date('2026-12-25T08:00:00Z')
 const premium = { policy_id: 'p', policy_number: 'TCI-1', currency_code: 'USD' }
 const instalment = (id: string, due_date: string, outstanding: number, overdue: boolean) => ({

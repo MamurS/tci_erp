@@ -75,7 +75,8 @@
     "sectors": "Sectors & Country Risk Categories",
     "sanctions": "Sanctions",
     "help": "Help",
-    "ratings": "Credit ratings"
+    "ratings": "Credit ratings",
+    "premium": "Premium accounts"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -1807,8 +1808,7 @@
       "registry": "Policy register",
       "contracts": "Contracts",
       "templates": "Contract templates",
-      "overview": "Overview",
-      "payments": "Payments"
+      "overview": "Overview"
     },
     "sectionSubtitle": "The commercial underwriter's tools: the portfolio, the policy register, draft contracts and the templates they are made from.",
     "eyebrow": "Trade credit policy",
@@ -4024,7 +4024,10 @@
       "reinsurance_account_due": "Account to the reinsurers",
       "reinsurance_payment_due": "Settlement with the reinsurers",
       "reinsurance_treaty_ending": "A reinsurance treaty is ending",
-      "reserve_valuation_due": "Reserves not calculated"
+      "reserve_valuation_due": "Reserves not calculated",
+      "additional_premium_due": "Additional premium to bill",
+      "premium_promise_broken": "Promise to pay not kept",
+      "premium_statement_disputed": "Statement disputed"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -4105,7 +4108,10 @@
       "reinsurance_account_due": "Prepare the account of “{{treaty}}” for the period to {{period_to}}",
       "reinsurance_payment_due": "Settle account {{account_number}}: due {{due_date}}",
       "reinsurance_treaty_ending": "“{{treaty}}” ends on {{expiry_date}} with no successor",
-      "reserve_valuation_due": "Calculate the reserves as of {{as_of}}"
+      "reserve_valuation_due": "Calculate the reserves as of {{as_of}}",
+      "additional_premium_due": "Bill additional premium of {{amount}} on policy {{policy_number}}",
+      "premium_promise_broken": "{{entity_name}}: the payment promised by {{promised_on}} has not come",
+      "premium_statement_disputed": "{{entity_name}} disputes statement {{statement_number}}"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -4355,7 +4361,10 @@
       "reinsurance_account_due": "Account to the reinsurers",
       "reinsurance_payment_due": "Settlement with the reinsurers",
       "reinsurance_treaty_ending": "A reinsurance treaty is ending",
-      "reserve_valuation_due": "Reserves not calculated"
+      "reserve_valuation_due": "Reserves not calculated",
+      "additional_premium_due": "Additional premium to bill",
+      "premium_promise_broken": "Promise to pay not kept",
+      "premium_statement_disputed": "Statement disputed"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -4467,7 +4476,10 @@
       "reinsurance_account_due": "A quarter of the treaty is over and the reinsurers have no account for it.",
       "reinsurance_payment_due": "The account is due or late. Record the payment once the money is sent or received.",
       "reinsurance_treaty_ending": "After that day new risks stay with the company. Prepare the next treaty of the same kind.",
-      "reserve_valuation_due": "The quarter is over and no reserve calculation is kept for its last day."
+      "reserve_valuation_due": "The quarter is over and no reserve calculation is kept for its last day.",
+      "additional_premium_due": "The declarations earned more premium than was billed.",
+      "premium_promise_broken": "The promised day has passed and the debt remains. Contact them again.",
+      "premium_statement_disputed": "The policyholder sees a difference. Resolve it and prepare a new statement."
     },
     "dest": {
       "opens": "Opens",
@@ -5035,7 +5047,8 @@
     "premium": {
       "title": "Premium",
       "subtitle": "What you owe, and how it was worked out.",
-      "empty": "No premium information yet"
+      "empty": "No premium information yet",
+      "statements": "Statements to check"
     },
     "claims": {
       "title": "Claims",
@@ -5263,6 +5276,10 @@
         "endorsement_agreed": {
           "title": "Endorsement No. {{number}} agreed",
           "detail": "The new terms are in force from {{from}}."
+        },
+        "premium_statement": {
+          "title": "Statement {{statement}} awaits your answer",
+          "detail": "Balance as at {{until}}: {{amount}}."
         }
       }
     },
@@ -5330,6 +5347,11 @@
         "title": "A declaration is not filed yet",
         "hint": "Policy {{policy}}, period to {{date}}: the draft is saved",
         "action": "File"
+      },
+      "premiumStatement": {
+        "title": "Statement {{number}} awaits your answer",
+        "hint": "Premium account as at {{date}}: agree or say what differs",
+        "action": "Answer"
       }
     }
   },
@@ -5526,11 +5548,12 @@
       "title": "Payments",
       "hint": "Append-only: a mistake is corrected by a reversal, never edited.",
       "empty": "No payments recorded",
-      "emptyHint": "Record money received with «Record payment», or import a bank statement in Policies › Payments.",
+      "emptyHint": "Record money received with «Record payment», or import a statement in Premium accounts › Bank statements.",
       "reversal": "Reversal",
       "reversalOf": "Reversal of the payment of {{date}}",
       "reversed": "Reversed",
-      "migrated": "Carried over from the paid status"
+      "migrated": "Carried over from the paid status",
+      "refund": "Refund to the policyholder"
     },
     "reverse": {
       "title": "Reverse the payment of {{amount}}",
@@ -8685,7 +8708,8 @@
       "agenda": "Agenda and events",
       "reinsurance": "Reinsurance",
       "reserves": "Reserves",
-      "tariff": "Pricing"
+      "tariff": "Pricing",
+      "receivables": "Premium accounts"
     },
     "admin": {
       "title": "Demo data",
@@ -9734,5 +9758,221 @@
       "empty": "No buyer has an ADT",
       "emptyHint": "Set one with the button above: it lets small requests be decided at once."
     }
+  },
+  "receivables": {
+    "views": {
+      "debtors": "Debtors",
+      "bills": "Bills",
+      "additional": "Additional premium",
+      "statements": "Statements",
+      "payments": "Bank statements"
+    },
+    "figures": {
+      "owed": "Premium owed",
+      "overdue": "Of it overdue",
+      "older": "Overdue more than 90 days",
+      "unbilled": "Still to bill"
+    },
+    "buckets": {
+      "not_due": "Not due yet",
+      "d30": "Up to 30 days",
+      "d60": "31–60 days",
+      "d90": "61–90 days",
+      "older": "Over 90 days"
+    },
+    "columns": {
+      "age": "Age of debt",
+      "outstanding": "Outstanding",
+      "overdue": "Overdue",
+      "oldest": "Oldest",
+      "late": "Late by",
+      "promise": "Promise, contact",
+      "document": "Document",
+      "date": "Date",
+      "billed": "Billed",
+      "received": "Received",
+      "balance": "Balance",
+      "statement": "Statement",
+      "period": "Period",
+      "issuedOn": "Sent"
+    },
+    "fields": {
+      "payBy": "Pay by"
+    },
+    "notInvoiced": "Not invoiced yet",
+    "owedBy": {
+      "policyholder": "owed by the policyholder",
+      "insurer": "owed by the insurer",
+      "nobody": "settled"
+    },
+    "channels": {
+      "call": "Call",
+      "email": "E-mail",
+      "letter": "Letter",
+      "meeting": "Meeting"
+    },
+    "statuses": {
+      "issued": "Awaiting reply",
+      "confirmed": "Confirmed",
+      "disputed": "Disputed",
+      "cancelled": "Withdrawn"
+    },
+    "lineKinds": {
+      "bill": "Invoice",
+      "payment": "Payment",
+      "reversal": "Payment reversed",
+      "refund": "Refund"
+    },
+    "debtors": {
+      "hint": "The largest overdue debt comes first. Press a row for its bills and the contacts about it.",
+      "byAge": "Debt by age",
+      "pressAge": "Press an age to filter the list",
+      "empty": "No premium is owed",
+      "emptyHint": "Policyholders with unpaid bills will appear here.",
+      "bills": "Bills",
+      "policies_one": "{{count}} policy",
+      "policies_other": "{{count}} policies"
+    },
+    "bills": {
+      "hint": "Every bill with money still open, the oldest first."
+    },
+    "toReturn": {
+      "title": "To return to the policyholder",
+      "hint": "More was received than is due: the policy was annulled or a bill cancelled."
+    },
+    "additional": {
+      "hint": "The declared turnover earned more premium than was billed. The difference is to be billed.",
+      "unbilled": "Still to bill",
+      "period": "Period",
+      "final": "Final",
+      "running": "Policy running",
+      "until": "to {{date}}",
+      "empty": "Nothing more to bill",
+      "emptyHint": "Every earned premium has its bill.",
+      "title": "Bill additional premium: {{amount}}",
+      "explain": "The policy owes {{due}} and {{billed}} is billed. The difference becomes a bill of its own.",
+      "submit": "Issue invoice",
+      "mark": "Additional premium",
+      "open": "Bill additional premium",
+      "of": "{{billed}} of {{total}} billed"
+    },
+    "refund": {
+      "open": "Record refund",
+      "title": "Premium refund",
+      "hint": "Record it once the money is sent: the amount reduces what is owed to the policyholder.",
+      "most": "At most {{amount}}",
+      "submit": "Record refund"
+    },
+    "followup": {
+      "open": "Record contact",
+      "title": "Contact about the debt",
+      "submit": "Record",
+      "channel": "How",
+      "contactedOn": "When",
+      "promisedOn": "Promised to pay by",
+      "promisedHint": "If it is not paid by then, the task returns to the Agenda",
+      "note": "What was agreed",
+      "notePlaceholder": "Who you spoke to, why it is late, what they promised",
+      "journal": "Contacts",
+      "none": "Nobody has contacted them about this debt yet.",
+      "promised": "Promised by {{date}}",
+      "broken": "Not kept"
+    },
+    "cancelBill": {
+      "title": "Cancel the bill",
+      "hint": "The bill leaves the debt. Its record and the reason stay.",
+      "submit": "Cancel the bill"
+    },
+    "cancelStatement": {
+      "title": "Withdraw the statement",
+      "hint": "The policyholder no longer sees it. A new one can then be prepared.",
+      "submit": "Withdraw statement"
+    },
+    "statements": {
+      "hint": "A statement lists everything billed and received in a period. The policyholder answers in the portal or on paper.",
+      "prepare": "Prepare statement",
+      "showAll": "Show all",
+      "empty": "No statements yet",
+      "emptyHint": "Prepare the first one to agree the account with a policyholder."
+    },
+    "issue": {
+      "title": "Reconciliation statement",
+      "hint": "Once sent, its figures never change",
+      "from": "From",
+      "to": "To",
+      "note": "Note to the policyholder",
+      "choose": "Choose a policyholder to see every bill and payment of the period.",
+      "waiting": "Statement {{number}} in this currency is not settled yet.",
+      "submit": "Send to the policyholder"
+    },
+    "statement": {
+      "opening": "Opening balance",
+      "closing": "Closing balance",
+      "notFound": "Statement not found",
+      "back": "Back to premium",
+      "print": "Print",
+      "confirmed": "Confirmed on {{date}}",
+      "disputed": "Disputed on {{date}}",
+      "cancelled": "Withdrawn on {{date}}",
+      "difference": "The policyholder’s balance is {{theirs}}; the difference is {{difference}}."
+    },
+    "answer": {
+      "agree": "Agree",
+      "agreeHint": "The balance of {{amount}} is right",
+      "disagree": "Disagree",
+      "disagreeHint": "Something differs; say what",
+      "balanceHint": "If known; a minus means the insurer owes",
+      "comment": "Comment",
+      "commentRequired": "What does not agree",
+      "submitAgree": "Confirm balance",
+      "submitDisagree": "Send disagreement",
+      "client": {
+        "title": "Your answer to the statement",
+        "ask": "Check the account and answer",
+        "hint": "Compare the balance with your own books.",
+        "balance": "Balance in your books"
+      },
+      "paper": {
+        "title": "The policyholder’s answer on paper",
+        "open": "Record answer",
+        "balance": "Balance in their books"
+      }
+    },
+    "print": {
+      "title": "Reconciliation statement",
+      "back": "Back to the statement",
+      "intro": "{{insurer}} and {{policyholder}} have compared the account of insurance premium for the period stated.",
+      "policyholder": "As at {{date}}, {{policyholder}} owes {{insurer}} {{amount}}.",
+      "insurer": "As at {{date}}, {{insurer}} owes {{policyholder}} {{amount}}.",
+      "nobody": "As at {{date}}, neither side owes the other.",
+      "answer": "If this differs from your books, please state the difference and return the statement.",
+      "signature": "Position, signature, date, stamp"
+    },
+    "errors": {
+      "additionalNothing": "Everything earned on this policy is already billed.",
+      "additionalDue": "The day to pay by cannot be before the invoice date.",
+      "billHasPayment": "This bill cannot be cancelled: the money received on the policy covers it.",
+      "billStillOwed": "Only a bill of a terminated policy, or additional premium above what was earned, can be cancelled.",
+      "refundAmount": "A refund cannot exceed what is to be returned.",
+      "refundReference": "Name the payment document.",
+      "followupEntity": "This company holds no policy.",
+      "followupNote": "Say what was agreed.",
+      "followupDates": "A contact cannot be in the future, nor a promise in the past.",
+      "statementPeriod": "The period must end today or earlier.",
+      "statementWaiting": "An earlier statement in this currency is not settled.",
+      "statementEmpty": "Nothing was billed or received in this period.",
+      "statementAnswered": "This statement no longer waits for an answer. Refresh the page.",
+      "statementComment": "Say what does not agree."
+    },
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "missingRates_one": "Without {{count}} bill: no rate",
+    "missingRates_other": "Without {{count}} bills: no rate",
+    "owedByClient": {
+      "policyholder": "you owe",
+      "insurer": "the insurer owes you",
+      "nobody": "settled"
+    },
+    "ofAmount": "of {{amount}}"
   }
 }

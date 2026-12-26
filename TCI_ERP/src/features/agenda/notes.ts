@@ -138,6 +138,9 @@ export function systemNote(task: Pick<Task, 'task_type' | 'params' | 'source_eve
     case 'reinsurance_payment_due':
     case 'reinsurance_treaty_ending':
     case 'reserve_valuation_due':
+    case 'additional_premium_due':
+    case 'premium_promise_broken':
+    case 'premium_statement_disputed':
       return { key: `agenda.note.${task.task_type}`, values: {} }
     case 'policy_renewal_due':
       return { key: 'agenda.note.policy_renewal_due', values: {} }

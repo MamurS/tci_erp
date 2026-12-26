@@ -15,6 +15,8 @@ import RENEWAL from '../../../supabase/migrations/0103_policy_renewal.sql?raw'
 import ACCOUNT_ENUMS from '../../../supabase/migrations/0112_reinsurance_account_enums.sql?raw'
 import ACCOUNTS from '../../../supabase/migrations/0113_reinsurance_accounts.sql?raw'
 import RESERVE_ENUMS from '../../../supabase/migrations/0116_reserve_enums.sql?raw'
+import RECEIVABLE_ENUMS from '../../../supabase/migrations/0123_receivable_enums.sql?raw'
+import RECEIVABLES from '../../../supabase/migrations/0124_receivables.sql?raw'
 import RESERVES from '../../../supabase/migrations/0117_reserves.sql?raw'
 import { formatAmount } from '../../lib/format'
 import en from '../../i18n/locales/en.json'
@@ -121,6 +123,7 @@ describe('task type enum', () => {
       ...RENEWAL_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
       ...ACCOUNT_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
       ...RESERVE_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
+      ...RECEIVABLE_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
     ].map((m) => m[1])
     expect([...created, ...appended]).toEqual([...TASK_TYPES])
   })
@@ -190,7 +193,9 @@ describe('task type enum', () => {
     expect(addedAccounts).toHaveLength(3)
     // 0116 adds the reserves of a reporting day (0117 uses it).
     expect(RESERVE_ENUMS).toContain("add value if not exists 'reserve_valuation_due'")
-    expect(TASK_TYPES).toHaveLength(58)
+    // 0123 adds the three of the premium receivables (0124 uses them).
+    expect([...RECEIVABLE_ENUMS.matchAll(/alter type tci\.task_type add value/g)]).toHaveLength(3)
+    expect(TASK_TYPES).toHaveLength(61)
   })
 
   it('lists exactly the values of tci.task_priority', () => {
@@ -262,7 +267,7 @@ describe('completion rules', () => {
     // Each header row is "<type>  <target>  AUTO ..." or "... MANUAL - ...".
     // A row may continue on the next comment lines (0060 wraps
     // limit_validation's), so the rule is read up to the next type's row.
-    const headers = `${MIGRATION}\n${PHASE4}\n${PHASE5}\n${PHASE6}\n${DATA}\n${AGENDA}\n${PAYMENTS}\n${CONTRACTS}\n${OFFERS}\n${VALIDATION}\n${INFO}\n${LEVELS}\n${PROPOSALS}\n${RISK}\n${UPKEEP}\n${SANCTIONS}\n${ENDORSEMENTS}\n${RENEWAL}\n${ACCOUNTS}\n${RESERVES}`.split('\n')
+    const headers = `${MIGRATION}\n${PHASE4}\n${PHASE5}\n${PHASE6}\n${DATA}\n${AGENDA}\n${PAYMENTS}\n${CONTRACTS}\n${OFFERS}\n${VALIDATION}\n${INFO}\n${LEVELS}\n${PROPOSALS}\n${RISK}\n${UPKEEP}\n${SANCTIONS}\n${ENDORSEMENTS}\n${RENEWAL}\n${ACCOUNTS}\n${RESERVES}\n${RECEIVABLES}`.split('\n')
     // 0061 has no catalogue table in its header: adt_review's rule is read
     // from its mapping instead (the next test).
     for (const type of TASK_TYPES.filter((t) => t !== 'adt_review')) {

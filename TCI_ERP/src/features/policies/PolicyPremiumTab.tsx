@@ -38,8 +38,10 @@ import { useAuth } from '../../auth/AuthContext'
 import { refusalKey } from '../../lib/refusals'
 import { narrowToIds, parseIdList } from '../../lib/deepLink'
 import { useDeepLinkFocus } from '../../lib/useDeepLinkFocus'
-import { instalmentActions, isBelowMinimum, isReversible, outstandingTotal, primaryAction } from './premium'
-import type { DerivedStatus, InstalmentAction, PremiumInstalment, PremiumPayment } from './premium'
+import { INSTALMENT_TONE, instalmentActions, isBelowMinimum, isReversible, outstandingTotal, primaryAction } from './premium'
+import type { InstalmentAction, PremiumInstalment, PremiumPayment } from './premium'
+import { useAdditionalPremium } from '../receivables/api'
+import { BillAdditionalDialog } from '../receivables/dialogs'
 import {
   useGenerateInstalments,
   usePolicyPremium,
@@ -51,15 +53,6 @@ import { InvoiceDialog, PaymentDialog, ReverseDialog } from './PremiumDialogs'
 
 /** id of the instalment schedule — `?instalments=` lands here. */
 const INSTALMENTS_ANCHOR_ID = 'premium-instalments'
-
-const STATUS_TONE: Record<DerivedStatus, 'neutral' | 'accent' | 'pos' | 'warn' | 'neg'> = {
-  pending: 'neutral',
-  invoiced: 'accent',
-  partially_paid: 'warn',
-  paid: 'pos',
-  overdue: 'neg',
-  cancelled: 'neutral',
-}
 
 /** № · Due · Amount · Paid · Outstanding · Status · Actions (fixed). */
 const SCHEDULE_COLUMNS = [
@@ -81,6 +74,7 @@ type Dialog =
   | { kind: 'invoice'; instalment: PremiumInstalment }
   | { kind: 'payment'; suggested: number }
   | { kind: 'reverse'; payment: PremiumPayment }
+  | { kind: 'additional' }
   | null
 
 export function PolicyPremiumTab({ policyId }: { policyId: string }) {
@@ -92,6 +86,7 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
   const { data: instalments } = usePremiumInstalments(policyId)
   const { data: payments } = usePremiumPayments(policyId)
   const { data: entries } = usePremiumEntries(policyId)
+  const additional = useAdditionalPremium().data?.find((r) => r.policy_id === policyId)
   const generate = useGenerateInstalments(policyId)
   const [error, setError] = useState<string | null>(null)
   const [dialog, setDialog] = useState<Dialog>(null)
@@ -179,11 +174,18 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
               {t('premium.actions.generate')}
             </Button>
           ) : (
-            owed > 0 && (
-              <Button size="sm" title={t('premium.tooltips.recordPayment')} onClick={() => setDialog({ kind: 'payment', suggested: 0 })}>
-                {t('premium.actions.recordPayment')}
-              </Button>
-            )
+            <>
+              {additional && (
+                <Button size="sm" variant="secondary" onClick={() => setDialog({ kind: 'additional' })}>
+                  {t('receivables.additional.open')}
+                </Button>
+              )}
+              {owed > 0 && (
+                <Button size="sm" title={t('premium.tooltips.recordPayment')} onClick={() => setDialog({ kind: 'payment', suggested: 0 })}>
+                  {t('premium.actions.recordPayment')}
+                </Button>
+              )}
+            </>
           ))
         }
       >
@@ -304,6 +306,9 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
         </Panel>
       </PanelGrid>
 
+      {dialog?.kind === 'additional' && additional && (
+        <BillAdditionalDialog row={additional} onClose={() => setDialog(null)} />
+      )}
       {dialog?.kind === 'invoice' && (
         <InvoiceDialog
           policyId={policyId}
@@ -370,14 +375,19 @@ function ScheduleRow({
   return (
     <tr>
       <td className="text-slate-500 tabular-nums">{i.sequence}</td>
-      <td className={overdue ? 'font-medium text-neg-600' : ''}>{formatDate(i.due_date, locale)}</td>
+      <td className={overdue ? 'font-medium text-neg-600' : ''}>
+        {formatDate(i.due_date, locale)}
+        {i.origin === 'additional' && (
+          <span className="block text-caption whitespace-normal text-slate-500">{t('receivables.additional.mark')}</span>
+        )}
+      </td>
       <td className="num">{formatAmount(Number(i.amount), locale)}</td>
       <td className="num">{Number(i.paid_amount) > 0 ? formatAmount(Number(i.paid_amount), locale) : EM_DASH}</td>
       <td className={`num ${overdue ? 'font-semibold text-neg-600' : ''}`}>
         {Number(i.outstanding) > 0 ? formatAmount(Number(i.outstanding), locale) : EM_DASH}
       </td>
       <td title={statusTitle}>
-        <Badge tone={STATUS_TONE[i.derived_status]}>{t(`premium.instalmentStatuses.${i.derived_status}`)}</Badge>
+        <Badge tone={INSTALMENT_TONE[i.derived_status]}>{t(`premium.instalmentStatuses.${i.derived_status}`)}</Badge>
       </td>
       {canWrite && (
         <RowActions>
@@ -417,17 +427,20 @@ function PaymentRow({
   const { t, i18n } = useTranslation()
   const locale = i18n.language
   const reversal = p.kind === 'reversal'
+  const refund = p.kind === 'refund'
   const reversed = !reversal && all.some((x) => x.reverses_id === p.id)
   const original = reversal ? all.find((x) => x.id === p.reverses_id) : undefined
   const describe = reversal
     ? [original ? t('premium.payments.reversalOf', { date: formatDate(original.payment_date, locale) }) : t('premium.payments.reversal'), p.note]
-    : [p.reference === 'MIGRATION-0056' ? t('premium.payments.migrated') : p.reference, t(`premium.sources.${p.source}`)]
+    : refund
+      ? [t('premium.payments.refund'), p.reference, p.note]
+      : [p.reference === 'MIGRATION-0056' ? t('premium.payments.migrated') : p.reference, t(`premium.sources.${p.source}`)]
 
   return (
     <tr className={reversed ? 'text-slate-500' : ''}>
       <td>{formatDate(p.payment_date, locale)}</td>
-      <td className={`num ${reversal ? 'text-neg-600' : ''} ${reversed ? 'line-through' : ''}`}>
-        {reversal ? `−${money(p.amount)}` : money(p.amount)}
+      <td className={`num ${reversal || refund ? 'text-neg-600' : ''} ${reversed ? 'line-through' : ''}`}>
+        {reversal || refund ? `−${money(p.amount)}` : money(p.amount)}
       </td>
       <td>
         {reversed && <Badge tone="neutral">{t('premium.payments.reversed')}</Badge>}{' '}

@@ -327,10 +327,10 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
   instalment_due: premium,
   instalment_overdue: premium,
   premium_payment_unmatched: (_row, lead) => ({
-    path: `/policies?view=payments&import=${lead.object_id}`,
+    path: `/premium?view=payments&import=${lead.object_id}`,
     action: 'resolve',
     crumbs: [
-      { key: 'nav.policies' },
+      { key: 'nav.premium' },
       { key: 'agenda.dest.place.payments' },
       str(lead.params?.file_name) ? { text: String(lead.params?.file_name) } : { key: 'agenda.dest.statement' },
     ],
@@ -403,6 +403,21 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
     path: `/reinsurance/${lead.object_id}`,
     action: 'review',
     crumbs: [{ key: 'nav.reinsurance' }, { text: String(lead.params?.treaty ?? '') }],
+  }),
+  additional_premium_due: (_row, lead) => ({
+    path: `/premium?view=additional&policy=${lead.object_id}`,
+    action: 'open',
+    crumbs: [{ key: 'nav.premium' }, { text: String(lead.params?.policy_number ?? '') }],
+  }),
+  premium_promise_broken: (_row, lead) => ({
+    path: `/premium?open=${lead.object_id}`,
+    action: 'open',
+    crumbs: [{ key: 'nav.premium' }, { text: String(lead.params?.entity_name ?? '') }],
+  }),
+  premium_statement_disputed: (_row, lead) => ({
+    path: `/premium/statements/${lead.object_id}`,
+    action: 'resolve',
+    crumbs: [{ key: 'nav.premium' }, { text: String(lead.params?.statement_number ?? '') }],
   }),
   reserve_valuation_due: () => ({
     path: '/reserves?view=valuations',

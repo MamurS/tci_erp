@@ -91,6 +91,7 @@ export const DEMO_AREAS = {
   ],
   reserves: ['claim_estimates', 'reserve_valuations', 'reserve_valuation_lines'],
   tariff: ['tariff_calculations'],
+  receivables: ['premium_followups', 'premium_statements'],
   agenda: ['tasks', 'task_comments', 'task_transfers', 'workflow_events'],
 } as const
 

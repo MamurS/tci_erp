@@ -95,6 +95,11 @@ export const TASK_TYPES = [
   'reinsurance_treaty_ending',
   // A quarter is over and its reserves are not calculated (0116–0117)
   'reserve_valuation_due',
+  // premium still to be billed, a promise to pay not kept, a statement the
+  // policyholder does not agree with (0123–0124)
+  'additional_premium_due',
+  'premium_promise_broken',
+  'premium_statement_disputed',
 ] as const
 
 export type TaskType = (typeof TASK_TYPES)[number]
@@ -144,6 +149,8 @@ export type TaskObjectType =
   | 'reinsurance_account'
   // a reporting day whose reserves are not calculated yet (0117)
   | 'reserve_valuation'
+  // a reconciliation statement of premium (0124)
+  | 'premium_statement'
 
 export interface Task {
   id: string
