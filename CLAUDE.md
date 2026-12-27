@@ -1518,7 +1518,10 @@ itself.
   companies are looked up in the EU VAT register (no key) and, once the owner
   has a contract, in Orginfo (Uzbekistan) and DaData (Kazakhstan, Russia). See
   **Integration rules** below. `tests/db/bank_and_accounting.sql`,
-  `e2e/shell/integrations.spec.ts`
+  `e2e/shell/integrations.spec.ts` **Canonical: 0129
+  applied 2026-12-27 AT MERGE** (ledger text md5-identical to the file; functions,
+  policies and columns identical to a local replay before and after; smoke with
+  role impersonation and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
