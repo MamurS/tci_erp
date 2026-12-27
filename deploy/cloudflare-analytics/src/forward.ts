@@ -66,6 +66,8 @@ export const SERVICE_ENV_VARS = [
   // secrets (Worker secrets, never in wrangler.jsonc)
   'SUPABASE_SERVICE_ROLE_KEY',
   'COMPANIES_HOUSE_API_KEY',
+  'ORGINFO_API_KEY',
+  'DADATA_API_KEY',
   // plain configuration (wrangler.jsonc `vars`)
   'SUPABASE_URL',
   'CORS_ALLOW_ORIGINS',

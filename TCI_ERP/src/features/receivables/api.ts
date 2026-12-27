@@ -3,6 +3,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { tci } from '../../lib/supabase'
+import { validPeriod } from './movements'
+import type { Movement } from './movements'
 import type {
   AdditionalPremium,
   Bill,
@@ -57,6 +59,27 @@ export const useAdditionalPremium = () =>
   )
 export const useToReturn = () =>
   useRows<ToReturn>('v_premium_to_return', 'to-return', ['credit', 'rate_uzs'], 'policy_number')
+
+/** The movements of a period (0129). PostgREST answers 1000 rows at a time. */
+export function useMovements(from: string, to: string) {
+  return useQuery({
+    queryKey: [...ALL, 'movements', from, to],
+    enabled: validPeriod(from, to),
+    queryFn: async (): Promise<Movement[]> => {
+      const out: Movement[] = []
+      for (let at = 0; ; at += 1000) {
+        const { data, error } = await tci()
+          .rpc('accounting_movements', { p_from: from, p_to: to })
+          .range(at, at + 999)
+        if (error) throw error
+        const rows = (data ?? []) as Movement[]
+        out.push(...rows.map((r) => numeric<Movement>(r, ['amount', 'rate_uzs', 'amount_uzs'])))
+        if (rows.length < 1000) return out
+      }
+    },
+  })
+}
+
 /** Newest first. */
 export const useFollowups = () =>
   useRows<Followup>('premium_followups', 'followups', [], 'created_at', false)

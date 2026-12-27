@@ -140,6 +140,7 @@ export function MappingEditor({ rows, mapping, onChange }: Props) {
       {columnSelect('purpose', true)}
       {columnSelect('reference', true)}
       {columnSelect('payer', true)}
+      {columnSelect('payer_tax_id', true)}
       <Field
         label={t('premium.bank.mapping.fixedCurrency')}
         hint={currencyColumn ? t('premium.bank.mapping.fixedCurrencyUnused') : t('premium.bank.mapping.fixedCurrencyHint')}

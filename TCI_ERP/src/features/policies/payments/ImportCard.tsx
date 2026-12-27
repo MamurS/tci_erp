@@ -10,8 +10,9 @@ import { useTranslation } from 'react-i18next'
 import { FileUp, Settings2 } from 'lucide-react'
 
 import { Button, COL, Callout, Card, Field, Input, SectionTitle, Select, Table } from '../../../components/ui'
-import { EM_DASH, formatAmount, formatDate } from '../../../lib/format'
+import { EM_DASH, formatAmount, formatDate, formatPeriod } from '../../../lib/format'
 import { refusalKey } from '../../../lib/refusals'
+import { useCurrencies } from '../../entities/api'
 import { useBankProfiles, useImportBankStatement, useSaveBankProfile } from './api'
 import {
   MAX_STATEMENT_LINES,
@@ -25,6 +26,8 @@ import {
 } from './bankStatement'
 import type { BankMapping, Cell } from './bankStatement'
 import type { ImportResult } from './lines'
+import { decodeExchange, exchangePayments, readExchange } from './exchangeFile'
+import type { ExchangeFile } from './exchangeFile'
 import { MappingEditor } from './MappingEditor'
 
 /** The bank layout used last, remembered per browser (a convenience only). */
@@ -52,6 +55,8 @@ const ERRORS_LISTED = 8
 interface LoadedFile {
   name: string
   rows: Cell[][]
+  /** Set for the bank-client file made for 1C: nothing to map. */
+  exchange: ExchangeFile | null
 }
 
 export function ImportCard({ onImported }: { onImported: (importId: string) => void }) {
@@ -70,6 +75,7 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
   const [editing, setEditing] = useState(false)
   const [layoutName, setLayoutName] = useState('')
   const [saved, setSaved] = useState(false)
+  const [currency, setCurrency] = useState('')
   const [result, setResult] = useState<ImportResult | null>(null)
 
   // A remembered layout that no longer exists reads as «new layout».
@@ -91,9 +97,18 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
     setReadFailed(false)
     setResult(null)
     try {
-      const sheet = await readStatementFile(await picked.arrayBuffer(), picked.name)
+      const data = await picked.arrayBuffer()
+      const text = decodeExchange(data)
+      const exchange = text ? readExchange(text) : null
+      if (exchange) {
+        setFile({ name: picked.name, rows: [], exchange })
+        setMapping(null)
+        setCurrency(exchange.currency ?? '')
+        return
+      }
+      const sheet = await readStatementFile(data, picked.name)
       if (!sheet.rows.length) throw new Error('empty')
-      setFile({ name: picked.name, rows: sheet.rows })
+      setFile({ name: picked.name, rows: sheet.rows, exchange: null })
       startMapping(sheet.rows, profile ? profileId : '')
       setLayoutName(profile?.name ?? '')
     } catch {
@@ -110,7 +125,7 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
     setProfileId(id)
     rememberProfile(id)
     setLayoutName((profiles ?? []).find((p) => p.id === id)?.name ?? '')
-    if (file) startMapping(file.rows, id)
+    if (file && !file.exchange) startMapping(file.rows, id)
   }
 
   const headers = useMemo(
@@ -119,8 +134,13 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
   )
   const problems = useMemo(() => (mapping ? mappingProblems(mapping, headers) : []), [mapping, headers])
   const parsed = useMemo(
-    () => (file && mapping && !problems.length ? applyMapping(file.rows, mapping) : null),
-    [file, mapping, problems],
+    () =>
+      file?.exchange
+        ? exchangePayments(file.exchange, currency || null)
+        : file && mapping && !problems.length
+          ? applyMapping(file.rows, mapping)
+          : null,
+    [file, mapping, problems, currency],
   )
   const tooMany = (parsed?.lines.length ?? 0) > MAX_STATEMENT_LINES
   const canImport = Boolean(parsed && parsed.lines.length > 0 && !tooMany) && !importStatement.isPending
@@ -142,7 +162,7 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
   const onImport = () => {
     if (!file || !parsed) return
     importStatement.mutate(
-      { profileId: profile?.id ?? null, fileName: file.name, lines: parsed.lines },
+      { profileId: file.exchange ? null : (profile?.id ?? null), fileName: file.name, lines: parsed.lines },
       {
         onSuccess: (res) => {
           setResult(res)
@@ -214,8 +234,12 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
         </Callout>
       )}
 
-      {file && mapping && (
+      {file && (file.exchange || mapping) && (
         <div className="mt-5 flex flex-col gap-4 border-t border-slate-200 pt-5">
+          {file.exchange && (
+            <ExchangeSummary file={file.exchange} currency={currency} onCurrency={setCurrency} />
+          )}
+          {mapping && (
           <SectionTitle
             hint={profile && !editing ? t('premium.bank.mapping.usingLayout', { name: profile.name }) : t('premium.bank.mapping.hint')}
             actions={
@@ -227,8 +251,9 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
           >
             {t('premium.bank.mapping.title')}
           </SectionTitle>
+          )}
 
-          {editing && (
+          {editing && mapping && (
             <>
               <MappingEditor rows={file.rows} mapping={mapping} onChange={(m) => { setMapping(m); setSaved(false) }} />
               <div className="flex flex-wrap items-end gap-3">
@@ -300,6 +325,41 @@ export function ImportCard({ onImported }: { onImported: (importId: string) => v
   )
 }
 
+/** What an exchange file says about itself; its fields are named by the
+ * standard, so only an unknown currency is ever asked. */
+function ExchangeSummary({
+  file,
+  currency,
+  onCurrency,
+}: {
+  file: ExchangeFile
+  currency: string
+  onCurrency: (code: string) => void
+}) {
+  const { t, i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
+  const { data: currencies } = useCurrencies()
+  return (
+    <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_16rem]">
+      <SectionTitle hint={t('premium.bank.exchange.hint')}>
+        {[file.accounts.join(', '), file.from && file.to && formatPeriod(file.from, file.to, locale)].filter(Boolean).join(' · ')}
+      </SectionTitle>
+      {!file.currency && (
+        <Field label={t('premium.bank.mapping.fixedCurrency')} hint={t('premium.bank.exchange.currencyHint')}>
+          <Select value={currency} onChange={(e) => onCurrency(e.target.value)}>
+            <option value="">{t('premium.bank.mapping.choose')}</option>
+            {(currencies ?? []).map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.code}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      )}
+    </div>
+  )
+}
+
 function Preview({ parsed, locale }: { parsed: ReturnType<typeof applyMapping>; locale: string }) {
   const { t } = useTranslation()
   const shown = parsed.lines.slice(0, PREVIEW_ROWS)
@@ -366,10 +426,10 @@ function Preview({ parsed, locale }: { parsed: ReturnType<typeof applyMapping>; 
                   <td className="num text-slate-500">{l.line_no}</td>
                   <td>{formatDate(l.value_date, locale)}</td>
                   <td className="num">
-                    {formatAmount(l.amount, locale)} <span className="text-slate-500">{l.currency}</span>
+                    {formatAmount(l.amount, locale, 2)} <span className="text-slate-500">{l.currency}</span>
                   </td>
                   <td>
-                    <PayerPurpose payer={l.payer} purpose={l.purpose} />
+                    <PayerPurpose payer={[l.payer, l.payer_tax_id].filter(Boolean).join(', ') || null} purpose={l.purpose} />
                   </td>
                   <td className="font-mono text-caption">{l.reference ?? EM_DASH}</td>
                 </tr>

@@ -108,6 +108,8 @@ state for this.
 | `LOG_LEVEL` | var (`wrangler.jsonc`) | `INFO` |
 | `SUPABASE_SERVICE_ROLE_KEY` | **secret** (dashboard) | a separate **secret key** (`sb_secret_…`): Supabase → Settings → API Keys → Secret keys. The legacy `service_role` key also works, but Supabase deprecates it in early 2027 |
 | `COMPANIES_HOUSE_API_KEY` | **secret** (dashboard), optional | key from developer.company-information.service.gov.uk; unset = source off |
+| `ORGINFO_API_KEY` | **secret** (dashboard), optional | key of the contract with developers.orginfo.uz (Uzbek companies by STIR, paid per card); unset = source off |
+| `DADATA_API_KEY` | **secret** (dashboard), optional | dadata.ru key (Kazakhstan by BIN, Russia by INN); unset = source off |
 | `CORS_PREVIEW_REGEX`, `MAX_BODY_BYTES`, `REQUEST_TIMEOUT_SECONDS`, `PROVISIONING_PER_IP_PER_HOUR`, `PROVISIONING_PER_CALLER_PER_HOUR`, `COMPUTE_PER_IP_PER_HOUR` | not set | the service defaults (see **Environment variables** below) apply |
 | `PORT` | set by the Worker | `8000` |
 
@@ -161,6 +163,8 @@ All in the Cloudflare dashboard of the account that already serves the
    |---|---|
    | `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard → Settings → API Keys → **Secret keys** → create one named `tci_analytics` → copy |
    | `COMPANIES_HOUSE_API_KEY` | *(optional)* the Companies House key; skip to leave the UK source off |
+   | `ORGINFO_API_KEY` | *(optional)* the Orginfo key (Uzbekistan) |
+   | `DADATA_API_KEY` | *(optional)* the DaData key (Kazakhstan, Russia) |
 
    **Deploy.** Do not add the plain vars here — they come from
    `wrangler.jsonc`.
@@ -382,6 +386,8 @@ instance; if this is ever scaled out, that is the piece to move to Redis.
 | `PROVISIONING_PER_CALLER_PER_HOUR` | no | `30` | rate limit |
 | `COMPUTE_PER_IP_PER_HOUR` | no | `600` | rate limit on rating / limit / fx / registry |
 | `COMPANIES_HOUSE_API_KEY` | no | unset | **secret**; turns on the UK Companies House registry source |
+| `ORGINFO_API_KEY` | no | unset | **secret**; Uzbek companies by STIR |
+| `DADATA_API_KEY` | no | unset | **secret**; Kazakhstan by BIN, Russia by INN |
 | `TRUST_PROXY_HEADERS` | on a host | unset | believe `CF-Connecting-IP` / `X-Forwarded-For` |
 | `LOG_LEVEL` | no | `INFO` | |
 

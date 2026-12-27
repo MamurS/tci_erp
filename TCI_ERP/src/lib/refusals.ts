@@ -110,6 +110,7 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   // bank statements (0056)
   { fragment: 'statement_empty', key: 'premium.bank.errors.statementEmpty' },
   { fragment: 'statement_too_large', key: 'premium.bank.errors.statementTooLarge' },
+  { fragment: 'movements_period', key: 'receivables.accounting.badPeriod' },
   { fragment: 'statement_line_invalid', key: 'premium.bank.errors.statementLineInvalid' },
   { fragment: 'statement_line_resolved', key: 'premium.bank.errors.lineResolved' },
   { fragment: 'profile_name_required', key: 'premium.bank.errors.profileNameRequired' },

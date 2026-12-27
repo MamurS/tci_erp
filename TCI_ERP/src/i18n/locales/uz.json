@@ -2961,6 +2961,10 @@
     },
     "facts": {
       "open": "Qisqacha ma’lumot"
+    },
+    "numberHint": {
+      "UZ": "O‘zbekiston tashkilotining STIRi 9 ta raqamdan iborat. Bank to‘lovlari shu raqam orqali aniqlanadi.",
+      "KZ": "Qozog‘iston tashkilotining BIN raqami 12 ta raqamdan iborat."
     }
   },
   "access": {
@@ -5608,13 +5612,13 @@
       "viewHint": "Bank ko‘chirmasini yuklang: har bir tushum to‘lov maqsadidagi hisob-faktura yoki polis raqami, summa va sana bo‘yicha polis bilan solishtiriladi. Ishonchli mosliklar bitta tugma bilan tasdiqlanadi, qolganlari «Aniqlanmagan» bo‘limida va kun tartibida kutadi. To‘lovni qo‘lda kiritish polisning «Sug‘urta mukofoti» yorlig‘ida avvalgidek mumkin.",
       "empty": {
         "title": "Hali bank ko‘chirmasi yuklanmagan",
-        "hint": "Yuqorida bank ko‘chirmasi faylini tanlang (CSV yoki Excel). Birinchi marta ustunlarni moslang va maketni bank nomi bilan saqlang — shu bankning keyingi ko‘chirmasi savolsiz o‘qiladi."
+        "hint": "Yuqorida bank ko‘chirmasi faylini tanlang. 1C uchun bank-mijoz fayli darhol o‘qiladi; CSV yoki Excel uchun birinchi marta ustunlarni moslang va maketni bank nomi bilan saqlang."
       },
       "import": {
         "title": "Ko‘chirmani import qilish",
         "hint": "Fayl brauzeringizda o‘qiladi; serverga faqat undagi tushumlar yuboriladi.",
         "file": "Ko‘chirma fayli",
-        "fileHint": "CSV, XLSX yoki XLS, 5 000 tagacha to‘lov.",
+        "fileHint": "1C uchun bank-mijoz fayli (TXT), CSV, XLSX yoki XLS, 5 000 tagacha to‘lov.",
         "choose": "Faylni tanlash",
         "noFile": "Fayl tanlanmagan",
         "reading": "Fayl o‘qilmoqda…",
@@ -5622,7 +5626,7 @@
         "layoutHint": "Shu bank uchun saqlangan ustunlar mosligi.",
         "newLayout": "Yangi maket…",
         "readFailed": "Faylni o‘qib bo‘lmadi",
-        "readFailedHint": "Uni bank tizimidan CSV yoki Excel (XLSX, XLS) formatida saqlang va qayta tanlang.",
+        "readFailedHint": "Uni bank tizimidan 1C uchun fayl, CSV yoki Excel (XLSX, XLS) formatida saqlang va qayta tanlang.",
         "done_one": "{{count}} ta qator yuklandi",
         "done_other": "{{count}} ta qator yuklandi",
         "doneCounts": "Mos keldi: {{matched}} · tekshiruvda: {{suggested}} · aniqlanmagan: {{unmatched}} · avval yuklangan: {{duplicate}}.",
@@ -5724,7 +5728,8 @@
         "policy": "Polis",
         "reason": "Asos",
         "status": "Holat",
-        "policyBasis": "Polis / asos"
+        "policyBasis": "Polis / asos",
+        "payer_tax_id": "To‘lovchi STIRi"
       },
       "imports": {
         "title": "Yuklangan ko‘chirmalar",
@@ -5752,7 +5757,7 @@
         "matchedHint": "Havola va summa mos. Tekshiring va tasdiqlang.",
         "matchedEmpty": "Bu ko‘chirmada ishonchli mosliklar yo‘q.",
         "suggested": "Tekshirish kerak",
-        "suggestedHint": "Havola topildi, lekin summa yoki sana mos emas.",
+        "suggestedHint": "Havola topildi, lekin summa yoki sana mos emas — yoki faqat to‘lovchi ma’lum. To‘lov nima uchunligini tekshiring.",
         "suggestedEmpty": "Tekshiradigan narsa yo‘q.",
         "unmatched": "Aniqlanmagan",
         "unmatchedHint": "Tayanadigan narsa yo‘q yoki to‘lov qarzdan ko‘p: polisga biriktiring yoki chiqarib qo‘ying.",
@@ -5781,7 +5786,8 @@
         "no_reference": "Havola yo‘q",
         "ambiguous": "Bir nechta polis",
         "assigned": "Qo‘lda biriktirilgan",
-        "duplicate": "Avval yuklangan"
+        "duplicate": "Avval yuklangan",
+        "payer": "To‘lovchi STIRi"
       },
       "actions": {
         "confirm": "Tasdiqlash",
@@ -5814,6 +5820,10 @@
         "profileNameRequired": "Maket qaysi bankka tegishli ekanini ko‘rsating.",
         "profileMappingInvalid": "Ustunlar mosligini o‘qib bo‘lmaydi.",
         "ignoreReasonRequired": "Nega bu qator sug‘urta mukofoti to‘lovi emasligini ko‘rsating."
+      },
+      "exchange": {
+        "hint": "1C uchun bank-mijoz fayli: barcha maydonlar standartda nomlangan, hech narsani sozlash shart emas.",
+        "currencyHint": "Fayldagi hisobraqamdan valyuta ko‘rinmaydi."
       }
     }
   },
@@ -7023,16 +7033,26 @@
       "source": "Reyestr",
       "sources": {
         "gleif": "GLEIF (butun dunyo)",
-        "companies_house": "Companies House (Buyuk Britaniya)"
+        "companies_house": "Companies House (Buyuk Britaniya)",
+        "vies": "VIES (YeI QQS)",
+        "orginfo": "Orginfo (O‘zbekiston)",
+        "dadata": "DaData (Qozog‘iston, Rossiya)"
       },
       "unavailable": "Reyestr bo‘yicha qidiruv hozircha mavjud emas",
-      "unavailableHint": "U hali joylashtirilmagan tahlil xizmatida ishlaydi. Hozircha tashkilotni qo‘lda kiriting.",
+      "unavailableHint": "Xizmat javob bermadi. Keyinroq qayta urinib ko‘ring yoki tashkilotni qo‘lda kiriting.",
       "query": "Tashkilot nomi",
       "search": "Qidirish",
       "failed": "Reyestr javob bermadi. Bir daqiqadan so‘ng qayta urinib ko‘ring yoki tashkilotni qo‘lda kiriting.",
       "none": "Ushbu reyestrda hech narsa topilmadi.",
       "openSource": "Reyestrda ochish",
-      "use": "Ushbu yozuvni olish"
+      "use": "Ushbu yozuvni olish",
+      "numbers": {
+        "vies": "QQS (VAT) raqami, masalan FR40303265045",
+        "orginfo": "STIR, 9 ta raqam",
+        "dadata": "BIN (12 ta raqam) yoki Rossiya INN raqami"
+      },
+      "noneNumber": "Bunday raqamli tashkilot topilmadi.",
+      "failedNumber": "Reyestr javob bermadi yoki raqam bu mamlakatga mos emas. Tekshirib, qayta urinib ko‘ring."
     },
     "link": {
       "title": "Reyestrimizda bormi?",
@@ -9819,7 +9839,8 @@
       "bills": "Hisoblar",
       "additional": "Qo‘shimcha mukofot",
       "statements": "Solishtirma dalolatnomalar",
-      "payments": "Bank ko‘chirmalari"
+      "payments": "Bank ko‘chirmalari",
+      "accounting": "Buxgalteriya uchun"
     },
     "figures": {
       "owed": "Olinadigan mukofot",
@@ -10027,7 +10048,57 @@
       "insurer": "sug‘urtalovchi qarzdor",
       "nobody": "hisob-kitob yopilgan"
     },
-    "ofAmount": "jami {{amount}}"
+    "ofAmount": "jami {{amount}}",
+    "accounting": {
+      "hint": "Davr bo‘yicha hisoblar va pul harakati bitta Excel varag‘ida — buxgalteriya dasturiga yuklash uchun. Har bir qatorning o‘z raqami bor: ikki marta yuklab olingan davr hisobga ikki marta tushmaydi.",
+      "from": "Dan",
+      "to": "Gacha",
+      "amount": "Summa",
+      "export": "Excelni yuklab olish",
+      "badPeriod": "Bir yildan oshmaydigan davrni tanlang",
+      "empty": "Bu davrda harakatlar yo‘q",
+      "emptyHint": "Boshqa sanalarni tanlang.",
+      "periods": {
+        "thisMonth": "Shu oy",
+        "lastMonth": "O‘tgan oy",
+        "lastQuarter": "O‘tgan chorak"
+      },
+      "flows": {
+        "accrued": "Hisoblangan",
+        "received": "Kelib tushgan",
+        "paid": "To‘langan"
+      },
+      "kinds": {
+        "premium_bill": "Mukofot hisobi",
+        "premium_bill_void": "Hisob olib tashlandi",
+        "premium_payment": "Mukofot to‘lovi",
+        "premium_refund": "Mukofot qaytarildi",
+        "claim_payment": "Da’vo bo‘yicha to‘lov",
+        "recovery": "Qarzdordan undirildi",
+        "recovery_costs": "Undirish xarajatlari",
+        "recovery_share": "Sug‘urtalanuvchi ulushi",
+        "reinsurance": "Qayta sug‘urtalash"
+      },
+      "columns": {
+        "date": "Sana",
+        "kind": "Operatsiya",
+        "document": "Hujjat",
+        "counterparty": "Kontragent",
+        "taxId": "STIR",
+        "country": "Mamlakat",
+        "policy": "Polis",
+        "claim": "Da’vo",
+        "accrued": "Hisoblangan",
+        "received": "Kelib tushgan",
+        "paid": "To‘langan",
+        "currency": "Valyuta",
+        "rate": "UZS kursi",
+        "uzs": "UZSda",
+        "note": "Izoh",
+        "id": "Qator raqami"
+      },
+      "noRate": "Bu kun uchun kurs yo‘q"
+    }
   },
   "rates": {
     "title": "Valyuta kurslari",

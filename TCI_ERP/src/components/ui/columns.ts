@@ -191,6 +191,8 @@ export const LABEL_SETS = {
   limitRequestChange: { keys: ['portal.limits.change.action'], chars: 12, kind: 'button' },
   /** Why a bank-statement line matched, or did not (premium payments). */
   bankMatchReason: { keys: ['premium.bank.reasons.*'], chars: 20, kind: 'text' },
+  /** What a movement for the accounting department is (0129). */
+  accountingKind: { keys: ['receivables.accounting.kinds.*'], chars: 23, kind: 'badge' },
   /** A bank-statement line: confirm a match, or assign an unmatched one. */
   bankLineAction: { keys: ['premium.bank.actions.confirm', 'premium.bank.actions.assign'], chars: 11, kind: 'button' },
 } as const satisfies Record<string, LabelSet>

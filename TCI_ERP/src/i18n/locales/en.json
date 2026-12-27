@@ -2961,6 +2961,10 @@
     },
     "facts": {
       "open": "Quick facts"
+    },
+    "numberHint": {
+      "UZ": "A company in Uzbekistan has a 9-digit tax number (STIR). Bank payments are recognised by it.",
+      "KZ": "A company in Kazakhstan has a 12-digit number (BIN)."
     }
   },
   "access": {
@@ -5608,13 +5612,13 @@
       "viewHint": "Import a bank statement: each incoming payment is matched to a policy by the invoice or policy number in its purpose, its amount and its date. Confident matches are confirmed in one click; the rest wait under «Unmatched» and in the Agenda. A payment can still be entered by hand on the policy's Premium tab.",
       "empty": {
         "title": "No bank statements imported yet",
-        "hint": "Choose the bank's statement file above (CSV or Excel). The first time, map its columns and save the layout under the bank's name: the next statement from that bank is read without asking."
+        "hint": "Choose the bank’s statement file above. The bank-client file for 1C is read at once; for CSV or Excel, map the columns the first time and save the layout under the bank’s name."
       },
       "import": {
         "title": "Import a statement",
         "hint": "The file is read in your browser; only the incoming payments it holds are sent.",
         "file": "Statement file",
-        "fileHint": "CSV, XLSX or XLS, up to 5,000 payments.",
+        "fileHint": "The bank-client file for 1C (TXT), CSV, XLSX or XLS, up to 5,000 payments.",
         "choose": "Choose file",
         "noFile": "No file chosen",
         "reading": "Reading the file…",
@@ -5622,7 +5626,7 @@
         "layoutHint": "The column mapping saved for this bank.",
         "newLayout": "New layout…",
         "readFailed": "The file could not be read",
-        "readFailedHint": "Save it from the bank's system as CSV or Excel (XLSX, XLS) and choose it again.",
+        "readFailedHint": "Save it from the bank’s system as a file for 1C, CSV or Excel (XLSX, XLS) and choose it again.",
         "done_one": "{{count}} line imported",
         "done_other": "{{count}} lines imported",
         "doneCounts": "Matched: {{matched}} · needs review: {{suggested}} · unmatched: {{unmatched}} · already imported: {{duplicate}}.",
@@ -5724,7 +5728,8 @@
         "policy": "Policy",
         "reason": "Basis",
         "status": "Status",
-        "policyBasis": "Policy / basis"
+        "policyBasis": "Policy / basis",
+        "payer_tax_id": "Tax number (STIR)"
       },
       "imports": {
         "title": "Imported statements",
@@ -5752,7 +5757,7 @@
         "matchedHint": "The reference and the amount agree. Check and confirm.",
         "matchedEmpty": "No confident matches in this statement.",
         "suggested": "Needs review",
-        "suggestedHint": "A reference was found, but the amount or the date disagree.",
+        "suggestedHint": "A reference was found, but the amount or the date disagree — or only the payer is known. Check what the money is for.",
         "suggestedEmpty": "Nothing to review.",
         "unmatched": "Unmatched",
         "unmatchedHint": "Nothing to go on, or the payment would exceed what is owed: assign it to a policy or set it aside.",
@@ -5781,7 +5786,8 @@
         "no_reference": "No reference",
         "ambiguous": "Several policies",
         "assigned": "Assigned by hand",
-        "duplicate": "Already imported"
+        "duplicate": "Already imported",
+        "payer": "Payer’s tax number"
       },
       "actions": {
         "confirm": "Confirm",
@@ -5814,6 +5820,10 @@
         "profileNameRequired": "Name the bank this layout belongs to.",
         "profileMappingInvalid": "The column mapping is not readable.",
         "ignoreReasonRequired": "Say why this line is not a premium payment."
+      },
+      "exchange": {
+        "hint": "The bank-client file made for 1C: every field is named by the standard, there is nothing to set up.",
+        "currencyHint": "The account in the file does not say its currency."
       }
     }
   },
@@ -7023,16 +7033,26 @@
       "source": "Registry",
       "sources": {
         "gleif": "GLEIF (worldwide)",
-        "companies_house": "Companies House (UK)"
+        "companies_house": "Companies House (UK)",
+        "vies": "VIES (EU VAT)",
+        "orginfo": "Orginfo (Uzbekistan)",
+        "dadata": "DaData (Kazakhstan, Russia)"
       },
       "unavailable": "The registry search is not available yet",
-      "unavailableHint": "It runs in the analytics service, which is not hosted yet. Enter the company by hand for now.",
+      "unavailableHint": "The service did not answer. Try again later, or enter the company by hand.",
       "query": "Company name",
       "search": "Search",
       "failed": "The registry did not answer. Try again in a minute, or enter the company by hand.",
       "none": "Nothing found in this registry.",
       "openSource": "Open in the registry",
-      "use": "Use this record"
+      "use": "Use this record",
+      "numbers": {
+        "vies": "VAT number, e.g. FR40303265045",
+        "orginfo": "Tax number (STIR), 9 digits",
+        "dadata": "BIN (12 digits) or Russian INN"
+      },
+      "noneNumber": "No company with this number was found.",
+      "failedNumber": "The register did not answer, or the number does not fit this country. Check it and try again."
     },
     "link": {
       "title": "Already in our registry?",
@@ -9819,7 +9839,8 @@
       "bills": "Bills",
       "additional": "Additional premium",
       "statements": "Statements",
-      "payments": "Bank statements"
+      "payments": "Bank statements",
+      "accounting": "For accounting"
     },
     "figures": {
       "owed": "Premium owed",
@@ -10027,7 +10048,57 @@
       "insurer": "the insurer owes you",
       "nobody": "settled"
     },
-    "ofAmount": "of {{amount}}"
+    "ofAmount": "of {{amount}}",
+    "accounting": {
+      "hint": "The bills and the money of a period in one Excel sheet, to take into the accounting program. Every row carries its own number, so a period exported twice is not taken in twice.",
+      "from": "From",
+      "to": "To",
+      "amount": "Amount",
+      "export": "Download Excel",
+      "badPeriod": "Choose a period of at most one year",
+      "empty": "No movements in this period",
+      "emptyHint": "Choose other dates.",
+      "periods": {
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "lastQuarter": "Last quarter"
+      },
+      "flows": {
+        "accrued": "Accrued",
+        "received": "Received",
+        "paid": "Paid"
+      },
+      "kinds": {
+        "premium_bill": "Premium billed",
+        "premium_bill_void": "Bill cancelled",
+        "premium_payment": "Premium received",
+        "premium_refund": "Premium returned",
+        "claim_payment": "Claim paid",
+        "recovery": "Recovery received",
+        "recovery_costs": "Recovery costs",
+        "recovery_share": "Policyholder’s share",
+        "reinsurance": "Reinsurance"
+      },
+      "columns": {
+        "date": "Date",
+        "kind": "Movement",
+        "document": "Document",
+        "counterparty": "Counterparty",
+        "taxId": "Tax number",
+        "country": "Country",
+        "policy": "Policy",
+        "claim": "Claim",
+        "accrued": "Accrued",
+        "received": "Received",
+        "paid": "Paid",
+        "currency": "Currency",
+        "rate": "Rate to UZS",
+        "uzs": "In UZS",
+        "note": "Note",
+        "id": "Row number"
+      },
+      "noRate": "No rate for this day"
+    }
   },
   "rates": {
     "title": "Exchange rates",

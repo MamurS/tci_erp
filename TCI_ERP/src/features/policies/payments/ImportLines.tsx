@@ -280,12 +280,12 @@ function LineRow({ line, policy, children }: { line: BankLine; policy: PaymentPo
       : reason
         ? t(`premium.bank.reasons.${reason}`)
         : EM_DASH
-  const payerPurpose = [line.payer, line.purpose, line.reference && `№ ${line.reference}`].filter(Boolean).join(' · ')
+  const payerPurpose = [line.payer, line.payer_tax_id, line.purpose, line.reference && `№ ${line.reference}`].filter(Boolean).join(' · ')
   return (
     <tr className={resolved ? 'text-slate-500' : undefined}>
       <td>{formatDate(line.value_date, locale)}</td>
       <td className="num">
-        {formatAmount(Number(line.amount), locale)} <span className="text-slate-500">{line.currency_code}</span>
+        {formatAmount(Number(line.amount), locale, 2)} <span className="text-slate-500">{line.currency_code}</span>
       </td>
       <td title={payerPurpose || undefined}>
         <span className={`block truncate leading-text-5 font-medium ${resolved ? '' : 'text-slate-800'}`}>{line.payer ?? EM_DASH}</span>
@@ -395,7 +395,7 @@ function AssignModal({
           {formatAmount(amount, locale)} {line.currency_code}
         </dd>
         <dt className="text-slate-500">{t('premium.bank.fields.payer')}</dt>
-        <dd className="min-w-0 break-words">{line.payer ?? EM_DASH}</dd>
+        <dd className="min-w-0 break-words">{[line.payer, line.payer_tax_id].filter(Boolean).join(' · ') || EM_DASH}</dd>
         <dt className="text-slate-500">{t('premium.bank.fields.purpose')}</dt>
         <dd className="min-w-0 break-words">{line.purpose ?? EM_DASH}</dd>
       </dl>
