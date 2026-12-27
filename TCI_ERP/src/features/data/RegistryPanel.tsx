@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { Button, Callout, Input, Panel, Segmented, Spinner } from '../../components/ui'
+import { Button, Callout, Input, Panel, Select, Spinner } from '../../components/ui'
 import type { RegistryRecord, RegistrySource } from '../../lib/analytics'
 import { formatDate } from '../../lib/format'
 import { useRegistrySearch, useRegistrySources } from './api'
@@ -46,24 +46,6 @@ export function RegistryPanel({
     <Panel
       title={t('data.registry.title')}
       hint={t('data.registry.hint')}
-      actions={
-        available.length > 1 ? (
-          <Segmented
-            value={source}
-            onChange={(key) => {
-              const next = key as RegistrySource
-              if (byNumber || BY_NUMBER.includes(next)) {
-                const text = BY_NUMBER.includes(next) ? '' : initialQuery
-                setDraft(text)
-                setQuery(text)
-              }
-              setSource(next)
-            }}
-            ariaLabel={t('data.registry.source')}
-            options={available.map((s) => ({ key: s.source, label: t(`data.registry.sources.${s.source}`) }))}
-          />
-        ) : undefined
-      }
     >
       {sources.isLoading ? (
         <Spinner />
@@ -73,6 +55,28 @@ export function RegistryPanel({
         </Callout>
       ) : (
         <>
+          {available.length > 1 && (
+            <Select
+              className="mb-2 w-full"
+              aria-label={t('data.registry.source')}
+              value={source}
+              onChange={(e) => {
+              const next = e.target.value as RegistrySource
+              if (byNumber || BY_NUMBER.includes(next)) {
+                const text = BY_NUMBER.includes(next) ? '' : initialQuery
+                setDraft(text)
+                setQuery(text)
+              }
+              setSource(next)
+              }}
+            >
+              {available.map((s) => (
+                <option key={s.source} value={s.source}>
+                  {t(`data.registry.sources.${s.source}`)}
+                </option>
+              ))}
+            </Select>
+          )}
           <form
             className="mb-4 flex gap-2"
             onSubmit={(e) => {
