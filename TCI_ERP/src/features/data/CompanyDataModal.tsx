@@ -14,6 +14,7 @@ import { useEntity, useRegNumberMatch, useUpdateEntity } from '../entities/api'
 import { IndustryPicker } from '../entities/IndustryPicker'
 import type { LegalEntity } from '../entities/types'
 import { useCountryName } from '../portfolio/useCountryName'
+import { registrationNumberHint } from '../entities/registrationNumber'
 import { RegistryPanel } from './RegistryPanel'
 
 export function CompanyDataModal(props: { entityId: string; statements?: boolean; stepper?: ReactNode; onClose: () => void }) {
@@ -65,6 +66,8 @@ function CompanyForm({
     }
   }
 
+  const numberHint = registrationNumberHint(entity.country_code, number)
+
   return (
     <Modal
       icon={<Building2 />}
@@ -103,6 +106,7 @@ function CompanyForm({
           <div className="flex min-w-0 flex-col gap-4">
             <Field
               label={t('buyers.fields.registrationNumber')}
+              hint={numberHint && t(numberHint)}
               error={held ? t('entities.regExists', { name: held.name }) : null}
             >
               <Input value={number} onChange={(e) => setNumber(e.target.value)} />

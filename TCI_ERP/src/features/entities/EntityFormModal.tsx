@@ -27,6 +27,7 @@ import { IndustryPicker } from './IndustryPicker'
 import { countryFromLegalForm } from './legalForm'
 import type { EntityInput } from './api'
 import { dedupVerdict } from './dedup'
+import { registrationNumberHint } from './registrationNumber'
 import type { LegalEntity } from './types'
 
 /** The insurer's home market: a new company is Uzbek unless told otherwise. */
@@ -173,6 +174,8 @@ export function EntityFormModal({
     }
   }
 
+  const numberHint = registrationNumberHint(countryCode, registrationNumber)
+
   return (
     <Modal size="form"
       icon={<FilePlus2 />}
@@ -247,7 +250,7 @@ export function EntityFormModal({
             </Field>
           </div>
 
-          <Field label={t('buyers.fields.registrationNumber')}>
+          <Field label={t('buyers.fields.registrationNumber')} hint={numberHint && t(numberHint)}>
             <Input
               value={registrationNumber}
               onChange={(e) => setRegistrationNumber(e.target.value)}

@@ -10,14 +10,15 @@ import { actsAs } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 import type { DerivedStatus } from '../policies/premium'
 
-export const RECEIVABLE_VIEWS = ['debtors', 'bills', 'additional', 'statements', 'payments'] as const
+export const RECEIVABLE_VIEWS = ['debtors', 'bills', 'additional', 'statements', 'payments', 'accounting'] as const
 export type ReceivableView = (typeof RECEIVABLE_VIEWS)[number]
 
-/** Bank statements are commercial underwriting's (0056); admin reads them. */
+/** Bank statements and the accounting movements are commercial underwriting's
+ * (0056, 0129); admin reads them. */
 export function receivableViewsFor(roles: readonly UserRole[]): readonly ReceivableView[] {
   return actsAs(roles, 'commercial_underwriter', 'admin')
     ? RECEIVABLE_VIEWS
-    : RECEIVABLE_VIEWS.filter((v) => v !== 'payments')
+    : RECEIVABLE_VIEWS.filter((v) => v !== 'payments' && v !== 'accounting')
 }
 
 export function parseReceivableView(

@@ -19,6 +19,7 @@ See who owes premium and how much, bill additional premium, and agree the accoun
 | {{ui:receivables.views.additional}} | premium earned above what was billed |
 | {{ui:receivables.views.statements}} | reconciliation statements and the answers to them |
 | {{ui:receivables.views.payments}} | the import of bank statements, for commercial underwriting |
+| {{ui:receivables.views.accounting}} | the bills and the money of a period for the accounting department, for commercial underwriting |
 
 Commercial underwriting issues invoices and records payments. Sales sees the debts, records contacts with the policyholder and their answer on paper.
 
@@ -39,6 +40,18 @@ The minimum premium is paid by the schedule. When the declarations earn more, th
 3. {{ui:receivables.issue.submit}}. The statement appears in their portal, and can be printed.
 
 If the policyholder disagrees, they say what differs and you get a task. Resolve it, withdraw the statement and prepare a new one.
+
+## Import a bank statement
+
+1. If the bank-client saves an exchange file for 1C (`kl_to_1c.txt`), choose it under {{ui:receivables.views.payments}}: there is nothing to set up. Excel or CSV works too: the first time, say which column is which.
+2. Check the list of incoming payments and import it.
+3. A payment whose purpose names a bill or a policy finds its policy. If it names none, the program suggests a policy by the payer's tax number — a person confirms such a suggestion.
+
+## Hand the data to accounting
+
+1. {{ui:receivables.views.accounting}} → choose the period.
+2. {{ui:receivables.accounting.export}}. The sheet holds premium bills, payments, refunds, claim payments, recoveries and settlements with reinsurers, with the tax number and the rate of the day.
+3. A correction is a row of its own with a minus. Every row has its own number, by which accounting sees what it already has.
 
 ## Common mistakes
 

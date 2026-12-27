@@ -20,8 +20,21 @@ Sources today:
   gov.uk). Free with a key, set as COMPANIES_HOUSE_API_KEY; without it the
   source is listed as unavailable rather than failing at search time.
 
-Uzbekistan, Russia and Kazakhstan have no free official API this service can
-rely on; their companies are entered by hand until a provider is chosen.
+* ``vies``             — the EU's VAT register (ec.europa.eu). Free, no key.
+  Looked up by VAT NUMBER, not by name, and only in the member states that
+  publish the name behind it: Germany and Spain answer «valid» without one.
+  A VAT number is not the registration number, so that field stays empty.
+
+* ``orginfo``          — Uzbek companies by STIR (developers.orginfo.uz): a
+  commercial service over the open government registers. Paid per card found;
+  the key comes with a contract (ORGINFO_API_KEY).
+* ``dadata``           — Kazakhstan by BIN, Russia by INN (dadata.ru), with
+  the account's key (DADATA_API_KEY).
+
+The last two are looked up by number, listed as unavailable without a key, and
+answer SIGNED-IN STAFF only: each lookup is paid for or counted against us, so
+an open address would let anybody spend it. What was found is remembered for a
+day, since the same card asked twice is charged twice.
 A record is a SUGGESTION: the information manager confirms it in the
 company form, which runs the registry's duplicate check as usual.
 
@@ -33,23 +46,41 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Literal
+import re
+import time
+from datetime import UTC, datetime
+from typing import Annotated, Literal
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
 
 from app.hardening import throttle_compute
+from app.users import get_caller
 
 logger = logging.getLogger(__name__)
 router = APIRouter(dependencies=[Depends(throttle_compute)])
 
 GLEIF_URL = "https://api.gleif.org/api/v1/lei-records"
 COMPANIES_HOUSE_URL = "https://api.company-information.service.gov.uk/search/companies"
+VIES_URL = "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/{state}/vat/{number}"
+#: ISO codes; VIES itself calls Greece «EL». Without DE and ES (see above).
+VIES_COUNTRIES = [
+    "AT", "BE", "BG", "CY", "CZ", "DK", "EE", "FI", "FR", "GR", "HR", "HU", "IE",
+    "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK",
+]
+ORGINFO_URL = "https://developers.orginfo.uz/v1/organizations/{tin}"
+DADATA_URL = "https://suggestions.dadata.ru/suggestions/api/4_1/rs/findById/{register}"
+#: DaData's register and the length of a company's number in it.
+DADATA_REGISTERS = {"KZ": ("party_kz", (12,)), "RU": ("party", (10, 12))}
+#: Looked up with our own account: signed-in staff only.
+STAFF_ONLY = {"orginfo", "dadata"}
+CACHE_SECONDS = 24 * 3600
+CACHE_SIZE = 500
 TIMEOUT = 10.0
 MAX_RESULTS = 10
 
-Source = Literal["gleif", "companies_house"]
+Source = Literal["gleif", "companies_house", "vies", "orginfo", "dadata"]
 
 
 class RegistryRecord(BaseModel):
@@ -81,11 +112,22 @@ def _companies_house_key() -> str:
     return os.environ.get("COMPANIES_HOUSE_API_KEY", "").strip()
 
 
+def _orginfo_key() -> str:
+    return os.environ.get("ORGINFO_API_KEY", "").strip()
+
+
+def _dadata_key() -> str:
+    return os.environ.get("DADATA_API_KEY", "").strip()
+
+
 @router.get("/registry/sources", response_model=list[SourceInfo])
 async def list_sources() -> list[SourceInfo]:
     return [
         SourceInfo(source="gleif", countries=None, available=True),
         SourceInfo(source="companies_house", countries=["GB"], available=bool(_companies_house_key())),
+        SourceInfo(source="vies", countries=VIES_COUNTRIES, available=True),
+        SourceInfo(source="orginfo", countries=["UZ"], available=bool(_orginfo_key())),
+        SourceInfo(source="dadata", countries=list(DADATA_REGISTERS), available=bool(_dadata_key())),
     ]
 
 
@@ -108,11 +150,23 @@ def _clean_country(country: str | None) -> str | None:
 
 
 @router.get("/registry/search", response_model=RegistrySearch)
-async def search(source: Source, q: str, country: str | None = None) -> RegistrySearch:
+async def search(
+    source: Source,
+    q: str,
+    country: str | None = None,
+    authorization: Annotated[str | None, Header()] = None,
+) -> RegistrySearch:
     query = _clean_query(q)
     iso = _clean_country(country)
-    if source == "gleif":
+    if source in STAFF_ONLY:
+        caller = await get_caller(authorization)
+        if not caller.roles - {"client"}:
+            raise HTTPException(status_code=403, detail="staff only")
+        records = await _staff_lookup(source, query, iso)
+    elif source == "gleif":
         records = await _search_gleif(query, iso)
+    elif source == "vies":
+        records = await _search_vies(query, iso)
     else:
         records = await _search_companies_house(query)
     return RegistrySearch(source=source, records=records[:MAX_RESULTS])
@@ -212,6 +266,196 @@ def companies_house_record(item: object) -> RegistryRecord | None:
         founded_date=_date_only(item.get("date_of_creation")),
         url=f"https://find-and-update.company-information.service.gov.uk/company/{number}",
     )
+
+
+# ---------------------------------------------------------------------------
+# VIES
+# ---------------------------------------------------------------------------
+
+
+def vat_number(query: str, country: str | None) -> tuple[str, str]:
+    """«FR 40 303 265 045» → ("FR", "40303265045"). The number's own prefix
+    wins over the company's country; only letters and digits reach the URL."""
+    text = re.sub(r"[^A-Z0-9]", "", query.upper())
+    prefix = "GR" if text[:2] == "EL" else text[:2]
+    if prefix in VIES_COUNTRIES and any(c.isdigit() for c in text[2:]):
+        country, text = prefix, text[2:]
+    if country not in VIES_COUNTRIES or not re.fullmatch(r"[A-Z0-9]{2,12}", text) or not any(c.isdigit() for c in text):
+        raise HTTPException(status_code=422, detail="a VAT number of a listed EU country is needed")
+    return country, text
+
+
+async def _search_vies(query: str, country: str | None) -> list[RegistryRecord]:
+    iso, number = vat_number(query, country)
+    url = VIES_URL.format(state="EL" if iso == "GR" else iso, number=number)
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+            response = await client.get(url, headers={"Accept": "application/json"})
+            response.raise_for_status()
+            payload = response.json()
+    except httpx.HTTPError as exc:
+        logger.warning("VIES lookup failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="VIES unavailable") from exc
+    # A member state that is down answers 200 with its own error code: that
+    # is not «no such number».
+    if not isinstance(payload, dict) or payload.get("userError") not in ("VALID", "INVALID"):
+        logger.warning("VIES answered without a verdict")
+        raise HTTPException(status_code=502, detail="VIES unavailable")
+    record = vies_record(payload, iso, number)
+    return [record] if record else []
+
+
+def vies_record(payload: dict[str, object], country: str, number: str) -> RegistryRecord | None:
+    name = " ".join(str(payload.get("name") or "").split())
+    if payload.get("isValid") is not True or not name.strip("-"):
+        return None
+    lines = [" ".join(line.split()) for line in str(payload.get("address") or "").splitlines()]
+    address = _join_address([line for line in lines if line.strip("-")])
+    return RegistryRecord(
+        source="vies",
+        source_id=f"{'EL' if country == 'GR' else country}{number}",
+        name=name,
+        country_code=country,
+        registration_number=None,
+        address=address,
+        legal_form=None,
+        status=None,
+        founded_date=None,
+        url=None,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Orginfo and DaData: by number, with our own key
+# ---------------------------------------------------------------------------
+
+_cache: dict[tuple[str, str, str], tuple[float, list[RegistryRecord]]] = {}
+
+
+async def _staff_lookup(source: str, query: str, country: str | None) -> list[RegistryRecord]:
+    number = re.sub(r"\D", "", query)
+    iso = "UZ" if source == "orginfo" else (country or ("KZ" if len(number) == 12 else "RU"))
+    lengths = (9,) if source == "orginfo" else DADATA_REGISTERS.get(iso, ("", ()))[1]
+    if len(number) not in lengths:
+        raise HTTPException(status_code=422, detail="a tax number of this country is needed")
+    key = (source, iso, number)
+    held = _cache.get(key)
+    if held and held[0] > time.monotonic():
+        return held[1]
+    records = await (_orginfo(number) if source == "orginfo" else _dadata(number, iso))
+    if records:
+        if len(_cache) >= CACHE_SIZE:
+            _cache.pop(next(iter(_cache)))
+        _cache[key] = (time.monotonic() + CACHE_SECONDS, records)
+    return records
+
+
+async def _orginfo(tin: str) -> list[RegistryRecord]:
+    key = _orginfo_key()
+    if not key:
+        raise HTTPException(status_code=503, detail="Orginfo is not configured")
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+            response = await client.get(
+                ORGINFO_URL.format(tin=tin), headers={"Authorization": f"Bearer {key}", "Accept": "application/json"}
+            )
+            # Not found is an answer; an empty balance or a refused key is not.
+            if response.status_code == 404:
+                return []
+            response.raise_for_status()
+            payload = response.json()
+    except httpx.HTTPError as exc:
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else type(exc).__name__
+        logger.warning("Orginfo lookup failed: %s", status)
+        raise HTTPException(status_code=502, detail="Orginfo unavailable") from exc
+    record = orginfo_record(payload)
+    return [record] if record else []
+
+
+def _localized(value: object) -> str | None:
+    """Orginfo names come in three languages; the Uzbek one is the registered."""
+    if not isinstance(value, dict):
+        return None
+    return next((str(value[k]).strip() for k in ("uz", "ru", "en") if value.get(k)), None)
+
+
+def orginfo_record(item: object) -> RegistryRecord | None:
+    if not isinstance(item, dict):
+        return None
+    name, tin = _localized(item.get("name")), str(item.get("tin") or "")
+    if not name or not tin:
+        return None
+    form = item.get("legal_form")
+    url = str(item.get("orginfo_url") or "")
+    return RegistryRecord(
+        source="orginfo",
+        source_id=tin,
+        name=name,
+        country_code="UZ",
+        registration_number=tin,
+        address=(str(item.get("address") or "").strip() or None),
+        legal_form=_localized(form.get("name")) if isinstance(form, dict) else None,
+        status=item.get("status"),
+        founded_date=_date_only(item.get("registered_at")),
+        url=url if url.startswith("https://") else None,
+    )
+
+
+async def _dadata(number: str, iso: str) -> list[RegistryRecord]:
+    key = _dadata_key()
+    if not key:
+        raise HTTPException(status_code=503, detail="DaData is not configured")
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+            response = await client.post(
+                DADATA_URL.format(register=DADATA_REGISTERS[iso][0]),
+                json={"query": number},
+                headers={"Authorization": f"Token {key}", "Accept": "application/json"},
+            )
+            response.raise_for_status()
+            payload = response.json()
+    except httpx.HTTPError as exc:
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else type(exc).__name__
+        logger.warning("DaData lookup failed: %s", status)
+        raise HTTPException(status_code=502, detail="DaData unavailable") from exc
+    records = [r for r in (dadata_record(item, iso) for item in _items(payload, "suggestions")) if r]
+    return records[:MAX_RESULTS]
+
+
+def dadata_record(item: object, iso: str) -> RegistryRecord | None:
+    data = item.get("data") if isinstance(item, dict) else None
+    if not isinstance(data, dict):
+        return None
+    if iso == "KZ":
+        name, number, address = data.get("name_ru") or data.get("name_kz"), data.get("bin"), data.get("address_ru")
+        form, status, since = None, data.get("status"), data.get("registration_date")
+    else:
+        state, opf = data.get("state") or {}, data.get("opf") or {}
+        name, number = item.get("value"), data.get("inn")
+        address = (data.get("address") or {}).get("value")
+        form, status, since = opf.get("short"), state.get("status"), state.get("registration_date")
+    if not name or not number:
+        return None
+    return RegistryRecord(
+        source="dadata",
+        source_id=str(number),
+        name=str(name).strip(),
+        country_code=iso,
+        registration_number=str(number),
+        address=(str(address or "").strip() or None),
+        legal_form=form,
+        status=status,
+        founded_date=_day(since),
+        url=None,
+    )
+
+
+def _day(value: object) -> str | None:
+    """Milliseconds since 1970 (the Russian register) or an ISO date."""
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value / 1000, UTC).date().isoformat()
+    text = _date_only(value)
+    return text if text and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) else None
 
 
 # ---------------------------------------------------------------------------

@@ -19,6 +19,7 @@ export const MATCH_REASONS = [
   'exceeds_outstanding',
   'no_reference',
   'ambiguous',
+  'payer',
   'assigned',
   'duplicate',
 ] as const
@@ -54,6 +55,9 @@ export interface BankLine {
   purpose: string | null
   reference: string | null
   payer: string | null
+  /** Since 0129; absent on older lines. */
+  payer_tax_id?: string | null
+  payer_account?: string | null
   external_id: string | null
   status: BankLineStatus
   match_policy_id: string | null

@@ -247,6 +247,26 @@ for (const size of WIDTHS) {
     await expect(dialog).toContainText('IR-2026-0007')
     await shot(page, `sd-identify-${size.width}`)
     await fits(page, dialog)
+
+    // A register asked by tax number, with our own key: signed in.
+    const asked: { url: string; auth: string | undefined }[] = []
+    await page.route('**/registry/**', async (route) => {
+      const url = route.request().url()
+      if (url.includes('/sources'))
+        return route.fulfill({ json: [{ source: 'gleif', countries: null, available: true }, { source: 'orginfo', countries: ['UZ'], available: true }, { source: 'companies_house', countries: ['GB'], available: true }] })
+      asked.push({ url, auth: route.request().headers().authorization })
+      return route.fulfill({ json: { records: url.includes('orginfo') ? [{ source: 'orginfo', source_id: '309341709', name: 'SAMARKAND TEXTILE EXPORT MCHJ', country_code: 'UZ', registration_number: '309341709', address: 'Samarqand', legal_form: 'MChJ', status: 'active', founded_date: '2022-01-14', url: null }] : [] } })
+    })
+    await page.reload()
+    const register = dialog.getByRole('group', { name: 'Реестр' }).or(dialog.getByRole('radiogroup', { name: 'Реестр' })).or(dialog.getByRole('tablist', { name: 'Реестр' }))
+    await expect(register.getByText('Companies House')).toHaveCount(0)
+    await register.getByText('Orginfo (Узбекистан)').click()
+    await dialog.getByLabel('ИНН, 9 цифр').fill('309341709')
+    await dialog.getByRole('button', { name: 'Найти', exact: true }).last().click()
+    await expect(dialog.getByText('SAMARKAND TEXTILE EXPORT MCHJ', { exact: true })).toBeVisible()
+    expect(asked.at(-1)?.auth).toMatch(/^Bearer .+/)
+    await shot(page, `sd-register-${size.width}`)
+    await fits(page, dialog)
     await dialog.getByRole('button', { name: 'Это она' }).first().click()
     await expect.poll(() => sent.at(-1)).toMatchObject({ to: 'resolve_request_buyer', body: { p_buyer_row_id: 'b1', p_entity_id: 'c-alfa' } })
     await done()

@@ -12,6 +12,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import { KpiCard, SectionPage, Spinner } from '../../components/ui'
 import { formatAmount, formatCompact } from '../../lib/format'
+import { AccountingView } from './AccountingView'
 import { AdditionalView } from './AdditionalView'
 import { useAdditionalPremium, useBills } from './api'
 import { BillsView } from './BillsView'
@@ -47,6 +48,8 @@ export function PremiumSection() {
         <AdditionalView />
       ) : view === 'statements' ? (
         <StatementsView />
+      ) : view === 'accounting' ? (
+        <AccountingView />
       ) : (
         <Suspense fallback={<Spinner />}>
           <PaymentsView />

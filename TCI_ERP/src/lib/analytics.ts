@@ -1,5 +1,7 @@
 /** Client for the analytics service (services/analytics, FastAPI). */
 
+import { supabase } from './supabase'
+
 const BASE_URL: string = import.meta.env.VITE_ANALYTICS_API_URL ?? 'http://localhost:8000'
 
 /** Thrown when the service is unreachable or returns a non-OK status. */
@@ -185,10 +187,10 @@ export function postCreditLimit(
   return post<CreditLimitResponse>('/credit-limit', payload)
 }
 
-async function get<T>(path: string): Promise<T> {
+async function get<T>(path: string, headers?: Record<string, string>): Promise<T> {
   let response: Response
   try {
-    response = await fetch(`${BASE_URL}${path}`)
+    response = await fetch(`${BASE_URL}${path}`, { headers })
   } catch (cause) {
     throw new AnalyticsUnavailableError(cause)
   }
@@ -200,7 +202,7 @@ async function get<T>(path: string): Promise<T> {
 // Official company registries (services/analytics app/registry.py)
 // ---------------------------------------------------------------------------
 
-export type RegistrySource = 'gleif' | 'companies_house'
+export type RegistrySource = 'gleif' | 'companies_house' | 'vies' | 'orginfo' | 'dadata'
 
 export interface RegistrySourceInfo {
   source: RegistrySource
@@ -228,6 +230,9 @@ export function getRegistrySources(): Promise<RegistrySourceInfo[]> {
   return get<RegistrySourceInfo[]>('/registry/sources')
 }
 
+/** Asked with our own paid key: the service wants to know who is asking. */
+const STAFF_ONLY: readonly RegistrySource[] = ['orginfo', 'dadata']
+
 export async function searchRegistry(
   source: RegistrySource,
   query: string,
@@ -235,6 +240,11 @@ export async function searchRegistry(
 ): Promise<RegistryRecord[]> {
   const params = new URLSearchParams({ source, q: query })
   if (country) params.set('country', country)
-  const body = await get<{ records: RegistryRecord[] }>(`/registry/search?${params}`)
+  let headers: Record<string, string> | undefined
+  if (STAFF_ONLY.includes(source)) {
+    const { data } = await supabase.auth.getSession()
+    headers = { Authorization: `Bearer ${data.session?.access_token ?? ''}` }
+  }
+  const body = await get<{ records: RegistryRecord[] }>(`/registry/search?${params}`, headers)
   return body.records
 }

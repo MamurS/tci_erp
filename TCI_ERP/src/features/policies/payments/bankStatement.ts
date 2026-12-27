@@ -17,7 +17,7 @@
 // ---------------------------------------------------------------------------
 
 /** The fields a statement column can feed. */
-export const BANK_FIELDS = ['value_date', 'amount', 'credit', 'debit', 'currency', 'purpose', 'reference', 'payer'] as const
+export const BANK_FIELDS = ['value_date', 'amount', 'credit', 'debit', 'currency', 'purpose', 'reference', 'payer', 'payer_tax_id'] as const
 export type BankField = (typeof BANK_FIELDS)[number]
 
 /** Day first, ISO, or month first. ISO dates and Excel date cells are read
@@ -64,6 +64,9 @@ export interface StatementLine {
   purpose: string | null
   reference: string | null
   payer: string | null
+  /** Who paid by their tax number, where the file states it (0129). */
+  payer_tax_id?: string | null
+  payer_account?: string | null
 }
 
 export type RowErrorReason =
@@ -118,10 +121,13 @@ function cellText(cell: Cell): string {
   return ''
 }
 
+/** The longest text kept from a statement. */
+export const MAX_TEXT = 1000
+
 /** A free-text field: one line, at most 1000 characters, null when empty. */
 function textField(cell: Cell): string | null {
   const text = cellText(cell)
-  return text ? text.slice(0, 1000) : null
+  return text ? text.slice(0, MAX_TEXT) : null
 }
 
 /** A column letter: 0 → A, 27 → AB. */
@@ -368,6 +374,7 @@ const FIELD_WORDS: Record<BankField, readonly string[]> = {
   purpose: ['назначение платежа', 'назначение', 'payment details', 'purpose', 'details', 'description', 'narrative', 'tolov maqsadi', 'maqsadi', 'maqsad'],
   reference: ['номер документа', 'номер док', 'документ', 'reference', 'ref', 'doc no', 'hujjat raqami', 'hujjat'],
   payer: ['наименование плательщика', 'плательщик', 'корреспондент', 'контрагент', 'отправитель', 'payer', 'counterparty', 'sender', 'tolovchi'],
+  payer_tax_id: ['инн плательщика', 'инн корреспондента', 'инн контрагента', 'инн отправителя', 'инн', 'stir', 'inn', 'payer tax id', 'tax id'],
 }
 
 /** A column that merely mentions the payer (their tax number, account or bank). */
@@ -375,11 +382,13 @@ const NOT_A_NAME = ['инн', 'inn', 'stir', 'счет', 'account', 'банк', 
 
 /** The order fields claim columns in: «Сумма по кредиту» is a credit before
  * it is an amount, «Дата документа» a date before a document number. */
-const CLAIM_ORDER: readonly BankField[] = ['credit', 'debit', 'value_date', 'currency', 'payer', 'purpose', 'reference', 'amount']
+const CLAIM_ORDER: readonly BankField[] = ['credit', 'debit', 'value_date', 'currency', 'payer_tax_id', 'payer', 'purpose', 'reference', 'amount']
 
 function headerScore(header: string, field: BankField): number {
   const h = normalizeHeader(header)
   if (!h || header.startsWith('#')) return 0
+  // Our own number, as the payee, says nothing about who paid.
+  if (field === 'payer_tax_id' && /получател|beneficiary|oluvchi/.test(h)) return 0
   if (field === 'payer' && NOT_A_NAME.some((w) => h.split(' ').includes(w))) return 0
   let best = 0
   for (const word of FIELD_WORDS[field]) {
@@ -541,7 +550,7 @@ export function applyMapping(rows: readonly (readonly Cell[])[], mapping: BankMa
     return i >= 0 ? row[i] : null
   }
   const amountFields: BankField[] = mapping.amount_layout === 'split' ? ['credit', 'debit'] : ['amount']
-  const mapped: BankField[] = ['value_date', ...amountFields, 'currency', 'purpose', 'reference', 'payer']
+  const mapped: BankField[] = ['value_date', ...amountFields, 'currency', 'purpose', 'reference', 'payer', 'payer_tax_id']
 
   const out: StatementParse = { lines: [], debits: 0, skipped: 0, errors: [] }
   for (let i = headerIndex + 1; i < rows.length; i++) {
@@ -615,6 +624,7 @@ export function applyMapping(rows: readonly (readonly Cell[])[], mapping: BankMa
       purpose: textField(at(row, 'purpose')),
       reference: textField(at(row, 'reference')),
       payer: textField(at(row, 'payer')),
+      payer_tax_id: textField(at(row, 'payer_tax_id')),
     })
   }
   return out

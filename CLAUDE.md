@@ -253,6 +253,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — proposed, awaiting the owner | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — proposed, awaiting the owner |
 | tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
 | credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
+| hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — proposed, awaiting the owner | Buxgalteriya uchun; To‘lovchi STIRi — proposed, awaiting the owner |
 | premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — proposed, awaiting the owner | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
@@ -1511,6 +1512,13 @@ itself.
   applied 2026-12-26 AT MERGE** (ledger text md5-identical to the file; functions
   identical to a local replay, the owner-run demo unload aside; smoke with role
   impersonation and a forced rollback, counts unchanged)
+- [x] Integrations (migration 0129, owner 2026-12-27): the 1C exchange file of a
+  bank-client is read without setup, the payer is recognised by tax number, the
+  money of a period goes to the accounting program as one Excel sheet, and
+  companies are looked up in the EU VAT register (no key) and, once the owner
+  has a contract, in Orginfo (Uzbekistan) and DaData (Kazakhstan, Russia). See
+  **Integration rules** below. `tests/db/bank_and_accounting.sql`,
+  `e2e/shell/integrations.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3882,6 +3890,26 @@ else is «Определим организацию» (limits) or left out (turn
 
 **The search field shows what is typed at once** and tells the URL
 (`FilterField`): a field controlled by the router loses fast letters.
+
+### Integration rules (migration 0129)
+
+**No direct connection to a bank or an accounting program exists**: files in,
+files out, until the owner names them. That Uzbek banks save
+`1CClientBankExchange` files is not confirmed: Excel and CSV profiles stay.
+
+**The payer's tax number only SUGGESTS a policy** (`match_payer`, reason
+`payer`); a person confirms. Several policies ⇒ ambiguous. The exchange format
+names no currency: digits 6–8 of a 20-digit account say it, else we ask.
+
+**`accounting_movements` is derived, never stored.** Every row has a stable
+`movement_id`, a correction is a negative row of its own, and the rate is that
+of the day (missing ⇒ counted, never zero). Commercial underwriting and admin.
+
+**A paid register answers signed-in staff only** (`STAFF_ONLY` in
+`registry.py`; keys `ORGINFO_API_KEY`, `DADATA_API_KEY`, unset = off, never in
+the browser), and an answer is remembered for a day: the same card asked twice
+is charged twice. A VAT number is never stored as a registration number. The
+two were built from the providers' documentation and not yet called with a key.
 
 ### Exchange rate rules (migration 0127)
 

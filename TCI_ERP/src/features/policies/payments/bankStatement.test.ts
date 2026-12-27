@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import M56 from '../../../../supabase/migrations/0056_premium_payments.sql?raw'
+import M129 from '../../../../supabase/migrations/0129_bank_and_accounting.sql?raw'
 import {
   applyMapping,
   decodeText,
@@ -211,8 +212,8 @@ describe('applyMapping', () => {
   it('keeps credits, skips debits and service rows, and lists errors by sheet row', () => {
     const r = applyMapping(ROWS, SIGNED)
     expect(r.lines).toEqual([
-      { line_no: 2, value_date: '2026-10-05', amount: 1200, currency: 'USD', purpose: 'Premium TCI-2026-0001', reference: 'R-1', payer: 'Alpha LLC' },
-      { line_no: 10, value_date: '2026-10-05', amount: 99.5, currency: 'UZS', purpose: 'serial', reference: null, payer: 'Beta' },
+      { line_no: 2, value_date: '2026-10-05', amount: 1200, currency: 'USD', purpose: 'Premium TCI-2026-0001', reference: 'R-1', payer: 'Alpha LLC', payer_tax_id: null },
+      { line_no: 10, value_date: '2026-10-05', amount: 99.5, currency: 'UZS', purpose: 'serial', reference: null, payer: 'Beta', payer_tax_id: null },
     ])
     expect(r.debits).toBe(1)
     expect(r.skipped).toBe(2)
@@ -247,7 +248,7 @@ describe('applyMapping', () => {
     expect(mappingProblems(m, headerLabels(rows[0]))).toEqual([])
     const r = applyMapping(rows, m)
     expect(r.lines).toEqual([
-      { line_no: 2, value_date: '2026-10-05', amount: 1000, currency: 'UZS', purpose: 'a', reference: null, payer: null },
+      { line_no: 2, value_date: '2026-10-05', amount: 1000, currency: 'UZS', purpose: 'a', reference: null, payer: null, payer_tax_id: null },
     ])
     expect(r.debits).toBe(2)
     expect(r.errors).toEqual([{ line_no: 4, reason: 'amountMissing', value: null }])
@@ -299,6 +300,16 @@ describe('reading files', () => {
   })
 })
 
+describe('the payer\'s tax number', () => {
+  it('is found by its own column, never the payee\'s', () => {
+    expect(guessColumns(['Дата', 'Плательщик', 'ИНН получателя', 'ИНН плательщика', 'Кредит'])).toMatchObject({
+      payer: 'Плательщик',
+      payer_tax_id: 'ИНН плательщика',
+    })
+    expect(guessColumns(['Дата', 'ИНН получателя'])).not.toHaveProperty('payer_tax_id')
+  })
+})
+
 describe('the line vocabulary mirrors migration 0056', () => {
   it('has every bank line status of tci.bank_line_status', () => {
     const block = /create type tci\.bank_line_status as enum \(([\s\S]*?)\);/.exec(M56)?.[1] ?? ''
@@ -309,10 +320,11 @@ describe('the line vocabulary mirrors migration 0056', () => {
   it('labels every match reason the matcher writes', () => {
     for (const reason of MATCH_REASONS) {
       if (reason === 'duplicate') expect(M56).toContain("v_reason := 'duplicate'")
+      else if (reason === 'payer') expect(M129).toContain("reason := 'payer'")
       else if (reason === 'assigned') expect(M56).toContain("set match_reason = 'assigned'")
       else expect(M56).toMatch(new RegExp(`reason :?= '${reason}'`))
     }
-    const written = new Set([...M56.matchAll(/reason := '([a-z_]+)'/g)].map((m) => m[1]))
+    const written = new Set([...(M56 + M129).matchAll(/reason := '([a-z_]+)'/g)].map((m) => m[1]))
     for (const r of written) expect(MATCH_REASONS as readonly string[]).toContain(r)
   })
 
