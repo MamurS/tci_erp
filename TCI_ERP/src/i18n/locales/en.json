@@ -2250,12 +2250,12 @@
     },
     "views": {
       "overview": "Overview",
-      "queue": "Decision queue",
+      "queue": "Queue",
       "inforce": "Active limits",
       "signals": "Signals",
       "monitoring": "Monitoring",
       "groups": "Groups",
-      "authority": "My authority",
+      "authority": "Authority",
       "auto": "Auto decisions",
       "debt": "Debt"
     },

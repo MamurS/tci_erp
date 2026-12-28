@@ -2250,12 +2250,12 @@
     },
     "views": {
       "overview": "Umumiy ko‘rinish",
-      "queue": "Qarorlar navbati",
+      "queue": "Navbat",
       "inforce": "Amaldagi limitlar",
       "signals": "Belgilar",
       "monitoring": "Monitoring",
       "groups": "Guruhlar",
-      "authority": "Mening vakolatlarim",
+      "authority": "Vakolatlar",
       "auto": "Avtoqarorlar",
       "debt": "Qarz"
     },
