@@ -1529,7 +1529,10 @@ itself.
   letter, log), the person's choice on the portal account page, and what went
   out on the limit request. OFF until the owner connects a mailbox and switches
   it on. See **Client letter rules** below. `tests/db/client_emails.sql`,
-  `e2e/shell/client-emails.spec.ts`
+  `e2e/shell/client-emails.spec.ts`. **Canonical: 0130 applied 2026-12-28**
+  before merge (ledger text md5-identical to the file; functions and policies
+  identical to a local replay before and after; a read-only check with role
+  impersonation, counts unchanged). The letters stay switched off
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
