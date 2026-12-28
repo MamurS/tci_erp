@@ -5,6 +5,7 @@ import ENDORSEMENTS from '../../../supabase/migrations/0102_policy_endorsements.
 import ACCOUNTS from '../../../supabase/migrations/0113_reinsurance_accounts.sql?raw'
 import REINSURANCE from '../../../supabase/migrations/0109_reinsurance.sql?raw'
 import DEBT from '../../../supabase/migrations/0135_buyer_debt.sql?raw'
+import PARTIES from '../../../supabase/migrations/0138_payees_and_brokers.sql?raw'
 import RECEIVABLES from '../../../supabase/migrations/0124_receivables.sql?raw'
 import RESERVES from '../../../supabase/migrations/0117_reserves.sql?raw'
 import TARIFF from '../../../supabase/migrations/0120_tariff.sql?raw'
@@ -43,9 +44,10 @@ describe('demo areas mirror the migration', () => {
     expect(TARIFF).toContain('create table tci.tariff_calculations (')
     expect([...DEMO_AREAS.receivables]).toEqual(['premium_followups', 'premium_statements'])
     for (const table of DEMO_AREAS.receivables) expect(RECEIVABLES).toContain(`create table tci.${table} (`)
-    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance, ...reserves, ...DEMO_AREAS.tariff, ...DEMO_AREAS.receivables, ...DEMO_AREAS.debt].sort())
+    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance, ...reserves, ...DEMO_AREAS.tariff, ...DEMO_AREAS.receivables, ...DEMO_AREAS.debt, ...DEMO_AREAS.parties].sort())
+    for (const table of DEMO_AREAS.parties) expect(PARTIES).toContain(`create table tci.${table} (`)
     for (const table of DEMO_AREAS.debt) expect(DEBT).toContain(`create table tci.${table} (`)
-    expect(grouped).toHaveLength(82)
+    expect(grouped).toHaveLength(86)
   })
 
   it('name the rules the database enforces', () => {
@@ -71,6 +73,7 @@ describe('counts', () => {
       { area: 'reinsurance', rows: 0 },
       { area: 'reserves', rows: 0 },
       { area: 'tariff', rows: 0 },
+      { area: 'parties', rows: 0 },
       { area: 'debt', rows: 0 },
       { area: 'receivables', rows: 0 },
       { area: 'agenda', rows: 75 },

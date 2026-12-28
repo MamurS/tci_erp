@@ -158,7 +158,7 @@ export const LABEL_SETS = {
     chars: 16,
     kind: 'badge',
   },
-  entityRole: { keys: ['entities.roles.*'], chars: 16, kind: 'badge' },
+  entityRole: { keys: ['entities.roles.*'], chars: 19, kind: 'badge' },
   requestRole: { keys: ['requests.roleApplicant', 'requests.roleBuyer'], chars: 9, kind: 'badge' },
 
   // Plain-text vocabularies drawn in their own column.

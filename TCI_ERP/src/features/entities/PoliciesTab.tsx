@@ -28,9 +28,10 @@ import { usePolicies } from '../policies/api'
 import { statusTone } from '../policies/statusMachine'
 import type { EffectiveLimit } from '../limits/types'
 import { outcomeTone } from '../limits/machine'
+import { EntityParties } from '../parties/EntityParties'
 import { TierPanel } from '../tiers'
 
-export function PoliciesTab({ entityId }: { entityId: string }) {
+export function PoliciesTab({ entityId, holder }: { entityId: string; holder: boolean }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const navigate = useNavigate()
@@ -69,11 +70,14 @@ export function PoliciesTab({ entityId }: { entityId: string }) {
   // Loading is not "no policies": the tab must not claim an empty book
   // while the list is still on its way.
   if (isLoading) return <Spinner label={t('common.loading')} />
+  // A broker or a bank (0138) that holds no policy itself.
+  if (!holder) return <EntityParties entityId={entityId} />
 
   return (
     <div className="flex flex-col gap-5">
       {/* 0094: the policyholder's tier, its measures and the manual tier */}
       <TierPanel entityId={entityId} />
+      <EntityParties entityId={entityId} />
       <Card className="p-5">
         <SectionTitle
           className="mb-3"

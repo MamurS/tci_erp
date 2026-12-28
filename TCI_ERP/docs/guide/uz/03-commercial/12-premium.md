@@ -18,6 +18,7 @@ Mukofot bo‘yicha kim qancha qarzdorligini bilish, qo‘shimcha mukofotga hisob
 | {{ui:receivables.views.bills}} | barcha to‘lanmagan hisoblar, eng eskisi yuqorida |
 | {{ui:receivables.views.additional}} | hisob berilganidan ortiq ishlab topilgan mukofot |
 | {{ui:receivables.views.statements}} | solishtirma dalolatnomalar va ularga javoblar |
+| {{ui:receivables.views.brokers}} | har bir brokerning komissiyasi: hisoblangan, to‘langan, qolgan |
 | {{ui:receivables.views.payments}} | bank ko‘chirmalarini yuklash; uni tijorat anderrayteri ko‘radi |
 | {{ui:receivables.views.accounting}} | buxgalteriya uchun davr bo‘yicha hisoblar va pul harakati; tijorat anderrayteri ko‘radi |
 

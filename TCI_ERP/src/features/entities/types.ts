@@ -34,6 +34,9 @@ export interface EntityRoles {
   entity_id: string
   is_policyholder: boolean
   is_buyer: boolean
+  /** Named on a policy or a submission (0138). */
+  is_broker?: boolean
+  is_beneficiary?: boolean
   is_prospect: boolean
 }
 

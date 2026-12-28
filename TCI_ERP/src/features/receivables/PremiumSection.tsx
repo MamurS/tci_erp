@@ -19,6 +19,7 @@ import { BillsView } from './BillsView'
 import { DebtorsView } from './DebtorsView'
 import { agesInUzs, parseReceivableView, receivableViewsFor, sumUzs } from './model'
 import { StatementsView } from './StatementsView'
+import { BrokersView } from '../parties/BrokersView'
 
 const PaymentsView = lazy(() =>
   import('../policies/payments/PaymentsView').then((m) => ({ default: m.PaymentsView })),
@@ -48,6 +49,8 @@ export function PremiumSection() {
         <AdditionalView />
       ) : view === 'statements' ? (
         <StatementsView />
+      ) : view === 'brokers' ? (
+        <BrokersView />
       ) : view === 'accounting' ? (
         <AccountingView />
       ) : (

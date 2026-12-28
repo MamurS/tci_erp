@@ -1838,7 +1838,8 @@
       "terms": "Shartlar",
       "claims": "Da’volar",
       "contract": "Shartnoma",
-      "endorsements": "Qo‘shimcha kelishuvlar"
+      "endorsements": "Qo‘shimcha kelishuvlar",
+      "parties": "Ishtirokchilar"
     },
     "views": {
       "registry": "Polislar reyestri",
@@ -3098,7 +3099,9 @@
       "policyholder": "Sug‘urtalanuvchi",
       "buyer": "Bayer",
       "prospect": "Prospekt",
-      "none": "tahlilda"
+      "none": "tahlilda",
+      "broker": "Broker",
+      "beneficiary": "Naf oluvchi"
     },
     "regExists": "Bu tashkilot bazada allaqachon bor: {{name}}.",
     "openEntity": "Ochish",
@@ -5329,7 +5332,8 @@
         "title": "Da’vo qanday boshlanadi",
         "body": "Avval bayerning to‘lanmagan hisob-fakturasi haqida «Muddati o‘tgan qarzlar» bo‘limida xabar bering. Polis bo‘yicha kutish muddati tugagach, qarz shu sahifada paydo bo‘ladi va u bo‘yicha da’vo bildirish mumkin.",
         "action": "Muddati o‘tgan qarzlarga o‘tish"
-      }
+      },
+      "paidTo": "oluvchi: {{name}}"
     },
     "hero": {
       "inForce": "Amaldagi polislar",
@@ -6384,7 +6388,7 @@
       "emptyTitle": "Mablag‘ harakati bo‘lmagan",
       "emptyHint": "To‘lovlar da’vo tan olingandan keyin shu yerda paydo bo‘ladi.",
       "insurerNetHint": "To‘langan tovon, undirilgan mablag‘lardagi sug‘urtalovchi ulushi chegirilgan holda.",
-      "paymentsHint": "Sug‘urtalanuvchiga to‘langan tovon — tan olingan summadan oshmaydi.",
+      "paymentsHint": "To‘langan tovon tan olingan summadan oshmaydi.",
       "grossLessCosts": "{{gross}} olindi, xarajatlar {{costs}}",
       "paymentRequiredHint": "To‘lov summasi va sanasini kiriting.",
       "recoveryRequiredHint": "Undirilgan brutto summa va tushgan sanani kiriting.",
@@ -6613,7 +6617,16 @@
       "paid": "Bayerdan undirish",
       "declined": "Yopish"
     },
-    "stepper": "Ishdagi sug‘urta da’volari"
+    "stepper": "Ishdagi sug‘urta da’volari",
+    "payee": {
+      "column": "Oluvchi",
+      "holder": "Sug‘urtalanuvchi",
+      "bankHint": "Naf oluvchi: {{reference}}",
+      "holderHint": "Faqat sababini ko‘rsatib",
+      "to": "Oluvchi: {{name}}",
+      "blocked": "Bankka to‘lab bo‘lmaydi: u sanksiya ostida yoki moslik hali tekshirilmagan.",
+      "reason": "Nega bankka emas, sug‘urtalanuvchiga to‘laymiz"
+    }
   },
   "groups": {
     "ultimateParent": "Yakuniy bosh tashkilot",
@@ -9014,7 +9027,8 @@
       "reserves": "Zaxiralar",
       "tariff": "Tarif",
       "receivables": "Mukofot hisob-kitoblari",
-      "debt": "Bayerlar qarzi"
+      "debt": "Bayerlar qarzi",
+      "parties": "Banklar va brokerlar"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -10071,7 +10085,8 @@
       "additional": "Qo‘shimcha mukofot",
       "statements": "Solishtirma dalolatnomalar",
       "payments": "Bank ko‘chirmalari",
-      "accounting": "Buxgalteriya uchun"
+      "accounting": "Buxgalteriya uchun",
+      "brokers": "Brokerlar"
     },
     "figures": {
       "owed": "Olinadigan mukofot",
@@ -10308,7 +10323,9 @@
         "recovery": "Qarzdordan undirildi",
         "recovery_costs": "Undirish xarajatlari",
         "recovery_share": "Sug‘urtalanuvchi ulushi",
-        "reinsurance": "Qayta sug‘urtalash"
+        "reinsurance": "Qayta sug‘urtalash",
+        "broker_commission": "Komissiya hisoblandi",
+        "broker_payment": "Komissiya to‘landi"
       },
       "columns": {
         "date": "Sana",
@@ -10539,5 +10556,133 @@
     },
     "grew": "O‘tgan safardan ko‘paygan:",
     "fell": "O‘tgan safardan kamaygan:"
+  },
+  "parties": {
+    "note": "Izoh",
+    "reason": "Sabab",
+    "validFrom": "Amal qilish boshlanishi",
+    "lastDay": "Oxirgi kun",
+    "holds": "Muddat",
+    "since": "{{date}} dan",
+    "until": "{{date}} gacha",
+    "fromStart": "Polis boshidan",
+    "former": "Avvalgilari",
+    "states": {
+      "live": "Amalda",
+      "coming": "Hali boshlanmagan",
+      "ended": "Yakunlangan"
+    },
+    "portal": {
+      "payee": "Naf oluvchi"
+    },
+    "payee": {
+      "title": "Naf oluvchi",
+      "explain": "Sug‘urtalanuvchi o‘rniga to‘lovni oladigan bank yoki boshqa tashkilot.",
+      "none": "Belgilanmagan: to‘lovni sug‘urtalanuvchi oladi.",
+      "add": "Naf oluvchini belgilash",
+      "addMore": "Qo‘shish",
+      "submit": "Belgilash",
+      "who": "Bank yoki tashkilot",
+      "whoHint": "Avval tashkilot sanksiya ro‘yxatlari bo‘yicha tekshiriladi",
+      "scope": "Qaysi yetkazib berishlar",
+      "all": "Butun polis",
+      "allHint": "Barcha bayerlar, yangilari ham",
+      "some": "Ayrim bayerlar",
+      "someHint": "Faqat ko‘rsatilgan bayerlarga yetkazib berishlar",
+      "buyers": "Bayerlar",
+      "addBuyer": "Bayer qo‘shish",
+      "removeBuyer": "Olib tashlash: {{name}}",
+      "reference": "Huquqni berish hujjati",
+      "signedOn": "Hujjat sanasi",
+      "end": "Yakunlash",
+      "endSubmit": "Yakunlash",
+      "endHint": "Oxirgi kundan keyin to‘lovni yana sug‘urtalanuvchi oladi. Yozuv tarixda qoladi.",
+      "onCard": "To‘lovi shu tashkilotga beriladigan polislar"
+    },
+    "broker": {
+      "title": "Broker",
+      "explain": "Sug‘urtalanuvchini olib kelgan vositachi. Komissiya olingan mukofotdan hisoblanadi.",
+      "none": "Broker ko‘rsatilmagan.",
+      "add": "Brokerni ko‘rsatish",
+      "change": "O‘zgartirish",
+      "remove": "Brokerni olib tashlash",
+      "removeSubmit": "Brokerni olib tashlash",
+      "submit": "Saqlash",
+      "hint": "Komissiya mukofotning har bir olingan to‘lovidan hisoblanadi",
+      "who": "Broker",
+      "commission": "Komissiya",
+      "commissionHint": "Olingan mukofotdan foiz, ko‘pi bilan {{max}}%",
+      "agreement": "Brokerlik kelishuvi",
+      "premium": "Olingan mukofot",
+      "earned": "Hisoblangan komissiya",
+      "from": "O‘zgarish boshlanadigan kun",
+      "fromHint": "Polis bo‘yicha mukofot tushgan bo‘lsa, majburiy: avvalgi komissiya avvalgi davrda qoladi",
+      "onCard": "Shu broker olib kelgan polislar",
+      "changeTitle": "Brokerni o‘zgartirish"
+    },
+    "pay": {
+      "open": "To‘lovni yozish",
+      "title": "Brokerga komissiya to‘lovi",
+      "submit": "To‘lovni yozish",
+      "amount": "Summa",
+      "most": "To‘lanishi kerak: {{amount}}",
+      "paidOn": "To‘lov sanasi",
+      "reference": "To‘lov hujjati"
+    },
+    "reverse": {
+      "open": "Storno qilish",
+      "title": "Brokerga to‘lovni storno qilish",
+      "submit": "To‘lovni storno qilish",
+      "hint": "To‘lov tarixda qoladi, summa yana to‘lanishi kerak bo‘ladi.",
+      "mark": "Storno",
+      "reversed": "Storno qilingan"
+    },
+    "accounts": {
+      "hint": "Komissiya mukofot olinganda hisoblanadi. Hisobni ko‘rish uchun qatorni bosing.",
+      "empty": "Hozircha komissiya yo‘q",
+      "emptyHint": "Brokerni arizada yoki polisning «Ishtirokchilar» bo‘limida ko‘rsating.",
+      "due": "Brokerlarga to‘lanadi",
+      "brokers": "Brokerlar",
+      "name": "Broker",
+      "taxId": "Ro‘yxatdan o‘tish raqami",
+      "currency": "Valyuta",
+      "policies": "Polislar",
+      "policy": "Polis",
+      "premium": "Mukofot",
+      "commission": "Hisoblangan",
+      "paid": "To‘langan",
+      "balance": "To‘lanadi",
+      "owesUs": "Broker bizga qarzdor",
+      "lines": "Qaysi to‘lovlardan hisoblangan",
+      "noLines": "Hali mukofot to‘lovi bo‘lmagan.",
+      "payments": "Brokerga to‘lovlar",
+      "noPayments": "Hali to‘lov bo‘lmagan.",
+      "openCard": "Tashkilot kartasi"
+    },
+    "errors": {
+      "payeePolicy": "Polis annulyatsiya qilingan, u bo‘yicha to‘lov yo‘q.",
+      "payeeReference": "Huquqni berish hujjatini va u qaysi kundan amal qilishini ko‘rsating.",
+      "payeeSelf": "Sug‘urtalanuvchi yoki bayer naf oluvchi bo‘la olmaydi.",
+      "notFound": "Tashkilotni reyestrdan tanlang.",
+      "sanctioned": "Tashkilot sanksiya ostida.",
+      "screening": "Sanksiya ro‘yxatidagi ehtimoliy moslik hali ko‘rib chiqilmagan. Avval uni kredit tahlilchi ko‘rib chiqishi kerak.",
+      "payeeOverlap": "Bu yetkazib berishlarga boshqa naf oluvchi belgilangan. Avval uni yakunlang.",
+      "payeeEnded": "Bu yozuv allaqachon yakunlangan.",
+      "payeeEndReason": "Bank to‘lov huquqidan qanday asosda voz kechishini yozing.",
+      "payeeEndDay": "Oxirgi kun birinchi kundan oldin bo‘la olmaydi.",
+      "claimPayeeUnknown": "Faqat sug‘urtalanuvchiga yoki uning naf oluvchisiga to‘lash mumkin.",
+      "claimPayeeReason": "Naf oluvchi belgilangan. Nega sug‘urtalanuvchiga to‘layotganingizni yozing.",
+      "brokerClosed": "Ariza yoki polis yopilgan.",
+      "brokerNone": "Broker ko‘rsatilmagan.",
+      "brokerSelf": "Sug‘urtalanuvchi o‘ziga broker bo‘la olmaydi.",
+      "brokerCommission": "Komissiya 0 dan 50% gacha bo‘lishi kerak.",
+      "brokerFrom": "O‘zgarish avvalgi broker ish boshlagan kundan keyin boshlanishi kerak.",
+      "brokerFromRequired": "Mukofot tushib bo‘lgan. O‘zgarish qaysi kundan boshlanishini ko‘rsating.",
+      "brokerPayment": "Summani, bugundan kech bo‘lmagan sanani va to‘lov hujjatini kiriting.",
+      "brokerOverBalance": "Bu brokerga to‘lanishi kerak bo‘lgandan ko‘p.",
+      "brokerReversed": "Bu to‘lov allaqachon storno qilingan.",
+      "brokerReverseReason": "Sababini yozing.",
+      "final": "Yozuv yopilgan va o‘zgarmaydi."
+    }
   }
 }

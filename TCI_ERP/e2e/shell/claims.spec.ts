@@ -57,7 +57,7 @@ async function open(browser: Browser, size: (typeof WIDTHS)[number], claim: Row 
     lang: 'ru',
     user: fixture.user,
     respond: (r) => {
-      if (r.rpc && /^(approve_claim|change_claim_status|override_claim_verdict|record_claim_payment|record_recovery|save_claim_invoice)$/.test(r.resource)) {
+      if (r.rpc && /^(approve_claim|change_claim_status|override_claim_verdict|pay_claim|record_recovery|save_claim_invoice)$/.test(r.resource)) {
         sent.push({ fn: r.resource, body: JSON.parse(r.body ?? '{}') as Row })
         return { json: {} }
       }

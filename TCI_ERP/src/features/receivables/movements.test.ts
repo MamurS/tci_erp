@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import SQL from '../../../supabase/migrations/0129_bank_and_accounting.sql?raw'
+import PARTIES from '../../../supabase/migrations/0138_payees_and_brokers.sql?raw'
 import { FLOWS, MOVEMENT_KINDS, SHEET_COLUMNS, flowTotals, periodDates, sheetRow, validPeriod } from './movements'
 import type { Movement } from './movements'
 
@@ -12,7 +13,10 @@ const row = (over: Partial<Movement>): Movement => ({
 describe('the movements for the accounting department', () => {
   it('know every kind and flow the database writes', () => {
     const body = SQL.slice(SQL.indexOf('create function tci.accounting_movements'))
-    for (const k of [...MOVEMENT_KINDS, ...FLOWS]) expect(body).toContain(`'${k}'`)
+    for (const k of [...MOVEMENT_KINDS, ...FLOWS]) {
+      const added = k === 'broker_commission' || k === 'broker_payment'
+      expect(added ? PARTIES : body).toContain(`'${k}'`)
+    }
     expect(body).toContain('p_to - p_from > 366')
   })
 

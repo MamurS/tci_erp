@@ -18,6 +18,7 @@ See who owes premium and how much, bill additional premium, and agree the accoun
 | {{ui:receivables.views.bills}} | every unpaid bill, the oldest first |
 | {{ui:receivables.views.additional}} | premium earned above what was billed |
 | {{ui:receivables.views.statements}} | reconciliation statements and the answers to them |
+| {{ui:receivables.views.brokers}} | each broker’s commission: earned, paid, still due |
 | {{ui:receivables.views.payments}} | the import of bank statements, for commercial underwriting |
 | {{ui:receivables.views.accounting}} | the bills and the money of a period for the accounting department, for commercial underwriting |
 

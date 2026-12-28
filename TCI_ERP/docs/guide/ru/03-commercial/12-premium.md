@@ -18,6 +18,7 @@ order: 12
 | {{ui:receivables.views.bills}} | все неоплаченные счета, самые давние сверху |
 | {{ui:receivables.views.additional}} | премию, которая заработана сверх выставленных счетов |
 | {{ui:receivables.views.statements}} | акты сверки и ответы на них |
+| {{ui:receivables.views.brokers}} | комиссию каждого брокера: начислено, выплачено, осталось |
 | {{ui:receivables.views.payments}} | загрузку банковских выписок; её видит коммерческий андеррайтер |
 | {{ui:receivables.views.accounting}} | счета и движение денег за период для бухгалтерии; видит коммерческий андеррайтер |
 

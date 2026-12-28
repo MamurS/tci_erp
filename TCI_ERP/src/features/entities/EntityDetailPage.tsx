@@ -94,7 +94,7 @@ export function EntityDetailPage() {
     // Sanctions screening (0091): every company, every staff role.
     'sanctions',
     ...(roles?.is_buyer ? (['limits'] as const) : []),
-    ...(roles?.is_policyholder ? (['policies'] as const) : []),
+    ...(roles?.is_policyholder || roles?.is_broker || roles?.is_beneficiary ? (['policies'] as const) : []),
     // Submissions are relevant to every company: as applicant or as a
     // buyer inside someone else's package.
     'requests',
@@ -267,7 +267,7 @@ export function EntityDetailPage() {
         {activeTab === 'rating' && <RatingTab entityId={id} />}
         {activeTab === 'sanctions' && <EntitySanctionsTab entityId={id} entityName={entity.name} />}
         {activeTab === 'limits' && <BuyerLimitsTab entityId={id} />}
-        {activeTab === 'policies' && <PoliciesTab entityId={id} />}
+        {activeTab === 'policies' && <PoliciesTab entityId={id} holder={roles?.is_policyholder === true} />}
         {activeTab === 'requests' && (
           <div className="flex flex-col gap-5">
             <EntityRequestsSection entityId={id} />

@@ -209,6 +209,10 @@ export interface ClaimPayment {
   currency_code: string
   paid_at: string
   reference: string | null
+  /** Who received it (0138); null is the policyholder. */
+  payee_entity_id: string | null
+  payee_reason: string | null
+  payee?: { name: string } | null
   created_by: string
   created_at: string
 }

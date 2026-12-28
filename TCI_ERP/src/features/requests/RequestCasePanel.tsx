@@ -9,6 +9,7 @@ import { Badge, Button, Card, SectionTitle } from '../../components/ui'
 import { EM_DASH, formatAmount } from '../../lib/format'
 import { useRequestOffers } from '../offers/api'
 import { statusTone as offerTone } from '../offers/machine'
+import { RequestBroker } from '../parties/RequestBroker'
 import { draftFromTerms, readTerms, termsColumns } from '../policies/terms/model'
 import type { Readiness } from './caseFile'
 import { isTerminal, owningRole } from './machine'
@@ -96,6 +97,8 @@ export function RequestCasePanel({
           )}
         </Check>
       </ul>
+
+      <RequestBroker requestId={request.id} open={!isTerminal(request.status)} />
 
       {!isTerminal(request.status) && (
         <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">

@@ -365,6 +365,8 @@ export interface ClientClaimPayment {
   currency_code: string
   paid_at: string
   reference: string | null
+  /** Whom it was paid to instead of the policyholder (0138). */
+  payee_name?: string | null
 }
 
 /** tci.v_client_claim_recoveries — only the policyholder's own side of the

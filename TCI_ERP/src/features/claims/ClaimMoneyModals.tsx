@@ -2,14 +2,15 @@
  * press; a recovery shows, while it is typed, how tci.record_recovery will
  * split it (indemnity.ts mirrors the rule). */
 
-import { Banknote, HandCoins } from 'lucide-react'
+import { Banknote, Building2, HandCoins, Landmark } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AmountInput, Button, Callout, Chips, DateInput, Field, FieldGroup, Input, Modal } from '../../components/ui'
+import { AmountInput, Button, Callout, Chips, ChoiceCards, DateInput, Field, FieldGroup, Input, Modal, Textarea } from '../../components/ui'
 import { amountToPlain } from '../../components/ui/amount'
 import { todayIso } from '../../components/ui/dateEntry'
 import { formatAmount } from '../../lib/format'
+import { useClaimPayee } from '../parties/api'
 import { useRecordPayment, useRecordRecovery } from './api'
 import { claimErrorKey } from './errors'
 import { splitRecovery } from './indemnity'
@@ -22,11 +23,16 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
   const [paidAt, setPaidAt] = useState(todayIso())
   const [reference, setReference] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const { data: due, isLoading: finding } = useClaimPayee(claim.id, paidAt)
+  const [toHolder, setToHolder] = useState(false)
+  const [why, setWhy] = useState('')
+  const past = !!due?.payee_id && toHolder
 
   const money = (v: number) => `${formatAmount(v, i18n.language)} ${claim.currency_code}`
   const value = Number(amount || 0)
   const tooMuch = value > owed
-  const ready = value > 0 && !tooMuch && paidAt !== ''
+  const stopped = !!due?.payee_id && !toHolder && due.blocked
+  const ready = value > 0 && !tooMuch && paidAt !== '' && !finding && !stopped && (!past || why.trim() !== '')
   const half = Math.round(owed * 50) / 100
   const preset = value === owed ? 'whole' : value === half ? 'half' : null
 
@@ -49,7 +55,7 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
             loading={record.isPending}
             onClick={() =>
               record
-                .mutateAsync({ claim_id: claim.id, amount: value, paid_at: paidAt, reference: reference.trim() || null })
+                .mutateAsync({ claim_id: claim.id, amount: value, paid_at: paidAt, reference: reference.trim() || null, payee_id: !due?.payee_id ? null : toHolder ? due.holder_id : due.payee_id, payee_reason: past ? why.trim() : null })
                 .then(onClose)
                 .catch((e: unknown) => {
                   const k = claimErrorKey(e)
@@ -92,6 +98,33 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
           <Input value={reference} onChange={(e) => setReference(e.target.value)} />
         </Field>
       </div>
+      {due?.payee_id ? (
+        <FieldGroup label={t('claims.payee.column')}>
+          <ChoiceCards
+            label={t('claims.payee.column')}
+            value={toHolder ? 'holder' : 'bank'}
+            onChange={(k) => setToHolder(k === 'holder')}
+            columns={2}
+            options={[
+              {
+                key: 'bank',
+                icon: <Landmark />,
+                title: due.payee_name ?? '',
+                description: t('claims.payee.bankHint', { reference: due.reference ?? '' }),
+              },
+              { key: 'holder', icon: <Building2 />, title: due.holder_name, description: t('claims.payee.holderHint') },
+            ]}
+          />
+        </FieldGroup>
+      ) : (
+        due && <p className="text-small text-slate-600">{t('claims.payee.to', { name: due.holder_name })}</p>
+      )}
+      {stopped && <Callout tone="neg" title={t('claims.payee.blocked')} />}
+      {past && (
+        <Field label={t('claims.payee.reason')}>
+          <Textarea rows={2} maxLength={1000} value={why} onChange={(e) => setWhy(e.target.value)} />
+        </Field>
+      )}
     </Modal>
   )
 }

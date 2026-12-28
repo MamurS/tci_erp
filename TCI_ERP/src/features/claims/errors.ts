@@ -51,6 +51,10 @@ export const CLAIM_REFUSALS: readonly { fragment: string; key: string }[] = [
   { fragment: 'an invoice needs a positive amount', key: 'claims.errors.invoiceAmount' },
   { fragment: 'the due date cannot precede the invoice date', key: 'claims.errors.invoiceDates' },
   { fragment: 'paid and disputed amounts cannot exceed the invoice', key: 'claims.errors.invoiceSplit' },
+  { fragment: 'claim_payee_unknown:', key: 'parties.errors.claimPayeeUnknown' },
+  { fragment: 'claim_payee_reason:', key: 'parties.errors.claimPayeeReason' },
+  { fragment: 'party_sanctioned:', key: 'parties.errors.sanctioned' },
+  { fragment: 'party_screening_pending:', key: 'parties.errors.screening' },
   { fragment: 'claim not found', key: 'claims.errors.notFound' },
 ]
 

@@ -96,6 +96,8 @@ export function EntitiesPage() {
           e.industries?.name_uz,
           r?.is_policyholder ? t('entities.roles.policyholder') : null,
           r?.is_buyer ? t('entities.roles.buyer') : null,
+          r?.is_broker ? t('entities.roles.broker') : null,
+          r?.is_beneficiary ? t('entities.roles.beneficiary') : null,
           grades.data?.get(e.id),
         ]
       }),
@@ -188,6 +190,8 @@ export function EntitiesPage() {
           [
             r?.is_policyholder ? t('entities.roles.policyholder') : null,
             r?.is_buyer ? t('entities.roles.buyer') : null,
+            r?.is_broker ? t('entities.roles.broker') : null,
+            r?.is_beneficiary ? t('entities.roles.beneficiary') : null,
           ]
             .filter(Boolean)
             .join(', '),
@@ -458,13 +462,15 @@ export function RoleBadges({ roles }: { roles: EntityRoles | undefined }) {
   const { t } = useTranslation()
   // Every role mark is a pill, «under analysis» too — plain grey text next
   // to pills reads as a missing value, not as a role.
-  if (!roles || (!roles.is_policyholder && !roles.is_buyer)) {
+  if (!roles || !(roles.is_policyholder || roles.is_buyer || roles.is_broker || roles.is_beneficiary)) {
     return <Badge tone="neutral">{t('entities.roles.none')}</Badge>
   }
   return (
     <span className="inline-flex flex-wrap items-center gap-1">
       {roles.is_policyholder && <Badge tone="accent">{t('entities.roles.policyholder')}</Badge>}
       {roles.is_buyer && <Badge tone="pos">{t('entities.roles.buyer')}</Badge>}
+      {roles.is_broker && <Badge tone="neutral">{t('entities.roles.broker')}</Badge>}
+      {roles.is_beneficiary && <Badge tone="neutral">{t('entities.roles.beneficiary')}</Badge>}
     </span>
   )
 }

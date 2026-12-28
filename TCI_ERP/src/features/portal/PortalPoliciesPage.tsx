@@ -20,6 +20,7 @@ import { EM_DASH, formatAmount, formatDate, formatPercent, formatRate } from '..
 import { useMyPolicies } from './api'
 import type { DeclarationFrequency } from '../policies/types'
 import type { ClientPolicy } from './types'
+import { useMyPolicyParties } from '../parties/portal'
 import { PortalEndorsements } from './PortalEndorsements'
 
 const STATUS_TONE: Record<string, 'pos' | 'warn' | 'neg'> = {
@@ -68,6 +69,8 @@ function PolicyOverview({ policy }: { policy: ClientPolicy }) {
           })
         : EM_DASH
 
+  const { data: parties } = useMyPolicyParties()
+  const own = (parties ?? []).filter((p) => p.policy_id === policy.id)
   const endorsements = { policyId: policy.id, frequency: policy.declaration_frequency as DeclarationFrequency | null }
   const term = (key: string, value: string): Fact => ({ label: t(`requests.terms.${key}`), value })
 
@@ -151,6 +154,19 @@ function PolicyOverview({ policy }: { policy: ClientPolicy }) {
             <DescriptionList items={terms.slice(Math.ceil(terms.length / 2))} />
           </div>
         </div>
+        {own.length > 0 && (
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <DescriptionList
+              items={own.map((p) => ({
+                label: t(p.kind === 'broker' ? 'parties.broker.title' : 'parties.portal.payee'),
+                value:
+                  p.kind === 'broker'
+                    ? p.name
+                    : `${p.name} · ${p.all_buyers ? t('parties.payee.all') : p.buyers.join(', ')}`,
+              }))}
+            />
+          </div>
+        )}
       </Card>
       <PortalEndorsements {...endorsements} waiting={false} className="mt-4" />
     </section>
