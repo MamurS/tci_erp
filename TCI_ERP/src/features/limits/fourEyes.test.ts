@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import M63 from '../../../supabase/migrations/0063_acting_role.sql?raw'
+import M134 from '../../../supabase/migrations/0134_own_initiative_limits.sql?raw'
 import { FOUR_EYES_CODES, fourEyesNoticeKey, fourEyesRefusal } from './fourEyes'
 
 function fn(name: string): string {
@@ -23,6 +24,13 @@ describe('the rule (tci.limit_four_eyes_refusal)', () => {
     expect(rule).toContain(`      '${FOUR_EYES_CODES.own_credit_decision}:`)
     // nobody is exempt: the rule never mentions a role
     expect(rule).not.toContain('has_role')
+  })
+
+  it('0134: a limit set on one\'s own initiative is decided by its author — on the credit stage only', () => {
+    expect(M134).toContain("when r.requested_by = p_user and not (r.own_initiative and p_stream = ''credit'') then")
+    const own = { userId: 'u', requestedBy: 'u', ownInitiative: true }
+    expect(fourEyesRefusal({ ...own, stream: 'credit' })).toBeNull()
+    expect(fourEyesRefusal({ ...own, stream: 'commercial' })).toBe('own_request')
   })
 
   it('the mirror answers the same', () => {

@@ -247,6 +247,7 @@ export function LimitRequestPage() {
   const ownRefusal = fourEyesRefusal({
     userId: session?.user.id,
     requestedBy: request.requested_by,
+    ownInitiative: request.own_initiative,
     stream: 'credit',
   })
   const mayDecideByRole = validationKnown && !onValidation && canDecideAs(request.status, roles)
@@ -568,6 +569,11 @@ function RequestCard({ request, locale }: { request: LimitRequestWithRefs; local
   return (
     <Card className="p-5">
       <SectionTitle className="mb-3">{t('limits.requestCard')}</SectionTitle>
+      {request.own_initiative && (
+        <div className="mb-3">
+          <Badge>{t('limits.set.ownInitiative')}</Badge>
+        </div>
+      )}
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 text-body sm:grid-cols-[minmax(10rem,14rem)_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-3">
         <dt className="text-slate-500">{t('limits.fields.buyer')}</dt>
         <dd>

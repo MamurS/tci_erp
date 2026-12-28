@@ -39,7 +39,7 @@ export const VALIDATION_KEYS = {
 }
 
 export interface RouteQuery {
-  requestId: string
+  requestId: string | null
   stream: AuthorityScope
   band: GradeBand
   /** Null for a decline: a second opinion from the next rank up. */
@@ -52,7 +52,7 @@ export interface RouteQuery {
 export function useRoutePreview(input: RouteQuery, enabled = true) {
   return useQuery({
     queryKey: VALIDATION_KEYS.route(input),
-    enabled: enabled && Boolean(input.requestId) && Boolean(input.currency),
+    enabled: enabled && Boolean(input.currency),
     queryFn: async (): Promise<RoutePreview> => {
       const { data, error } = await tci().rpc('validation_route_preview', {
         p_request_id: input.requestId,

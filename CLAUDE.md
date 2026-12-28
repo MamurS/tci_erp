@@ -254,6 +254,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
 | credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
 | hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — proposed, awaiting the owner | Buxgalteriya uchun; To‘lovchi STIRi — proposed, awaiting the owner |
+| limit without a request (0134) | **Задать лимит**; **По инициативе андеррайтера** — proposed, awaiting the owner | Limit belgilash; Anderrayter tashabbusi bilan — proposed, awaiting the owner |
 | early signals (0132) | **Ранние сигналы**; Срочно / Наблюдать / К сведению; Лимиты оставить, Наблюдать, Уменьшить или отозвать — proposed, awaiting the owner | Dastlabki belgilar; Shoshilinch / Kuzatish / Ma’lumot uchun — proposed, awaiting the owner |
 | letters to clients (0130) | **Письма клиентам**; Письма на почту, Обо всех уведомлениях / О важном / Только о срочном — proposed, awaiting the owner | Mijozlarga xatlar; Pochtaga xatlar — proposed, awaiting the owner |
 | premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — proposed, awaiting the owner | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — proposed, awaiting the owner |
@@ -1556,6 +1557,11 @@ itself.
   files; functions identical to a local replay before and after; smoke with role
   impersonation and a forced rollback, counts unchanged). The two demo buyers of
   0133 were not added there: the older demo book has no second USD policy
+- [x] «Задать лимит» on the buyer's card (migration 0134, owner 2026-12-28): the
+  credit underwriter picks the policy and sets, raises, lowers, extends or
+  revokes the limit with no request behind it; the card's «Лимиты» tab is one row
+  per policy with «Изменить». See **Own-initiative limit rules** below.
+  `tests/db/own_initiative_limits.sql`, `e2e/shell/set-limit.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4019,6 +4025,25 @@ currency, consecutive years, whole units.
 «Reduce or revoke» records the intent and opens the buyer's limits: the decision
 itself is made there, by the ordinary rules. A new signal goes into the function,
 `SIGNAL_KEYS` and three locales together (`limits/signals/model.test.ts`).
+
+### Own-initiative limit rules (migration 0134)
+
+**One exception to four eyes, and only one.** `set_buyer_limit` creates the
+request and decides it in one call, marked `own_initiative`; for such a request
+`limit_four_eyes_refusal` lets its author decide on the CREDIT stage. Everything
+else stands: band authority, the cover matrix, sanctions (the buyer is screened
+first), the group limit, the commercial stage — which the author may not do — and
+0069's rater rule. The mark and `requested_by` cannot be written over REST
+(`guard_limit_request_origin`).
+
+**Beyond authority nothing is left behind**: the call answers `needs_validation`
+and rolls its request back; sent on, OTHER people answer. A refusal there closes
+the request and leaves the limit in force as it was — it is not a decline.
+
+**It raises no work**: no `limit.request_submitted`, so no task, no information
+routing, no auto decision, no deadline and no «demand» signal; a reason is
+required instead. One open request per policy and buyer still holds: the form
+leads to it. The policyholder sees the limit, never the request.
 
 ### Exchange rate rules (migration 0127)
 

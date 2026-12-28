@@ -21,7 +21,11 @@ import type { LimitRequestWithRefs } from './types'
 
 const DECISIONS_SHOWN = 4
 
-export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
+export function BuyerDossier({
+  request,
+}: {
+  request: Pick<LimitRequestWithRefs, 'entity_id' | 'currency_code'> & { requested_amount: number | null }
+}) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const buyer = request.entity_id
@@ -34,7 +38,7 @@ export function BuyerDossier({ request }: { request: LimitRequestWithRefs }) {
   )
 
   const record = useBuyerRecord(buyer, {
-    requested: Number(request.requested_amount),
+    requested: request.requested_amount === null ? null : Number(request.requested_amount),
     recommended: recommended.value,
   })
 

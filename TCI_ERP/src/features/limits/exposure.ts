@@ -50,18 +50,18 @@ export function aggregateExposure(
   }
 }
 
-export interface LimitChain {
+export interface LimitChain<D extends CreditLimitDecision = CreditLimitDecision> {
   policyId: string
   /** Newest first; index 0 is the current state of the chain. */
-  decisions: CreditLimitDecision[]
+  decisions: D[]
 }
 
 /** Group a buyer's full decision history into per-policy chains,
  * newest decision first (effective/current on top, superseded below). */
-export function buildLimitChains(
-  decisions: readonly (CreditLimitDecision & { policy_id: string })[],
-): LimitChain[] {
-  const byPolicy = new Map<string, CreditLimitDecision[]>()
+export function buildLimitChains<D extends CreditLimitDecision & { policy_id: string }>(
+  decisions: readonly D[],
+): LimitChain<D>[] {
+  const byPolicy = new Map<string, D[]>()
   for (const d of decisions) {
     const list = byPolicy.get(d.policy_id) ?? []
     list.push(d)

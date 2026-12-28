@@ -7,7 +7,7 @@ order: 5
 
 ## To‘rt ko‘z
 
-- Limit so‘rovini yuborgan xodim uni ko‘rib chiqishga olmaydi, hal qilmaydi, qaror taklif qilmaydi, tasdiqlamaydi va tuzatmaydi.
+- Limit so‘rovini yuborgan xodim uni ko‘rib chiqishga olmaydi, hal qilmaydi, qaror taklif qilmaydi, tasdiqlamaydi va tuzatmaydi. Yagona istisno — kredit anderrayteri so‘rovsiz o‘zi belgilaydigan limit ({{link:credit-decide}}): vakolati doirasida u yolg‘iz qaror qiladi.
 - Kredit qarorini qabul qilgan xodim uning tijorat bosqichini olib bormaydi.
 - Rollar alohida bo‘lganda, bayerning joriy reytingini hisoblagan yoki tasdiqlagan xodim u bo‘yicha limitni hal qilmaydi. Rollar birlashtirilganda bunga ruxsat beriladi.
 

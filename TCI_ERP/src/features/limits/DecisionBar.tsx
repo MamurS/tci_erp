@@ -16,7 +16,8 @@ import { EM_DASH, formatAmount } from '../../lib/format'
 
 export interface DecisionBarProps {
   currency: string
-  requested: number
+  /** What was asked for; null when nobody asked (a limit set on one's own). */
+  requested: number | null
   /** The engine's recommended limit in the request's currency (null: none, or no rate). */
   recommended: number | null
   /** The limit in force on this scope today, same currency (null: none). */
@@ -46,7 +47,7 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
     decision: decided,
   })
   const rows: { key: RowKey; label: string; value: number | null; note?: string }[] = [
-    { key: 'requested', label: t('limits.bar.requested'), value: requested },
+    ...(requested !== null ? [{ key: 'requested' as const, label: t('limits.bar.requested'), value: requested }] : []),
     { key: 'recommended', label: t('limits.bar.recommended'), value: recommended },
     ...(current !== null ? [{ key: 'current' as const, label: t('limits.bar.current'), value: current }] : []),
     ...(decision
@@ -57,7 +58,7 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
             value: decided,
             note: declined
               ? t('limits.outcomes.declined')
-              : decided !== null && requested > 0
+              : decided !== null && requested !== null && requested > 0
                 ? t('limits.bar.ofRequested', { pct: formatAmount((decided / requested) * 100, locale, 0) })
                 : undefined,
           },

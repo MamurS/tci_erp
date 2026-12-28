@@ -262,6 +262,56 @@ export function useDecideLimitRequest() {
   })
 }
 
+export interface SetBuyerLimitInput {
+  policyId: string
+  entityId: string
+  amount: number
+  reason: string
+  paymentTermsDays: number | null
+  validFrom: string
+  validUntil: string | null
+  conditions: ConditionInput[]
+  assessmentId: string | null
+  /** Send it up the authority levels instead of deciding. */
+  validate: boolean
+}
+
+/** tci.set_buyer_limit (0134): the decide answers, plus the two that stop it. */
+export type SetBuyerLimitResult =
+  | DecideResult
+  | { result: 'on_validation' }
+  | { result: 'open_request'; request_id: string }
+  | { result: 'sanctions_pending' }
+
+export function useSetBuyerLimit() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationKey: ['limits', 'set'],
+    mutationFn: async (input: SetBuyerLimitInput): Promise<SetBuyerLimitResult> => {
+      const { data, error } = await tci().rpc('set_buyer_limit', {
+        p_policy_id: input.policyId,
+        p_entity_id: input.entityId,
+        p_amount: input.amount,
+        p_reason: input.reason,
+        p_payment_terms: input.paymentTermsDays,
+        p_valid_from: input.validFrom,
+        p_valid_until: input.validUntil,
+        p_conditions: input.conditions,
+        p_assessment_id: input.assessmentId,
+        p_validate: input.validate,
+      })
+      if (error) throw error
+      return data as SetBuyerLimitResult
+    },
+    onSuccess: () => {
+      invalidateLimitWorkflow(queryClient)
+      // the company may have just become a buyer; it was screened as well
+      void queryClient.invalidateQueries({ queryKey: ['entities'] })
+      void queryClient.invalidateQueries({ queryKey: ['sanctions'] })
+    },
+  })
+}
+
 export function useRevokeEffectiveLimit() {
   const queryClient = useQueryClient()
   return useMutation({
@@ -436,6 +486,7 @@ export function useDecisionChain(creditDecisionId: string) {
 export interface BuyerDecisionScope {
   policy_id: string | null
   entity_id: string
+  own_initiative?: boolean
   policies: { policy_number: string; legal_entities: { name: string } | null } | null
   insurance_requests: { request_number: string } | null
 }
@@ -450,7 +501,7 @@ export function useBuyerDecisions(entityId: string) {
       const { data, error } = await tci()
         .from('credit_limit_decisions')
         .select(
-          '*, decision_conditions(*), credit_limit_requests!inner(policy_id, entity_id, policies(policy_number, legal_entities(name)), insurance_requests(request_number))',
+          '*, decision_conditions(*), credit_limit_requests!inner(policy_id, entity_id, own_initiative, policies(policy_number, legal_entities(name)), insurance_requests(request_number))',
         )
         .eq('credit_limit_requests.entity_id', entityId)
         .order('decided_at', { ascending: false })

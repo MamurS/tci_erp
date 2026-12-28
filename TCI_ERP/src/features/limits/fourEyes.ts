@@ -5,7 +5,9 @@
  * the decider, the proposer, the validator and the commercial adjuster:
  *
  *  * whoever RAISED the request never takes it into review, decides it,
- *    proposes a decision on it, validates it or adjusts it;
+ *    proposes a decision on it, validates it or
+ *    adjusts it — except the credit decision on a limit the underwriter sets
+ *    on their OWN initiative (0134), which nobody asked for;
  *  * on the commercial stage, whoever made a CREDIT decision on the request
  *    does not adjust it either.
  *
@@ -26,12 +28,14 @@ export function fourEyesRefusal(input: {
   userId: string | null | undefined
   requestedBy: string | null | undefined
   stream: AuthorityScope
+  /** 0134: set by the underwriter without anyone asking. */
+  ownInitiative?: boolean
   /** `decided_by` of the request's CREDIT-stage decisions (commercial only). */
   creditDeciders?: readonly (string | null)[]
 }): FourEyesRefusal | null {
   const { userId } = input
   if (!userId) return null
-  if (input.requestedBy === userId) return 'own_request'
+  if (input.requestedBy === userId && !(input.ownInitiative && input.stream === 'credit')) return 'own_request'
   if (input.stream === 'commercial' && (input.creditDeciders ?? []).includes(userId)) {
     return 'own_credit_decision'
   }

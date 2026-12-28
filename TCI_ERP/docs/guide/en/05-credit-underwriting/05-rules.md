@@ -7,7 +7,7 @@ order: 5
 
 ## Four eyes
 
-- Whoever raised a limit request never takes it into review, decides it, proposes a decision on it, validates it or adjusts it.
+- Whoever raised a limit request never takes it into review, decides it, proposes a decision on it, validates it or adjusts it. The one exception is a limit the credit underwriter sets without a request ({{link:credit-decide}}): within their authority they decide it alone.
 - Whoever made the credit decision does not run its commercial stage.
 - While the roles are apart, whoever calculated or confirmed the buyer's current grade does not decide the limit on it. With joined roles this is allowed.
 

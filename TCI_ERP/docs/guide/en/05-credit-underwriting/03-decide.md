@@ -18,6 +18,18 @@ A limit request waits for a credit decision.
 4. {{ui:limits.actions.decide}}. If the amount in UZS is above your authority for the rating band, nothing is recorded: the system offers {{ui:limits.validation.send}} (see {{link:credit-authority}}).
 5. If the decision would exceed the {{term:group-limit|group limit}}, the request moves to {{ui:limits.statuses.escalated}} and the credit desk gets a task.
 
+## Set a limit without a request
+
+When you review a buyer yourself, no request is needed.
+
+1. On the buyer's card press {{ui:entities.actions.setLimit}} — or {{ui:limits.set.change}} in a policy's row on the {{ui:entities.tabs.limits}} tab.
+2. Choose the policyholder and the policy. If the policy already has an open request, decide that one: the form leads to it.
+3. Enter the new limit, the payment terms, the validity and the reason. On the right: the current and the recommended limit, your authority, the group limit and the buyer dossier.
+4. Within your authority the limit is decided at once; beyond it use {{ui:limits.validation.send}}. If a senior colleague refuses, the limit in force stays as it was.
+5. The limit in force can be revoked there too: {{ui:limits.actions.revoke}}.
+
+The history marks such a decision “{{ui:limits.set.ownInitiative}}”. The policyholder sees the limit, not a request.
+
 ## Result
 
 A decision never changes: a new decision supersedes the old one, and the whole history is visible. An approval goes to the commercial stage and the sales window; a decline goes at once.
