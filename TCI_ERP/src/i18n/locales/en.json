@@ -1249,7 +1249,8 @@
         "allOverdues": "Overdues in all",
         "claims": "Claims",
         "revocations": "Limit revocations"
-      }
+      },
+      "chooseReason": "Choose a reason"
     },
     "reductions": {
       "loss": "Loss",
@@ -2995,6 +2996,9 @@
     "numberHint": {
       "UZ": "A company in Uzbekistan has a 9-digit tax number (STIR). Bank payments are recognised by it.",
       "KZ": "A company in Kazakhstan has a 12-digit number (BIN)."
+    },
+    "actions": {
+      "setRating": "Set rating"
     }
   },
   "access": {

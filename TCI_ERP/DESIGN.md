@@ -208,6 +208,11 @@ the reason.
   grade, the authority meter) is live beside it.
 * **The button says what it does, with the figure**: «Одобрить 80,000 USD».
   A long form keeps its buttons in a bar at the bottom.
+* **A studio shows everything at once** (owner, 2026-12-28): it takes the width
+  of the window and its blocks stand two by two, so nothing scrolls from
+  1440×900 up — text and controls are never made smaller for that. What opens
+  after a press has its place reserved. A reason out of a dozen is then a list
+  in groups, not chips.
 * **Text never leaves its box.** Flexible tracks are `minmax(0,1fr)`
   (`layoutContract.test.ts`), long values wrap (`wrap-anywhere`), and
   `e2e/shell/forms.spec.ts` measures it at 1440 and 390 px.

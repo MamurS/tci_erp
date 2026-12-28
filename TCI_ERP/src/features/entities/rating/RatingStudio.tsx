@@ -3,9 +3,11 @@
  * grade — by hand, or for the engine's rating — instead of a dialog with a
  * dozen lists.
  *
- * Left, the four pillars: the figures the pillar is judged on, the scale
- * itself to press, and, once graded, the standard reasons as chips. Right,
- * always in view, what comes of it: the weighted grade, the final one and
+ * It is wide so that everything is in view at once, without scrolling and
+ * without smaller text (owner, 2026-12-28). Left, the four pillars two by two:
+ * the figures the pillar is judged on, the scale itself to press, and the
+ * standard reason beside a comment — always in place, so a press moves
+ * nothing. Right, what comes of it: the weighted grade, the final one and
  * its adjustment, the justification, and who puts it in force. The footer
  * names what is still missing. The rules are scorecard.ts's and the
  * database's (0078–0079), unchanged.
@@ -13,12 +15,11 @@
 
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Building2, Gauge, Minus, Plus, Scale, TrendingUp, UserCheck, Users, WalletCards } from 'lucide-react'
+import { Building2, Gauge, Minus, Plus, Scale, TrendingUp, WalletCards } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import {
   Button,
-  ChoiceCards,
   Chips,
   Field,
   FieldGroup,
@@ -31,7 +32,6 @@ import {
   Select,
   Textarea,
 } from '../../../components/ui'
-import type { Choice, ChipTone } from '../../../components/ui'
 import { todayIso } from '../../../components/ui/dateEntry'
 import {
   EM_DASH,
@@ -76,16 +76,7 @@ const PILLAR_ICON: Record<Pillar, ReactNode> = {
   profit_loss: <TrendingUp />,
   payment: <WalletCards />,
 }
-const REASON_GROUPS: { polarity: 'pos' | 'neg' | 'neutral'; tone: ChipTone; text: string }[] = [
-  { polarity: 'pos', tone: 'success', text: 'text-success-700' },
-  { polarity: 'neg', tone: 'danger', text: 'text-danger-700' },
-  { polarity: 'neutral', tone: 'neutral', text: 'text-slate-600' },
-]
-const ROUTE_ICON: Record<SubmitRoute, ReactNode> = {
-  self: <UserCheck />,
-  colleague: <Users />,
-  level: <ArrowUpRight />,
-}
+const REASON_GROUPS = ['pos', 'neg', 'neutral'] as const
 const WEIGHT_STEP = 5
 
 export function RatingStudio({
@@ -197,21 +188,16 @@ export function RatingStudio({
     }
   }
 
-  const routeChoices: Choice<SubmitRoute>[] = routes.map((key) => ({
-    key,
-    title: t(`rating.proposals.routes.${key}`),
-    icon: ROUTE_ICON[key],
-    description:
-      key === 'self'
-        ? t('rating.studio.routeSelf')
-        : key === 'colleague'
-          ? t('rating.studio.routeColleague')
-          : level
-            ? `${levelName(t, 'credit', level.rank, level.is_committee)}: ${names(level.members)}`
-            : options.isLoading
-              ? t('common.loading')
-              : t('rating.proposals.errors.levelMissing'),
-  }))
+  const routeSays =
+    route === 'self'
+      ? t('rating.studio.routeSelf')
+      : route === 'colleague'
+        ? t('rating.studio.routeColleague')
+        : level
+          ? `${levelName(t, 'credit', level.rank, level.is_committee)}: ${names(level.members)}`
+          : options.isLoading
+            ? t('common.loading')
+            : t('rating.proposals.errors.levelMissing')
 
   return (
     <Modal
@@ -253,19 +239,23 @@ export function RatingStudio({
         className="scrollbar-thin min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(24rem*var(--ui-text,1)))] lg:overflow-hidden"
         data-testid="rating-scorecard"
       >
-        <div className="scrollbar-thin flex min-w-0 flex-col gap-4 bg-canvas p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto">
+        <div className="scrollbar-thin flex min-w-0 flex-col gap-3 bg-canvas p-4 sm:px-6 sm:py-3 lg:min-h-0 lg:overflow-y-auto">
           {kind === 'manual' && statements.length > 0 && (
-            <Field label={t('rating.proposals.statement')} hint={t('rating.studio.statementHint')}>
-              <Select value={statementId} onChange={(e) => setStatementId(e.target.value)}>
-                <option value="">{t('rating.proposals.noStatement')}</option>
-                {statements.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {statementPeriodLabel(s)} · {s.currency_code}
-                  </option>
-                ))}
-              </Select>
-            </Field>
+            <label className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small" title={t('rating.studio.statementHint')}>
+              <span className="font-medium text-slate-700">{t('rating.proposals.statement')}</span>
+              <span className="min-w-0 flex-1 basis-60">
+                <Select value={statementId} onChange={(e) => setStatementId(e.target.value)}>
+                  <option value="">{t('rating.proposals.noStatement')}</option>
+                  {statements.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {statementPeriodLabel(s)} · {s.currency_code}
+                    </option>
+                  ))}
+                </Select>
+              </span>
+            </label>
           )}
+          <div className="grid min-w-0 gap-3 lg:flex-1 lg:grid-cols-2">
           {PILLARS.map((pillar) => (
             <PillarCard
               key={pillar}
@@ -278,13 +268,14 @@ export function RatingStudio({
               onChange={(patch) => set(pillar, patch)}
             />
           ))}
+          </div>
         </div>
 
-        <aside className="scrollbar-thin flex min-w-0 flex-col gap-6 border-t border-slate-200 bg-white p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
-          <section className="flex flex-col gap-4">
+        <aside className="scrollbar-thin flex min-w-0 flex-col gap-4 border-t border-slate-200 bg-white p-4 sm:px-6 sm:py-3 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+          <section className="flex flex-col gap-3">
             <div className="flex items-center gap-4">
               <span
-                className={`flex size-20 shrink-0 items-center justify-center rounded-2xl font-display text-headline font-bold ring-1 ring-inset ${final ? gradeBadgeTone(final) : 'bg-slate-50 text-slate-500 ring-slate-200'}`}
+                className={`flex size-16 shrink-0 items-center justify-center rounded-2xl font-display text-headline font-bold ring-1 ring-inset ${final ? gradeBadgeTone(final) : 'bg-slate-50 text-slate-500 ring-slate-200'}`}
                 aria-live="polite"
                 data-testid="final-grade"
               >
@@ -325,50 +316,54 @@ export function RatingStudio({
           </section>
 
           {weighted && (
-            <FieldGroup label={t('rating.studio.adjust')} hint={t('rating.studio.adjustHint')}>
-              <GradeRail
-                value={final}
-                codes={codes}
-                onChange={setFinal}
-                label={t('rating.scorecard.finalGrade')}
-                marked={weighted.grade}
-                markedLabel={t('rating.scorecard.weighted')}
-                nameOf={nameOf}
-              />
+            <FieldGroup label={t('rating.studio.adjust')}>
+              <div title={t('rating.studio.adjustHint')}>
+                <GradeRail
+                  value={final}
+                  codes={codes}
+                  onChange={setFinal}
+                  label={t('rating.scorecard.finalGrade')}
+                  marked={weighted.grade}
+                  markedLabel={t('rating.scorecard.weighted')}
+                  nameOf={nameOf}
+                />
+              </div>
             </FieldGroup>
           )}
           {weighted && final !== weighted.grade && (
-            <FieldGroup
-              label={t('rating.studio.whyAdjusted', { weighted: weighted.grade, grade: final })}
-            >
-              <Chips
-                value={overall || null}
-                label={t('rating.scorecard.overallReason')}
-                options={allowedOverall.map((r) => ({
-                  key: r.code,
-                  label: t(`rating.scorecard.overall.${r.code}`),
-                }))}
-                onChange={setOverall}
-              />
-            </FieldGroup>
+            <Field label={t('rating.studio.whyAdjusted', { weighted: weighted.grade, grade: final })}>
+              <Select value={overall} onChange={(e) => setOverall(e.target.value || null)}>
+                <option value="">{t('rating.studio.chooseReason')}</option>
+                {allowedOverall.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {t(`rating.scorecard.overall.${r.code}`)}
+                  </option>
+                ))}
+              </Select>
+            </Field>
           )}
 
-          <Field label={t('rating.scorecard.justification')} hint={t('rating.scorecard.justificationHint')}>
-            <Textarea value={reason} rows={4} onChange={(e) => setReason(e.target.value)} />
+          <Field label={t('rating.scorecard.justification')}>
+            <Textarea
+              value={reason}
+              rows={3}
+              placeholder={t('rating.scorecard.justificationHint')}
+              onChange={(e) => setReason(e.target.value)}
+            />
           </Field>
 
           <FieldGroup label={t('rating.studio.whoApproves')}>
-            <ChoiceCards
-              columns={1}
+            <Chips
               value={route}
-              options={routeChoices}
               label={t('rating.studio.whoApproves')}
-              onChange={setRoute}
+              options={routes.map((key) => ({ key, label: t(`rating.proposals.routes.${key}`) }))}
+              onChange={(key) => setRoute(key as SubmitRoute)}
             />
+            <p className={`text-caption ${routeBlocked ? 'text-danger-700' : 'text-slate-600'}`}>{routeSays}</p>
           </FieldGroup>
           {route === 'colleague' && (
-            <Field label={t('rating.proposals.colleague')}>
-              <Select value={colleague} onChange={(e) => setColleague(e.target.value)}>
+            <div>
+              <Select aria-label={t('rating.proposals.colleague')} value={colleague} onChange={(e) => setColleague(e.target.value)}>
                 <option value="">{t('rating.proposals.anyColleague')}</option>
                 {(options.data?.colleagues ?? []).map((p) => (
                   <option key={p.user_id} value={p.user_id}>
@@ -376,7 +371,7 @@ export function RatingStudio({
                   </option>
                 ))}
               </Select>
-            </Field>
+            </div>
           )}
         </aside>
       </div>
@@ -406,59 +401,32 @@ function PillarCard({
   const { pillar } = row
   const graded = row.grade !== null
   const name = t(`rating.scorecard.pillars.${pillar}.name`)
-  const [commenting, setCommenting] = useState(row.comment !== '')
   const step = (by: number) => onChange({ weight: Math.min(Math.max(row.weight + by, 1), 100) })
 
   return (
     <section
       aria-label={name}
       data-pillar={pillar}
-      className="flex min-w-0 flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-card sm:p-5"
+      className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-card"
     >
-      <header className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-3">
-        <div className="flex min-w-0 flex-1 basis-60 items-start gap-3">
-          <span
-            aria-hidden
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-700 [&_svg]:size-5"
-          >
-            {PILLAR_ICON[pillar]}
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-body font-semibold text-slate-800">{name}</h3>
-            <p className="text-caption text-slate-600">{t(`rating.scorecard.pillars.${pillar}.hint`)}</p>
-          </div>
+      <header className="flex min-w-0 items-start gap-3">
+        <span
+          aria-hidden
+          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-700 [&_svg]:size-5"
+        >
+          {PILLAR_ICON[pillar]}
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-body font-semibold text-slate-800">{name}</h3>
+          <p className="text-caption text-slate-600">{t(`rating.scorecard.pillars.${pillar}.hint`)}</p>
         </div>
-        {graded && (
-          <div className="flex items-center gap-1" role="group" aria-label={`${name} — ${t('rating.scorecard.weight')}`}>
-            <span className="mr-1 text-caption text-slate-600">{t('rating.scorecard.weight')}</span>
-            <Button size="sm" variant="secondary" className="w-8 px-0!" aria-label={t('rating.studio.less')} disabled={row.weight <= 1} onClick={() => step(-WEIGHT_STEP)}>
-              <Minus />
-            </Button>
-            <span className="relative w-20">
-              <Input
-                inputMode="numeric"
-                value={String(row.weight)}
-                aria-label={`${name} — ${t('rating.scorecard.weight')}, %`}
-                className="num h-8! pr-7 text-right"
-                onChange={(e) => {
-                  const n = Number.parseInt(e.target.value.replace(/\D/g, ''), 10)
-                  onChange({ weight: Number.isFinite(n) ? Math.min(n, 100) : 0 })
-                }}
-              />
-              <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-small text-slate-500">%</span>
-            </span>
-            <Button size="sm" variant="secondary" className="w-8 px-0!" aria-label={t('rating.studio.more')} disabled={row.weight >= 100} onClick={() => step(WEIGHT_STEP)}>
-              <Plus />
-            </Button>
-          </div>
-        )}
       </header>
 
       {evidence.length > 0 && (
-        <dl className="flex flex-wrap gap-x-8 gap-y-2">
+        <dl className="flex gap-x-4 gap-y-2 max-sm:flex-wrap">
           {evidence.map((e) => (
-            <div key={e.key} className="min-w-0">
-              <dt className="text-caption text-slate-500">{t(`rating.studio.facts.${e.key}`)}</dt>
+            <div key={e.key} className="flex min-w-min flex-col justify-between">
+              <dt className="text-caption [overflow-wrap:normal] text-slate-500">{t(`rating.studio.facts.${e.key}`)}</dt>
               <dd
                 className={`num text-left text-body font-semibold ${e.value !== null && e.value < 0 ? 'text-danger-700' : 'text-slate-800'}`}
               >
@@ -472,7 +440,7 @@ function PillarCard({
         <p className="text-small text-slate-500">{t('rating.studio.noStatements')}</p>
       )}
 
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="mt-auto flex min-w-0 flex-col gap-1">
         <GradeRail
           value={row.grade}
           codes={codes}
@@ -482,63 +450,76 @@ function PillarCard({
           markedLabel={t('rating.studio.byEngine')}
           nameOf={nameOf}
         />
-        <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-caption text-slate-600">
+        {/* As tall with the weight in it as without: a press moves nothing. */}
+        <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-caption text-slate-600">
           <span>
             {graded ? nameOf(row.grade as string) : t('rating.studio.pickGrade')}
             {suggested && ` · ${t('rating.studio.engineSays', { grade: suggested })}`}
           </span>
           {graded && (
-            <button
-              type="button"
-              className="min-h-6 font-medium text-accent-700 hover:underline"
-              onClick={() => onChange({ grade: null })}
-            >
-              {t('rating.studio.leaveOut')}
-            </button>
+            <span className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1">
+              <button
+                type="button"
+                className="min-h-6 font-medium text-accent-700 hover:underline"
+                onClick={() => onChange({ grade: null })}
+              >
+                {t('rating.studio.leaveOut')}
+              </button>
+              <div className="flex shrink-0 items-center gap-1" role="group" title={t('rating.scorecard.weight')} aria-label={`${name} — ${t('rating.scorecard.weight')}`}>
+                <Button size="sm" variant="secondary" className="w-8 px-0!" aria-label={t('rating.studio.less')} disabled={row.weight <= 1} onClick={() => step(-WEIGHT_STEP)}>
+                  <Minus />
+                </Button>
+                <span className="relative w-20">
+                  <Input
+                    inputMode="numeric"
+                    value={String(row.weight)}
+                    aria-label={`${name} — ${t('rating.scorecard.weight')}, %`}
+                    className="num h-8! pr-7 text-right"
+                    onChange={(e) => {
+                      const n = Number.parseInt(e.target.value.replace(/\D/g, ''), 10)
+                      onChange({ weight: Number.isFinite(n) ? Math.min(n, 100) : 0 })
+                    }}
+                  />
+                  <span className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-small text-slate-500">%</span>
+                </span>
+                <Button size="sm" variant="secondary" className="w-8 px-0!" aria-label={t('rating.studio.more')} disabled={row.weight >= 100} onClick={() => step(WEIGHT_STEP)}>
+                  <Plus />
+                </Button>
+              </div>
+            </span>
           )}
         </div>
       </div>
 
-      {graded && (
-        <div className="flex min-w-0 flex-col gap-3 border-t border-slate-100 pt-4">
-          <p className="text-small font-medium text-slate-700">{t('rating.studio.why')}</p>
-          {REASON_GROUPS.map((group) => {
-            const options = PILLAR_REASONS[pillar].filter((r) => r.polarity === group.polarity)
-            if (options.length === 0) return null
-            const title = t(`rating.scorecard.polarity.${group.polarity}`)
-            return (
-              <div key={group.polarity} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:gap-4">
-                <span className={`w-32 shrink-0 text-caption font-semibold sm:pt-2 ${group.text}`}>{title}</span>
-                <Chips
-                  name={`reason-${pillar}`}
-                  label={`${name} — ${title}`}
-                  value={row.reason}
-                  options={options.map((r) => ({
-                    key: r.code,
-                    label: t(`rating.scorecard.reasons.${pillar}.${r.code}`),
-                    tone: group.tone,
-                  }))}
-                  onChange={(code) => onChange({ reason: code })}
-                />
-              </div>
-            )
-          })}
-          {commenting ? (
-            <Input
-              value={row.comment}
-              maxLength={500}
-              placeholder={t('rating.scorecard.commentPlaceholder')}
-              aria-label={`${name} — ${t('rating.scorecard.comment')}`}
-              onChange={(e) => onChange({ comment: e.target.value })}
-            />
-          ) : (
-            <Button variant="ghost" size="sm" className="self-start" onClick={() => setCommenting(true)}>
-              <Plus />
-              {t('rating.scorecard.comment')}
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="grid min-w-0 gap-3 sm:grid-cols-[3fr_2fr]">
+        <Select
+          value={row.reason ?? ''}
+          disabled={!graded}
+          aria-label={`${name} — ${t('rating.studio.why')}`}
+          onChange={(e) => onChange({ reason: e.target.value || null })}
+        >
+          <option value="">{t('rating.studio.why')}</option>
+          {REASON_GROUPS.map((polarity) => (
+            <optgroup key={polarity} label={t(`rating.scorecard.polarity.${polarity}`)}>
+              {PILLAR_REASONS[pillar]
+                .filter((r) => r.polarity === polarity)
+                .map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {t(`rating.scorecard.reasons.${pillar}.${r.code}`)}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+        </Select>
+        <Input
+          value={row.comment}
+          disabled={!graded}
+          maxLength={500}
+          placeholder={t('rating.scorecard.comment')}
+          aria-label={`${name} — ${t('rating.scorecard.comment')}`}
+          onChange={(e) => onChange({ comment: e.target.value })}
+        />
+      </div>
     </section>
   )
 }

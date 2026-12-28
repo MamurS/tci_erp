@@ -47,6 +47,7 @@ import { useRequestsForEntity } from '../requests/api'
 import { EntityClientAccessSection } from '../admin'
 import { useAuth } from '../../auth/AuthContext'
 import { hasRole } from '../../lib/roles'
+import { CardRatingActions } from './rating/CardRatingActions'
 import { RatingTab } from './rating/RatingTab'
 import { EntitySanctionsTab } from '../sanctions/EntitySanctionsTab'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
@@ -176,6 +177,7 @@ export function EntityDetailPage() {
         }
         actions={
           <>
+            <CardRatingActions entityId={entity.id} />
             <Button variant="secondary" aria-expanded={factsOpen} aria-controls="entity-facts" onClick={() => setFactsOpen((v) => !v)}>
               <Info aria-hidden />
               {t('entities.facts.open')}

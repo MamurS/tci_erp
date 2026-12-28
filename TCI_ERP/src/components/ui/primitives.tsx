@@ -773,7 +773,7 @@ const MODAL_WIDTH: Record<ModalSize, string> = {
   form: 'max-w-5xl',
   lg: 'max-w-4xl',
   xl: 'max-w-6xl',
-  studio: 'h-full max-w-[90rem]',
+  studio: 'h-full max-w-[112rem]',
 }
 
 const MODAL_ICON: Record<'default' | 'danger' | 'success', string> = {

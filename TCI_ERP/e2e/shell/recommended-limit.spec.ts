@@ -56,6 +56,10 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
         if (r.resource === 'user_roles') return { json: [{ role: 'credit_analyst' }] }
         if (r.resource === 'acting_role') return { json: 'credit_analyst' }
         if (r.resource === 'held_roles') return { json: ['credit_analyst'] }
+        if (r.resource === 'rating_proposal_state') return { json: { pending: null, history: [], can_propose: true } }
+        if (r.resource === 'rating_scorecard_of') return { json: null }
+        if (r.resource === 'rating_proposals') return { json: [] }
+        if (r.resource === 'buyer_adt_state') return { json: { enabled: false, live: null, block: null, history: [] } }
         if (r.resource === 'entity_beneficial_owners') return { json: [] }
         if (r.resource === 'credit_assessments' && r.method === 'POST') return { json: null, status: 201 }
         const reply = recorded(r)
@@ -67,6 +71,17 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
       },
     })
     const page = await context.newPage()
+    // Both of the analyst's tools open over the card, whatever tab is read.
+    await page.goto(`/entities/${COMPANY}`)
+    await page.getByRole('button', { name: 'Задать рейтинг', exact: true }).click()
+    await expect(page.getByRole('dialog').locator('[data-pillar]')).toHaveCount(4)
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: 'Установить ADT', exact: true }).click()
+    await expect(page.getByRole('dialog').getByText('Количество авторешений')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/card-${size.width}.png` })
+
     await page.goto(`/entities/${COMPANY}?tab=rating`)
     // The stored one is the former method's, and says so.
     await expect(page.getByText('рассчитан по прежней методике и завышен')).toBeVisible()

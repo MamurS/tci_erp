@@ -1249,7 +1249,8 @@
         "allOverdues": "Jami kechikishlar",
         "claims": "Da’volar",
         "revocations": "Limit bekor qilingan holatlar"
-      }
+      },
+      "chooseReason": "Sababni tanlang"
     },
     "reductions": {
       "loss": "Zarar",
@@ -2995,6 +2996,9 @@
     "numberHint": {
       "UZ": "O‘zbekiston tashkilotining STIRi 9 ta raqamdan iborat. Bank to‘lovlari shu raqam orqali aniqlanadi.",
       "KZ": "Qozog‘iston tashkilotining BIN raqami 12 ta raqamdan iborat."
+    },
+    "actions": {
+      "setRating": "Reyting belgilash"
     }
   },
   "access": {
