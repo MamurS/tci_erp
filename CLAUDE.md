@@ -1539,6 +1539,12 @@ itself.
   equity, a share of what it owes suppliers and a ceiling by score, less what
   has worsened. The rating itself does not move. See **Recommended limit
   rules** below. `e2e/shell/recommended-limit.spec.ts`
+- [x] Credit report 3.0 (owner, 2026-12-28; NO migration): opens fitted to the
+  window with its own zoom, the grade in its colour on a 0–100 scale, a bar per
+  year under each key figure, charts on the second page, what the rating is
+  made of as bars, larger type on paper, blocks that stack on a phone. FIX
+  riding along: the company's name and the date were white on a pale header, on
+  screen and in the PDF. `e2e/shell/report.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3561,7 +3567,13 @@ it names our policies and other policyholders' experience, so no part of it
 may be shown to a client. On the company card the financial sections open on
 request.
 
-**Read as a credit insurer.** DPO is `up_bad` (a buyer paying suppliers later
+**It opens large, and paper never knows (3.0, 2026-12-28).** `report/zoom.ts`
+fits the sheet to the window (up to 180 %), the toolbar steps it, and
+`report.css` applies `zoom` under `@media screen` only. Sizes in `report.css`
+are multiples of `--e`; nothing on paper is under 7 pt. Amounts in the tables
+are in one unit per table (`tableUnit`), named in its head.
+
+**Read as a credit insurer. DPO is `up_bad` (a buyer paying suppliers later
 pays our policyholders later) and the cycle it shortens is `neutral` — no
 colour — on the report, the ratio tables, the commentary and the risk table.
 A margin's change is in percentage points, a turnover period's in days, never

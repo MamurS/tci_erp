@@ -4,7 +4,6 @@ import {
   SCALE_POINTS,
   colorForPoint,
   colorForScore,
-  gaugeAngle,
   placeScore,
   scoreChange,
 } from './ratingScale'
@@ -49,12 +48,5 @@ describe('ratingScale', () => {
     expect(scoreChange(60, 72)).toEqual({ delta: -12, direction: 'better' })
     expect(scoreChange(72, 72)).toEqual({ delta: 0, direction: 'same' })
     expect(scoreChange(72, null)).toBeNull()
-  })
-
-  it('maps 0 to the left end of the gauge and 100 to the right', () => {
-    expect(gaugeAngle(0)).toBe(180)
-    expect(gaugeAngle(50)).toBe(90)
-    expect(gaugeAngle(100)).toBe(0)
-    expect(gaugeAngle(140)).toBe(0)
   })
 })

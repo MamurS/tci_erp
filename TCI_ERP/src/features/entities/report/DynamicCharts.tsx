@@ -1,7 +1,8 @@
 /**
  * The two dynamics charts (revenue/receivables/payables and DIO/DPO/DSO),
  * shared by the risk report and the company dashboard, drawn in the report's
- * palette: navy / process blue / orange lines with square markers.
+ * palette. The legend carries each line's latest figure, so nobody has to
+ * read it off the axis.
  * `variant="print"` renders at a fixed size (print pagination needs stable
  * geometry), side by side; `variant="screen"` is responsive with tooltips.
  */
@@ -18,7 +19,7 @@ import {
   YAxis,
 } from 'recharts'
 
-import { formatAmount, formatCompact } from '../../../lib/format'
+import { EM_DASH, formatAmount, formatCompact } from '../../../lib/format'
 import type { StatementBundle } from '../types'
 import type { ChartRow } from './chartData'
 import { buildDynamicChartData } from './chartData'
@@ -34,37 +35,28 @@ interface SeriesDef {
   name: string
 }
 
-interface SquareDotProps {
-  cx?: number
-  cy?: number
-  stroke?: string
-  value?: number | null
-}
-
-function SquareDot({ cx, cy, stroke, value }: SquareDotProps) {
-  if (cx === undefined || cy === undefined || value === null || value === undefined) return null
+function ChartLegend({
+  series,
+  data,
+  show,
+}: {
+  series: SeriesDef[]
+  data: ChartRow[]
+  show: (v: number) => string
+}) {
+  const last = data[data.length - 1]
   return (
-    <rect
-      x={cx - 3.5}
-      y={cy - 3.5}
-      width={7}
-      height={7}
-      fill="var(--color-white)"
-      stroke={stroke}
-      strokeWidth={1.6}
-    />
-  )
-}
-
-function ChartLegend({ series }: { series: SeriesDef[] }) {
-  return (
-    <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 font-display text-caption text-ink">
-      {series.map((s, idx) => (
-        <span key={s.dataKey} className="inline-flex items-center gap-2">
-          <span className="inline-block size-2.5" style={{ background: CHART_COLORS[idx] }} />
-          {s.name}
-        </span>
-      ))}
+    <div className="rpt-legend">
+      {series.map((s, idx) => {
+        const v = last?.[s.dataKey]
+        return (
+          <span key={s.dataKey}>
+            <i style={{ background: CHART_COLORS[idx] }} />
+            {s.name}
+            <b>{typeof v === 'number' ? show(v) : EM_DASH}</b>
+          </span>
+        )
+      })}
     </div>
   )
 }
@@ -101,7 +93,7 @@ function DynamicsLineChart({
       <XAxis dataKey="period" tick={axis} tickLine={false} axisLine={{ stroke: 'var(--color-slate-300)' }} />
       <YAxis
         tick={axis}
-        width={days ? 34 : locale === 'en' ? 46 : 64}
+        width={(days ? 34 : locale === 'en' ? 46 : 64) * (variant === 'screen' ? textScale : 1)}
         tickFormatter={tick}
         tickLine={false}
         axisLine={false}
@@ -118,8 +110,8 @@ function DynamicsLineChart({
           dataKey={s.dataKey}
           name={s.name}
           stroke={CHART_COLORS[idx]}
-          strokeWidth={2}
-          dot={<SquareDot />}
+          strokeWidth={2.5}
+          dot={{ r: 3.5, strokeWidth: 2, fill: 'var(--color-white)' }}
           activeDot={{ r: 4 }}
           isAnimationActive={variant === 'screen'}
           connectNulls
@@ -128,7 +120,7 @@ function DynamicsLineChart({
     </LineChart>
   )
 
-  if (variant === 'print') return chart(330, 200)
+  if (variant === 'print') return <div className="is-fixed">{chart(320, 170)}</div>
   return (
     <div className="h-56">
       <ResponsiveContainer width="100%" height="100%">
@@ -170,12 +162,12 @@ export function DynamicCharts({
   ]
 
   return (
-    <div className={variant === 'print' ? 'grid grid-cols-2 gap-6' : 'grid gap-5 lg:grid-cols-2'}>
-      <div className="report-chart min-w-0">
-        <h3 className="mb-1 font-display text-small font-bold text-accent-600">
+    <div className="rpt-charts">
+      <div>
+        <h3>
           {currency ? t('report.charts2.revRecPay', { currency }) : t('report.charts.revRecPay')}
         </h3>
-        <ChartLegend series={amounts} />
+        <ChartLegend series={amounts} data={data} show={(v) => formatCompact(v, locale, 2)} />
         <DynamicsLineChart
           data={data}
           variant={variant}
@@ -185,11 +177,11 @@ export function DynamicCharts({
         />
       </div>
 
-      <div className="report-chart min-w-0">
-        <h3 className="mb-1 font-display text-small font-bold text-accent-600">
+      <div>
+        <h3>
           {t('report.charts2.turnover')}
         </h3>
-        <ChartLegend series={days} />
+        <ChartLegend series={days} data={data} show={(v) => `${formatAmount(v, locale, 0)} ${t('report.tables.daysShort')}`} />
         <DynamicsLineChart data={data} variant={variant} series={days} locale={locale} days />
       </div>
     </div>

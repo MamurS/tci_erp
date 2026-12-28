@@ -9,6 +9,7 @@
 import type { ReactNode } from 'react'
 import type { TFunction } from 'i18next'
 
+import { gradeBadgeTone } from '../../../components/ui'
 import { EM_DASH, formatAmount, formatCompact, formatDate } from '../../../lib/format'
 import { useUzsRates } from '../../declarations/api'
 import { convertAtLatest, latestUzsRate } from '../../limits/authority'
@@ -18,7 +19,10 @@ import { useStaffDirectory } from '../../data/api'
 import { useDecisionRisk } from '../../risk/integrationHooks'
 import { countryRiskActive } from '../../risk/integration'
 import { useEntitySanctionsStatus } from '../../sanctions/api'
+import { SCALE_POINTS, clampScore, colorForPoint } from '../../../lib/ratingScale'
 import { refName } from '../api'
+import { ScoreChangeNote } from '../rating/ScoreChangeNote'
+import { bandText } from './bandText'
 import type { StatementBundle } from '../types'
 import type { RiskReportData } from './useRiskReport'
 
@@ -67,24 +71,24 @@ export function ReportSummary({ report, t, locale }: Props) {
   const ready = !record.loading && !record.failed
 
   return (
-    <section className="rpt-section rpt-keep" style={{ marginTop: 4 }} data-report-summary>
+    <section className="rpt-section" data-report-summary>
       <h2 className="rpt-h2">{t('report.summary.title')}</h2>
       <div className="rpt-sum">
-        <div>
-          <div className="rpt-kf-label">{t('report.general.creditRating')}</div>
-          <div className="rpt-kf-value">
-            {a?.rating_grade ?? EM_DASH}
-            {score !== null && <small> {t('report.summary.score', { score: formatAmount(score, locale, 0) })}</small>}
-          </div>
-          <div className="rpt-kf-sub">
-            {a
-              ? [
-                  t(`rating.grades.${a.rating_grade}.risk`),
-                  t(a.confirmed_at ? 'report.summary.confirmed' : 'report.summary.calculated', {
-                    date: formatDate(a.confirmed_at ?? a.created_at, locale),
-                  }),
-                ].join(' · ')
-              : t('report.noAssessment')}
+        <div className={`rpt-grade ${a ? gradeBadgeTone(a.rating_grade) : ''}`}>
+          <span className="rpt-grade-letter">{a?.rating_grade ?? EM_DASH}</span>
+          <div className="min-w-0">
+            <div className="rpt-kf-label">{t('report.general.creditRating')}</div>
+            {a && <div className="rpt-kf-value">{t(`rating.grades.${a.rating_grade}.name`)}</div>}
+            <div className="rpt-kf-sub">
+              {a ? t(`rating.grades.${a.rating_grade}.risk`) : t('report.noAssessment')}
+            </div>
+            {a && (
+              <div className="rpt-kf-sub">
+                {t(a.confirmed_at ? 'report.summary.confirmed' : 'report.summary.calculated', {
+                  date: formatDate(a.confirmed_at ?? a.created_at, locale),
+                })}
+              </div>
+            )}
           </div>
         </div>
         <div>
@@ -95,6 +99,8 @@ export function ReportSummary({ report, t, locale }: Props) {
           <div className="rpt-kf-sub">
             {limit === null
               ? t('report.summary.noLimit')
+              : limit === 0
+              ? t('report.overall.noLimit')
               : [`${formatAmount(limit, locale, 0)} ${limitCcy}`, limitUsd].filter(Boolean).join(' · ')}
           </div>
         </div>
@@ -117,17 +123,24 @@ export function ReportSummary({ report, t, locale }: Props) {
         </div>
       </div>
 
+      {score !== null && (
+        <ScoreScale score={score} previousScore={report.previousAssessment?.rating_score ?? null} t={t} locale={locale} />
+      )}
+
       {record.failed && <p className="rpt-note is-neg">{t('limits.dossier.failed')}</p>}
       {ready && (
         <div className="rpt-sum-points">
           {[
-            { key: 'against', rows: against, tone: 'is-weakness', empty: 'noAgainst' },
-            { key: 'for', rows: pro, tone: 'is-strength', empty: 'noFor' },
+            { key: 'against', rows: against, tone: 'is-weakness', head: 'is-neg', empty: 'noAgainst' },
+            { key: 'for', rows: pro, tone: 'is-strength', head: 'is-pos', empty: 'noFor' },
           ].map((side) => (
-            <div key={side.key}>
-              <p className="rpt-caption">{t(`limits.dossier.${side.key}`)}</p>
+            <div
+              key={side.key}
+              className={`rpt-points ${against.length === 0 || pro.length === 0 ? 'is-alone' : ''} ${side.rows.length === 0 ? 'is-empty' : ''}`}
+            >
+              <h3 className={side.head}>{t(`limits.dossier.${side.key}`)}</h3>
               {side.rows.length === 0 ? (
-                <p className="rpt-muted">{t(`limits.dossier.${side.empty}`)}</p>
+                <span className="rpt-muted">{t(`limits.dossier.${side.empty}`)}</span>
               ) : (
                 <ul className="rpt-bullets">
                   {side.rows.map((p) => (
@@ -142,12 +155,11 @@ export function ReportSummary({ report, t, locale }: Props) {
         </div>
       )}
 
-      <table className="rpt-kv rpt-sum-facts">
-        <tbody>
-          <Row label={t('report.summary.payments')}>
+      <dl className="rpt-facts">
+          <Fact label={t('report.summary.payments')}>
             {ready ? <PaymentLine record={record} t={t} /> : EM_DASH}
-          </Row>
-          <Row label={t('risk.decision.country')}>
+          </Fact>
+          <Fact label={t('risk.decision.country')}>
             {[
               refName(entity.countries, locale) || EM_DASH,
               ctx && countryRiskActive(ctx, oecdImported)
@@ -158,8 +170,8 @@ export function ReportSummary({ report, t, locale }: Props) {
             ]
               .filter(Boolean)
               .join(' · ')}
-          </Row>
-          <Row label={t('risk.decision.sector')}>
+          </Fact>
+          <Fact label={t('risk.decision.sector')}>
             {[
               refName(entity.industries, locale) || EM_DASH,
               ctx?.sector_grade
@@ -169,8 +181,8 @@ export function ReportSummary({ report, t, locale }: Props) {
             ]
               .filter(Boolean)
               .join(' · ')}
-          </Row>
-          <Row label={t('sanctions.column')}>
+          </Fact>
+          <Fact label={t('sanctions.column')}>
             {sanctions ? (
               <span className={['sanctioned', 'country', 'possible_match'].includes(sanctions.status) ? 'is-neg' : ''}>
                 {t(`sanctions.status.label.${sanctions.status}`)}
@@ -180,13 +192,12 @@ export function ReportSummary({ report, t, locale }: Props) {
             ) : (
               EM_DASH
             )}
-          </Row>
-          <Row label={t('report.general.latestStatements')}>
+          </Fact>
+          <Fact label={t('report.general.latestStatements')}>
             {latest ? <span className={report.stale ? 'is-neg' : ''}>{statementBasis(latest, t)}</span> : EM_DASH}
             {report.stale && <span className="is-neg"> – {t('report.general.olderThanYear')}</span>}
-          </Row>
-        </tbody>
-      </table>
+          </Fact>
+      </dl>
       {oldest && (limitUsd || exposureUsd) && (
         <p className="rpt-note">{t('report.summary.usdNote', { date: formatDate(oldest, locale) })}</p>
       )}
@@ -194,10 +205,60 @@ export function ReportSummary({ report, t, locale }: Props) {
   )
 }
 
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  )
+}
+
+/** The score on its 0–100 scale, lower better: the band's colours, the mark,
+ * the band in words and the move since the previous rating. */
+function ScoreScale({
+  score,
+  previousScore,
+  t,
+  locale,
+}: {
+  score: number
+  previousScore: number | string | null
+  t: TFunction
+  locale: string
+}) {
+  return (
+    <div className="rpt-scale">
+      <div className="rpt-scale-bar">
+        {SCALE_POINTS.map((p) => (
+          <i key={p} style={{ background: colorForPoint(p) }} />
+        ))}
+        <span className="rpt-scale-mark" style={{ left: `${clampScore(score)}%` }}>
+          <b>{formatAmount(score, locale, 0)}</b>
+        </span>
+      </div>
+      <div className="rpt-scale-ends">
+        <span>{t('report.scale.best')}</span>
+        <span>
+          {t('report.scale.position', { score: formatAmount(score, locale, 0), band: bandText(t, score) })}
+          <ScoreChangeNote
+            score={score}
+            previousScore={previousScore === null ? null : Number(previousScore)}
+            t={t}
+            locale={locale}
+            bare
+          />
+        </span>
+        <span>{t('report.scale.worst')}</span>
+      </div>
+    </div>
+  )
+}
+
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <tr>
-      <td>{label}:</td>
+      <td>{label}</td>
       <td>{children}</td>
     </tr>
   )

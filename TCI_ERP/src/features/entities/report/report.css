@@ -1,67 +1,87 @@
 /*
- * Risk report — one stylesheet for the online sheet and the A4 PDF, so the
- * two cannot drift apart. Every selector is scoped under .rpt: the file is
- * global once the route has loaded.
+ * The credit report — one stylesheet for the document (screen and A4) and the
+ * company card's Overview tab, so they cannot drift apart. Every selector is
+ * scoped under .rpt.
  *
- * Palette and type are the brand tokens (src/index.css); the measurements
- * follow the reference report: navy table heads in the condensed display
- * face, light-blue subtotal rows, a blue square before every section title.
+ * Every size is a multiple of --e, the document's own pixel: 1/16 rem on
+ * paper, larger on the company card (and by the person's text size). The
+ * document page enlarges the whole sheet with `zoom` on screen only
+ * (ReportPage); paper never sees it. Smallest type on paper: 7 pt.
  */
 
 .rpt {
+  --e: 0.0625rem;
   --rpt-navy: var(--color-brand-navy);
   --rpt-blue: var(--color-accent-500);
-  --rpt-orange: var(--color-brand-orange);
   --rpt-ink: var(--color-ink);
   --rpt-muted: var(--color-ink-muted);
+  --rpt-soft: var(--color-slate-50);
   --rpt-hl: var(--color-accent-50);
-  --rpt-zebra: var(--color-slate-50);
   --rpt-line: var(--color-slate-200);
   --rpt-rule: var(--color-slate-100);
-  --rpt-pos: #2f7a5c;
-  --rpt-neg: #b54a50;
-  --rpt-amber: #96682a;
+  --rpt-pos: var(--color-pos-500);
+  --rpt-neg: var(--color-neg-500);
+  --rpt-amber: var(--color-grade-c1-ink);
   --font-display: var(--font-document);
   font-family: var(--font-report);
-  font-size: calc(0.6562rem * var(--rpt-text, 1));
-  line-height: 1.45;
+  font-size: calc(11.5 * var(--e));
+  line-height: 1.5;
   color: var(--rpt-ink);
   background: var(--color-canvas);
 }
 
-/* ---------- Screen: the document as a sheet ---------- */
+/* ---------- The document on screen ---------- */
 
 .rpt-toolbar {
   position: sticky;
   top: 0;
   z-index: var(--z-raised);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem;
-  padding: 0.625rem 1.25rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.25rem;
   background: var(--color-frame);
+  border-bottom: 1px solid var(--color-accent-100);
   color: var(--color-slate-800);
   font-family: var(--font-sans);
+  font-size: 0.875rem;
 }
-
+.rpt-zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+.rpt-zoom output {
+  min-width: 3.25rem;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .rpt-viewport {
   overflow-x: auto;
-  padding: 1.75rem 1rem 3rem;
+  padding: 1.5rem 1.5rem 3rem;
 }
-
 .rpt-sheet {
   width: 49.6063rem;
   margin: 0 auto;
-  padding: 2.8346rem 2.8346rem 2.3622rem;
+  padding: 2.25rem 2.75rem 2.25rem;
   background: #fff;
+  border-radius: 0.5rem;
   box-shadow:
     0 1px 0.125rem rgb(0 36 60 / 0.08),
     0 0.75rem 2rem -12px rgb(0 36 60 / 0.25);
 }
-
+@media screen {
+  .rpt-sheet {
+    zoom: var(--rpt-zoom, 1);
+  }
+}
 .rpt-layout {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 .rpt-layout > thead > tr > td,
 .rpt-layout > tbody > tr > td {
@@ -69,143 +89,72 @@
   vertical-align: top;
 }
 
-/* ---------- Running header ---------- */
+/* ---------- Running header and title ---------- */
 
-/* The masthead: ink lit by the brand's cobalt (a plain gradient — it must
-   print), white type on it. It is the running header too, so it is compact. */
-.rpt-head {
-  position: relative;
-  overflow: hidden;
+.rpt-run {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6875rem 1rem;
-  margin-bottom: 0.625rem;
-  border-radius: 0.5rem;
-  background: linear-gradient(100deg, var(--color-accent-100), var(--color-sky-100));
-  color: var(--color-slate-800);
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+  gap: calc(16 * var(--e));
+  padding-bottom: calc(7 * var(--e));
+  margin-bottom: calc(14 * var(--e));
+  border-bottom: 1px solid var(--rpt-line);
+  font-size: calc(9.5 * var(--e));
+  color: var(--rpt-muted);
 }
-.rpt-head > * {
-  position: relative;
+.rpt-run strong {
+  color: var(--rpt-ink);
+  font-weight: 600;
 }
-.rpt-head-title {
-  font-family: var(--font-document);
+.rpt-cover {
+  padding: calc(16 * var(--e)) calc(20 * var(--e)) calc(15 * var(--e));
+  border-radius: calc(12 * var(--e));
+  background: linear-gradient(105deg, var(--color-accent-100), var(--color-sky-100));
+}
+.rpt-cover-title {
+  margin: 0 0 calc(6 * var(--e));
+  font-size: calc(11 * var(--e));
+  font-weight: 600;
+  color: var(--color-accent-700);
+}
+.rpt-cover h1 {
+  margin: 0;
+  font-size: calc(28 * var(--e));
   font-weight: 700;
-  font-size: calc(1.045rem * var(--rpt-text, 1));
-  line-height: 1;
-  color: var(--color-slate-800);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-slate-900);
+  overflow-wrap: anywhere;
 }
-.rpt-head-meta {
-  margin-top: 0.1875rem;
-  font-family: var(--font-document);
-  font-size: calc(0.5775rem * var(--rpt-text, 1));
-  color: var(--color-accent-100);
-  text-align: right;
-}
-.rpt-head-meta strong {
-  color: #fff;
-}
-.rpt-head-meta .sep {
-  margin: 0 0.375rem;
-  color: var(--color-accent-300);
-}
-
-/* On the company card the page's own band already says all this. */
-.rpt-embedded .rpt-head {
-  display: none;
+.rpt-cover p:last-child {
+  margin: calc(8 * var(--e)) 0 0;
+  font-size: calc(11 * var(--e));
+  color: var(--color-slate-700);
 }
 
 /* ---------- Sections ---------- */
 
 .rpt-section {
-  margin-top: 0.875rem;
+  margin-top: calc(22 * var(--e));
 }
 .rpt-h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.4375rem;
-  margin: 0 0 0.4375rem;
-
-  font-family: var(--font-document);
+  margin: 0 0 calc(9 * var(--e));
+  font-size: calc(16 * var(--e));
   font-weight: 700;
-  font-size: calc(0.825rem * var(--rpt-text, 1));
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
   color: var(--color-slate-900);
-  letter-spacing: -0.015em;
-}
-.rpt-h2::before {
-  content: '';
-  flex: none;
-  width: 0.1875rem;
-  height: 0.875rem;
-  border-radius: 1rem;
-  background: var(--rpt-blue);
 }
 .rpt-caption {
-  margin: 0.5625rem 0 0.1875rem;
-  font-family: var(--font-document);
-  font-size: calc(0.6325rem * var(--rpt-text, 1));
-  color: var(--rpt-ink);
+  margin: calc(12 * var(--e)) 0 calc(4 * var(--e));
+  font-size: calc(11 * var(--e));
+  font-weight: 600;
+  color: var(--color-slate-800);
 }
 .rpt-note {
-  margin-top: 0.25rem;
-  font-size: calc(0.5625rem * var(--rpt-text, 1));
+  margin: calc(6 * var(--e)) 0 0;
+  font-size: calc(9.5 * var(--e));
   color: var(--rpt-muted);
-}
-
-/* ---------- Tables ---------- */
-
-.rpt-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
-}
-.rpt-table th {
-  padding: 0.1875rem 0.3125rem;
-  background: var(--color-slate-100);
-  color: var(--color-slate-700);
-  font-family: var(--font-document);
-  font-weight: 600;
-  font-size: calc(0.495rem * var(--rpt-text, 1));
-  line-height: 1.15;
-  text-align: right;
-  vertical-align: bottom;
-}
-.rpt-table th:first-child {
-  text-align: left;
-}
-.rpt-table td {
-  padding: 0.1562rem 0.3125rem;
-  border-bottom: 1px solid var(--rpt-rule);
-  vertical-align: top;
-}
-.rpt-table tbody tr:nth-child(even) > td {
-  background: transparent;
-}
-.rpt-table tr.is-subtotal > td {
-  font-weight: 700;
-}
-.rpt-table tr.is-grand > td {
-  background: var(--rpt-hl);
-  font-weight: 700;
-  border-bottom-color: var(--rpt-line);
-}
-.rpt-table tr.is-subtotal > td:first-child,
-.rpt-table tr.is-grand > td:first-child {
-  font-size: calc(0.5625rem * var(--rpt-text, 1));
-}
-.rpt-pl tr.is-subtotal > td:first-child,
-.rpt-pl tr.is-grand > td:first-child {
-  text-transform: none;
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
-}
-.rpt-num {
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 .rpt-muted {
   color: var(--rpt-muted);
@@ -219,79 +168,249 @@
 .rpt .is-amber {
   color: var(--rpt-amber);
 }
+
+/* ---------- Tables ---------- */
+
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(10.5 * var(--e));
+  line-height: 1.35;
+}
+.rpt-table th {
+  padding: calc(5 * var(--e)) calc(6 * var(--e));
+  border-bottom: 1px solid var(--color-slate-300);
+  font-size: calc(9.5 * var(--e));
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--rpt-muted);
+  text-align: right;
+  vertical-align: bottom;
+}
+.rpt-table th:first-child {
+  text-align: left;
+}
+.rpt-table td {
+  padding: calc(4.5 * var(--e)) calc(6 * var(--e));
+  border-bottom: 1px solid var(--rpt-rule);
+  vertical-align: top;
+}
+.rpt-table .is-share {
+  color: var(--rpt-muted);
+  font-size: calc(9.5 * var(--e));
+}
+/* The year the report is about reads first. */
+.rpt-table .is-latest {
+  background: var(--rpt-hl);
+}
+.rpt-table th.is-latest {
+  color: var(--color-slate-900);
+}
+.rpt-table tr.is-subtotal > td,
+.rpt-table tr.is-grand > td {
+  font-weight: 700;
+}
+.rpt-table tr.is-grand > td {
+  border-top: 1px solid var(--color-slate-300);
+  border-bottom-color: var(--color-slate-300);
+}
+.rpt-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .rpt-arrow {
   display: inline-block;
-  width: 0.5625rem;
-  margin-left: 0.125rem;
-  font-size: calc(0.4688rem * var(--rpt-text, 1));
+  width: calc(9 * var(--e));
+  margin-left: calc(2 * var(--e));
+  font-size: calc(7.5 * var(--e));
   text-align: center;
 }
-
-/* ---------- General information ---------- */
-
-.rpt-general {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 14.6457rem;
-  gap: 1.1811rem;
-  align-items: start;
+/* Wide tables scroll sideways inside the sheet rather than the page. */
+.rpt-scroll {
+  overflow-x: auto;
 }
+
 .rpt-kv {
   width: 100%;
   border-collapse: collapse;
 }
 .rpt-kv td {
-  padding: 0.2188rem 0.375rem;
-  border-bottom: 1px solid var(--rpt-line);
+  padding: calc(5 * var(--e)) calc(6 * var(--e)) calc(5 * var(--e)) 0;
+  border-bottom: 1px solid var(--rpt-rule);
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 .rpt-kv td:first-child {
-  width: 43%;
-  font-family: var(--font-document);
-  font-size: calc(0.5775rem * var(--rpt-text, 1));
-  color: var(--color-slate-500);
-}
-.rpt-kv tr.is-sub td:first-child {
-  padding-left: 1rem;
-  text-transform: none;
+  width: 34%;
+  color: var(--rpt-muted);
 }
 .rpt-kv tr.is-strong td:last-child {
   font-weight: 700;
 }
-.rpt-kv tr.is-limit td {
-  background: var(--rpt-hl);
-  border-bottom-color: #b7d9eb;
+
+/* ---------- The answer: three tiles and the scale ---------- */
+
+.rpt-sum {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: calc(12 * var(--e));
 }
-.rpt-kv tr.is-limit td:first-child {
+.rpt-sum > div,
+.rpt-kf > div {
+  min-width: 0;
+  padding: calc(12 * var(--e)) calc(14 * var(--e));
+  border: 1px solid var(--rpt-line);
+  border-radius: calc(10 * var(--e));
+}
+.rpt-sum > .rpt-grade {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--e));
+}
+.rpt-grade-letter {
+  font-size: calc(46 * var(--e));
   font-weight: 700;
-  color: var(--rpt-navy);
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
-.rpt-kv tr.is-limit-first td {
-  border-top: 1px solid var(--rpt-blue);
+.rpt-kf-label {
+  font-size: calc(10.5 * var(--e));
+  color: var(--rpt-muted);
 }
-.rpt-kv .rpt-big {
+.rpt-kf-value {
+  margin: calc(2 * var(--e)) 0;
+  font-size: calc(16 * var(--e));
   font-weight: 700;
-  font-size: calc(0.75rem * var(--rpt-text, 1));
-  color: var(--rpt-navy);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-slate-900);
 }
-.rpt-kv .rpt-basis {
-  color: var(--rpt-navy);
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
+.rpt-sum .rpt-kf-value {
+  font-size: calc(23 * var(--e));
+}
+.rpt-kf-sub {
+  font-size: calc(9.5 * var(--e));
+  line-height: 1.4;
+  color: var(--rpt-muted);
+}
+/* On the grade's own tint the small text takes the grade's ink. */
+.rpt-grade .rpt-kf-label,
+.rpt-grade .rpt-kf-value,
+.rpt-grade .rpt-kf-sub {
+  color: inherit;
+}
+.rpt-grade .rpt-kf-value {
+  font-size: calc(15 * var(--e));
+}
+.rpt-kf-sub b,
+.rpt-kf-flat {
+  margin-left: calc(4 * var(--e));
 }
 
-.rpt-gauge-card {
-  overflow: hidden;
-  border: 1px solid var(--rpt-line);
-  border-radius: 0.5rem;
-  background: #fff;
+.rpt-scale {
+  margin-top: calc(26 * var(--e));
 }
-.rpt-gauge-card > .rpt-gauge {
-  padding: 0.5rem 0.5rem 0.25rem;
+.rpt-scale-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: calc(2 * var(--e));
 }
-.rpt-gauge-card > .rpt-bullets {
+.rpt-scale-bar > i {
+  height: calc(9 * var(--e));
+}
+.rpt-scale-bar > i:first-child {
+  border-radius: calc(9 * var(--e)) 0 0 calc(9 * var(--e));
+}
+.rpt-scale-bar > i:nth-child(10) {
+  border-radius: 0 calc(9 * var(--e)) calc(9 * var(--e)) 0;
+}
+.rpt-scale-mark {
+  position: absolute;
+  bottom: calc(-3 * var(--e));
+  width: calc(3 * var(--e));
+  height: calc(15 * var(--e));
+  margin-left: calc(-1.5 * var(--e));
+  border-radius: calc(3 * var(--e));
+  background: var(--color-slate-900);
+  box-shadow: 0 0 0 calc(1.5 * var(--e)) #fff;
+}
+.rpt-scale-mark > b {
+  position: absolute;
+  bottom: calc(17 * var(--e));
+  left: 50%;
+  translate: -50% 0;
+  font-size: calc(12 * var(--e));
+  line-height: 1;
+}
+.rpt-scale-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(12 * var(--e));
+  margin-top: calc(6 * var(--e));
+  font-size: calc(9.5 * var(--e));
+  color: var(--rpt-muted);
+}
+.rpt-scale-ends > span:nth-child(2) {
+  text-align: center;
+  color: var(--rpt-ink);
+}
+
+.rpt-sum-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(12 * var(--e));
+  margin-top: calc(16 * var(--e));
+}
+.rpt-points {
+  padding: calc(10 * var(--e)) calc(14 * var(--e)) calc(12 * var(--e));
+  border-radius: calc(10 * var(--e));
+  background: var(--rpt-soft);
+}
+.rpt-points > h3 {
+  margin: 0 0 calc(4 * var(--e));
+  font-size: calc(12 * var(--e));
+  font-weight: 700;
+}
+/* One side is empty: the other takes the row and runs in two columns, and
+   the empty one is a line. */
+.rpt-points.is-alone {
+  grid-column: 1 / -1;
+}
+.rpt-points.is-empty {
+  display: flex;
+  align-items: baseline;
+  gap: calc(10 * var(--e));
+  padding: calc(7 * var(--e)) calc(14 * var(--e));
+}
+.rpt-points.is-empty > h3 {
   margin: 0;
-  padding: 0.4375rem 0.5625rem 0.5rem;
-  background: var(--rpt-zebra);
-  border-top: 1px solid var(--rpt-line);
+}
+.rpt-points.is-alone > ul {
+  columns: 2;
+  column-gap: calc(24 * var(--e));
+}
+
+.rpt-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 calc(24 * var(--e));
+  margin: calc(12 * var(--e)) 0 0;
+}
+.rpt-facts > div {
+  padding: calc(6 * var(--e)) 0;
+  border-bottom: 1px solid var(--rpt-rule);
+}
+.rpt-facts > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.rpt-facts dt {
+  font-size: calc(9.5 * var(--e));
+  color: var(--rpt-muted);
+}
+.rpt-facts dd {
+  margin: 0;
 }
 
 /* ---------- Bullets ---------- */
@@ -303,250 +422,324 @@
 }
 .rpt-bullets > li {
   position: relative;
-  padding-left: 0.75rem;
-  margin: 0.125rem 0;
+  padding: calc(2 * var(--e)) 0 calc(2 * var(--e)) calc(13 * var(--e));
+  break-inside: avoid;
 }
 .rpt-bullets > li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.55em;
-  width: 0.3125rem;
-  height: 0.3125rem;
-  background: var(--rpt-blue);
-}
-.rpt-bullets.is-small > li {
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
-  margin: 1px 0;
+  top: calc(2 * var(--e) + 0.55em);
+  width: calc(5 * var(--e));
+  height: calc(5 * var(--e));
+  border-radius: 50%;
+  background: var(--color-accent-300);
 }
 .rpt-bullets > li.is-strength {
-  color: var(--rpt-pos);
+  color: var(--rpt-ink);
 }
 .rpt-bullets > li.is-strength::before {
   background: var(--rpt-pos);
 }
-.rpt-bullets > li.is-neutral {
-  color: var(--rpt-amber);
-}
-.rpt-bullets > li.is-neutral::before {
-  background: #e3bd5c;
-}
 .rpt-bullets > li.is-weakness {
-  color: var(--rpt-neg);
+  color: var(--rpt-ink);
 }
 .rpt-bullets > li.is-weakness::before {
   background: var(--rpt-neg);
-}
-.rpt-bullets.is-prose > li {
-  margin: 0.1875rem 0;
 }
 .rpt-hl {
   font-weight: 700;
 }
 
-/* ---------- Boxes ---------- */
-
-.rpt-freshness {
-  margin-top: 0.375rem;
-  padding: 0.3125rem 0.5625rem;
-  background: #fdecec;
-  border-radius: 0.5rem;
-}
-.rpt-freshness strong {
-  color: var(--rpt-neg);
-}
-.rpt-overall {
-  margin-top: 0.625rem;
-  padding: 0.4375rem 0.6875rem 0.5rem;
-  background: var(--rpt-hl);
-  border-radius: 0.5rem;
-}
-.rpt-overall-title {
-  margin-bottom: 0.125rem;
-  font-family: var(--font-document);
-  font-weight: 700;
-  font-size: calc(0.605rem * var(--rpt-text, 1));
-  color: var(--rpt-navy);
-}
-.rpt-disclaimer {
-  margin-top: 0.875rem;
-  padding: 0.5rem 0.6875rem;
-  background: var(--rpt-zebra);
-  border-radius: 0.5rem;
-  color: var(--rpt-muted);
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
-}
-.rpt-end {
-  margin: 0.75rem 0 0;
-  font-family: var(--font-document);
-  font-weight: 700;
-  font-size: calc(0.605rem * var(--rpt-text, 1));
-  color: var(--rpt-navy);
-  text-align: center;
-}
-
-/* ---------- Key figures ---------- */
+/* ---------- Key figures and factors ---------- */
 
 .rpt-kf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9449rem;
+  gap: calc(12 * var(--e));
 }
 .rpt-kf > div {
-  padding: 0.4375rem 0.625rem;
-  background: var(--rpt-zebra);
-  border: 1px solid var(--rpt-line);
-  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
 }
-.rpt-kf-label {
-  font-family: var(--font-document);
-  font-size: calc(0.5775rem * var(--rpt-text, 1));
-  color: var(--color-slate-500);
-}
-.rpt-kf-value {
-  font-family: var(--font-document);
-  font-weight: 700;
-  font-size: calc(0.9375rem * var(--rpt-text, 1));
-  line-height: 1.15;
-  color: var(--rpt-navy);
+.rpt-kf .rpt-kf-value {
   white-space: nowrap;
-  letter-spacing: -0.02em;
 }
-.rpt-kf-sub {
-  font-family: var(--font-document);
-  font-size: calc(0.5225rem * var(--rpt-text, 1));
+.rpt-kf .rpt-kf-sub {
+  margin-bottom: calc(8 * var(--e));
+}
+.rpt-kf .rpt-kf-sub > :is(b, span) {
+  display: block;
+  margin: 0;
+}
+.rpt-spark {
+  display: block;
+  width: 100%;
+  height: calc(40 * var(--e));
+  margin-top: auto;
+}
+.rpt-spark-years {
+  display: flex;
+  margin-top: calc(2 * var(--e));
+  font-size: calc(9.5 * var(--e));
   color: var(--rpt-muted);
 }
-.rpt-kf-sub b,
-.rpt-kf-flat {
-  margin-left: 0.25rem;
+.rpt-spark-years > span {
+  flex: 1;
+  text-align: center;
 }
 
-/* ---------- Group key companies ---------- */
+.rpt-factor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  align-items: center;
+  gap: calc(16 * var(--e));
+  padding: calc(4 * var(--e)) 0;
+  border-bottom: 1px solid var(--rpt-rule);
+}
+.rpt-factor > span:last-child {
+  display: block;
+  height: calc(8 * var(--e));
+  border-radius: calc(8 * var(--e));
+  background: var(--rpt-rule);
+}
+.rpt-factor i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
 
-.rpt-grid-2 {
+/* ---------- Charts ---------- */
+
+.rpt-charts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 1.4173rem;
+  gap: calc(12 * var(--e));
 }
-
-/* ---------- Summary (the first section) ---------- */
-
-.rpt-sum {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9449rem;
+.rpt-charts > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: calc(12 * var(--e)) calc(14 * var(--e));
+  border: 1px solid var(--rpt-line);
+  border-radius: calc(10 * var(--e));
 }
-.rpt-sum > div {
-  padding: 0.5rem 0.75rem;
-  background: var(--rpt-hl);
-  border-radius: 0.5rem;
-}
-.rpt-sum .rpt-kf-value {
-  font-size: calc(1.25rem * var(--rpt-text, 1));
-}
-.rpt-sum .rpt-kf-value small {
-  font-size: calc(0.75rem * var(--rpt-text, 1));
-  font-weight: 400;
-}
-.rpt-sum-points {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 0.9449rem;
-  margin-bottom: 0.5rem;
-}
-.rpt-sum-points .rpt-caption {
+.rpt-charts h3 {
+  margin: 0 0 calc(6 * var(--e));
+  font-size: calc(11.5 * var(--e));
   font-weight: 700;
-  color: var(--rpt-navy);
+  color: var(--color-slate-900);
 }
-.rpt-sum-points .rpt-bullets > li {
-  color: var(--rpt-ink);
+.rpt-legend {
+  display: grid;
+  gap: calc(1 * var(--e)) calc(14 * var(--e));
+  margin-bottom: calc(8 * var(--e));
+  font-size: calc(10 * var(--e));
+  color: var(--rpt-muted);
 }
-.rpt-kv.rpt-sum-facts td:first-child {
-  width: 26%;
+.rpt-legend > span {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(6 * var(--e));
+}
+.rpt-legend i {
+  width: calc(12 * var(--e));
+  height: calc(3 * var(--e));
+  border-radius: calc(3 * var(--e));
+}
+.rpt-legend b {
+  color: var(--color-slate-900);
+  font-variant-numeric: tabular-nums;
+}
+.rpt-charts > div > :last-child {
+  margin-top: auto;
+}
+/* The fixed drawing takes the width of its card, paper and phone alike. */
+.rpt-charts .is-fixed .recharts-wrapper {
+  width: 100% !important;
+  height: auto !important;
+}
+.rpt-charts .is-fixed .recharts-surface {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Boxes ---------- */
+
+.rpt-overall {
+  padding: calc(13 * var(--e)) calc(16 * var(--e)) calc(14 * var(--e));
+  border-radius: calc(10 * var(--e));
+  background: var(--rpt-hl);
+  font-size: calc(12.5 * var(--e));
+  color: var(--color-slate-900);
+}
+.rpt-overall + .rpt-bullets {
+  margin-top: calc(10 * var(--e));
+}
+.rpt-freshness {
+  margin-top: calc(12 * var(--e));
+  padding: calc(9 * var(--e)) calc(14 * var(--e));
+  border-radius: calc(10 * var(--e));
+  background: var(--color-grade-d-tint);
+}
+.rpt-freshness strong {
+  color: var(--rpt-neg);
+}
+.rpt-disclaimer {
+  margin-top: calc(22 * var(--e));
+  padding-top: calc(10 * var(--e));
+  border-top: 1px solid var(--rpt-line);
+  font-size: calc(9.5 * var(--e));
+  color: var(--rpt-muted);
 }
 .rpt-more {
   margin: 1.25rem 0 0;
 }
-.rpt-embedded .rpt-sum {
-  gap: 1rem;
-}
-.rpt-embedded .rpt-sum > div {
-  padding: 0.75rem 1rem 0.875rem;
-}
-.rpt-embedded .rpt-sum .rpt-kf-value {
-  font-size: calc(2rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-sum .rpt-kf-value small {
-  font-size: calc(0.9375rem * var(--rpt-text, 1));
-}
 
-/* ---------- Glossary ---------- */
-
+.rpt-grid-2,
 .rpt-glossary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 1.4173rem;
+  gap: 0 calc(24 * var(--e));
 }
 .rpt-glossary dl {
-  margin: 0;
   display: grid;
-  grid-template-columns: 4.0157rem 1fr;
+  grid-template-columns: calc(76 * var(--e)) minmax(0, 1fr);
+  align-content: start;
+  margin: 0;
 }
 .rpt-glossary dt,
 .rpt-glossary dd {
   margin: 0;
-  padding: 0.0938rem 0.25rem;
-  border-bottom: 1px solid var(--rpt-line);
-  font-size: calc(0.5938rem * var(--rpt-text, 1));
+  padding: calc(3.5 * var(--e)) 0;
+  border-bottom: 1px solid var(--rpt-rule);
+  font-size: calc(10 * var(--e));
 }
 .rpt-glossary dt {
-  font-family: var(--font-document);
   font-weight: 700;
-  color: var(--rpt-navy);
+  color: var(--color-slate-900);
 }
-
-/* ---------- Legal block and footer ---------- */
 
 .rpt-legal {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4173rem;
-  margin-top: 1.125rem;
-  padding-top: 0.375rem;
-  border-top: 1px solid var(--rpt-blue);
-  font-size: calc(0.5625rem * var(--rpt-text, 1));
+  gap: calc(24 * var(--e));
+  margin-top: calc(14 * var(--e));
+  font-size: calc(9.5 * var(--e));
   color: var(--rpt-muted);
 }
 .rpt-legal strong {
   display: block;
-  font-family: var(--font-document);
-  font-size: calc(0.5775rem * var(--rpt-text, 1));
-  color: var(--rpt-navy);
+  color: var(--rpt-ink);
 }
 
 /* The screen footer; in print the @page margin boxes take over. */
 .rpt-footer {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.875rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--rpt-line);
-  font-family: var(--font-document);
-  font-size: calc(0.495rem * var(--rpt-text, 1));
+  gap: calc(12 * var(--e));
+  margin-top: calc(18 * var(--e));
+  font-size: calc(9.5 * var(--e));
   color: var(--rpt-muted);
 }
-.rpt-footer .mid {
-  color: var(--rpt-navy);
-  font-weight: 700;
+
+/* A bullet that drills into a tab: text first, link on hover. */
+.rpt-link {
+  all: unset;
+  cursor: pointer;
+  text-underline-offset: 0.125rem;
 }
-.rpt-footer .mid::before {
-  content: '';
-  display: inline-block;
-  width: 0.4375rem;
-  height: 0.4375rem;
-  margin-right: 0.3125rem;
-  background: var(--rpt-orange);
+/* A one-line factor is a target of at least 24 px (WCAG 2.5.8). */
+.rpt-embedded .rpt-factor .rpt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+.rpt-link:hover,
+.rpt-link:focus-visible {
+  text-decoration: underline;
+  color: var(--rpt-navy);
+}
+.rpt-link:focus-visible {
+  outline: 2px solid var(--rpt-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Company card, Overview tab ----------
+ * The same document as wide as the content area, everything larger for
+ * reading at arm's length, and by the person's text size (0081). */
+
+.rpt-embedded {
+  --e: calc(0.075rem * var(--ui-text, 1));
+  background: transparent;
+}
+.rpt-paper {
+  padding: 1.75rem 2rem 2rem;
+  background: #fff;
+  border: 1px solid var(--rpt-line);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+.rpt-paper > .rpt-section:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Narrow screens ----------
+ * `.is-reflow` (ReportPage) is the document on a phone: the sheet takes the
+ * window and its blocks stack. The card's tab does the same by its own width. */
+
+@media screen {
+  .rpt.is-reflow .rpt-sheet {
+    width: auto;
+    padding: 1rem 0.875rem 1.25rem;
+  }
+  .rpt.is-reflow .rpt-viewport {
+    padding: 0.5rem;
+  }
+  .rpt.is-reflow .rpt-toolbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 0.5rem 0.75rem;
+  }
+  .rpt.is-reflow
+    :is(.rpt-sum, .rpt-sum-points, .rpt-facts, .rpt-charts, .rpt-grid-2, .rpt-glossary, .rpt-legal) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rpt.is-reflow .rpt-kf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rpt.is-reflow .rpt-kf > div {
+    padding: calc(10 * var(--e));
+  }
+  .rpt.is-reflow .rpt-kf .rpt-kf-value {
+    white-space: normal;
+  }
+  .rpt.is-reflow .rpt-points.is-alone > ul {
+    columns: 1;
+  }
+  .rpt.is-reflow .rpt-cover {
+    padding: calc(14 * var(--e)) calc(14 * var(--e)) calc(13 * var(--e));
+  }
+  .rpt.is-reflow .rpt-cover h1 {
+    font-size: calc(21 * var(--e));
+  }
+}
+@media screen and (max-width: 1100px) {
+  .rpt-embedded .rpt-kf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 760px) {
+  .rpt-paper {
+    padding: 1.125rem 0.875rem 1.25rem;
+  }
+  .rpt-embedded
+    :is(.rpt-kf, .rpt-sum, .rpt-sum-points, .rpt-facts, .rpt-charts, .rpt-grid-2, .rpt-glossary) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rpt-embedded .rpt-points.is-alone > ul {
+    columns: 1;
+  }
 }
 
 /* ---------- Print ---------- */
@@ -560,8 +753,7 @@
     background: #fff;
   }
   .rpt-toolbar,
-  .rpt-footer,
-  .rpt-screen-only {
+  .rpt-footer {
     display: none !important;
   }
   .rpt-viewport {
@@ -571,10 +763,15 @@
   .rpt-sheet {
     width: auto;
     padding: 0;
+    border-radius: 0;
     box-shadow: none;
   }
+  .rpt-scroll {
+    overflow: visible;
+  }
   /* The running header repeats on every page. */
-  .rpt-layout > thead {
+  .rpt-layout > thead,
+  .rpt-table thead {
     display: table-header-group;
   }
   .rpt-h2,
@@ -584,204 +781,22 @@
   .rpt-keep,
   .rpt-scroll,
   .rpt-kf,
+  .rpt-sum,
+  .rpt-scale,
+  .rpt-points,
+  .rpt-facts,
   .rpt-overall,
   .rpt-freshness,
-  .rpt-chart,
-  .rpt-general,
+  .rpt-charts,
+  .rpt-factor,
   .rpt-glossary,
   .rpt-legal,
-  .rpt-bullets > li,
   .rpt-table tr {
     break-inside: avoid;
-  }
-  .rpt-table thead {
-    display: table-header-group;
   }
   /* Colour fills are content here, not decoration. */
   .rpt * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-}
-
-/* ---------- Online report (company card, Overview tab) ----------
- * The same document on screen: a white sheet as wide as the content area,
- * type scaled up from the A4 sizes for reading at arm's length — and by the
- * person's text size (--rpt-text, every font size in this file is
- * multiplied by it) — and the two-column blocks stacking on narrow screens. */
-
-.rpt-embedded {
-  /* The person's text size (0081) on screen; the A4 route and paper keep 1. */
-  --rpt-text: var(--ui-text, 1);
-  background: transparent;
-  font-size: calc(0.8438rem * var(--rpt-text, 1));
-}
-.rpt-paper {
-  padding: 1.75rem 2rem 2rem;
-  background: #fff;
-  border: 1px solid rgb(201 221 233 / 0.7);
-  border-radius: 10px;
-  box-shadow: var(--shadow-card);
-}
-.rpt-embedded .rpt-head-title {
-  font-size: calc(1.625rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-head-meta {
-  font-size: calc(0.8125rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-section {
-  margin-top: 1.625rem;
-}
-.rpt-embedded .rpt-h2 {
-  font-size: calc(1.1875rem * var(--rpt-text, 1));
-  margin-bottom: 0.625rem;
-}
-.rpt-embedded .rpt-h2::before {
-  width: 0.625rem;
-  height: 0.625rem;
-}
-.rpt-embedded .rpt-caption {
-  font-size: calc(0.875rem * var(--rpt-text, 1));
-  margin-top: 0.875rem;
-}
-.rpt-embedded .rpt-note {
-  font-size: calc(0.7188rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-table {
-  font-size: calc(0.7812rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-table th {
-  font-size: calc(0.7812rem * var(--rpt-text, 1));
-  padding: 0.375rem 0.5rem;
-}
-.rpt-embedded .rpt-table td {
-  padding: 0.3125rem 0.5rem;
-}
-.rpt-embedded .rpt-table tr.is-subtotal > td:first-child,
-.rpt-embedded .rpt-table tr.is-grand > td:first-child {
-  font-size: calc(0.7188rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-arrow {
-  width: 0.75rem;
-  font-size: calc(0.5625rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-general {
-  grid-template-columns: minmax(0, 1fr) 20rem;
-  gap: 1.5rem;
-}
-.rpt-embedded .rpt-kv td {
-  padding: 0.375rem 0.625rem;
-}
-.rpt-embedded .rpt-kv td:first-child {
-  font-size: calc(0.7812rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-kv .rpt-big {
-  font-size: calc(0.9375rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-kv .rpt-basis {
-  font-size: calc(0.7812rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-bullets.is-small > li {
-  font-size: calc(0.7812rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-kf {
-  gap: 1rem;
-}
-.rpt-embedded .rpt-kf > div {
-  padding: 0.625rem 0.875rem 0.75rem;
-}
-.rpt-embedded .rpt-kf-label {
-  font-size: calc(0.8125rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-kf-value {
-  font-size: calc(1.5rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-kf-sub {
-  font-size: calc(0.75rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-overall-title {
-  font-size: calc(0.8125rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-grid-2,
-.rpt-embedded .rpt-glossary {
-  gap: 0 1.75rem;
-}
-.rpt-embedded .rpt-glossary dl {
-  grid-template-columns: 5.625rem 1fr;
-}
-.rpt-embedded .rpt-glossary dt,
-.rpt-embedded .rpt-glossary dd {
-  padding: 0.3125rem 0.375rem;
-  font-size: calc(0.8125rem * var(--rpt-text, 1));
-}
-.rpt-embedded .rpt-disclaimer {
-  font-size: calc(0.75rem * var(--rpt-text, 1));
-}
-
-/* Wide tables scroll sideways inside the sheet rather than the page. */
-.rpt-scroll {
-  overflow-x: auto;
-}
-
-/* A bullet that drills into a tab: text first, link on hover. */
-.rpt-link {
-  all: unset;
-  cursor: pointer;
-  text-underline-offset: 0.125rem;
-}
-/* A one-line factor is a target of at least 24 px (WCAG 2.5.8). */
-.rpt-embedded .is-small .rpt-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.5rem;
-}
-.rpt-embedded .rpt-bullets.is-small > li:has(> .rpt-link)::before {
-  top: 0.5938rem;
-}
-.rpt-link:hover,
-.rpt-link:focus-visible {
-  text-decoration: underline;
-  color: var(--rpt-navy);
-}
-.rpt-link:focus-visible {
-  outline: 2px solid var(--rpt-blue);
-  outline-offset: 2px;
-}
-
-@media (max-width: 1100px) {
-  .rpt-embedded .rpt-general {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .rpt-embedded .rpt-gauge-card {
-    max-width: 26.25rem;
-  }
-}
-@media (max-width: 760px) {
-  .rpt-paper {
-    padding: 1.125rem 0.875rem 1.25rem;
-  }
-  .rpt-embedded .rpt-kf,
-  .rpt-embedded .rpt-sum,
-  .rpt-embedded .rpt-sum-points,
-  .rpt-embedded .rpt-grid-2,
-  .rpt-embedded .rpt-glossary {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
-  .rpt-embedded .rpt-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .rpt-embedded .rpt-head .text-right {
-    text-align: left;
-  }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .rpt-embedded .rpt-kf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media print {
-  .rpt-scroll {
-    overflow: visible;
   }
 }

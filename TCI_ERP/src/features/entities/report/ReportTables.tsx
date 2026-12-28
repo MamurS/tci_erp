@@ -9,8 +9,8 @@ import type { TFunction } from 'i18next'
 
 import { EM_DASH, formatAmount, formatSignedPercent } from '../../../lib/format'
 import type { StatementBundle } from '../types'
-import type { MemberFigures, MemberMetric, RatioChange, RatioTable, StatementRow, Tone, Trend } from './model'
-import { shareOf, topMembers } from './model'
+import type { MemberFigures, MemberMetric, RatioChange, RatioTable, StatementRow, TableUnit, Tone, Trend } from './model'
+import { shareOf, tableUnit, topMembers } from './model'
 
 const toneClass = (tone: Tone) => (tone === 'pos' ? 'is-pos' : tone === 'neg' ? 'is-neg' : '')
 
@@ -23,17 +23,29 @@ export function Arrow({ trend, tone }: { trend: Trend; tone: Tone }) {
   )
 }
 
-function Amount({ value, locale }: { value: number | null; locale: string }) {
+/** A figure too small for the table's unit keeps a decimal instead of
+ * reading as zero. */
+function inUnit(value: number, unit: TableUnit, locale: string): string {
+  const v = value / unit
+  return formatAmount(v, locale, v !== 0 && Math.abs(v) < 0.5 ? 2 : 0)
+}
+
+/** «млн KRW», «тыс. KRW» or the currency alone. */
+function unitLabel(unit: TableUnit, currency: string, t: TFunction): string {
+  return unit === 1 ? currency : t(`report.units.${unit === 1_000 ? 'thousand' : 'million'}`, { currency })
+}
+
+function Amount({ value, locale, unit = 1 }: { value: number | null; locale: string; unit?: TableUnit }) {
   return (
     <span className={value !== null && value < 0 ? 'is-neg' : ''}>
-      {value === null ? EM_DASH : formatAmount(value, locale, 0)}
+      {value === null ? EM_DASH : inUnit(value, unit, locale)}
     </span>
   )
 }
 
 /** Share of the base in percent points, one decimal; null stays a dash. */
 function share(value: number | null, locale: string): string {
-  return value === null ? EM_DASH : formatAmount(value * 100, locale, 2)
+  return value === null ? EM_DASH : formatAmount(value * 100, locale, 1)
 }
 
 export function StatementReportTable({
@@ -51,15 +63,19 @@ export function StatementReportTable({
   currency: string
   kind: 'bs' | 'pl'
 }) {
+  const unit = tableUnit(rows.flatMap((r) => r.cells.map((c) => c.value)))
   return (
-    <table className={`rpt-table ${kind === 'pl' ? 'rpt-pl' : ''}`}>
+    <table className="rpt-table">
       <thead>
         <tr>
-          <th>{t(kind === 'bs' ? 'report.tables.bsItems' : 'report.tables.plItems')}</th>
-          {columns.map((c) => (
+          <th>
+            {t(kind === 'bs' ? 'report.tables.bsItems' : 'report.tables.plItems')}, {unitLabel(unit, currency, t)}
+          </th>
+          {columns.map((c, i) => (
             <StatementHead
               key={c.id}
-              label={`${c.fiscal_year} (${currency})`}
+              latest={i === columns.length - 1}
+              label={String(c.fiscal_year)}
               share={t(kind === 'bs' ? 'report.tables.pctTotalAssets' : 'report.tables.pctRevenue')}
             />
           ))}
@@ -79,7 +95,13 @@ export function StatementReportTable({
           >
             <td>{t(`report.rows.${row.def.labelKey}`)}</td>
             {row.cells.map((cell, i) => (
-              <CellPair key={columns[i]?.id ?? i} cell={cell} locale={locale} />
+              <CellPair
+                key={columns[i]?.id ?? i}
+                cell={cell}
+                locale={locale}
+                unit={unit}
+                latest={i === columns.length - 1}
+              />
             ))}
           </tr>
         ))}
@@ -88,33 +110,45 @@ export function StatementReportTable({
   )
 }
 
-function StatementHead({ label, share: shareLabel }: { label: string; share: string }) {
+function StatementHead({ label, share: shareLabel, latest }: { label: string; share: string; latest: boolean }) {
+  const tint = latest ? 'is-latest' : ''
   return (
     <>
-      <th>{label}</th>
-      <th style={{ width: '10%' }}>{shareLabel}</th>
+      <th className={tint}>{label}</th>
+      <th className={tint} style={{ width: '10%' }}>{shareLabel}</th>
     </>
   )
 }
 
-function CellPair({ cell, locale }: { cell: StatementRow['cells'][number]; locale: string }) {
+function CellPair({
+  cell,
+  locale,
+  unit,
+  latest,
+}: {
+  cell: StatementRow['cells'][number]
+  locale: string
+  unit: TableUnit
+  latest: boolean
+}) {
+  const tint = latest ? 'is-latest' : ''
   return (
     <>
-      <td className="rpt-num">
-        <Amount value={cell.value} locale={locale} />
+      <td className={`rpt-num ${tint}`}>
+        <Amount value={cell.value} locale={locale} unit={unit} />
         <Arrow trend={cell.trend} tone={cell.tone} />
       </td>
-      <td className={`rpt-num ${cell.share !== null && cell.share < 0 ? 'is-neg' : ''}`}>
+      <td className={`rpt-num is-share ${tint} ${cell.share !== null && cell.share < 0 ? 'is-neg' : ''}`}>
         {share(cell.share, locale)}
       </td>
     </>
   )
 }
 
-function ratioValue(table: RatioTable, value: number | null, locale: string): string {
+function ratioValue(table: RatioTable, value: number | null, locale: string, unit: TableUnit): string {
   if (value === null) return EM_DASH
   if (table.format === 'percent') return formatAmount(value * 100, locale, 2)
-  return formatAmount(value, locale, 0)
+  return table.format === 'amount' ? inUnit(value, unit, locale) : formatAmount(value, locale, 0)
 }
 
 export function RatioReportTable({
@@ -133,17 +167,25 @@ export function RatioReportTable({
   subject: string
 }) {
   if (table.rows.length === 0) return null
+  const scale = table.format === 'amount' ? tableUnit(table.rows.flatMap((r) => r.values)) : 1
   const unit =
-    table.format === 'percent' ? '%' : table.format === 'days' ? t('report.tables.days') : currency
+    table.format === 'percent'
+      ? '%'
+      : table.format === 'days'
+        ? t('report.tables.days')
+        : unitLabel(scale, currency, t)
   return (
     <div className="rpt-keep">
       <p className="rpt-caption">{t(`report.tables.${table.key}`, { subject })}</p>
+      <div className="rpt-scroll">
       <table className="rpt-table">
         <thead>
           <tr>
-            <th style={{ width: '20%' }}>{t('report.tables.ratios')}</th>
+            <th style={{ width: '24%' }}>
+              {t('report.tables.ratios')}, {unit}
+            </th>
             {columns.map((c, i) => (
-              <RatioHead key={c.id} first={i === 0} label={`${c.fiscal_year} (${unit})`} change={table.change} t={t} />
+              <RatioHead key={c.id} first={i === 0} latest={i === columns.length - 1} label={String(c.fiscal_year)} change={table.change} t={t} />
             ))}
           </tr>
         </thead>
@@ -155,7 +197,8 @@ export function RatioReportTable({
                 <RatioCells
                   key={columns[i]?.id ?? i}
                   first={i === 0}
-                  value={ratioValue(table, value, locale)}
+                  latest={i === columns.length - 1}
+                  value={ratioValue(table, value, locale, scale)}
                   negative={value !== null && value < 0}
                   change={row.changes[i]}
                   kind={table.change}
@@ -168,6 +211,7 @@ export function RatioReportTable({
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   )
 }
@@ -185,25 +229,28 @@ function changeText(change: number, kind: RatioChange, locale: string): string {
 
 function RatioHead({
   first,
+  latest,
   label,
   change,
   t,
 }: {
   first: boolean
+  latest: boolean
   label: string
   change: RatioChange
   t: TFunction
 }) {
   return (
     <>
-      <th>{label}</th>
-      {!first && <th style={{ width: '11%' }}>{t(`report.tables.change.${change}`)}</th>}
+      <th className={latest ? 'is-latest' : ''}>{label}</th>
+      {!first && <th className={latest ? 'is-latest' : ''} style={{ width: '11%' }}>{t(`report.tables.change.${change}`)}</th>}
     </>
   )
 }
 
 function RatioCells({
   first,
+  latest,
   value,
   negative,
   change,
@@ -213,6 +260,7 @@ function RatioCells({
   t,
 }: {
   first: boolean
+  latest: boolean
   value: string
   negative: boolean
   change: number | null
@@ -224,9 +272,9 @@ function RatioCells({
   const changeShown = change === null ? null : Math.round(Math.abs(change) * CHANGE_SCALE[kind])
   return (
     <>
-      <td className={`rpt-num ${negative ? 'is-neg' : ''}`}>{value}</td>
+      <td className={`rpt-num ${latest ? 'is-latest' : ''} ${negative ? 'is-neg' : ''}`}>{value}</td>
       {!first && (
-        <td className={`rpt-num ${change === null ? 'rpt-muted' : changeShown === 0 ? '' : toneClass(tone)}`}>
+        <td className={`rpt-num ${latest ? 'is-latest' : ''} ${change === null ? 'rpt-muted' : changeShown === 0 ? '' : toneClass(tone)}`}>
           {change === null ? t('report.nm') : changeText(change, kind, locale)}
         </td>
       )}
@@ -270,6 +318,7 @@ export function GroupKeyCompanies({
         return (
           <div key={metric} className="rpt-keep">
             <p className="rpt-caption">{t(caption)}</p>
+            <div className="rpt-scroll">
             <table className="rpt-table">
               <thead>
                 <tr>
@@ -296,6 +345,7 @@ export function GroupKeyCompanies({
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )
       })}

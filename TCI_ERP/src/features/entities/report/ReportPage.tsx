@@ -11,18 +11,22 @@
  * on demand).
  */
 
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { usePrintScale } from '../../account/uiScaleApi'
 import type { TFunction } from 'i18next'
-import { ArrowLeft, Printer } from 'lucide-react'
+import { ArrowLeft, Minus, MoveHorizontal, Plus, Printer } from 'lucide-react'
 
-import { Spinner } from '../../../components/ui'
+import { Button, LinkButton, Spinner } from '../../../components/ui'
 import { useFixedT } from '../../../i18n/useFixedT'
 import { BRAND } from '../../../lib/brand'
 import { formatLongDate } from '../../../lib/format'
 import type { DisplayCurrency } from '../financials/fx'
+import { refName } from '../api'
 import { cssString, pageCounterContent } from './printRules'
-import { ReportHeader, RiskReportBody } from './RiskReportDocument'
+import { PHONE_ZOOM, fitZoom, isPhone, stepZoom } from './zoom'
+import { ReportCover, RiskReportBody, RunningHeader } from './RiskReportDocument'
 import { useRiskReport } from './useRiskReport'
 import './report.css'
 
@@ -44,6 +48,34 @@ export function ReportPage() {
   const report = useRiskReport({ entityId: id, locale: lang, reportType, displayCurrency })
   const entity = report.entity
 
+  // Opens as large as the window allows; the reader's own zoom wins after that.
+  const viewport = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(() => document.documentElement.clientWidth)
+  const [chosen, setChosen] = useState<number | null>(null)
+  const shown = !report.loading && languageReady && entity !== null
+  useLayoutEffect(() => {
+    const box = viewport.current
+    if (!box) return
+    const measure = () => setWidth(box.clientWidth)
+    measure()
+    const watch = new ResizeObserver(measure)
+    watch.observe(box)
+    return () => watch.disconnect()
+  }, [shown])
+  const phone = isPhone(width)
+  const zoom = phone ? PHONE_ZOOM : (chosen ?? fitZoom(width))
+
+  // The name the browser offers for the PDF.
+  const title = entity ? `${t('report.title')} — ${entity.name} — ${report.today.toISOString().slice(0, 10)}` : ''
+  useEffect(() => {
+    if (!title) return
+    const before = document.title
+    document.title = title
+    return () => {
+      document.title = before
+    }
+  }, [title])
+
   if (report.loading || !languageReady) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -54,54 +86,81 @@ export function ReportPage() {
   if (!entity) return null
 
   return (
-    <div className="rpt min-h-screen" lang={lang}>
+    <div
+      className={`rpt min-h-screen ${phone ? 'is-reflow' : ''}`}
+      lang={lang}
+      style={{ '--rpt-zoom': zoom } as CSSProperties}
+    >
       <PrintPageRules t={t} />
 
       <div className="rpt-toolbar">
-        <Link
-          to={`/entities/${id}`}
-          className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-small text-white/85 hover:bg-white/10 hover:text-white"
-        >
-          <ArrowLeft className="size-4" />
+        <LinkButton variant="ghost" size="sm" to={`/entities/${id}`} className="justify-self-start">
+          <ArrowLeft aria-hidden />
           {t('report.backToBuyer')}
-        </Link>
-        <div className="flex-1 truncate text-center font-display text-lead tracking-wide uppercase">
-          {entity.name}
-        </div>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-md bg-sky-600 px-3 py-2 text-small font-semibold text-white shadow-sm hover:bg-sky-700"
-        >
-          <Printer className="size-4" />
-          {t('report.print')}
-        </button>
+        </LinkButton>
+        {phone ? (
+          <span className="truncate font-semibold">{entity.name}</span>
+        ) : (
+          <div className="rpt-zoom" role="group" aria-label={t('report.zoom.label')}>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t('report.zoom.out')}
+              title={t('report.zoom.out')}
+              onClick={() => setChosen(stepZoom(zoom, -1))}
+            >
+              <Minus aria-hidden />
+            </Button>
+            <output data-report-zoom>{Math.round(zoom * 100)}%</output>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t('report.zoom.in')}
+              title={t('report.zoom.in')}
+              onClick={() => setChosen(stepZoom(zoom, 1))}
+            >
+              <Plus aria-hidden />
+            </Button>
+            <Button variant="ghost" size="sm" aria-pressed={chosen === null} onClick={() => setChosen(null)}>
+              <MoveHorizontal aria-hidden />
+              {t('report.zoom.fit')}
+            </Button>
+          </div>
+        )}
+        <Button size="sm" className="justify-self-end" aria-label={t('report.print')} onClick={() => window.print()}>
+          <Printer aria-hidden />
+          {!phone && t('report.print')}
+        </Button>
       </div>
 
-      <div className="rpt-viewport">
+      <div className="rpt-viewport" ref={viewport}>
         <article className="rpt-sheet">
           <table className="rpt-layout">
             <thead>
               <tr>
                 <td>
-                  <ReportHeader
-                    t={t}
-                    name={entity.name}
-                    registration={entity.registration_number}
-                    date={formatLongDate(report.today, lang)}
-                  />
+                  <RunningHeader t={t} name={entity.name} date={formatLongDate(report.today, lang)} />
                 </td>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
+                  <ReportCover
+                    t={t}
+                    name={entity.name}
+                    facts={[
+                      refName(entity.countries, lang),
+                      refName(entity.industries, lang),
+                      entity.registration_number && `${t('report.registrationId')}: ${entity.registration_number}`,
+                    ]}
+                  />
                   <RiskReportBody report={{ ...report, entity }} t={t} locale={lang} variant="print" />
                   <div className="rpt-footer">
                     <span>
                       © {BRAND.copyright} {report.today.getFullYear()}
                     </span>
-                    <span className="mid">{t('report.tagline')}</span>
+                    <span>{t('report.tagline')}</span>
                     <span>{entity.name}</span>
                   </div>
                 </td>
@@ -125,10 +184,10 @@ function PrintPageRules({ t }: { t: TFunction }) {
     "font-family: 'Inter Variable', sans-serif; font-size: 7pt; vertical-align: top; padding-top: 2.5mm; border-top: 0.6pt solid #dde1ea;"
   const css = `@page {
   size: A4;
-  margin: 11mm 12mm 15mm;
-  @bottom-left { content: ${cssString(`© ${BRAND.copyright} ${new Date().getFullYear()}`)}; color: #666666; ${box} }
-  @bottom-center { content: ${cssString(`${t('report.tagline')}`)}; color: #3a59ad; font-weight: 600; ${box} }
-  @bottom-right { content: ${pageCounterContent(t('report.pageOf', { page: PAGE, pages: PAGES }), PAGE, PAGES)}; color: #666666; ${box} }
+  margin: 11mm 13mm 15mm;
+  @bottom-left { content: ${cssString(`© ${BRAND.copyright} ${new Date().getFullYear()}`)}; color: #575f6c; ${box} }
+  @bottom-center { content: ${cssString(`${t('report.tagline')}`)}; color: #575f6c; ${box} }
+  @bottom-right { content: ${pageCounterContent(t('report.pageOf', { page: PAGE, pages: PAGES }), PAGE, PAGES)}; color: #575f6c; ${box} }
 }`
   return <style>{css}</style>
 }

@@ -1522,7 +1522,6 @@
     "pageOf": "Page {{page}} of {{pages}}",
     "nm": "n/m",
     "pp": "pp",
-    "endOfReport": "End of report",
     "disclaimer": "This report is prepared in strict confidence solely for your use and no part of it may be disclosed to any third party. The issuer accepts no responsibility for any loss or damage caused by decisions based on the data in this report. The recommended credit limit is an engine calculation, not an approved limit.",
     "noStatements": "No annual statements of this type are on file — the financial sections are omitted.",
     "sections2": {
@@ -1581,7 +1580,6 @@
       "debtToEquity": "Debt-to-equity"
     },
     "overall": {
-      "title": "Overall risk assessment",
       "rating": "Credit rating {{score}} lies in the {{band}} band ({{point}}).",
       "ratingBetween": "Credit rating {{score}} lies between the {{lower}} ({{lowerPoint}}) and {{upper}} ({{upperPoint}}) bands.",
       "strengths": "Main strengths: {{list}}.",
@@ -1641,7 +1639,6 @@
     "manualRating": "Rating {{grade}} set by hand and confirmed by a second person; there is no recommended limit.",
     "summary": {
       "title": "What matters for the decision",
-      "score": "score {{score}} of 100",
       "confirmed": "confirmed {{date}}",
       "calculated": "calculated {{date}}, not confirmed",
       "noLimit": "not calculated",
@@ -1684,7 +1681,26 @@
       "statement": "Statements {{year}}"
     },
     "expand": "Show the full report",
-    "collapse": "Hide the detail"
+    "collapse": "Hide the detail",
+    "units": {
+      "thousand": "thousand {{currency}}",
+      "million": "million {{currency}}"
+    },
+    "scale": {
+      "best": "0 — safer",
+      "worst": "riskier — 100",
+      "position": "Score {{score}} of 100: {{band}}"
+    },
+    "factors": {
+      "title": "What the rating is made of",
+      "note": "Each measure is scored from 0 to 100: the longer the bar, the higher the risk. The weakest come first."
+    },
+    "zoom": {
+      "label": "Report zoom",
+      "in": "Larger",
+      "out": "Smaller",
+      "fit": "Fit width"
+    }
   },
   "policyholders": {
     "subtitle": "Insured clients (sellers) holding TCI policies",

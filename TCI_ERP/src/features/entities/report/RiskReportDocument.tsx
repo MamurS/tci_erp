@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
 import { Trans } from 'react-i18next'
 import type { TFunction } from 'i18next'
 
-import { BrandMark, Button, RatingGauge, RatingLegend } from '../../../components/ui'
+import { BrandMark, Button } from '../../../components/ui'
 import { BRAND } from '../../../lib/brand'
 import {
   EM_DASH,
@@ -22,15 +22,14 @@ import {
   formatSignedPercent,
   formatDate,
 } from '../../../lib/format'
-import { SCALE_LABEL_KEYS, placeScore } from '../../../lib/ratingScale'
-import type { ScalePoint } from '../../../lib/ratingScale'
+import { colorForScore, placeScore } from '../../../lib/ratingScale'
 import { statementPeriodLabel } from '../types'
 import type { StatementBundle } from '../types'
 import { hasPersistentNegativeCfo } from '../financials/cashflow'
 import { RISK_ROWS, buildRiskPeriods } from '../financials/risk'
 import { buildFactorBullets } from '../rating/chips'
-import { ScoreChangeNote } from '../rating/ScoreChangeNote'
 import type { FactorBullet } from '../rating/chips'
+import { bandText, scaleLabel } from './bandText'
 import type { Commentary, CommentaryParagraph, CommentarySentence, ValueFormat } from './commentary'
 import { DynamicCharts } from './DynamicCharts'
 import type { KeyFigure } from './model'
@@ -63,7 +62,6 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
     latestYear,
     stale,
     latestAssessment,
-    previousAssessment,
     score,
     owners,
     affiliates,
@@ -120,28 +118,24 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                     </section>
                   )}
 
+                  {companyAllShown.length >= 2 && (
+                    <section className="rpt-section rpt-keep">
+                      <h2 className="rpt-h2">{t('report.sections.dynamicGraphs')}</h2>
+                      <DynamicCharts
+                        statements={companyAllShown}
+                        variant={variant}
+                        t={t}
+                        locale={locale}
+                        currency={currency}
+                      />
+                      <p className="rpt-note">{t('report.charts2.note')}</p>
+                    </section>
+                  )}
+
                   {/* 3. Conclusion + overall assessment ------------------------ */}
                   <section className="rpt-section">
                     <h2 className="rpt-h2">{t('report.sections.conclusion')}</h2>
-                    {narrative.length > 0 && (
-                      <ul className="rpt-bullets is-prose">
-                        {narrative.map((bullet) => (
-                          <li key={bullet.key}>
-                            <Clickable onClick={onNarrative ? () => onNarrative(bullet.key) : undefined}>
-                              {t(
-                                `report.narrative.${bullet.key}`,
-                                formatNarrativeParams(bullet, t, locale),
-                              )}
-                            </Clickable>
-                          </li>
-                        ))}
-                        {stale && latestYear !== null && (
-                          <li>{t('report.freshness.conclusion', { year: latestYear })}</li>
-                        )}
-                      </ul>
-                    )}
                     <div className="rpt-overall">
-                      <div className="rpt-overall-title">{t('report.overall.title')}</div>
                       <p style={{ margin: 0 }}>
                         {latestAssessment?.source === 'manual'
                           ? t('report.manualRating', { grade: latestAssessment.rating_grade })
@@ -157,7 +151,33 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                             : t('report.noAssessment')}
                       </p>
                     </div>
+                    {narrative.length > 0 && (
+                      <ul className="rpt-bullets">
+                        {narrative.map((bullet) => (
+                          <li key={bullet.key}>
+                            <Clickable onClick={onNarrative ? () => onNarrative(bullet.key) : undefined}>
+                              {t(
+                                `report.narrative.${bullet.key}`,
+                                formatNarrativeParams(bullet, t, locale),
+                              )}
+                            </Clickable>
+                          </li>
+                        ))}
+                        {stale && latestYear !== null && (
+                          <li>{t('report.freshness.conclusion', { year: latestYear })}</li>
+                        )}
+                      </ul>
+                    )}
                   </section>
+
+                  {/* What the score is made of --------------------------------- */}
+                  {bullets.length > 0 && (
+                    <section className="rpt-section rpt-keep">
+                      <h2 className="rpt-h2">{t('report.factors.title')}</h2>
+                      <FactorBars bullets={bullets} onClick={onFactor} />
+                      <p className="rpt-note">{t('report.factors.note')}</p>
+                    </section>
+                  )}
 
                   {/* How it pays US: overdue accounts and claims on our policies. */}
                   <PaymentExperience entityId={entity.id} t={t} locale={locale} />
@@ -165,7 +185,6 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                   {/* 1. General information ---------------------------------- */}
                   <section className="rpt-section">
                     <h2 className="rpt-h2">{t('report.sections2.generalInfo')}</h2>
-                    <div className="rpt-general">
                       <table className="rpt-kv">
                         <tbody>
                           <Kv label={t('report.general.companyName')} strong>
@@ -192,9 +211,9 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                           <Kv label={t('report.general.affiliatedCompanies')}>
                             {affiliates ?? EM_DASH}
                           </Kv>
-                          <tr className="is-limit is-limit-first">
-                            <td>{t('report.general.limitBasis')}:</td>
-                            <td className="rpt-basis">
+                          <tr>
+                            <td>{t('report.general.limitBasis')}</td>
+                            <td>
                               {latestAssessment?.source === 'manual'
                                 ? t('report.manualRating', { grade: latestAssessment.rating_grade })
                                 : latestAssessment && score !== null && latestAssessment.suggested_limit !== null
@@ -211,25 +230,6 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                           </tr>
                         </tbody>
                       </table>
-
-                      <div className="rpt-gauge-card">
-                        <div className="rpt-gauge">
-                          {/* The change in words, not an arrow on a lower-is-better scale. */}
-                          <RatingGauge score={score} t={t} />
-                          <ScoreChangeNote
-                            score={score}
-                            previousScore={
-                              previousAssessment?.rating_score == null ? null : Number(previousAssessment.rating_score)
-                            }
-                            t={t}
-                            locale={locale}
-                          />
-                        </div>
-                        {bullets.length > 0 && <FactorBullets bullets={bullets} onClick={onFactor} />}
-                      </div>
-                    </div>
-
-                    <RatingLegend t={t} score={score} className="rpt-keep mt-4" />
                     {stale && latestYear !== null && (
                       <div className="rpt-freshness">
                         <strong>{t('report.freshness.label')}</strong>{' '}
@@ -376,20 +376,6 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                           ))}
                       </section>
 
-                      {companyAllShown.length >= 2 && (
-                        <section className="rpt-section rpt-chart">
-                          <h2 className="rpt-h2">{t('report.sections.dynamicGraphs')}</h2>
-                          <DynamicCharts
-                            statements={companyAllShown}
-                            variant={variant}
-                            t={t}
-                            locale={locale}
-                            currency={currency}
-                          />
-                          <p className="rpt-note">{t('report.charts2.note')}</p>
-                        </section>
-                      )}
-
                       {commentary.ratios.length > 0 && (
                         <section className="rpt-section">
                           <CommentaryList
@@ -454,7 +440,6 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
                   <div className="rpt-disclaimer rpt-keep">
                     {t('report.disclaimer', { company: BRAND.copyright })}
                   </div>
-                  <p className="rpt-end">{t('report.endOfReport')}</p>
 
                   {BRAND.legalEntities.length > 0 && (
                   <div className="rpt-legal">
@@ -477,35 +462,34 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
 // Header and print page rules
 // ---------------------------------------------------------------------------
 
-export function ReportHeader({
+/** The slim line every page starts with. */
+export function RunningHeader({ t, name, date }: { t: TFunction; name: string; date: string }) {
+  return (
+    <div className="rpt-run">
+      <BrandMark size="sm" />
+      <span>
+        <strong>{name}</strong> · {t('report.title')} · {date}
+      </span>
+    </div>
+  )
+}
+
+/** Whose report it is, once, on the first page. */
+export function ReportCover({
   t,
   name,
-  registration,
-  date,
+  facts,
 }: {
   t: TFunction
   name: string
-  registration: string | null
-  date: string
+  /** Country, industry, registration number — what is known. */
+  facts: (string | null)[]
 }) {
   return (
-    <header className="rpt-head">
-      <BrandMark size="xl" />
-      <div className="text-right">
-        <div className="rpt-head-title">{t('report.title')}</div>
-        <div className="rpt-head-meta">
-          <strong>{name}</strong>
-          {registration && (
-            <>
-              <span className="sep">|</span>
-              {t('report.registrationId')}: {registration}
-            </>
-          )}
-        </div>
-        <div className="rpt-head-meta" style={{ marginTop: 1 }}>
-          {t('report.reportDate')}: {date}
-        </div>
-      </div>
+    <header className="rpt-cover">
+      <p className="rpt-cover-title">{t('report.title')}</p>
+      <h1>{name}</h1>
+      <p>{facts.filter(Boolean).join(' · ')}</p>
     </header>
   )
 }
@@ -525,7 +509,7 @@ function Kv({
 }) {
   return (
     <tr className={strong ? 'is-strong' : ''}>
-      <td>{label}:</td>
+      <td>{label}</td>
       <td>{children}</td>
     </tr>
   )
@@ -535,20 +519,6 @@ function ownerText(o: { parent_name: string; ownership_pct: number | null }, loc
   return o.ownership_pct === null
     ? o.parent_name
     : `${o.parent_name} (${formatAmount(Number(o.ownership_pct), locale, 2)}%)`
-}
-
-function scaleLabel(t: TFunction, point: ScalePoint): string {
-  return t(`rating.scale10.${SCALE_LABEL_KEYS[point]}`)
-}
-
-function bandText(t: TFunction, score: number): string {
-  const placement = placeScore(score)
-  return placement.kind === 'in'
-    ? t('report.placement.in', { band: scaleLabel(t, placement.point) })
-    : t('report.placement.between', {
-        lower: scaleLabel(t, placement.lower),
-        upper: scaleLabel(t, placement.upper),
-      })
 }
 
 function limitBasisText(
@@ -625,15 +595,23 @@ function overallText(
   return parts.join(' ')
 }
 
-function FactorBullets({ bullets, onClick }: { bullets: FactorBullet[]; onClick?: () => void }) {
+/** Every factor on the score's own 0–100 scale: a longer bar is more risk. */
+function FactorBars({ bullets, onClick }: { bullets: FactorBullet[]; onClick?: () => void }) {
   return (
-    <ul className="rpt-bullets is-small">
-      {bullets.map((b) => (
-        <li key={b.factor} className={`is-${b.tone}`}>
-          <Clickable onClick={onClick}>{b.text}</Clickable>
-        </li>
+    <div>
+      {[...bullets].sort((a, b) => b.risk - a.risk).map((b) => (
+        <div key={b.factor} className="rpt-factor">
+          <span>
+            <Clickable onClick={onClick}>
+              <strong>{b.name}</strong>&nbsp;<span className="rpt-muted">{b.reading}</span>
+            </Clickable>
+          </span>
+          <span>
+            <i style={{ width: `${Math.max(2, Math.min(100, b.risk))}%`, background: colorForScore(b.risk) }} />
+          </span>
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
 
@@ -711,7 +689,47 @@ function KeyFigureCard({
           )}
         </div>
       )}
+      <YearBars history={figure.history} />
     </div>
+  )
+}
+
+/** The years behind a key figure: bars from zero, the latest in full colour,
+ * a loss below the line. */
+function YearBars({ history }: { history: KeyFigure['history'] }) {
+  const values = history.map((h) => h.value ?? 0)
+  if (history.filter((h) => h.value !== null).length < 2) return null
+  const top = Math.max(0, ...values)
+  const bottom = Math.min(0, ...values)
+  const span = top - bottom || 1
+  const slot = 100 / history.length
+  const y = (v: number) => ((top - v) / span) * 40
+  return (
+    <>
+      <svg className="rpt-spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden>
+        {history.map((h, i) => {
+          if (h.value === null) return null
+          const latest = i === history.length - 1
+          const color = h.value < 0 ? 'neg-500' : 'accent-500'
+          return (
+            <rect
+              key={h.year}
+              x={i * slot + slot * 0.2}
+              width={slot * 0.6}
+              y={y(Math.max(h.value, 0))}
+              height={Math.max(0.8, Math.abs(y(h.value) - y(0)))}
+              fill={`var(--color-${color})`}
+              opacity={latest ? 1 : 0.35}
+            />
+          )
+        })}
+      </svg>
+      <div className="rpt-spark-years">
+        {history.map((h) => (
+          <span key={h.year}>{h.year}</span>
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -797,7 +815,7 @@ function CommentaryList({
 }) {
   if (paragraphs.length === 0) return null
   return (
-    <ul className="rpt-bullets is-prose" style={{ marginTop: 8 }}>
+    <ul className="rpt-bullets" style={{ marginTop: 8 }}>
       {paragraphs.map((p) => (
         <li key={p.metric}>
           {p.sentences.map((s, i) => (
@@ -847,7 +865,7 @@ function RiskSummary({
   return (
     <section className="rpt-section rpt-keep">
       <h2 className="rpt-h2">{t('report.sections.riskSummary')}</h2>
-      <ul className="rpt-bullets is-prose">
+      <ul className="rpt-bullets">
         {latestRisk.zBand && (
           <li>
             {t('report.risk.zZone')}: <strong>{t(`fin.risk.bands.${latestRisk.zBand}`)}</strong>

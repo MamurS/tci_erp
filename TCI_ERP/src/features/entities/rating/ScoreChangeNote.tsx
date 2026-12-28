@@ -17,6 +17,7 @@ export function ScoreChangeNote({
   t: tProp,
   locale: localeProp,
   align = 'center',
+  bare = false,
 }: {
   score: number | null
   previousScore: number | null | undefined
@@ -25,6 +26,8 @@ export function ScoreChangeNote({
   locale?: string
   /** Centred under the report's gauge; at the start under the rating tab's scale. */
   align?: 'center' | 'start'
+  /** In the report's own type, inside a line of text. */
+  bare?: boolean
 }) {
   const { t: tHook, i18n } = useTranslation()
   const t = tProp ?? tHook
@@ -37,6 +40,10 @@ export function ScoreChangeNote({
   const delta = formatAmount(Math.abs(change.delta), locale, 1)
   const tone =
     change.direction === 'better' ? 'text-pos-500' : change.direction === 'worse' ? 'text-neg-500' : 'text-slate-500'
+  if (bare) {
+    const mark = change.direction === 'better' ? 'is-pos' : change.direction === 'worse' ? 'is-neg' : ''
+    return <span className={mark}> · {t(`rating.scoreChange.${change.direction}`, { delta })}</span>
+  }
   return (
     <p className={`${place} text-caption ${tone}`}>
       {t(`rating.scoreChange.${change.direction}`, { delta })}

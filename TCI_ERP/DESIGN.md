@@ -877,18 +877,27 @@ wide tables scroll inside the sheet; conclusion and factor bullets drill
 into their tab).
 
 One document for screen and PDF, styled by `report.css` (scoped `.rpt-*`):
-A4 sheet, running header (wordmark, RISK REPORT, name | registration
-identifier, report date) repeated on every printed page, footer in the
-`@page` margin boxes with "page x of y". Section order (2.0, 2026-12): what
-matters for the decision (`ReportSummary`: grade letter, limits with a USD
-equivalent, against / for, payments, country, sector, sanctions, statement
-basis) → key figures → conclusion + overall assessment → payment record on
-our policies → general information + gauge → scale legend → freshness banner
-→ group key companies → balance sheet
+a slim running header (wordmark, name, report, date) on every page, the
+company's name large on the first, footer in the `@page` margin boxes with
+"page x of y". Section order (3.0, 2026-12-28): what matters for the decision
+(`ReportSummary`: the grade in its own colour, limits with a USD equivalent,
+the score on its 0–100 scale, against / for, payments, country, sector,
+sanctions, statement basis) → key figures with a bar per year → charts →
+overall assessment + conclusion → what the rating is made of (a bar per
+factor) → payment record on our policies → general information → freshness
+banner → group key companies → balance sheet
 (company, COMBINED group, commentary) → P&L → ratio tables → dynamic graphs
 → risk summary → group exposure → glossary → group structure → basis of the
 report (who rated and confirmed, engine, each year's source) → disclaimer
-→ end of report → legal block. Numbers come from `report/model.ts`,
+→ legal block. (The ratio tables and everything after them open on request on
+the card.)
+
+**It opens large** (owner, 2026-12-28): `report/zoom.ts` fits the sheet to the
+window, up to 180 %, and the toolbar steps it; `zoom` is applied under
+`@media screen` only, so the paper never changes. Below 760 px the blocks stack
+instead. Every size in `report.css` is a multiple of `--e`, the document's
+pixel; the smallest type on paper is 7 pt. Statement tables print thousands or
+millions, one unit per table, named in its head (`tableUnit`). Numbers come from `report/model.ts`,
 sentences from `report/commentary.ts` and `report/narrative.ts`, never
 from the component.
 

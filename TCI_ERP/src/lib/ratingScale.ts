@@ -75,8 +75,3 @@ export function scoreChange(current: number, previous: number | null | undefined
   if (Math.abs(delta) < 0.05) return { delta: 0, direction: 'same' }
   return { delta, direction: delta > 0 ? 'worse' : 'better' }
 }
-
-/** Gauge geometry: angle in degrees for a score, 180° (left, 0) → 0° (right, 100). */
-export function gaugeAngle(score: number): number {
-  return 180 - (clampScore(score) / 100) * 180
-}
