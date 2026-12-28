@@ -10,9 +10,10 @@ and we act on them quickly.
 Please report suspected vulnerabilities **privately**, never in a public
 issue, pull request or social post.
 
-* Email: **security@mosaic-insurance.uz** (monitored on business days,
-  Asia/Tashkent).
-* Put `TCI ERP` in the subject. Write in English, Russian or Uzbek.
+* A dedicated mailbox is being set up and will be named here. Until then open
+  an issue titled `Security contact` **with no details in it**, and we will
+  answer with a private channel (business days, Asia/Tashkent).
+* Write in English, Russian or Uzbek.
 * Include: what you found, where (URL, endpoint, function or file), how to
   reproduce it, and the impact you believe it has. A proof of concept is
   welcome; a working exploit against production data is not needed and
@@ -55,7 +56,7 @@ In scope:
   previews;
 * the Supabase project behind it (PostgREST, Auth, Storage) — the schema is
   `tci`;
-* the analytics service (`services/analytics`, FastAPI) when it is hosted;
+* the analytics service (`services/analytics`, FastAPI);
 * this repository: migrations, frontend, service, CI configuration.
 
 Out of scope:
