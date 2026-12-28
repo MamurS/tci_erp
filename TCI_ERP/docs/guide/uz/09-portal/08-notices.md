@@ -17,3 +17,7 @@ Limit bekor qilingandan keyin bu bayerga yangi jo‘natmalar qoplanmaydi. Avval 
 ## Boshqa xabarlar
 
 Sahifani ochganingizda ular o‘qilgan hisoblanadi. Ro‘yxat bir yil saqlanadi.
+
+## {{ui:clientEmails.portal.title}}
+
+Sug‘urtalovchi xatlarni yoqqach, xabarlar portalga kiradigan manzilingizga ham keladi. {{ui:portal.account.title}} › {{ui:clientEmails.portal.title}}: nima haqida va qaysi tilda yozishimizni tanlang. Shoshilinch narsalar haqida har doim yozamiz. Xabarni portalda o‘qib, tasdiqlash kerak: xat buning o‘rnini bosmaydi.

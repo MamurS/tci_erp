@@ -18,7 +18,9 @@ import {
   containerEnvVars,
   forwardHeaders,
   isProxyFailure,
-  ratesRequest,
+  LETTERS_CRON,
+  lettersDueRequest,
+  scheduledRequest,
   type ServiceEnvName,
 } from './forward'
 
@@ -59,21 +61,28 @@ function unavailable(): Response {
 }
 
 /**
- * The Central Bank's rates, on the schedule in wrangler.jsonc. The container
- * stores them with the service key it already holds; the same key proves that
- * the call is ours (services/analytics/app/fx.py `feed_client`).
+ * The jobs of wrangler.jsonc. The container does the work with the service key
+ * it already holds; the same key proves that the call is ours.
  */
-async function refreshRates(env: Env): Promise<void> {
-  const request = ratesRequest(env.SUPABASE_SERVICE_ROLE_KEY)
+async function runJob(env: Env, path: '/fx/refresh' | '/mail/run'): Promise<void> {
+  const request = scheduledRequest(path, env.SUPABASE_SERVICE_ROLE_KEY)
   if (!request) {
-    console.warn('rates feed skipped: SUPABASE_SERVICE_ROLE_KEY is not set')
+    console.warn(`${path} skipped: SUPABASE_SERVICE_ROLE_KEY is not set`)
     return
   }
   const response = await getContainer(env.ANALYTICS, INSTANCE_NAME).fetch(request)
   const answer = await response.text()
   // A thrown error marks the scheduled run as failed in the dashboard.
-  if (!response.ok) throw new Error(`rates feed: ${response.status}`)
-  console.log('rates feed', answer)
+  if (!response.ok) throw new Error(`${path}: ${response.status}`)
+  console.log(path, answer)
+}
+
+async function sendLetters(env: Env): Promise<void> {
+  const due = lettersDueRequest(env)
+  if (!due) return
+  const response = await fetch(due)
+  if (!response.ok) throw new Error(`letters due: ${response.status}`)
+  if (Number(await response.json()) > 0) await runJob(env, '/mail/run')
 }
 
 export default {
@@ -92,7 +101,8 @@ export default {
       return unavailable()
     }
   },
-  async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
-    await refreshRates(env)
+  async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    if (controller.cron === LETTERS_CRON) await sendLetters(env)
+    else await runJob(env, '/fx/refresh')
   },
 } satisfies ExportedHandler<Env>

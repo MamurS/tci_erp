@@ -35,6 +35,7 @@ from credit_engine.scoring.tables import GRADE_BANDS, grade_for
 
 from app.adapter import build_company
 from app.fx import router as fx_router
+from app.mail import router as mail_router
 from app.registry import router as registry_router
 from app.hardening import (
     AccessLogMiddleware,
@@ -109,6 +110,7 @@ async def unhandled_exception(request: Request, exc: Exception) -> JSONResponse:
 
 app.include_router(fx_router)
 # Official company registries (GLEIF, Companies House) — app/registry.py.
+app.include_router(mail_router)
 app.include_router(registry_router)
 # User provisioning. Holds the service_role key - see app/users.py.
 app.include_router(users_router)

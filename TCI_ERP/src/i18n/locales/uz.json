@@ -10147,5 +10147,102 @@
       "cbuExists": "Bu sana uchun Markaziy bank kursi bor, aynan u qo‘llanadi",
       "adminOnly": "Bu kurs amaldagi kursga aylanadi, shuning uchun uni administrator kiritadi"
     }
+  },
+  "clientEmails": {
+    "title": "Mijozlarga xatlar",
+    "hint": "Portal sug‘urtalanuvchiga bildirgan narsa uning pochtasiga ham keladi. Limit va da’volar bo‘yicha shoshilinch xabarlar hammaga yuboriladi, qolganini har kim o‘zi tanlaydi.",
+    "loadFailed": "Xatlar holatini yuklab bo‘lmadi",
+    "state": {
+      "on": "Xatlar {{date}} dan yoqilgan",
+      "off": "Xatlar o‘chirilgan",
+      "onHint": "Yangi xabarlar har besh daqiqada tekshiriladi.",
+      "offHint": "Xabarlar faqat portalda ko‘rinadi. Xatlar faqat yoqilgandan keyingi voqealar haqida yuboriladi.",
+      "turnOn": "Xatlarni yoqish",
+      "turnOff": "Xatlarni o‘chirish",
+      "confirmOn": "Mijozlarga xatlar yoqilsinmi?",
+      "confirmOnText": "Yangi xabarlar haqida xat oladigan portal foydalanuvchilari: {{count}}. Avvalgi xabarlar yuborilmaydi.",
+      "confirmOff": "Mijozlarga xatlar o‘chirilsinmi?",
+      "confirmOffText": "Hali ketmagan xatlar yuborilmaydi, qayta yoqilgandan keyin ham."
+    },
+    "sender": {
+      "title": "Yuboruvchi",
+      "ready": "Xatlar {{sender}} manzilidan yuboriladi",
+      "missing": "Pochta hali ulanmagan",
+      "missingHint": "Cloudflare’dagi xizmat sozlamalarida ko‘rsatilmagan: {{names}}. Tartibi yordam bo‘limida yozilgan.",
+      "down": "Xizmat javob bermayapti: pochtani hozir tekshirib bo‘lmaydi",
+      "test": "O‘zimga sinov xatini yuborish",
+      "language": "Sinov xatining tili",
+      "testSent": "Pochta serveri sinov xatini qabul qildi: {{address}}. Kiruvchi xatlar va «Spam» jildini tekshiring."
+    },
+    "errors": {
+      "smtp_login_refused": "Pochta serveri nom yoki parolni qabul qilmadi",
+      "smtp_unavailable": "Pochta serveriga ulanib bo‘lmadi: manzil va portni tekshiring",
+      "smtp_refused": "Pochta serveri xatni qabul qilmadi"
+    },
+    "figures": {
+      "recipients": "Oluvchilar",
+      "sent": "30 kunda yuborilgan",
+      "waiting": "Yuborilishini kutmoqda",
+      "failed": "30 kunda yetkazilmagan"
+    },
+    "stuck": "Xatlar {{date}} dan beri yuborilishini kutmoqda: pochtani sinov xati bilan tekshiring",
+    "log": {
+      "title": "Jurnal",
+      "empty": "Hali xatlar yo‘q",
+      "emptyHint": "Bu yerda kimga, nima haqida va qachon xat ketgani ko‘rinadi.",
+      "recipient": "Oluvchi",
+      "about": "Nima haqida",
+      "status": "Holat",
+      "when": "Qachon",
+      "more": "va yana {{count}} ta",
+      "retry": "Qayta yuborish",
+      "retried": "Xat yana navbatda"
+    },
+    "status": {
+      "queued": "Kutmoqda",
+      "sending": "Yuborilmoqda",
+      "sent": "Yuborilgan",
+      "failed": "Yetkazilmagan",
+      "cancelled": "To‘xtatilgan"
+    },
+    "reasons": {
+      "recipient_refused": "Manzil qabul qilinmadi",
+      "no_recipient": "Portalga kirish yopilgan",
+      "other": "Pochta serveri xatni qabul qilmadi"
+    },
+    "portal": {
+      "title": "Pochtaga xatlar",
+      "hint": "Xatlar portalga kiradigan manzilingizga keladi.",
+      "level": "Nima haqida yozaylik",
+      "levels": {
+        "all": "Barcha xabarlar haqida",
+        "important": "Muhimlari haqida",
+        "critical": "Faqat shoshilinchlari haqida"
+      },
+      "levelHints": {
+        "all": "Limit bo‘yicha barcha qarorlar, hisoblar, hujjatlar",
+        "important": "Deklaratsiya va da’volar bo‘yicha javoblar, kechikkan to‘lov, kamaytirilgan yoki rad etilgan limit",
+        "critical": "Limit bekor qilindi yoki kamaytirildi, da’vo rad etildi, ma’lumot kerak"
+      },
+      "always": "Shoshilinch narsalar haqida har doim yozamiz: ular sug‘urta himoyangizga ta’sir qiladi.",
+      "language": "Xatlar tili",
+      "saved": "Saqlandi"
+    },
+    "receipt": {
+      "sent": "Xat yuborildi: {{name}}, {{date}}",
+      "waiting": "Xat yuborilishini kutmoqda: {{name}}",
+      "failed": "Xat yetkazilmadi: {{name}}"
+    },
+    "letter": {
+      "greeting": "Assalomu alaykum!",
+      "greetingName": "Assalomu alaykum, {{name}}!",
+      "intro": "Savdo krediti sug‘urtangizda yangiliklar bor.",
+      "critical": "Bu xabar e’tiboringizni talab qiladi: sug‘urta himoyangiz shunga bog‘liq.",
+      "sample": "Bu sinov xati. Mijozlarga xatlar shunday ko‘rinadi; undagi ma’lumotlar o‘ylab topilgan.",
+      "open": "Portalda ochish",
+      "more": "Portalda yana xabarlar: {{count}}",
+      "footer": "Xat avtomatik yuborildi. Nima haqida yozishimizni portalda tanlashingiz mumkin.",
+      "settings": "Xatlarni sozlash"
+    }
   }
 }

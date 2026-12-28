@@ -9,11 +9,13 @@ import { fileURLToPath } from 'node:url'
 
 import {
   CONTAINER_PORT,
+  LETTERS_CRON,
   SERVICE_ENV_VARS,
   containerEnvVars,
   forwardHeaders,
   isProxyFailure,
-  ratesRequest,
+  lettersDueRequest,
+  scheduledRequest,
 } from '../src/forward.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -107,11 +109,33 @@ test('only a non-JSON 5xx is treated as the proxy failing', () => {
   assert.equal(isProxyFailure(404, 'text/plain'), false)
 })
 
-test('the scheduled rates request carries the key, and there is none without it', () => {
-  assert.equal(ratesRequest(undefined), null)
-  assert.equal(ratesRequest('  '), null)
-  const request = ratesRequest(' sb_secret_x ')
+test('a scheduled request carries the key, and there is none without it', () => {
+  assert.equal(scheduledRequest('/fx/refresh', undefined), null)
+  assert.equal(scheduledRequest('/mail/run', '  '), null)
+  const request = scheduledRequest('/fx/refresh', ' sb_secret_x ')
   assert.equal(request?.method, 'POST')
   assert.equal(new URL(request?.url ?? '').pathname, '/fx/refresh')
   assert.equal(request?.headers.get('authorization'), 'Bearer sb_secret_x')
+})
+
+test('letters are asked for only when a mailbox is connected', () => {
+  const env = {
+    SUPABASE_URL: 'https://p.supabase.co/',
+    SUPABASE_SERVICE_ROLE_KEY: 'sb_secret_x',
+    SMTP_HOST: 'smtp.example.com',
+    SMTP_PASSWORD: 'p',
+    MAIL_FROM: 'a@example.com',
+  }
+  for (const name of Object.keys(env)) assert.equal(lettersDueRequest({ ...env, [name]: '' }), null, name)
+  const request = lettersDueRequest(env)
+  assert.equal(request?.url, 'https://p.supabase.co/rest/v1/rpc/client_emails_due')
+  assert.equal(request?.headers.get('content-profile'), 'tci')
+  assert.equal(request?.headers.get('authorization'), null)
+  assert.equal(lettersDueRequest({ ...env, SUPABASE_SERVICE_ROLE_KEY: 'eyJ' })?.headers.get('authorization'), 'Bearer eyJ')
+})
+
+test('the letters have their own schedule in wrangler.jsonc', () => {
+  const config = readFileSync(join(here, '..', 'wrangler.jsonc'), 'utf8')
+  assert.ok(config.includes(`"${LETTERS_CRON}"`))
+  assert.ok(config.includes('"keep_vars": true'))
 })

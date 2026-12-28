@@ -1,0 +1,500 @@
+{
+ "ru": {
+  "months": [
+   "{d} янв. {y}",
+   "{d} февр. {y}",
+   "{d} мар. {y}",
+   "{d} апр. {y}",
+   "{d} мая {y}",
+   "{d} июн. {y}",
+   "{d} июл. {y}",
+   "{d} авг. {y}",
+   "{d} сент. {y}",
+   "{d} окт. {y}",
+   "{d} нояб. {y}",
+   "{d} дек. {y}"
+  ],
+  "letter": {
+   "greeting": "Здравствуйте!",
+   "greetingName": "Здравствуйте, {{name}}!",
+   "intro": "В вашем страховании торгового кредита есть новости.",
+   "critical": "Это сообщение требует вашего внимания: от него зависит ваша страховая защита.",
+   "sample": "Это пробное письмо. Так выглядят письма клиентам; данные в нём вымышлены.",
+   "open": "Открыть в портале",
+   "more": "Ещё уведомлений в портале: {{count}}",
+   "footer": "Письмо отправлено автоматически. Выбрать, о чём вам писать, можно в портале.",
+   "settings": "Настроить письма"
+  },
+  "kinds": {
+   "limit_granted": {
+    "title": "Лимит на байера {{buyer}}: {{amount}}",
+    "detail": "Лимит действует до {{until}}."
+   },
+   "limit_increased": {
+    "title": "Лимит на байера {{buyer}} увеличен до {{amount}}",
+    "detail": "Прежний лимит — {{previous}}."
+   },
+   "limit_reduced": {
+    "title": "Лимит на байера {{buyer}} снижен до {{amount}}",
+    "detail": "Прежний лимит — {{previous}}. Новые отгрузки покрываются только в пределах новой суммы."
+   },
+   "limit_changed": {
+    "title": "Лимит на байера {{buyer}} изменён: {{amount}}",
+    "detail": "Прежний лимит — {{previous}}."
+   },
+   "limit_renewed": {
+    "title": "Лимит на байера {{buyer}} подтверждён: {{amount}}",
+    "detail": "Лимит действует до {{until}}."
+   },
+   "limit_declined": {
+    "title": "Лимит на байера {{buyer}} не одобрен",
+    "detail": "Отгрузки этому байеру не покрываются."
+   },
+   "limit_revoked": {
+    "title": "Лимит на байера {{buyer}} отозван",
+    "detail": "Новые отгрузки этому байеру не покрываются с {{date}}. На отгрузки до этой даты отзыв не влияет."
+   },
+   "limit_expiring": {
+    "title": "Лимит на байера {{buyer}} истекает {{until}}",
+    "detail": "Если вы продолжаете отгрузки этому байеру, запросите новый лимит заранее."
+   },
+   "policy_expiring": {
+    "title": "Полис {{policy}} заканчивается {{until}}",
+    "detail": "Свяжитесь с вашим менеджером, чтобы продлить страхование без перерыва."
+   },
+   "declaration_accepted": {
+    "title": "Декларация за {{from}} — {{to}} принята",
+    "detail": "Премия за период рассчитана, она видна в разделе «Декларации»."
+   },
+   "declaration_disputed": {
+    "title": "По декларации за {{from}} — {{to}} есть вопросы",
+    "detail": "Откройте декларацию: там указано, что нужно уточнить."
+   },
+   "claim_info_requested": {
+    "title": "По претензии {{claim}} нужны сведения",
+    "detail": "Пока вы не ответите, рассмотрение приостановлено."
+   },
+   "claim_approved": {
+    "title": "Претензия {{claim}} признана",
+    "detail": "Возмещение: {{amount}}."
+   },
+   "claim_partially_approved": {
+    "title": "Претензия {{claim}} признана частично",
+    "detail": "Возмещение: {{amount}}. Расчёт виден в претензии."
+   },
+   "claim_declined": {
+    "title": "По претензии {{claim}} отказано в возмещении",
+    "detail": "Причина указана в претензии."
+   },
+   "claim_paid": {
+    "title": "Возмещение по претензии {{claim}} выплачено",
+    "detail": "Сумма возмещения: {{amount}}."
+   },
+   "premium_invoiced": {
+    "title": "Выставлен счёт {{invoice}} на {{amount}}",
+    "detail": "Оплатить до {{due}}."
+   },
+   "premium_overdue": {
+    "title": "Просрочен платёж премии: {{amount}}",
+    "detail": "Срок оплаты был {{due}}."
+   },
+   "offer_published": {
+    "title": "Для вас готово предложение {{offer}}",
+    "detail": "Предложение действует до {{until}}."
+   },
+   "contract_shared": {
+    "title": "Проект договора {{contract}} готов для ознакомления",
+    "detail": "Вы можете прочитать его и оставить комментарии."
+   },
+   "policy_renewed": {
+    "title": "Полис {{policy}} действует с {{from}}",
+    "detail": "Полис продлён до {{until}}. Кредитные лимиты перенесены: проверьте их в разделе «Кредитные лимиты»."
+   },
+   "endorsement_proposed": {
+    "title": "Изменение условий полиса: аддендум № {{number}}",
+    "detail": "Страховщик предлагает новые условия с {{from}}. Откройте полис и ответьте: согласны вы или нет."
+   },
+   "endorsement_agreed": {
+    "title": "Аддендум № {{number}} согласован",
+    "detail": "Новые условия действуют с {{from}}."
+   },
+   "premium_statement": {
+    "title": "Акт сверки {{statement}} ждёт вашего ответа",
+    "detail": "Сальдо на {{until}}: {{amount}}."
+   }
+  }
+ },
+ "en": {
+  "months": [
+   "{d} Jan {y}",
+   "{d} Feb {y}",
+   "{d} Mar {y}",
+   "{d} Apr {y}",
+   "{d} May {y}",
+   "{d} Jun {y}",
+   "{d} Jul {y}",
+   "{d} Aug {y}",
+   "{d} Sept {y}",
+   "{d} Oct {y}",
+   "{d} Nov {y}",
+   "{d} Dec {y}"
+  ],
+  "letter": {
+   "greeting": "Hello,",
+   "greetingName": "Hello {{name}},",
+   "intro": "There is news on your trade credit insurance.",
+   "critical": "This message needs your attention: your cover depends on it.",
+   "sample": "This is a test e-mail. E-mails to clients look like this; the data in it is made up.",
+   "open": "Open in the portal",
+   "more": "More notifications in the portal: {{count}}",
+   "footer": "This e-mail was sent automatically. You can choose in the portal what we write to you about.",
+   "settings": "E-mail settings"
+  },
+  "kinds": {
+   "limit_granted": {
+    "title": "Limit on {{buyer}}: {{amount}}",
+    "detail": "The limit is valid until {{until}}."
+   },
+   "limit_increased": {
+    "title": "Limit on {{buyer}} increased to {{amount}}",
+    "detail": "The previous limit was {{previous}}."
+   },
+   "limit_reduced": {
+    "title": "Limit on {{buyer}} reduced to {{amount}}",
+    "detail": "The previous limit was {{previous}}. New shipments are covered only within the new amount."
+   },
+   "limit_changed": {
+    "title": "Limit on {{buyer}} changed: {{amount}}",
+    "detail": "The previous limit was {{previous}}."
+   },
+   "limit_renewed": {
+    "title": "Limit on {{buyer}} confirmed: {{amount}}",
+    "detail": "The limit is valid until {{until}}."
+   },
+   "limit_declined": {
+    "title": "Limit on {{buyer}} not approved",
+    "detail": "Shipments to this buyer are not covered."
+   },
+   "limit_revoked": {
+    "title": "Limit on {{buyer}} revoked",
+    "detail": "New shipments to this buyer are not covered from {{date}}. Shipments made before that date are not affected."
+   },
+   "limit_expiring": {
+    "title": "Limit on {{buyer}} expires on {{until}}",
+    "detail": "If you keep shipping to this buyer, request a new limit in good time."
+   },
+   "policy_expiring": {
+    "title": "Policy {{policy}} ends on {{until}}",
+    "detail": "Contact your account manager to renew the cover without a gap."
+   },
+   "declaration_accepted": {
+    "title": "Declaration for {{from}} — {{to}} accepted",
+    "detail": "The premium for the period has been calculated; see «Declarations»."
+   },
+   "declaration_disputed": {
+    "title": "There are questions on the declaration for {{from}} — {{to}}",
+    "detail": "Open the declaration to see what needs clarifying."
+   },
+   "claim_info_requested": {
+    "title": "Information needed on claim {{claim}}",
+    "detail": "The assessment is paused until you reply."
+   },
+   "claim_approved": {
+    "title": "Claim {{claim}} approved",
+    "detail": "Indemnity: {{amount}}."
+   },
+   "claim_partially_approved": {
+    "title": "Claim {{claim}} partially approved",
+    "detail": "Indemnity: {{amount}}. The calculation is shown in the claim."
+   },
+   "claim_declined": {
+    "title": "Claim {{claim}} declined",
+    "detail": "The reason is given in the claim."
+   },
+   "claim_paid": {
+    "title": "Indemnity on claim {{claim}} paid",
+    "detail": "Indemnity amount: {{amount}}."
+   },
+   "premium_invoiced": {
+    "title": "Invoice {{invoice}} issued for {{amount}}",
+    "detail": "Please pay by {{due}}."
+   },
+   "premium_overdue": {
+    "title": "Premium payment overdue: {{amount}}",
+    "detail": "It was due on {{due}}."
+   },
+   "offer_published": {
+    "title": "Offer {{offer}} is ready for you",
+    "detail": "The offer is valid until {{until}}."
+   },
+   "contract_shared": {
+    "title": "Draft contract {{contract}} is ready to read",
+    "detail": "You can read it and leave comments."
+   },
+   "policy_renewed": {
+    "title": "Policy {{policy}} is in force from {{from}}",
+    "detail": "Your cover is renewed until {{until}}. Your credit limits have moved with it: check them under “Credit limits”."
+   },
+   "endorsement_proposed": {
+    "title": "Change of policy terms: endorsement No. {{number}}",
+    "detail": "The insurer proposes new terms from {{from}}. Open the policy and answer whether you agree."
+   },
+   "endorsement_agreed": {
+    "title": "Endorsement No. {{number}} agreed",
+    "detail": "The new terms are in force from {{from}}."
+   },
+   "premium_statement": {
+    "title": "Statement {{statement}} awaits your answer",
+    "detail": "Balance as at {{until}}: {{amount}}."
+   }
+  }
+ },
+ "uz": {
+  "months": [
+   "{d}-yan {y}",
+   "{d}-fev {y}",
+   "{d}-mar {y}",
+   "{d}-apr {y}",
+   "{d}-may {y}",
+   "{d}-iyn {y}",
+   "{d}-iyl {y}",
+   "{d}-avg {y}",
+   "{d}-sen {y}",
+   "{d}-okt {y}",
+   "{d}-noy {y}",
+   "{d}-dek {y}"
+  ],
+  "letter": {
+   "greeting": "Assalomu alaykum!",
+   "greetingName": "Assalomu alaykum, {{name}}!",
+   "intro": "Savdo krediti sug‘urtangizda yangiliklar bor.",
+   "critical": "Bu xabar e’tiboringizni talab qiladi: sug‘urta himoyangiz shunga bog‘liq.",
+   "sample": "Bu sinov xati. Mijozlarga xatlar shunday ko‘rinadi; undagi ma’lumotlar o‘ylab topilgan.",
+   "open": "Portalda ochish",
+   "more": "Portalda yana xabarlar: {{count}}",
+   "footer": "Xat avtomatik yuborildi. Nima haqida yozishimizni portalda tanlashingiz mumkin.",
+   "settings": "Xatlarni sozlash"
+  },
+  "kinds": {
+   "limit_granted": {
+    "title": "{{buyer}} bayeri uchun limit: {{amount}}",
+    "detail": "Limit {{until}} gacha amal qiladi."
+   },
+   "limit_increased": {
+    "title": "{{buyer}} bayeri uchun limit {{amount}} gacha oshirildi",
+    "detail": "Avvalgi limit — {{previous}}."
+   },
+   "limit_reduced": {
+    "title": "{{buyer}} bayeri uchun limit {{amount}} gacha kamaytirildi",
+    "detail": "Avvalgi limit — {{previous}}. Yangi jo‘natmalar faqat yangi summa doirasida qoplanadi."
+   },
+   "limit_changed": {
+    "title": "{{buyer}} bayeri uchun limit o‘zgartirildi: {{amount}}",
+    "detail": "Avvalgi limit — {{previous}}."
+   },
+   "limit_renewed": {
+    "title": "{{buyer}} bayeri uchun limit tasdiqlandi: {{amount}}",
+    "detail": "Limit {{until}} gacha amal qiladi."
+   },
+   "limit_declined": {
+    "title": "{{buyer}} bayeri uchun limit ma’qullanmadi",
+    "detail": "Bu bayerga jo‘natmalar qoplanmaydi."
+   },
+   "limit_revoked": {
+    "title": "{{buyer}} bayeri uchun limit bekor qilindi",
+    "detail": "Bu bayerga yangi jo‘natmalar {{date}} dan boshlab qoplanmaydi. Bu sanagacha qilingan jo‘natmalarga ta’sir qilmaydi."
+   },
+   "limit_expiring": {
+    "title": "{{buyer}} bayeri uchun limit muddati {{until}} da tugaydi",
+    "detail": "Bu bayerga jo‘natishni davom ettirsangiz, yangi limitni oldindan so‘rang."
+   },
+   "policy_expiring": {
+    "title": "{{policy}} polisi {{until}} da tugaydi",
+    "detail": "Sug‘urtani uzilishsiz uzaytirish uchun menejeringizga murojaat qiling."
+   },
+   "declaration_accepted": {
+    "title": "{{from}} — {{to}} davri uchun deklaratsiya qabul qilindi",
+    "detail": "Davr uchun sug‘urta mukofoti hisoblandi, u «Deklaratsiyalar» bo‘limida ko‘rinadi."
+   },
+   "declaration_disputed": {
+    "title": "{{from}} — {{to}} davri uchun deklaratsiya bo‘yicha savollar bor",
+    "detail": "Deklaratsiyani oching: unda nimani aniqlashtirish kerakligi ko‘rsatilgan."
+   },
+   "claim_info_requested": {
+    "title": "{{claim}} da’vosi bo‘yicha ma’lumot kerak",
+    "detail": "Javob bermaguningizcha ko‘rib chiqish to‘xtatib turiladi."
+   },
+   "claim_approved": {
+    "title": "{{claim}} da’vosi tan olindi",
+    "detail": "Qoplama: {{amount}}."
+   },
+   "claim_partially_approved": {
+    "title": "{{claim}} da’vosi qisman tan olindi",
+    "detail": "Qoplama: {{amount}}. Hisob-kitob da’voda ko‘rsatilgan."
+   },
+   "claim_declined": {
+    "title": "{{claim}} da’vosi rad etildi",
+    "detail": "Sababi da’voda ko‘rsatilgan."
+   },
+   "claim_paid": {
+    "title": "{{claim}} da’vosi bo‘yicha qoplama to‘landi",
+    "detail": "Qoplama summasi: {{amount}}."
+   },
+   "premium_invoiced": {
+    "title": "{{invoice}} hisobi {{amount}} ga taqdim etildi",
+    "detail": "To‘lov muddati: {{due}}."
+   },
+   "premium_overdue": {
+    "title": "Sug‘urta mukofoti to‘lovi kechikmoqda: {{amount}}",
+    "detail": "To‘lov muddati {{due}} edi."
+   },
+   "offer_published": {
+    "title": "Siz uchun {{offer}} taklifi tayyor",
+    "detail": "Taklif {{until}} gacha amal qiladi."
+   },
+   "contract_shared": {
+    "title": "{{contract}} shartnoma loyihasi tanishish uchun tayyor",
+    "detail": "Uni o‘qib, izoh qoldirishingiz mumkin."
+   },
+   "policy_renewed": {
+    "title": "{{policy}} polisi {{from}} dan amal qiladi",
+    "detail": "Sug‘urta {{until}} gacha uzaytirildi. Kredit limitlari ham o‘tkazildi: ularni «Kredit limitlari» bo‘limida tekshiring."
+   },
+   "endorsement_proposed": {
+    "title": "Polis shartlarining o‘zgarishi: {{number}}-son qo‘shimcha kelishuv",
+    "detail": "Sug‘urtalovchi {{from}} dan yangi shartlarni taklif qilmoqda. Polisni oching va rozi yoki rozi emasligingizni bildiring."
+   },
+   "endorsement_agreed": {
+    "title": "{{number}}-son qo‘shimcha kelishuv kelishildi",
+    "detail": "Yangi shartlar {{from}} dan amal qiladi."
+   },
+   "premium_statement": {
+    "title": "{{statement}} solishtirma dalolatnomasi javobingizni kutmoqda",
+    "detail": "{{until}} holatiga qoldiq: {{amount}}."
+   }
+  }
+ },
+ "paths": [
+  [
+   "limit_granted",
+   "/portal/limits"
+  ],
+  [
+   "limit_increased",
+   "/portal/limits"
+  ],
+  [
+   "limit_reduced",
+   "/portal/limits"
+  ],
+  [
+   "limit_changed",
+   "/portal/limits"
+  ],
+  [
+   "limit_renewed",
+   "/portal/limits"
+  ],
+  [
+   "limit_declined",
+   "/portal/limits"
+  ],
+  [
+   "limit_revoked",
+   "/portal/limits"
+  ],
+  [
+   "limit_expiring",
+   "/portal/limits"
+  ],
+  [
+   "policy_expiring",
+   "/portal/policies"
+  ],
+  [
+   "policy_renewed",
+   "/portal/policies"
+  ],
+  [
+   "endorsement_proposed",
+   "/portal/policies"
+  ],
+  [
+   "endorsement_agreed",
+   "/portal/policies"
+  ],
+  [
+   "declaration_accepted",
+   "/portal/declarations"
+  ],
+  [
+   "declaration_disputed",
+   "/portal/declarations"
+  ],
+  [
+   "claim_info_requested",
+   "/portal/claims"
+  ],
+  [
+   "claim_approved",
+   "/portal/claims"
+  ],
+  [
+   "claim_partially_approved",
+   "/portal/claims"
+  ],
+  [
+   "claim_declined",
+   "/portal/claims"
+  ],
+  [
+   "claim_paid",
+   "/portal/claims"
+  ],
+  [
+   "premium_invoiced",
+   "/portal/premium"
+  ],
+  [
+   "premium_overdue",
+   "/portal/premium"
+  ],
+  [
+   "premium_statement",
+   "/portal/premium/statements/{id}"
+  ],
+  [
+   "offer_published",
+   "/portal/offers/{id}"
+  ],
+  [
+   "contract_shared",
+   "/portal/contracts"
+  ]
+ ],
+ "sample": [
+  {
+   "kind": "limit_revoked",
+   "severity": "critical",
+   "at": "2026-12-28T05:00:00+00:00",
+   "policy_number": "TCI-2026-0001",
+   "object_id": "sample",
+   "params": {
+    "buyer": "Example Trading LLC"
+   }
+  },
+  {
+   "kind": "premium_invoiced",
+   "severity": "info",
+   "at": "2026-12-28T05:00:00+00:00",
+   "policy_number": "TCI-2026-0001",
+   "object_id": "sample",
+   "params": {
+    "invoice": "INV-0001",
+    "amount": 12500,
+    "currency": "USD",
+    "due": "2027-01-15"
+   }
+  }
+ ]
+}

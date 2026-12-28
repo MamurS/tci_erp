@@ -254,6 +254,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
 | credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
 | hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — proposed, awaiting the owner | Buxgalteriya uchun; To‘lovchi STIRi — proposed, awaiting the owner |
+| letters to clients (0130) | **Письма клиентам**; Письма на почту, Обо всех уведомлениях / О важном / Только о срочном — proposed, awaiting the owner | Mijozlarga xatlar; Pochtaga xatlar — proposed, awaiting the owner |
 | premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — proposed, awaiting the owner | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
@@ -1522,6 +1523,13 @@ itself.
   applied 2026-12-27 AT MERGE** (ledger text md5-identical to the file; functions,
   policies and columns identical to a local replay before and after; smoke with
   role impersonation and a forced rollback, counts unchanged)
+- [x] Letters to clients (migration 0130, owner 2026-12-28): the portal's notices
+  also go out by e-mail — the database queues them, the analytics service sends
+  them over SMTP every five minutes; Admin › «Письма клиентам» (switch, test
+  letter, log), the person's choice on the portal account page, and what went
+  out on the limit request. OFF until the owner connects a mailbox and switches
+  it on. See **Client letter rules** below. `tests/db/client_emails.sql`,
+  `e2e/shell/client-emails.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3913,6 +3921,31 @@ of the day (missing ⇒ counted, never zero). Commercial underwriting and admin.
 the browser), and an answer is remembered for a day: the same card asked twice
 is charged twice. A VAT number is never stored as a registration number. The
 two were built from the providers' documentation and not yet called with a key.
+
+### Client letter rules (migration 0130)
+
+**One feed.** `client_notices_for(user)` is the feed of 0100 for a named person
+and internal; `client_notices()` is its gated wrapper. A new kind of notice goes
+into `client_notices_for`, and the letter has it without more work — once
+`UPDATE_MAIL_TEXTS=1 npx vitest run src/features/clientEmails` has rewritten the
+service's copy of the words (`app/mail_texts.json`; the test fails until then).
+
+**Who and what.** A real client with a working account (never a demo or blocked
+one), about unread notices since the switch-on, one letter per person per run.
+Critical ones always; the rest by `user_profiles.notice_email_level`. A notice is
+in `client_email_items` once per person, whatever became of it, so neither a new
+choice nor a new switch-on brings old ones.
+
+**A letter is no receipt.** «Отправлено» = the mail server took it. The evidence
+that a person read a critical notice stays `client_notice_receipts`.
+
+**The Worker asks the database first** (`client_emails_due`, every five
+minutes) and wakes the container only when a letter waits. A letter taken and
+never reported on goes out again after ten minutes, under the same Message-ID.
+
+**SMTP, any provider**, always encrypted; the password only in the service's
+environment, never shown. A refused address is final; other trouble is retried
+for about a day.
 
 ### Exchange rate rules (migration 0127)
 

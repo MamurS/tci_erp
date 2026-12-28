@@ -58,7 +58,7 @@ export function forwardHeaders(incoming: Headers, clientIp: string | null): Head
 
 /**
  * Every environment variable services/analytics reads (app/settings.py,
- * app/supabase_admin.py, app/registry.py, app/main.py). Locked to the Python
+ * app/supabase_admin.py, app/registry.py, app/mail.py, app/main.py). Locked to the Python
  * source by test/forward.test.ts: a new variable there fails the test until it
  * is listed here.
  */
@@ -68,6 +68,7 @@ export const SERVICE_ENV_VARS = [
   'COMPANIES_HOUSE_API_KEY',
   'ORGINFO_API_KEY',
   'DADATA_API_KEY',
+  'SMTP_PASSWORD',
   // plain configuration (wrangler.jsonc `vars`)
   'SUPABASE_URL',
   'CORS_ALLOW_ORIGINS',
@@ -79,6 +80,14 @@ export const SERVICE_ENV_VARS = [
   'PROVISIONING_PER_IP_PER_HOUR',
   'PROVISIONING_PER_CALLER_PER_HOUR',
   'COMPUTE_PER_IP_PER_HOUR',
+  // letters to clients: set in the dashboard with the mailbox (keep_vars)
+  'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USERNAME',
+  'MAIL_FROM',
+  'MAIL_FROM_NAME',
+  'MAIL_REPLY_TO',
+  'PORTAL_URL',
 ] as const
 
 export type ServiceEnvName = (typeof SERVICE_ENV_VARS)[number]
@@ -112,14 +121,31 @@ export function isProxyFailure(status: number, contentType: string | null): bool
   return status >= 500 && !(contentType ?? '').toLowerCase().includes('application/json')
 }
 
-/** The scheduled request that stores the Central Bank's rates, or null while
- * the service key is not set. The host is a placeholder: the request goes to
- * the container binding, never to the network. */
-export function ratesRequest(serviceKey: string | undefined): Request | null {
+/** The schedule of the letters in wrangler.jsonc; the other crons are the rates. */
+export const LETTERS_CRON = '*/5 * * * *'
+
+/** A scheduled request to the service, or null while the service key is not
+ * set. The host is a placeholder: the request goes to the container binding,
+ * never to the network. */
+export function scheduledRequest(path: '/fx/refresh' | '/mail/run', serviceKey: string | undefined): Request | null {
   const key = (serviceKey ?? '').trim()
   if (!key) return null
-  return new Request('http://container/fx/refresh', {
+  return new Request(`http://container${path}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${key}` },
   })
+}
+
+/**
+ * How many letters wait (tci.client_emails_due, migration 0130), or null while
+ * no mailbox is connected. The database is asked directly, so the container is
+ * woken only when there is something to send. A current secret key goes into
+ * `apikey` alone; the legacy one is a JWT and is sent as both.
+ */
+export function lettersDueRequest(env: Partial<Record<ServiceEnvName, string>>): Request | null {
+  const [url, key] = [env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY].map((v) => (v ?? '').trim())
+  if (!url || !key || !env.SMTP_HOST?.trim() || !env.SMTP_PASSWORD?.trim() || !env.MAIL_FROM?.trim()) return null
+  const headers = new Headers({ apikey: key, 'content-type': 'application/json', 'content-profile': 'tci', 'accept-profile': 'tci' })
+  if (!key.startsWith('sb_secret_')) headers.set('authorization', `Bearer ${key}`)
+  return new Request(`${url.replace(/\/+$/, '')}/rest/v1/rpc/client_emails_due`, { method: 'POST', headers, body: '{}' })
 }
