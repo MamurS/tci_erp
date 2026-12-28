@@ -14,6 +14,8 @@ export const LIMIT_VIEWS = [
   'overview',
   'queue',
   'inforce',
+  // Early warning (0132): buyers under cover that got worse
+  'signals',
   'monitoring',
   'groups',
   // Auto decisions (0061): the report of every ADT decision — the credit
@@ -25,7 +27,7 @@ export type LimitView = (typeof LIMIT_VIEWS)[number]
 
 const SHARED_VIEWS: readonly LimitView[] = ['queue', 'inforce']
 
-const ANALYST_VIEWS: readonly LimitView[] = ['monitoring', 'inforce', 'groups']
+const ANALYST_VIEWS: readonly LimitView[] = ['signals', 'monitoring', 'inforce', 'groups']
 
 /** Credit underwriting and admin see the whole workbench. */
 export function isCreditDesk(roles: readonly UserRole[]): boolean {

@@ -100,6 +100,8 @@ export const TASK_TYPES = [
   'additional_premium_due',
   'premium_promise_broken',
   'premium_statement_disputed',
+  // A buyer under cover got worse and nobody has answered yet (0131–0132)
+  'buyer_early_warning',
 ] as const
 
 export type TaskType = (typeof TASK_TYPES)[number]

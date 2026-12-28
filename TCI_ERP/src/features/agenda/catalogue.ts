@@ -117,6 +117,8 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   // company is pending; the reminder when every required list is fresh.
   sanctions_match_review: 'auto',
   sanctions_list_due: 'auto',
+  // Early warning (0132): closed by the underwriter's answer.
+  buyer_early_warning: 'auto',
   // The policyholder's answer is read by the author, the eleventh manual type
   // (0102); a renewal or the decision not to renew closes the reminder (0103).
   endorsement_answered: 'manual',
@@ -325,6 +327,7 @@ export const SUBJECT_IN_TITLE: ReadonlySet<TaskType> = new Set<TaskType>([
   'rating_new_statements',
   'sanctions_limit_review',
   'sanctions_match_review',
+  'buyer_early_warning',
 ])
 
 export function groupOf(task: Pick<Task, 'due_at' | 'priority'>, now: Date): AgendaGroup {

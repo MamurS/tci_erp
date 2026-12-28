@@ -281,6 +281,12 @@ export function rowFacts(
       // how many possible matches wait on the company (0091)
       facts.push(num(p.matches) !== null ? t('agenda.facts.sanctionsMatches', { count: num(p.matches) ?? 0 }) : null)
       break
+    case 'buyer_early_warning': {
+      // the signals behind it, by name (0132)
+      const keys = Array.isArray(p.signals) ? (p.signals as unknown[]).map((k) => str(k)).filter((k): k is string => Boolean(k)) : []
+      facts.push(...keys.slice(0, 2).map((k) => t(`limits.signals.names.${k}`)), keys.length > 2 ? t('limits.signals.more', { count: keys.length - 2 }) : null)
+      break
+    }
     case 'sanctions_list_due': {
       // the required lists missing or older than the setting (0091)
       const lists = Array.isArray(p.lists) ? (p.lists as unknown[]).map((l) => str(l)).filter((l): l is string => Boolean(l)) : []

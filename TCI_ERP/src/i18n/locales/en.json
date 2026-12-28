@@ -206,7 +206,6 @@
       "oldest": "Longest wait",
       "reviews": "Reviews due in 30 days",
       "reviewsOverdue": "overdue: {{count}}",
-      "deteriorated": "Rated worse than at decision",
       "overdues": "Open overdue accounts",
       "ratings": "Ratings to work",
       "noRating": "No rating",
@@ -233,7 +232,8 @@
       "locked": "Locked out by wrong passwords",
       "adminsNoMfa": "Administrators without a second factor",
       "alerts": "Security alerts",
-      "sourcesOutdated": "Outdated outside data"
+      "sourcesOutdated": "Outdated outside data",
+      "signals": "Early signals to answer"
     },
     "board": {
       "all_one": "All ({{n}})",
@@ -247,8 +247,6 @@
       "aboveAuthority": "Above your authority",
       "watch": "Limits to watch",
       "watchEmpty": "No limit needs attention.",
-      "deteriorated": "Rated worse than at the decision",
-      "deterioratedEmpty": "No buyer with a limit is rated worse.",
       "bandMove": "rating band {{from}} → {{to}}",
       "reviewOn": "review on {{date}}",
       "overdues": "Longest overdue accounts",
@@ -2254,6 +2252,7 @@
       "overview": "Overview",
       "queue": "Decision queue",
       "inforce": "Active limits",
+      "signals": "Early signals",
       "monitoring": "Monitoring",
       "groups": "Groups",
       "authority": "My authority",
@@ -2918,6 +2917,112 @@
         "quarterlyStatements": "Quarterly financial statements of the buyer",
         "freshStatements": "Statements for the last year before the first shipment",
         "noOverdue": "No overdue amounts on the shipment date"
+      }
+    },
+    "signals": {
+      "hint": "Buyers with active limits where something got worse. A buyer you have answered comes back when something new happens or on the day you named.",
+      "empty": "No warning signs",
+      "emptyHint": "The system watches payments, statements, ratings, countries, sectors and groups of every buyer with a limit.",
+      "filter": "What to show",
+      "filters": {
+        "all": "All",
+        "new": "Waiting for an answer",
+        "act": "Act now",
+        "watch": "Watch",
+        "note": "For information"
+      },
+      "levels": {
+        "act": "Act now",
+        "watch": "Watch",
+        "note": "For information"
+      },
+      "columns": {
+        "happened": "What happened",
+        "exposure": "Limits",
+        "answer": "Answer"
+      },
+      "more": "and {{count}} more",
+      "waits": "Waiting for an answer",
+      "notNeeded": "Not needed",
+      "until": "again on {{date}}",
+      "limits_one": "{{count}} limit",
+      "limits_other": "{{count}} limits",
+      "holders_one": "{{count}} policyholder",
+      "holders_other": "{{count}} policyholders",
+      "book": "{{limits}} of {{amount}}, {{holders}}",
+      "answeredAlready": "already reviewed",
+      "lastAnswer": "Last answer: {{outcome}}",
+      "question": "What do we do with the limits?",
+      "nextOn": "Look again on",
+      "note": "Why",
+      "notePlaceholder": "What you found out and what the decision rests on",
+      "save": "Save answer",
+      "openLimits": "Buyer’s limits",
+      "outcomes": {
+        "keep": {
+          "short": "limits kept",
+          "title": "Keep the limits",
+          "description": "The reason is clear and the risk acceptable.",
+          "submit": "Keep the limits"
+        },
+        "watch": {
+          "short": "being watched",
+          "title": "Watch",
+          "description": "The limits stay active for now; we look again on the day you name.",
+          "submit": "Put on watch"
+        },
+        "cut": {
+          "short": "to be reduced or revoked",
+          "title": "Reduce or revoke",
+          "description": "The buyer’s limits open after the answer: the decision is made there.",
+          "submit": "Go to the limits"
+        }
+      },
+      "names": {
+        "overdue_open": "Overdue",
+        "claim_open": "Claim",
+        "overdue_repeat": "Repeated overdues",
+        "overdue_declared": "Overdue in a declaration",
+        "negative_equity": "Negative equity",
+        "loss": "Loss",
+        "equity_fell": "Equity shrank",
+        "revenue_fell": "Revenue fell",
+        "pays_later": "Pays later",
+        "statements_old": "Old statements",
+        "rated_d": "Grade D",
+        "downgraded": "Downgraded",
+        "sanctions_match": "Sanctions match",
+        "group_trouble": "Trouble in the group",
+        "sector_down": "Sector got worse",
+        "country_worse": "Country got worse",
+        "demand": "More cover asked"
+      },
+      "points": {
+        "overdue_open": "Open overdue accounts: {{count}}, the oldest {{days}} days",
+        "claim_open": "Claims in progress: {{count}}",
+        "overdue_repeat": "Overdue accounts within a year: {{count}}",
+        "overdue_declared": "Policyholders declared overdue amounts: {{amount}}",
+        "negative_equity": "Negative equity in {{year}}",
+        "loss": "Loss in {{year}}",
+        "equity_fell": "Equity shrank from {{from}}% to {{to}}% of assets",
+        "revenue_fell": "Revenue fell by {{pct}}%",
+        "pays_later": "Pays suppliers {{days}} days later than a year ago",
+        "statements_old": "Latest statements are as of {{date}}",
+        "statements_none": "No statements held",
+        "rated_d": "Grade {{grade}}",
+        "downgraded": "Downgraded: {{from}} → {{to}}",
+        "sanctions_match": "Possible matches on sanctions lists: {{count}}",
+        "group_trouble": "Overdue account or claim in the group: {{name}}",
+        "sector_down": "Sector grade lowered: {{from}} → {{to}}",
+        "country_worse": "Country risk category: {{from}} → {{to}}",
+        "demand": "Policyholders asking for a higher limit at once: {{count}}"
+      },
+      "errors": {
+        "note": "Say why you decided so.",
+        "date": "Name the day to look at the buyer again.",
+        "dateRange": "The next look is between tomorrow and a year from now.",
+        "changed": "A new signal appeared while the form was open. Close it and open it again.",
+        "none": "This buyer has no signals now."
       }
     }
   },
@@ -4081,7 +4186,8 @@
       "reserve_valuation_due": "Reserves not calculated",
       "additional_premium_due": "Additional premium to bill",
       "premium_promise_broken": "Promise to pay not kept",
-      "premium_statement_disputed": "Statement disputed"
+      "premium_statement_disputed": "Statement disputed",
+      "buyer_early_warning": "Early signals"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -4165,7 +4271,8 @@
       "reserve_valuation_due": "Calculate the reserves as of {{as_of}}",
       "additional_premium_due": "Bill additional premium of {{amount}} on policy {{policy_number}}",
       "premium_promise_broken": "{{entity_name}}: the payment promised by {{promised_on}} has not come",
-      "premium_statement_disputed": "{{entity_name}} disputes statement {{statement_number}}"
+      "premium_statement_disputed": "{{entity_name}} disputes statement {{statement_number}}",
+      "buyer_early_warning": "Early signals: check buyer {{subject}}"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -4279,7 +4386,8 @@
       "sanctions": "Sanctions",
       "policy": "Policy",
       "reinsurance": "Reinsurance",
-      "reserves": "Reserves"
+      "reserves": "Reserves",
+      "signals": "Signals"
     },
     "due": {
       "days_one": "{{count}} day",
@@ -4418,7 +4526,8 @@
       "reserve_valuation_due": "Reserves not calculated",
       "additional_premium_due": "Additional premium to bill",
       "premium_promise_broken": "Promise to pay not kept",
-      "premium_statement_disputed": "Statement disputed"
+      "premium_statement_disputed": "Statement disputed",
+      "buyer_early_warning": "Early signals"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -4533,7 +4642,8 @@
       "reserve_valuation_due": "The quarter is over and no reserve calculation is kept for its last day.",
       "additional_premium_due": "The declarations earned more premium than was billed.",
       "premium_promise_broken": "The promised day has passed and the debt remains. Contact them again.",
-      "premium_statement_disputed": "The policyholder sees a difference. Resolve it and prepare a new statement."
+      "premium_statement_disputed": "The policyholder sees a difference. Resolve it and prepare a new statement.",
+      "buyer_early_warning": "A buyer with active limits shows signs of getting worse. See what happened and answer: keep the limits, watch, or reduce. Your answer closes the task."
     },
     "dest": {
       "opens": "Opens",
@@ -4567,7 +4677,8 @@
         "sanctions": "Sanctions",
         "sanctionsLists": "Sanctions lists",
         "endorsements": "Endorsements",
-        "renewal": "Renewal"
+        "renewal": "Renewal",
+        "signals": "Early signals"
       },
       "with": {
         "task": "with this task’s context",

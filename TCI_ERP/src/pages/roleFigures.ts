@@ -3,7 +3,7 @@
  * (audit 2026-12). The queries and tiles are in RoleKpis.tsx. */
 
 import type { EntityRequest, FreshnessRow } from '../features/data/types'
-import { reviewsDueOrOverdue, ratingDeteriorated, REVIEW_WINDOW_DAYS, uzsTotal } from '../features/limits/workbench/model'
+import { reviewsDueOrOverdue, REVIEW_WINDOW_DAYS, uzsTotal } from '../features/limits/workbench/model'
 import type { QueueRow } from '../features/limits/workbench/types'
 import { deadlineOn } from '../features/limits/deadline'
 import { requestAgeDays } from '../features/limits/machine'
@@ -34,7 +34,6 @@ export function creditBookFigures(rows: readonly CreditPortfolioRow[]) {
   return {
     reviews: reviews.length,
     reviewsOverdue: reviews.filter((r) => (r.days_to_review ?? 0) < 0).length,
-    deteriorated: new Set(ratingDeteriorated(rows).map((r) => r.buyer_entity_id)).size,
   }
 }
 

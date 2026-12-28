@@ -359,6 +359,7 @@
    "id": "credit-monitoring",
    "roles": [
     "credit_underwriter",
+    "credit_analyst",
     "commercial_underwriter",
     "claims",
     "sales"
@@ -370,6 +371,7 @@
    "id": "credit-monitoring",
    "roles": [
     "credit_underwriter",
+    "credit_analyst",
     "commercial_underwriter",
     "claims",
     "sales"

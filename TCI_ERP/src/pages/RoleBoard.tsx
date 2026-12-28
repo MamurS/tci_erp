@@ -14,6 +14,9 @@ import { useClaims } from '../features/claims'
 import { itemLink } from '../features/data/worklist'
 import { useDataFreshness, useEntityRequests } from '../features/data/api'
 import { useDeclarations } from '../features/declarations/api'
+import { useBuyerWatchlist } from '../features/limits/signals/api'
+import { LEVEL_TONE, awaits } from '../features/limits/signals/model'
+import { useSignalText } from '../features/limits/signals/words'
 import { useGroupLimitStatus, useLimitQueue, useRatingWorklist } from '../features/limits/workbench/api'
 import { groupsAtRisk, groupState, sortRatingWork } from '../features/limits/workbench/model'
 import type { QueueRow } from '../features/limits/workbench/types'
@@ -65,8 +68,8 @@ export function RoleBoard({ roles }: { roles: readonly UserRole[] }) {
           <RequestsToDecide />
           <GradeMixPanel />
           <AgendaPanel />
+          <EarlySignals />
           <LimitsToWatch />
-          <LongestOverdues />
           <GroupsAtRisk />
         </Board>
       )
@@ -78,7 +81,7 @@ export function RoleBoard({ roles }: { roles: readonly UserRole[] }) {
           <AgendaPanel />
           <SanctionsMatches />
           <SectorsToReview />
-          <LimitsToWatch worseOnly />
+          <EarlySignals />
         </Board>
       )
     case 'commercial_underwriter':
@@ -148,7 +151,8 @@ function JoinedBoard({ roles }: { roles: readonly UserRole[] }) {
     [terms, <Submissions key="terms" stages={['commercial_review']} k="commercialReview" />],
     [true, <AgendaPanel key="agenda" />],
     [decides || rates, <GradeMixPanel key="mix" />],
-    [decides || rates, <LimitsToWatch key="watch" worseOnly={!decides} />],
+    [decides || rates, <EarlySignals key="signals" />],
+    [decides, <LimitsToWatch key="watch" />],
     [rates, <SanctionsMatches key="sanctions" />],
     [terms, <Renewals key="renewals" />],
     [rates, <SectorsToReview key="sectors" />],
@@ -219,32 +223,54 @@ function RequestsToDecide() {
 
 const WATCH_TONE = { reviewOverdue: 'neg', worse: 'warn', reviewSoon: 'neutral' } as const
 
-function LimitsToWatch({ worseOnly = false }: { worseOnly?: boolean }) {
+function LimitsToWatch() {
   const { b, amount, join, locale } = useWords()
   const query = useCreditPortfolio()
   return (
     <ListPanel
-      title={b(worseOnly ? 'deteriorated' : 'watch')}
+      title={b('watch')}
       to="/limits?view=monitoring"
       query={query}
-      empty={b(worseOnly ? 'deterioratedEmpty' : 'watchEmpty')}
+      empty={b('watchEmpty')}
       lines={(rows) =>
-        limitsToWatch(rows)
-          .filter((w) => !worseOnly || w.reason === 'worse')
-          .map(({ row, reason }) => ({
-            id: row.decision_id,
-            to: worseOnly ? `/entities/${row.buyer_entity_id}?tab=rating` : `/limits/${row.request_id}`,
-            title: row.buyer_name,
-            meta: join(
-              amount(row.approved_amount, row.currency_code),
-              reason === 'worse'
-                ? b('bandMove', { from: row.decision_band, to: row.current_band })
-                : row.valid_until
-                  ? b('reviewOn', { date: formatDate(row.valid_until, locale) })
-                  : null,
-            ),
-            badge: worseOnly ? <GradeBadge grade={row.current_grade} size="sm" /> : { label: b(`reason.${reason}`), tone: WATCH_TONE[reason] },
-          }))
+        limitsToWatch(rows).map(({ row, reason }) => ({
+          id: row.decision_id,
+          to: `/limits/${row.request_id}`,
+          title: row.buyer_name,
+          meta: join(
+            amount(row.approved_amount, row.currency_code),
+            reason === 'worse'
+              ? b('bandMove', { from: row.decision_band, to: row.current_band })
+              : row.valid_until
+                ? b('reviewOn', { date: formatDate(row.valid_until, locale) })
+                : null,
+          ),
+          badge: { label: b(`reason.${reason}`), tone: WATCH_TONE[reason] },
+        }))
+      }
+    />
+  )
+}
+
+/** Buyers under cover that got worse and wait for an answer (0132). */
+function EarlySignals() {
+  const { t } = useTranslation()
+  const text = useSignalText()
+  const query = useBuyerWatchlist()
+  return (
+    <ListPanel
+      title={t('limits.views.signals')}
+      to="/limits?view=signals"
+      query={query}
+      empty={t('limits.signals.empty')}
+      lines={(rows) =>
+        rows.filter(awaits).map((r) => ({
+          id: r.entity_id,
+          to: `/limits?view=signals&buyer=${r.entity_id}`,
+          title: r.name,
+          meta: text(r.signals.find((s) => s.new) ?? r.signals[0]),
+          badge: { label: t(`limits.signals.levels.${r.level}`), tone: LEVEL_TONE[r.level] },
+        }))
       }
     />
   )

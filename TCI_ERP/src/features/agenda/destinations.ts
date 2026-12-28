@@ -382,6 +382,11 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
     action: 'review',
     crumbs: [{ key: 'nav.entities' }, named({ subject: names.subject }, 'agenda.dest.place.sanctions')],
   }),
+  buyer_early_warning: (_row, lead, names) => ({
+    path: `/limits?view=signals&buyer=${lead.object_id}`,
+    action: 'review',
+    crumbs: [{ key: 'nav.limits' }, named({ subject: names.subject }, 'agenda.dest.place.signals')],
+  }),
   sanctions_list_due: () => ({
     path: '/sanctions?view=lists',
     action: 'open',

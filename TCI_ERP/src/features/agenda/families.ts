@@ -76,6 +76,7 @@ export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
   oecd_review_due: 'data',
   country_downgrade_review: 'limits',
   sanctions_match_review: 'limits',
+  buyer_early_warning: 'limits',
   sanctions_list_due: 'data',
 
   contract_review: 'contracts',
@@ -100,6 +101,8 @@ export const TAGS = [
   'contract',
   'reinsurance',
   'reserves',
+  // early warning (0132)
+  'signals',
   'data',
   'sector',
   'country',
@@ -155,6 +158,7 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
   oecd_review_due: 'country',
   country_downgrade_review: 'country',
   sanctions_match_review: 'sanctions',
+  buyer_early_warning: 'signals',
   sanctions_list_due: 'sanctions',
   endorsement_answered: 'policy',
   policy_renewal_due: 'policy',
@@ -174,6 +178,7 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
 /** Badge tone per tag: an escalation is amber and a claim red, as on the
  * owner's mockup; everything else neutral, so colour keeps its meaning. */
 export const TAG_TONE: Readonly<Record<Tag, 'neutral' | 'warn' | 'neg'>> = {
+  signals: 'warn',
   premium: 'neutral',
   limit: 'neutral',
   escalated: 'warn',

@@ -206,7 +206,6 @@
       "oldest": "Eng uzoq kutayotgani",
       "reviews": "30 kun ichida qayta ko‘rish",
       "reviewsOverdue": "muddati o‘tgan: {{count}}",
-      "deteriorated": "Reytingi qarordagidan yomon",
       "overdues": "Ochiq muddati o‘tgan qarzlar",
       "ratings": "Ishdagi reytinglar",
       "noRating": "Reytingsiz",
@@ -233,7 +232,8 @@
       "locked": "Noto‘g‘ri parol tufayli bloklangan",
       "adminsNoMfa": "Ikkinchi omilsiz administratorlar",
       "alerts": "Xavfsizlik signallari",
-      "sourcesOutdated": "Eskirgan tashqi ma’lumotlar"
+      "sourcesOutdated": "Eskirgan tashqi ma’lumotlar",
+      "signals": "Javob kutayotgan belgilar"
     },
     "board": {
       "all_one": "Hammasi ({{n}})",
@@ -247,8 +247,6 @@
       "aboveAuthority": "Vakolatdan yuqori",
       "watch": "Kuzatuvdagi limitlar",
       "watchEmpty": "E’tibor talab qiladigan limit yo‘q.",
-      "deteriorated": "Reytingi qarordagidan yomon",
-      "deterioratedEmpty": "Limiti bor bayerlarning reytingi yomonlashmagan.",
       "bandMove": "reyting diapazoni {{from}} → {{to}}",
       "reviewOn": "qayta ko‘rish {{date}}",
       "overdues": "Eng eski muddati o‘tgan qarzlar",
@@ -2254,6 +2252,7 @@
       "overview": "Umumiy ko‘rinish",
       "queue": "Qarorlar navbati",
       "inforce": "Amaldagi limitlar",
+      "signals": "Dastlabki belgilar",
       "monitoring": "Monitoring",
       "groups": "Guruhlar",
       "authority": "Mening vakolatlarim",
@@ -2918,6 +2917,112 @@
         "quarterlyStatements": "Bayerning choraklik moliyaviy hisoboti",
         "freshStatements": "Birinchi jo‘natishgacha oxirgi yil hisoboti",
         "noOverdue": "Jo‘natish sanasida muddati o‘tgan qarz yo‘q"
+      }
+    },
+    "signals": {
+      "hint": "Amaldagi limiti bor va holati yomonlashgan bayerlar. Ko‘rib chiqilgan bayer yangi hodisa yuz berganda yoki siz belgilagan kuni bu yerga qaytadi.",
+      "empty": "Xavotirli belgilar yo‘q",
+      "emptyHint": "Tizim limiti bor barcha bayerlarning to‘lovlari, hisobotlari, reytinglari, mamlakatlari, sektorlari va guruhlarini kuzatadi.",
+      "filter": "Nimani ko‘rsatish",
+      "filters": {
+        "all": "Hammasi",
+        "new": "Javob kutmoqda",
+        "act": "Shoshilinch",
+        "watch": "Kuzatish",
+        "note": "Ma’lumot uchun"
+      },
+      "levels": {
+        "act": "Shoshilinch",
+        "watch": "Kuzatish",
+        "note": "Ma’lumot uchun"
+      },
+      "columns": {
+        "happened": "Nima yuz berdi",
+        "exposure": "Limitlar",
+        "answer": "Javob"
+      },
+      "more": "va yana {{count}} ta",
+      "waits": "Javob kutmoqda",
+      "notNeeded": "Talab qilinmaydi",
+      "until": "qayta ko‘rish: {{date}}",
+      "limits_one": "{{count}} ta limit",
+      "limits_other": "{{count}} ta limit",
+      "holders_one": "{{count}} ta sug‘urtalanuvchi",
+      "holders_other": "{{count}} ta sug‘urtalanuvchi",
+      "book": "{{limits}}, {{amount}}, {{holders}}",
+      "answeredAlready": "ko‘rib chiqilgan",
+      "lastAnswer": "Oldingi javob: {{outcome}}",
+      "question": "Limitlar bo‘yicha qanday qaror qilamiz?",
+      "nextOn": "Qayta ko‘rish kuni",
+      "note": "Sababi",
+      "notePlaceholder": "Nimani aniqladingiz va qaror nimaga asoslangan",
+      "save": "Javobni saqlash",
+      "openLimits": "Bayer limitlari",
+      "outcomes": {
+        "keep": {
+          "short": "limitlar qoldirildi",
+          "title": "Limitlarni qoldirish",
+          "description": "Sababi tushunarli, qaltislik maqbul.",
+          "submit": "Limitlarni qoldirish"
+        },
+        "watch": {
+          "short": "kuzatuvda",
+          "title": "Kuzatish",
+          "description": "Limitlar hozircha amal qiladi, belgilangan kuni qaytamiz.",
+          "submit": "Kuzatuvga olish"
+        },
+        "cut": {
+          "short": "kamaytirish yoki limitni bekor qilishga qaror qilindi",
+          "title": "Kamaytirish yoki limitni bekor qilish",
+          "description": "Javobdan so‘ng bayer limitlari ochiladi: qaror o‘sha yerda qabul qilinadi.",
+          "submit": "Limitlarga o‘tish"
+        }
+      },
+      "names": {
+        "overdue_open": "Kechiktirilgan to‘lov",
+        "claim_open": "Da’vo",
+        "overdue_repeat": "Takroriy kechikishlar",
+        "overdue_declared": "Deklaratsiyada kechikish",
+        "negative_equity": "Manfiy kapital",
+        "loss": "Zarar",
+        "equity_fell": "Kapital kamaydi",
+        "revenue_fell": "Tushum kamaydi",
+        "pays_later": "Kechroq to‘laydi",
+        "statements_old": "Eski hisobot",
+        "rated_d": "D reytingi",
+        "downgraded": "Reyting pasaydi",
+        "sanctions_match": "Sanksiya mosligi",
+        "group_trouble": "Guruhda muammo",
+        "sector_down": "Sektor yomonlashdi",
+        "country_worse": "Mamlakat yomonlashdi",
+        "demand": "Ko‘proq so‘rashmoqda"
+      },
+      "points": {
+        "overdue_open": "Ochiq kechiktirilgan to‘lovlar: {{count}}, eng eskisi — {{days}} kun",
+        "claim_open": "Ko‘rib chiqilayotgan da’volar: {{count}}",
+        "overdue_repeat": "Bir yildagi kechikishlar: {{count}}",
+        "overdue_declared": "Sug‘urtalanuvchilar deklaratsiyalarda kechikishni ko‘rsatgan: {{amount}}",
+        "negative_equity": "{{year}}-yilda manfiy kapital",
+        "loss": "{{year}}-yilda zarar",
+        "equity_fell": "Aktivlardagi kapital ulushi {{from}} % dan {{to}} % gacha kamaydi",
+        "revenue_fell": "Tushum {{pct}} % ga kamaydi",
+        "pays_later": "Yetkazib beruvchilarga bir yil oldingidan {{days}} kun kechroq to‘laydi",
+        "statements_old": "Oxirgi hisobot sanasi: {{date}}",
+        "statements_none": "Hisobot yo‘q",
+        "rated_d": "Reyting {{grade}}",
+        "downgraded": "Reyting pasaydi: {{from}} → {{to}}",
+        "sanctions_match": "Sanksiya ro‘yxatlaridagi ehtimoliy mosliklar: {{count}}",
+        "group_trouble": "Guruhda kechikish yoki da’vo bor: {{name}}",
+        "sector_down": "Sektor reytingi pasaydi: {{from}} → {{to}}",
+        "country_worse": "Mamlakat qaltislik toifasi: {{from}} → {{to}}",
+        "demand": "Limitni oshirishni bir vaqtda so‘ragan sug‘urtalanuvchilar: {{count}}"
+      },
+      "errors": {
+        "note": "Nega shunday qaror qilganingizni yozing.",
+        "date": "Bayerni qachon qayta ko‘rishni belgilang.",
+        "dateRange": "Keyingi ko‘rish kuni ertadan bir yilgacha bo‘lishi kerak.",
+        "changed": "Oyna ochiqligida bayerda yangi belgi paydo bo‘ldi. Oynani yopib, qayta oching.",
+        "none": "Bu bayerda hozir belgilar yo‘q."
       }
     }
   },
@@ -4081,7 +4186,8 @@
       "reserve_valuation_due": "Zaxiralar hisoblanmagan",
       "additional_premium_due": "Qo‘shimcha mukofot",
       "premium_promise_broken": "To‘lov va’dasi bajarilmagan",
-      "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan"
+      "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan",
+      "buyer_early_warning": "Dastlabki belgilar"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -4165,7 +4271,8 @@
       "reserve_valuation_due": "{{as_of}} sanasiga zaxiralarni hisoblang",
       "additional_premium_due": "{{policy_number}} polisi bo‘yicha {{amount}} qo‘shimcha mukofotga hisob bering",
       "premium_promise_broken": "{{entity_name}}: {{promised_on}} gacha va’da qilingan to‘lov kelmadi",
-      "premium_statement_disputed": "{{entity_name}} {{statement_number}} solishtirma dalolatnomasiga rozi emas"
+      "premium_statement_disputed": "{{entity_name}} {{statement_number}} solishtirma dalolatnomasiga rozi emas",
+      "buyer_early_warning": "Dastlabki belgilar: bayer {{subject}}ni tekshiring"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -4279,7 +4386,8 @@
       "sanctions": "Sanksiyalar",
       "policy": "Polis",
       "reinsurance": "Qayta sug‘urta",
-      "reserves": "Zaxiralar"
+      "reserves": "Zaxiralar",
+      "signals": "Belgilar"
     },
     "due": {
       "days_one": "{{count}} kun",
@@ -4418,7 +4526,8 @@
       "reserve_valuation_due": "Zaxiralar hisoblanmagan",
       "additional_premium_due": "Qo‘shimcha mukofot",
       "premium_promise_broken": "To‘lov va’dasi bajarilmagan",
-      "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan"
+      "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan",
+      "buyer_early_warning": "Dastlabki belgilar"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -4533,7 +4642,8 @@
       "reserve_valuation_due": "Chorak tugadi, lekin uning oxirgi kuniga zaxiralar hisobi hali saqlanmagan.",
       "additional_premium_due": "Deklaratsiyalar bo‘yicha mukofot hisob berilganidan ko‘p.",
       "premium_promise_broken": "Va’da qilingan muddat o‘tdi, qarz esa qoldi. Yana bog‘laning.",
-      "premium_statement_disputed": "Sug‘urtalanuvchi farqni ko‘rsatdi. Aniqlab, yangi dalolatnoma tayyorlang."
+      "premium_statement_disputed": "Sug‘urtalanuvchi farqni ko‘rsatdi. Aniqlab, yangi dalolatnoma tayyorlang.",
+      "buyer_early_warning": "Amaldagi limiti bor bayerda yomonlashish belgilari paydo bo‘ldi. Nima yuz berganini ko‘ring va javob bering: limitlarni qoldirish, kuzatish yoki kamaytirish. Javobingiz vazifani yopadi."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -4567,7 +4677,8 @@
         "sanctions": "Sanksiyalar",
         "sanctionsLists": "Sanksiya ro‘yxatlari",
         "endorsements": "Qo‘shimcha kelishuvlar",
-        "renewal": "Uzaytirish"
+        "renewal": "Uzaytirish",
+        "signals": "Dastlabki belgilar"
       },
       "with": {
         "task": "shu vazifa konteksti bilan",
