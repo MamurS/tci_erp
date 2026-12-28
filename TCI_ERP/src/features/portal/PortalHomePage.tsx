@@ -8,8 +8,11 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Badge, Callout, Card, HeroBand, KpiCard, SectionTitle, Spinner, StatusTimeline } from '../../components/ui'
+import { todayIso } from '../../components/ui/dateEntry'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import { dayPart } from '../../pages/dashboard'
+import { useMyBuyerDebts } from '../debt/api'
+import { reportsDue } from '../debt/model'
 import { useMyEndorsements } from '../policies/endorsements/api'
 import {
   useClientDeclarations,
@@ -110,7 +113,8 @@ function YourTurn() {
   const instalments = useClientInstalments()
   const premiums = useClientPremium()
   const statements = useStatements(true)
-  const queries = [submissions, claims, claimable, endorsements, declarations, instalments, premiums, statements]
+  const debts = useMyBuyerDebts()
+  const queries = [submissions, claims, claimable, endorsements, declarations, instalments, premiums, statements, debts]
   if (queries.some((q) => q.isLoading)) return <div aria-hidden className="h-28 animate-pulse rounded-lg bg-white/70" />
   const todos = portalTodos(
     {
@@ -122,6 +126,7 @@ function YourTurn() {
       instalments: instalments.data ?? [],
       premiums: premiums.data ?? [],
       statements: statements.data ?? [],
+      debtsDue: reportsDue(debts.data ?? [], todayIso()),
     },
     new Date(),
   )

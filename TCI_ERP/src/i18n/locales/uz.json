@@ -2256,7 +2256,8 @@
       "monitoring": "Monitoring",
       "groups": "Guruhlar",
       "authority": "Mening vakolatlarim",
-      "auto": "Avtoqarorlar"
+      "auto": "Avtoqarorlar",
+      "debt": "Qarz"
     },
     "workbench": {
       "queue": {
@@ -2802,7 +2803,8 @@
       "thisDecision": "Ushbu qaror",
       "decided": "Amaldagi qaror",
       "ofRequested": "so‘ralganning {{pct}}%",
-      "noDecision": "Hali qaror yo‘q."
+      "noDecision": "Hali qaror yo‘q.",
+      "owed": "Qarz"
     },
     "meters": {
       "authority": "Vakolatingiz · reyting diapazoni {{band}}",
@@ -2873,8 +2875,13 @@
         "sectorC": "Zaif sektor: C reytingi",
         "sectorD": "Zaif sektor: D reytingi",
         "sectorOutlook": "Sektor bo‘yicha salbiy prognoz",
-        "oldLimit": "Tavsiya etilgan limit avvalgi usulda hisoblangan — reytingni qayta hisoblang"
-      }
+        "oldLimit": "Tavsiya etilgan limit avvalgi usulda hisoblangan — reytingni qayta hisoblang",
+        "debtOverLimit": "Qarzi limitdan ortiq polislar: {{count}}",
+        "limitUnused": "Amaldagi limitlarning faqat {{pct}} % ini ishlatadi"
+      },
+      "debt": "Qarz",
+      "debtOn": "{{date}} holatiga",
+      "debtNone": "ma’lum qilinmagan"
     },
     "chooseOutcome": "Avval qarorni tanlang.",
     "assessmentHint": "Odatda bayerning joriy reytingi: vakolatingiz yetarliligi shunga bog‘liq.",
@@ -2982,7 +2989,7 @@
         "overdue_open": "Kechiktirilgan to‘lov",
         "claim_open": "Da’vo",
         "overdue_repeat": "Takroriy kechikishlar",
-        "overdue_declared": "Deklaratsiyada kechikish",
+        "overdue_declared": "Sug‘urtalanuvchi ma’lum qilgan muddati o‘tgan qarz",
         "negative_equity": "Manfiy kapital",
         "loss": "Zarar",
         "equity_fell": "Kapital kamaydi",
@@ -2995,13 +3002,14 @@
         "group_trouble": "Guruhda muammo",
         "sector_down": "Sektor yomonlashdi",
         "country_worse": "Mamlakat yomonlashdi",
-        "demand": "Ko‘proq so‘rashmoqda"
+        "demand": "Ko‘proq so‘rashmoqda",
+        "debt_over_limit": "Qarz limitdan ortiq"
       },
       "points": {
         "overdue_open": "Ochiq kechiktirilgan to‘lovlar: {{count}}, eng eskisi — {{days}} kun",
         "claim_open": "Ko‘rib chiqilayotgan da’volar: {{count}}",
         "overdue_repeat": "Bir yildagi kechikishlar: {{count}}",
-        "overdue_declared": "Sug‘urtalanuvchilar deklaratsiyalarda kechikishni ko‘rsatgan: {{amount}}",
+        "overdue_declared": "Sug‘urtalanuvchilar muddati o‘tgan qarz haqida ma’lum qilgan: {{amount}}",
         "negative_equity": "{{year}}-yilda manfiy kapital",
         "loss": "{{year}}-yilda zarar",
         "equity_fell": "Aktivlardagi kapital ulushi {{from}} % dan {{to}} % gacha kamaydi",
@@ -3015,7 +3023,8 @@
         "group_trouble": "Guruhda kechikish yoki da’vo bor: {{name}}",
         "sector_down": "Sektor reytingi pasaydi: {{from}} → {{to}}",
         "country_worse": "Mamlakat qaltislik toifasi: {{from}} → {{to}}",
-        "demand": "Limitni oshirishni bir vaqtda so‘ragan sug‘urtalanuvchilar: {{count}}"
+        "demand": "Limitni oshirishni bir vaqtda so‘ragan sug‘urtalanuvchilar: {{count}}",
+        "debt_over_limit": "Qarz limitdan ortiq polislar: {{count}}, ortig‘i {{amount}}"
       },
       "errors": {
         "note": "Nega shunday qaror qilganingizni yozing.",
@@ -3065,7 +3074,8 @@
         "reason": "Limit nima uchun belgilanishini yozing.",
         "terms": "To‘lov muddati polis ruxsat berganidan uzun.",
         "origin": "So‘rovni kim berganini o‘zgartirib bo‘lmaydi."
-      }
+      },
+      "owes": "qarzi {{amount}}"
     }
   },
   "entities": {
@@ -5038,7 +5048,8 @@
       "overdues": "Muddati o‘tgan qarzlar",
       "claims": "Da’volar",
       "contracts": "Shartnomalar",
-      "offers": "Takliflar"
+      "offers": "Takliflar",
+      "debt": "Bayerlar qarzi"
     },
     "policies": {
       "title": "Mening polislarim",
@@ -5372,7 +5383,8 @@
       "limits": "Bayer, polis, summa yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating",
       "overdues": "Bayer, summa yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating",
       "claims": "Da’vo raqami, bayer, polis yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating",
-      "declarations": "Davr, polis, summa yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating"
+      "declarations": "Davr, polis, summa yoki holat bo‘yicha qidirish — shartlarni vergul bilan ajrating",
+      "debt": "Bayer, polis yoki valyuta bo‘yicha qidirish — shartlarni vergul bilan ajrating"
     },
     "notices": {
       "title": "Xabarlar",
@@ -5559,6 +5571,11 @@
         "title": "{{number}} solishtirma dalolatnomasi javobingizni kutmoqda",
         "hint": "{{date}} holatiga mukofot hisob-kitobi: rozilik bering yoki farqni ko‘rsating",
         "action": "Javob berish"
+      },
+      "debtReport": {
+        "title": "Bayerlar qarzini ma’lum qiling",
+        "hint": "{{policy}} polisi: {{date}} yoki undan keyingi holatga qarzlar",
+        "action": "Ma’lum qilish"
       }
     },
     "list": {
@@ -5604,6 +5621,15 @@
       "refused_one": "{{count}} ta so‘rov qabul qilinmadi",
       "refused_other": "{{count}} ta so‘rov qabul qilinmadi",
       "matchFailed": "Bayerlarni reestr bilan solishtirib bo‘lmadi. Qayta urinib ko‘ring."
+    },
+    "debt": {
+      "title": "Bayerlar qarzi",
+      "subtitle": "Bayerlaringiz sizga hozir qancha qarzdor va limitning qancha qismi band.",
+      "report": "Qarzni ma’lum qilish",
+      "sent": "Ma’lumot sug‘urtalovchiga yuborildi",
+      "due": "Bayerlar qarzini {{date}} yoki undan keyingi holatga ma’lum qiling",
+      "empty": "Limiti bor bayerlar hali yo‘q",
+      "emptyHint": "Polis bo‘yicha limitlar paydo bo‘lganda, bu yerda ularning qanchasi bandligi ko‘rinadi."
     }
   },
   "declarations": {
@@ -8987,7 +9013,8 @@
       "reinsurance": "Qayta sug‘urtalash",
       "reserves": "Zaxiralar",
       "tariff": "Tarif",
-      "receivables": "Mukofot hisob-kitoblari"
+      "receivables": "Mukofot hisob-kitoblari",
+      "debt": "Bayerlar qarzi"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -10448,5 +10475,69 @@
       "footer": "Xat avtomatik yuborildi. Nima haqida yozishimizni portalda tanlashingiz mumkin.",
       "settings": "Xatlarni sozlash"
     }
+  },
+  "debt": {
+    "hint": "Sug‘urtalanuvchilar ma’lumotiga ko‘ra bayerlar hozir qancha qarzdor va bu limitning qancha qismini egallaydi.",
+    "enter": "Qarzni kiritish",
+    "silent": "Yangi ma’lumot yo‘q",
+    "noCover": "Qoplamasiz",
+    "over": "{{amount}} ga ortiq",
+    "pastDue": "muddati o‘tgan {{amount}}",
+    "underDl": "diskretsion limit",
+    "filter": "Nimani ko‘rsatish",
+    "filters": {
+      "all": "Hammasi",
+      "over": "Limitdan ortiq",
+      "high": "Deyarli to‘lgan",
+      "low": "Deyarli ishlatilmaydi",
+      "overdue": "Muddati o‘tgani bor",
+      "silent": "Yangi ma’lumot yo‘q"
+    },
+    "columns": {
+      "limit": "Limit",
+      "owed": "Qarz",
+      "used": "Ishlatilgan",
+      "asOf": "Sana holatiga"
+    },
+    "totals": {
+      "debt": "Bayerlar qarzi",
+      "used": "Limitlar ishlatilgan",
+      "usedNote": "qarzi ma’lum bo‘lganlar bo‘yicha",
+      "over": "Limitlardan ortiq",
+      "overdue": "Shundan muddati o‘tgan"
+    },
+    "empty": "Qarz haqida hali ma’lumot berilmagan",
+    "emptyHint": "Bu yerda limiti bor bayerlar va sug‘urtalanuvchilar kabinetda ma’lum qilgan summalar ko‘rinadi. Sug‘urtalanuvchi yuborgan ro‘yxatni o‘zingiz ham kiritishingiz mumkin.",
+    "form": {
+      "title": "Bayerlar qarzi",
+      "description": "Tanlangan kunda har bir bayer jo‘natmalar uchun qancha qarzdor.",
+      "asOf": "Sana holatiga",
+      "filled": "{{of}} tadan {{count}} tasi to‘ldirildi",
+      "send": "Sug‘urtalovchiga yuborish",
+      "save": "Saqlash",
+      "restZero": "Qolganlarining qarzi yo‘q",
+      "listHint": "Exceldan bayerlar, STIR, qarz va muddati o‘tgan summani nusxalang. Ustunlar tartibi muhim emas.",
+      "fill_one": "{{count}} qatorni to‘ldirish",
+      "fill_other": "{{count}} qatorni to‘ldirish",
+      "unknown_one": "{{count}} bayer reyestrda topilmadi — bu qator o‘tkazilmadi",
+      "unknown_other": "{{count}} bayer reyestrda topilmadi — bu qatorlar o‘tkazilmadi",
+      "overdue": "Shundan muddati o‘tgan",
+      "last": "o‘tgan safar {{amount}}",
+      "aboveLimit": "limitdan ortiq",
+      "problems": {
+        "overdueMore": "butun qarzdan ko‘p",
+        "overdueAlone": "butun qarzni kiriting"
+      },
+      "noBuyers": "Bu polisda hali bayerlar yo‘q: ularni pastda qo‘shing yoki ro‘yxatni joylang.",
+      "add": "Bayer qo‘shish",
+      "emptyNote": "To‘ldirilmagan bayerlar bu sanada ma’lumotsiz qoladi: nol o‘zi qo‘yilmaydi."
+    },
+    "errors": {
+      "policy": "Qarz amaldagi polis bo‘yicha ma’lum qilinadi.",
+      "day": "Sana bugundan kech va bir yildan eski bo‘lmasligi kerak.",
+      "amounts": "Summalarni tekshiring: muddati o‘tgan qism qarzdan ko‘p bo‘la olmaydi."
+    },
+    "grew": "O‘tgan safardan ko‘paygan:",
+    "fell": "O‘tgan safardan kamaygan:"
   }
 }

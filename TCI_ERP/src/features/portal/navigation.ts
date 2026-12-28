@@ -37,6 +37,7 @@ export const PORTAL_NAV_GROUPS: readonly PortalNavGroup[] = [
   {
     key: 'period',
     items: [
+      { key: 'debt', path: '/portal/debt' },
       { key: 'declarations', path: '/portal/declarations' },
       { key: 'premium', path: '/portal/premium' },
     ],

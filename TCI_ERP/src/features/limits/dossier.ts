@@ -7,6 +7,8 @@
 
 import { computeRatios } from '../entities/financials/ratios'
 import { annualSeries, equityRatio } from '../entities/report/model'
+import type { BuyerDebtSummary } from '../debt/model'
+import { DEBT_RULES } from '../debt/model'
 import type { Outlook } from '../risk/rules'
 import type { ReportType, StatementBundle } from '../entities/types'
 
@@ -83,6 +85,7 @@ export interface DossierFacts {
   closedClaims: number
   /** Revocations by a person or by an overdue notification, on any policy. */
   revocations: number
+  debt: Pick<BuyerDebtSummary, 'overLimits' | 'usedPct'>
   /** Both in the request's currency; null when there is none to compare. */
   requested: number | null
   recommended: number | null
@@ -119,6 +122,7 @@ export function dossierPoints(f: DossierFacts): DossierPoint[] {
       days: Math.max(0, ...f.openOverdues.map((o) => o.days_past_due)),
     })
   }
+  if (f.debt.overLimits > 0) no('debtOverLimit', { count: f.debt.overLimits })
   if (f.openClaims > 0) no('openClaims', { count: f.openClaims })
   if (f.closedClaims > 0) no('pastClaims', { count: f.closedClaims })
   if (f.revocations > 0) no('revocations', { count: f.revocations })
@@ -183,6 +187,9 @@ export function dossierPoints(f: DossierFacts): DossierPoint[] {
     else if (grade < previous) yes('upgraded')
   }
 
+  if (f.debt.overLimits === 0 && f.debt.usedPct !== null && f.debt.usedPct < DEBT_RULES.low * 100) {
+    no('limitUnused', { pct: f.debt.usedPct })
+  }
   // A limit of the former method supports nothing until it is recalculated.
   if (f.limitOutdated) no('oldLimit')
   if (f.requested !== null && f.recommended !== null) {

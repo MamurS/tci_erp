@@ -10,7 +10,7 @@ const year = (o: Partial<DossierYear>): DossierYear => ({
 })
 const facts = (o: Partial<DossierFacts>): DossierFacts => ({
   years: [], latestPeriodEnd: '2025-12-31', audited: true, freeZone: false, ownersKnown: false, sectorGrade: null,
-  sectorOutlook: null, limitOutdated: false, grades: ['B1'], openOverdues: [], resolvedOverdues: 0,
+  sectorOutlook: null, limitOutdated: false, grades: ['B1'], openOverdues: [], resolvedOverdues: 0, debt: { overLimits: 0, usedPct: null },
   openClaims: 0, closedClaims: 0, revocations: 0, requested: null, recommended: null, today: '2026-12-23', ...o,
 })
 const keys = (o: Partial<DossierFacts>) => dossierPoints(facts(o)).map((p) => `${p.side}:${p.key}`)
@@ -23,6 +23,9 @@ describe('dossierPoints', () => {
   })
   it('a clean record speaks for the buyer; a settled overdue account does not', () => {
     expect(keys({})).toEqual(['for:cleanRecord'])
+    expect(keys({ debt: { overLimits: 2, usedPct: null } })).toContain('against:debtOverLimit')
+    expect(keys({ debt: { overLimits: 0, usedPct: 19 } })).toContain('against:limitUnused')
+    expect(keys({ debt: { overLimits: 0, usedPct: 20 } })).toEqual(['for:cleanRecord'])
     expect(keys({ resolvedOverdues: 1 })).toEqual(['against:pastOverdues'])
   })
   it('paying suppliers later is against, never a strength', () => {

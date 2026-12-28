@@ -12,6 +12,7 @@ export const SIGNAL_KEYS = [
   'claim_open',
   'overdue_repeat',
   'overdue_declared',
+  'debt_over_limit',
   'negative_equity',
   'loss',
   'equity_fell',
@@ -110,7 +111,8 @@ export function signalPath(key: SignalKey, entityId: string): string {
     case 'claim_open':
       return card('claims')
     case 'overdue_declared':
-      return '/declarations'
+    case 'debt_over_limit':
+      return '/limits?view=debt'
     case 'rated_d':
     case 'downgraded':
       return card('rating')

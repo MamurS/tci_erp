@@ -6,6 +6,8 @@
  */
 
 import { todayIso } from '../../components/ui/dateEntry'
+import { useBuyerDebts } from '../debt/api'
+import { buyerDebtSummary } from '../debt/model'
 import { useClaims } from '../claims'
 import { isOpen as claimIsOpen } from '../claims/machine'
 import { useEntity, useStatements } from '../entities/api'
@@ -31,7 +33,8 @@ export function useBuyerRecord(
   const entity = useEntity(buyer)
   const owners = useBeneficialOwners(buyer)
   const risk = useBuyerRiskContext(buyer)
-  const queries = [entity, owners, risk, statements, assessments, decisions, exposure, allOverdues, claimRows]
+  const debts = useBuyerDebts(buyer)
+  const queries = [debts, entity, owners, risk, statements, assessments, decisions, exposure, allOverdues, claimRows]
 
   const overdues = (allOverdues.data ?? []).filter((o) => o.buyer_entity_id === buyer)
   const openOverdues = overdues.filter((o) => o.status === 'open')
@@ -41,7 +44,9 @@ export function useBuyerRecord(
   const years = dossierYears(statements.data ?? [])
   const latest = [...(statements.data ?? [])].sort((a, b) => b.period_end_date.localeCompare(a.period_end_date))[0]
   const rated = assessments.data?.[0]
+  const debt = buyerDebtSummary(debts.data ?? [], todayIso())
   const points = dossierPoints({
+    debt,
     years,
     audited: latest ? latest.audited : null,
     freeZone: entity.data ? isFreeZone(entity.data) : false,
@@ -73,6 +78,8 @@ export function useBuyerRecord(
     decisions: past,
     years,
     points,
+    debt,
+    debts: debts.data ?? [],
   }
 }
 

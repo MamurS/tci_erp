@@ -30,6 +30,7 @@ import { amountToPlain, parseAmount } from '../../components/ui/amount'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import { refusalOr } from '../../lib/optimistic'
 import { bandForGrade } from '../../lib/roles'
+import { useBuyerDebts } from '../debt/api'
 import { useEntity } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
 import { useGroupPreflight } from '../groups'
@@ -259,6 +260,8 @@ function LimitForm({
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const { policy, limit } = standing
+  const { data: debts } = useBuyerDebts(entityId)
+  const owed = debts?.find((d) => d.policy_id === policy.id)?.outstanding ?? null
   const currency = policy.currency_code
   const save = useSetBuyerLimit()
   const revoke = useRevokeEffectiveLimit()
@@ -487,6 +490,7 @@ function LimitForm({
             requested={null}
             recommended={recommended.value}
             current={current}
+            owed={owed}
             decision={{ amount: valid ? parsed : null, outcome: 'approved', live: true }}
           />
           {check && <AuthorityMeter check={check} currency={currency} />}

@@ -12,6 +12,7 @@ order: 2
 | {{ui:limits.views.overview}} | Limitlar portfeli: valyutalar, reyting diapazonlari va mamlakatlar bo‘yicha summalar. |
 | {{ui:limits.views.queue}} | Hal qilinadigan so‘rovlar: diapazon, UZS dagi summa, «vakolatim doirasida». |
 | {{ui:limits.views.inforce}} | Filtrlar bilan amaldagi limitlar reyestri. |
+| {{ui:limits.views.debt}} | Bayerlar hozir qancha qarzdor va limitning qancha qismi band: limitdan ortiq, deyarli to‘lgan, deyarli ishlatilmaydi. |
 | {{ui:limits.views.signals}} | Limiti bor va holati yomonlashgan bayerlar: kechiktirilgan to‘lovlar, hisobot, reyting, mamlakat, guruh. |
 | {{ui:limits.views.monitoring}} | ≤ 30 kunlik va muddati o‘tgan qayta ko‘rib chiqishlar, qarordagidan yomonroq reyting, ochiq xabarnomalar, chegaraga yaqin guruhlar. |
 | {{ui:limits.views.groups}} | Guruhlar va ularning limitlari. |

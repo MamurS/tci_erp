@@ -27,6 +27,7 @@ const CreditPortfolioPage = lazy(() =>
   import('../../portfolio').then((m) => ({ default: m.CreditPortfolioPage })),
 )
 const InForceView = lazy(() => import('./InForceView').then((m) => ({ default: m.InForceView })))
+const DebtView = lazy(() => import('../../debt/DebtView').then((m) => ({ default: m.DebtView })))
 const MonitoringView = lazy(() => import('./MonitoringView').then((m) => ({ default: m.MonitoringView })))
 const SignalsView = lazy(() => import('../signals/SignalsView').then((m) => ({ default: m.SignalsView })))
 const GroupsView = lazy(() => import('./GroupsView').then((m) => ({ default: m.GroupsView })))
@@ -89,6 +90,8 @@ export function LimitsSection() {
         return <CreditPortfolioPage />
       case 'inforce':
         return <InForceView />
+      case 'debt':
+        return <DebtView />
       case 'signals':
         return <SignalsView />
       case 'monitoring':

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import M132 from '../../../../supabase/migrations/0132_early_warning.sql?raw'
+import M135 from '../../../../supabase/migrations/0135_buyer_debt.sql?raw'
 import en from '../../../i18n/locales/en.json'
 import ru from '../../../i18n/locales/ru.json'
 import uz from '../../../i18n/locales/uz.json'
@@ -20,6 +21,9 @@ describe('early signals mirror 0132', () => {
   it('knows every signal the database raises, and no other', () => {
     const body = M132.slice(M132.indexOf('function tci.buyer_signals_of'), M132.indexOf('function tci.signal_level'))
     const raised = new Set([...body.matchAll(/select [a-z]+\.(?:entity_id|id), '([a-z_]+)'(?: as key)?, [123]/g)].map((m) => m[1]))
+    // 0135 adds one to the function's text
+    expect(M135).toContain("select b.buyer_id, ''debt_over_limit'', 2, min(b.reported_at)")
+    raised.add('debt_over_limit')
     expect([...raised].sort()).toEqual([...SIGNAL_KEYS].sort())
   })
 
