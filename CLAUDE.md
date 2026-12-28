@@ -1562,7 +1562,10 @@ itself.
   credit underwriter picks the policy and sets, raises, lowers, extends or
   revokes the limit with no request behind it; the card's «Лимиты» tab is one row
   per policy with «Изменить». See **Own-initiative limit rules** below.
-  `tests/db/own_initiative_limits.sql`, `e2e/shell/set-limit.spec.ts`
+  `tests/db/own_initiative_limits.sql`, `e2e/shell/set-limit.spec.ts`. **Canonical: 0134
+  applied 2026-12-28 AT MERGE** (ledger text md5-identical to the file; functions
+  and both views identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback, counts unchanged)
 - [x] What the buyers owe (migrations 0135–0137, owner 2026-12-28): the
   policyholder reports each buyer's debt and its past-due part on a day, in the
   portal (`/portal/debt`, by hand or from Excel) or as a list staff enter;
