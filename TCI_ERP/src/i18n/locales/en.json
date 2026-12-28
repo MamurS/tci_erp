@@ -10147,5 +10147,102 @@
       "cbuExists": "There is already a Central Bank rate for this date, and it is the one in use",
       "adminOnly": "This rate would become the one in use, so an administrator enters it"
     }
+  },
+  "clientEmails": {
+    "title": "E-mails to clients",
+    "hint": "What the portal tells the policyholder also reaches them by e-mail. Urgent news on limits and claims goes to everyone; each person chooses about the rest.",
+    "loadFailed": "The state of the e-mails could not be loaded",
+    "state": {
+      "on": "E-mails are on since {{date}}",
+      "off": "E-mails are off",
+      "onHint": "New notifications are checked every five minutes.",
+      "offHint": "Notifications are visible in the portal only. E-mails will cover only what happens after you turn them on.",
+      "turnOn": "Turn e-mails on",
+      "turnOff": "Turn e-mails off",
+      "confirmOn": "Turn on e-mails to clients?",
+      "confirmOnText": "Portal users who will get e-mails about new notifications: {{count}}. Past notifications are not sent.",
+      "confirmOff": "Turn off e-mails to clients?",
+      "confirmOffText": "E-mails that have not gone out yet will not be sent, even after you turn them on again."
+    },
+    "sender": {
+      "title": "Sender",
+      "ready": "E-mails go out from {{sender}}",
+      "missing": "The mailbox is not connected yet",
+      "missingHint": "Not set in the service settings in Cloudflare: {{names}}. The help page describes the steps.",
+      "down": "The service does not answer: the mailbox cannot be checked now",
+      "test": "Send a test e-mail to myself",
+      "language": "Language of the test e-mail",
+      "testSent": "The mail server accepted the test e-mail: {{address}}. Check your inbox and spam folder."
+    },
+    "errors": {
+      "smtp_login_refused": "The mail server refused the user name or password",
+      "smtp_unavailable": "The mail server cannot be reached: check its address and port",
+      "smtp_refused": "The mail server refused the e-mail"
+    },
+    "figures": {
+      "recipients": "Recipients",
+      "sent": "Sent in 30 days",
+      "waiting": "Waiting to be sent",
+      "failed": "Not delivered in 30 days"
+    },
+    "stuck": "E-mails have been waiting since {{date}}: check the mailbox with a test e-mail",
+    "log": {
+      "title": "Log",
+      "empty": "No e-mails yet",
+      "emptyHint": "This will show who was written to, about what and when.",
+      "recipient": "Recipient",
+      "about": "About",
+      "status": "Status",
+      "when": "When",
+      "more": "and {{count}} more",
+      "retry": "Send again",
+      "retried": "The e-mail is queued again"
+    },
+    "status": {
+      "queued": "Waiting",
+      "sending": "Being sent",
+      "sent": "Sent",
+      "failed": "Not delivered",
+      "cancelled": "Cancelled"
+    },
+    "reasons": {
+      "recipient_refused": "Address refused",
+      "no_recipient": "Portal access is closed",
+      "other": "The mail server did not accept it"
+    },
+    "portal": {
+      "title": "E-mail notifications",
+      "hint": "E-mails go to the address you sign in with.",
+      "level": "Write to me about",
+      "levels": {
+        "all": "All notifications",
+        "important": "Important ones",
+        "critical": "Urgent ones only"
+      },
+      "levelHints": {
+        "all": "Every limit decision, invoices, documents",
+        "important": "Answers on declarations and claims, overdue premium, reduced and declined limits",
+        "critical": "A limit withdrawn or reduced, a claim declined, information needed"
+      },
+      "always": "We always write about urgent matters: they affect your cover.",
+      "language": "Language of e-mails",
+      "saved": "Saved"
+    },
+    "receipt": {
+      "sent": "E-mail sent: {{name}}, {{date}}",
+      "waiting": "E-mail waiting to be sent: {{name}}",
+      "failed": "E-mail not delivered: {{name}}"
+    },
+    "letter": {
+      "greeting": "Hello,",
+      "greetingName": "Hello {{name}},",
+      "intro": "There is news on your trade credit insurance.",
+      "critical": "This message needs your attention: your cover depends on it.",
+      "sample": "This is a test e-mail. E-mails to clients look like this; the data in it is made up.",
+      "open": "Open in the portal",
+      "more": "More notifications in the portal: {{count}}",
+      "footer": "This e-mail was sent automatically. You can choose in the portal what we write to you about.",
+      "settings": "E-mail settings"
+    }
   }
 }

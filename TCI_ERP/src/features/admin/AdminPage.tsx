@@ -22,9 +22,10 @@ import { useAdminUsers } from './api'
 import { DemoDataTab } from '../demo'
 import { ReserveAssumptionsCard } from '../reserves/AssumptionsCard'
 import { RatesTab } from '../rates/RatesTab'
+import { ClientEmailsTab } from '../clientEmails/ClientEmailsTab'
 import { TariffAssumptionsCard } from '../tariff/AssumptionsCard'
 
-type TabKey = 'users' | 'authorities' | 'risk' | 'rates' | 'tiers' | 'tariff' | 'reserves' | 'security' | 'demo'
+type TabKey = 'users' | 'authorities' | 'risk' | 'rates' | 'tiers' | 'tariff' | 'reserves' | 'emails' | 'security' | 'demo'
 
 export function AdminPage() {
   const { t } = useTranslation()
@@ -40,6 +41,7 @@ export function AdminPage() {
     requested === 'tiers' ||
     requested === 'tariff' ||
     requested === 'reserves' ||
+    requested === 'emails' ||
     requested === 'security' ||
     requested === 'demo'
       ? requested
@@ -68,6 +70,7 @@ export function AdminPage() {
             { key: 'tiers', label: t('admin.tabs.tiers') },
             { key: 'tariff', label: t('tariff.tab') },
             { key: 'reserves', label: t('nav.reserves') },
+            { key: 'emails', label: t('clientEmails.title') },
             { key: 'security', label: t('admin.tabs.security') },
             { key: 'demo', label: t('admin.tabs.demo') },
           ]}
@@ -114,6 +117,8 @@ export function AdminPage() {
         {activeTab === 'tariff' && <TariffAssumptionsCard />}
         {/* What the reserves assume (0117). */}
         {activeTab === 'reserves' && <ReserveAssumptionsCard />}
+        {/* The portal's notices by e-mail (0130). */}
+        {activeTab === 'emails' && <ClientEmailsTab />}
         {activeTab === 'security' && <SecurityTab />}
         {/* Demo data: load, check, unload (0096–0097). */}
         {activeTab === 'demo' && <DemoDataTab />}

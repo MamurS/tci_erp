@@ -110,12 +110,17 @@ state for this.
 | `COMPANIES_HOUSE_API_KEY` | **secret** (dashboard), optional | key from developer.company-information.service.gov.uk; unset = source off |
 | `ORGINFO_API_KEY` | **secret** (dashboard), optional | key of the contract with developers.orginfo.uz (Uzbek companies by STIR, paid per card); unset = source off |
 | `DADATA_API_KEY` | **secret** (dashboard), optional | dadata.ru key (Kazakhstan by BIN, Russia by INN); unset = source off |
+| `SMTP_PASSWORD` | **secret** (dashboard), optional | password of the mailbox, or token of the sending service, for letters to clients; unset = no letters |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `MAIL_FROM`, `MAIL_FROM_NAME`, `MAIL_REPLY_TO` | plain (dashboard, kept by `keep_vars`) | the mailbox: port 465 (TLS) or another with STARTTLS; the user name defaults to `MAIL_FROM` |
+| `PORTAL_URL` | var (`wrangler.jsonc`) | where the links of a letter lead |
 | `CORS_PREVIEW_REGEX`, `MAX_BODY_BYTES`, `REQUEST_TIMEOUT_SECONDS`, `PROVISIONING_PER_IP_PER_HOUR`, `PROVISIONING_PER_CALLER_PER_HOUR`, `COMPUTE_PER_IP_PER_HOUR` | not set | the service defaults (see **Environment variables** below) apply |
 | `PORT` | set by the Worker | `8000` |
 
 Plain vars live in `wrangler.jsonc` on purpose: every deploy re-applies them,
 so a value edited only in the dashboard would be overwritten by the next push.
-Change them by commit. Secrets are never touched by a deploy.
+Change them by commit. Secrets are never touched by a deploy. The mailbox is the
+exception: its plain values are the owner's, set in the dashboard and kept by
+`keep_vars`.
 
 **CORS.** No code change is needed for Cloudflare Pages. Production
 `https://tci-erp.pages.dev` is matched exactly by `CORS_ALLOW_ORIGINS`;
@@ -388,6 +393,8 @@ instance; if this is ever scaled out, that is the piece to move to Redis.
 | `COMPANIES_HOUSE_API_KEY` | no | unset | **secret**; turns on the UK Companies House registry source |
 | `ORGINFO_API_KEY` | no | unset | **secret**; Uzbek companies by STIR |
 | `DADATA_API_KEY` | no | unset | **secret**; Kazakhstan by BIN, Russia by INN |
+| `SMTP_HOST`, `SMTP_PASSWORD`, `MAIL_FROM` | for letters | unset | the mailbox of the letters to clients (`app/mail.py`); all three or none |
+| `SMTP_PORT`, `SMTP_USERNAME`, `MAIL_FROM_NAME`, `MAIL_REPLY_TO`, `PORTAL_URL` | no | 465, `MAIL_FROM`, `TCI ERP`, —, the site | |
 | `TRUST_PROXY_HEADERS` | on a host | unset | believe `CF-Connecting-IP` / `X-Forwarded-For` |
 | `LOG_LEVEL` | no | `INFO` | |
 

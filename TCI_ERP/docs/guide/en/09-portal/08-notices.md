@@ -17,3 +17,7 @@ After a limit is revoked, new shipments to that buyer are not covered. Shipments
 ## The other notifications
 
 They count as read when you open the page. The list goes back one year.
+
+## {{ui:clientEmails.portal.title}}
+
+Once the insurer turns e-mails on, notifications also come to the address you sign in with. {{ui:portal.account.title}} › {{ui:clientEmails.portal.title}}: choose what to be written to about and in which language. We always write about urgent matters. Read and confirm the notification in the portal: the e-mail does not replace it.

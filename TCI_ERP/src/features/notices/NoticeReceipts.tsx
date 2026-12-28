@@ -5,11 +5,13 @@ import { useTranslation } from 'react-i18next'
 
 import { Card, SectionTitle } from '../../components/ui'
 import { formatMoment } from '../../lib/format'
+import { useLimitNoticeEmails } from '../clientEmails/api'
 import { useLimitNoticeReceipts } from './api'
 
 export function NoticeReceipts({ requestId }: { requestId: string }) {
   const { t, i18n } = useTranslation()
   const { data } = useLimitNoticeReceipts(requestId)
+  const { data: emails } = useLimitNoticeEmails(requestId)
   if (!data || data.length === 0) return null
   return (
     <Card className="p-5" data-notice-receipts>
@@ -29,6 +31,16 @@ export function NoticeReceipts({ requestId }: { requestId: string }) {
                   ? t('limits.notices.nobody')
                   : t('limits.notices.unread')}
             </p>
+            {emails
+              ?.filter((e) => e.decision_id === r.decision_id)
+              .map((e, i) => (
+                <p key={i} className={`text-small ${e.status === 'failed' ? 'text-neg-500' : 'text-slate-600'}`}>
+                  {t(`clientEmails.receipt.${e.status === 'sent' || e.status === 'failed' ? e.status : 'waiting'}`, {
+                    name: e.person ?? '',
+                    date: e.sent_at ? formatMoment(e.sent_at, i18n.language) : '',
+                  })}
+                </p>
+              ))}
           </li>
         ))}
       </ul>

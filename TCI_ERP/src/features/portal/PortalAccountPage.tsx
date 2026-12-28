@@ -14,6 +14,7 @@ import { Button, Field, Input, LinkButton, PageHeader, Panel, PanelGrid, Spinner
 import { tci } from '../../lib/supabase'
 import { useMyEntity } from './api'
 import { MfaSection, SessionsSection } from '../account'
+import { MyEmailSettings } from '../clientEmails/MyEmailSettings'
 import { startTour } from '../tour/registry'
 import { Compass } from 'lucide-react'
 
@@ -133,6 +134,8 @@ export function PortalAccountPage() {
             {t('account.changePassword')}
           </LinkButton>
         </Panel>
+
+        <MyEmailSettings />
 
         <Panel title={t('account.display.title')}>
           <DisplaySettings />
