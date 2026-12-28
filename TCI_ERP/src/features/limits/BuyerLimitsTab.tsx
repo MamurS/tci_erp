@@ -106,14 +106,13 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
       </div>
 
       {mode === 'effective' && (
-        <Table columns={[COL.fill, COL.money, COL.period, labelCol('limitStatus'), ...(may ? ['8rem'] : [])]}>
+        <Table columns={[COL.fill, COL.moneyShort, COL.review, labelCol('limitStatus')]}>
           <thead>
             <tr>
               <th>{t('limits.fields.policyAndPolicyholder')}</th>
               <th className="num">{t('limits.bar.current')}</th>
-              <th>{t('limits.decide.validity')}</th>
-              <th>{t('limits.set.openRequest')}</th>
-              {may && <th />}
+              <th>{t('limits.fields.validUntil')}</th>
+              <th />
             </tr>
           </thead>
           <tbody>
@@ -152,7 +151,7 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
                       EM_DASH
                     ) : covers ? (
                       row.now.valid_until ? (
-                        `${formatDate(row.now.valid_from, locale)} — ${formatDate(row.now.valid_until, locale)}`
+                        formatDate(row.now.valid_until, locale)
                       ) : (
                         t('limits.untilReview')
                       )
@@ -160,18 +159,19 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
                       <Badge tone={outcomeTone(row.now.outcome)}>{t(`limits.outcomes.${row.now.outcome}`)}</Badge>
                     )}
                   </td>
-                  <td>
-                    {row.request ? <Badge tone={statusTone(row.request.status)}>{t(`limits.statuses.${row.request.status}`)}</Badge> : EM_DASH}
-                  </td>
-                  {may && (
-                    <td className="text-right">
-                      {row.policy && !row.request && (
+                  {/* An open request is worked on where it is; otherwise the limit is changed from here. */}
+                  <td className="text-right">
+                    {row.request ? (
+                      <Badge tone={statusTone(row.request.status)}>{t(`limits.statuses.${row.request.status}`)}</Badge>
+                    ) : (
+                      may &&
+                      row.policy && (
                         <Button size="sm" variant="secondary" onClick={() => setSetting({ policyId: row.key })}>
                           {t('limits.set.change')}
                         </Button>
-                      )}
-                    </td>
-                  )}
+                      )
+                    )}
+                  </td>
                 </LinkRow>
               )
             })}
