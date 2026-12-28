@@ -347,12 +347,35 @@ class LimitModelResult(BaseModel):
     reasons: list[str]
 
 
+class LimitFacts(BaseModel):
+    """What the caller knows about the buyer beyond its figures. ``None`` /
+    ``False`` = not known, and nothing is taken off for that."""
+
+    model_config = ConfigDict(frozen=True)
+
+    audited: bool | None = None
+    free_zone: bool = False
+    owners_known: bool = False
+
+
+class LimitReduction(BaseModel):
+    """One circumstance that lowered the limit: loss, profit_fell,
+    revenue_fell, equity_melted, unaudited, free_zone."""
+
+    code: str
+    factor: float
+
+
 class LimitResult(BaseModel):
+    """``model_used`` names the smallest capacity, the one that decided."""
+
     recommended_limit: float
     currency: str
     model_used: str
     models: list[LimitModelResult]
     reasons: list[str]
+    reductions: list[LimitReduction] = Field(default_factory=list)
+    reduction_factor: float = 1.0
 
 
 class Severity(StrEnum):

@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from typing import Literal
 
-from credit_engine import RiskContext
-from credit_engine.models import RiskAdjustmentLine
+from credit_engine import LimitFacts, RiskContext
+from credit_engine.models import LimitReduction, RiskAdjustmentLine
 from pydantic import BaseModel, Field
 
 
@@ -141,6 +141,9 @@ class CreditLimitRequest(StatementPayload):
     #: ``effective_score``. With a ``risk_context`` the grade is adjusted here
     #: exactly as /rating adjusts it, and the limit follows the adjusted grade.
     rating_score: float
+    #: What we know beyond the figures: audited statements, a free-zone
+    #: company, known owners (credit_engine.limits). Omitted = nothing known.
+    limit_facts: LimitFacts | None = None
 
 
 class LimitModelTrace(BaseModel):
@@ -152,14 +155,17 @@ class LimitModelTrace(BaseModel):
 
 class CreditLimitResponse(BaseModel):
     """With a risk context: ``base_grade`` (from ``rating_score``), ``grade``
-    (adjusted), ``effective_score`` (the score the limit was computed on) and
-    the context and trace lines. All five are absent without one."""
+    (adjusted), ``effective_score`` (as /rating answers it; for a buyer whose own
+    figures are creditable the limit never uses worse than 75) and the context and trace lines. All five are absent without one."""
 
     suggested_limit: float
     currency: str
     model_used: str
     trace: list[LimitModelTrace]
     reasons: list[str]
+    #: What was taken off the smallest capacity, and the factor in all.
+    reductions: list[LimitReduction]
+    reduction_factor: float
     engine_version: str
     base_grade: str | None = Field(default=None, exclude_if=_is_none)
     grade: str | None = Field(default=None, exclude_if=_is_none)

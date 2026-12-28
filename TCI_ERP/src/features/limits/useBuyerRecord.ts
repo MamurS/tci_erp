@@ -8,9 +8,12 @@
 import { todayIso } from '../../components/ui/dateEntry'
 import { useClaims } from '../claims'
 import { isOpen as claimIsOpen } from '../claims/machine'
-import { useStatements } from '../entities/api'
+import { useEntity, useStatements } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
+import { isFreeZone, limitMethodOutdated, ownersKnown } from '../entities/rating/limitFacts'
 import { useOverdueNotifications } from '../overdue/api'
+import { useBuyerRiskContext } from '../risk/api'
+import { useBeneficialOwners } from '../sanctions/api'
 import { useBuyerDecisions, useBuyerExposure } from './api'
 import { dossierPoints, dossierYears } from './dossier'
 
@@ -25,7 +28,10 @@ export function useBuyerRecord(
   const exposure = useBuyerExposure(buyer)
   const allOverdues = useOverdueNotifications()
   const claimRows = useClaims({ entityId: buyer })
-  const queries = [statements, assessments, decisions, exposure, allOverdues, claimRows]
+  const entity = useEntity(buyer)
+  const owners = useBeneficialOwners(buyer)
+  const risk = useBuyerRiskContext(buyer)
+  const queries = [entity, owners, risk, statements, assessments, decisions, exposure, allOverdues, claimRows]
 
   const overdues = (allOverdues.data ?? []).filter((o) => o.buyer_entity_id === buyer)
   const openOverdues = overdues.filter((o) => o.status === 'open')
@@ -33,12 +39,17 @@ export function useBuyerRecord(
   const openClaims = claims.filter((c) => claimIsOpen(c.status))
   const past = decisions.data ?? []
   const years = dossierYears(statements.data ?? [])
+  const latest = [...(statements.data ?? [])].sort((a, b) => b.period_end_date.localeCompare(a.period_end_date))[0]
+  const rated = assessments.data?.[0]
   const points = dossierPoints({
     years,
-    latestPeriodEnd: (statements.data ?? []).reduce<string | null>(
-      (max, s) => (max === null || s.period_end_date > max ? s.period_end_date : max),
-      null,
-    ),
+    audited: latest ? latest.audited : null,
+    freeZone: entity.data ? isFreeZone(entity.data) : false,
+    ownersKnown: ownersKnown(owners.data),
+    sectorGrade: risk.data?.sector_grade ?? null,
+    sectorOutlook: risk.data?.sector_outlook ?? null,
+    limitOutdated: rated?.suggested_limit != null && limitMethodOutdated(rated.engine_version),
+    latestPeriodEnd: latest?.period_end_date ?? null,
     grades: (assessments.data ?? []).map((a) => a.rating_grade),
     openOverdues,
     resolvedOverdues: overdues.length - openOverdues.length,

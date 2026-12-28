@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
-import { dossierPoints } from './dossier'
+import ENGINE from '../../../../credit_engine/src/credit_engine/limits.py?raw'
+import { DOSSIER_RULES, dossierPoints } from './dossier'
 import type { DossierFacts, DossierYear } from './dossier'
 import en from '../../i18n/locales/en.json'
 
 const year = (o: Partial<DossierYear>): DossierYear => ({
-  year: 2025, currency: 'UZS', revenue: 100, netProfit: 5, equityRatio: 0.2, payablesDays: 40, ...o,
+  year: 2025, currency: 'UZS', revenue: 100, netProfit: 5, equityRatio: 0.2, payablesDays: 40, cashCover: null, ...o,
 })
 const facts = (o: Partial<DossierFacts>): DossierFacts => ({
-  years: [], latestPeriodEnd: '2025-12-31', grades: ['B1'], openOverdues: [], resolvedOverdues: 0,
+  years: [], latestPeriodEnd: '2025-12-31', audited: true, freeZone: false, ownersKnown: false, sectorGrade: null,
+  sectorOutlook: null, limitOutdated: false, grades: ['B1'], openOverdues: [], resolvedOverdues: 0,
   openClaims: 0, closedClaims: 0, revocations: 0, requested: null, recommended: null, today: '2026-12-23', ...o,
 })
 const keys = (o: Partial<DossierFacts>) => dossierPoints(facts(o)).map((p) => `${p.side}:${p.key}`)
@@ -53,9 +55,29 @@ describe('dossierPoints', () => {
     expect(keys({ requested: 100, recommended: 100 })).toContain('for:withinRecommended')
     expect(keys({ requested: 101, recommended: 100 })).toContain('against:aboveRecommended')
   })
+  it('the weak free-zone trader has its objections (2026-12-28)', () => {
+    const years = [
+      year({ netProfit: 1834, equityRatio: 0.3, cashCover: 0.18 }),
+      year({ year: 2024, netProfit: 1797, equityRatio: 0.3 }),
+      year({ year: 2023, netProfit: 7970, equityRatio: 0.42 }),
+    ]
+    const found = keys({
+      years, audited: false, freeZone: true, sectorGrade: 'C', sectorOutlook: 'negative',
+      limitOutdated: true, requested: 200, recommended: 1540,
+    })
+    expect(found).toEqual([
+      'against:unaudited', 'against:profitFell', 'against:equityMelted', 'against:cashShort', 'against:freeZone',
+      'against:sectorC', 'against:sectorOutlook', 'against:oldLimit', 'for:cleanRecord',
+    ])
+    expect(keys({ freeZone: true, ownersKnown: true })).not.toContain('against:freeZone')
+  })
+  it('measures falls as the engine does', () => {
+    expect(ENGINE).toContain(`profit_fall: float = ${DOSSIER_RULES.profitFallPct}`)
+    expect(ENGINE).toContain(`equity_ratio_fall: float = ${DOSSIER_RULES.equityFall}`)
+  })
   it('every point has its words', () => {
     const src = Object.keys(en.limits.dossier.points).map((k) => k.replace(/_(one|other)$/, ''))
-    for (const k of ['openOverdues','openClaims','pastClaims','revocations','pastOverdues','cleanRecord','noStatements','staleStatements','loss','profitable','negativeEquity','thinEquity','strongEquity','revenueFell','revenueGrew','paysLater','unrated','downgraded','upgraded','aboveRecommended','withinRecommended'])
+    for (const k of ['openOverdues','openClaims','pastClaims','revocations','pastOverdues','cleanRecord','noStatements','staleStatements','loss','profitable','negativeEquity','thinEquity','strongEquity','revenueFell','revenueGrew','paysLater','unaudited','profitFell','equityMelted','cashShort','freeZone','sectorC','sectorD','sectorOutlook','oldLimit','unrated','downgraded','upgraded','aboveRecommended','withinRecommended'])
       expect(src).toContain(k)
   })
 })

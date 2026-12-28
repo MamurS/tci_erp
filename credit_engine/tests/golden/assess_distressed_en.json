@@ -133,37 +133,12 @@
     "recommended_limit": 0.0,
     "currency": "USD",
     "model_used": "none",
-    "models": [
-      {
-        "model": "benchmark",
-        "limit": 0.0,
-        "currency": "USD",
-        "components": {
-          "risk_coefficient": 0.0,
-          "material_capital": 0.0,
-          "working_capital_component": 0.0,
-          "trade_component": 0.0,
-          "dso_days": 121.66666666666667
-        },
-        "reasons": []
-      },
-      {
-        "model": "equity_based",
-        "limit": 0.0,
-        "currency": "USD",
-        "components": {
-          "equity_usd": -2000000.0,
-          "limit_usd": 0.0
-        },
-        "reasons": [
-          "equity is zero, negative or unknown",
-          "net result is a loss or unknown"
-        ]
-      }
-    ],
+    "models": [],
     "reasons": [
       "rating 91 is worse than 75"
-    ]
+    ],
+    "reductions": [],
+    "reduction_factor": 1.0
   },
   "ratio_reports": [
     {
@@ -200,6 +175,7 @@
         "equity": 25000000.0,
         "interest_expenses": -1500000.0,
         "accounts_payable": 6000000.0,
+        "purchases_per_day": 164383.56164383562,
         "non_current_assets": 20000000.0,
         "intangible_assets": 1000000.0,
         "current_assets": 30000000.0,
@@ -245,6 +221,7 @@
         "equity": -2000000.0,
         "interest_expenses": -1500000.0,
         "accounts_payable": 6000000.0,
+        "purchases_per_day": 164383.56164383562,
         "non_current_assets": 20000000.0,
         "intangible_assets": 1000000.0,
         "current_assets": 30000000.0,

@@ -267,7 +267,6 @@ class TestLimitFollowsTheAdjustedGrade:
         result = assess(healthy_company, risk_context=context(sector_grade="A"))
         assert result.rating.effective_score is not None
         assert grade_for(result.rating.effective_score).code == "A2"
-        assert result.limit.models[0].components["risk_coefficient"] == 1.0
         assert result.limit == calculate_limit(
             result.rating.effective_score, latest_ratios(healthy_company), "USD", 1.0
         )
@@ -277,7 +276,6 @@ class TestLimitFollowsTheAdjustedGrade:
         plain = assess(healthy_company)
         result = assess(healthy_company, risk_context=context(sector_grade="C"))
         assert result.rating.grade == "B2"
-        assert result.limit.models[0].components["risk_coefficient"] == 0.7
         assert result.limit.recommended_limit < plain.limit.recommended_limit
 
     def test_capped_grade_drives_the_limit(self, healthy_company: CompanyFinancials) -> None:
@@ -285,13 +283,17 @@ class TestLimitFollowsTheAdjustedGrade:
         assert result.rating.grade == "C1"
         assert result.rating.effective_score is not None
         assert grade_for(result.rating.effective_score).code == "C1"
-        assert result.limit.models[0].components["risk_coefficient"] == 0.4
+        assert (
+            result.limit.recommended_limit < assess(healthy_company).limit.recommended_limit
+        )
 
-    def test_down_to_d_means_no_limit(self, healthy_company: CompanyFinancials) -> None:
+    def test_the_sector_alone_never_ends_cover(self, healthy_company: CompanyFinancials) -> None:
         table = {"sector": {"D": {"notch": -4}}}
         result = assess(healthy_company, risk_context=context(sector_grade="D", adjustments=table))
         assert result.rating.grade == "D"
-        assert result.limit.recommended_limit == 0.0
+        # Good figures, unwanted sector: the last creditable score, not nothing.
+        plain = assess(healthy_company).limit.recommended_limit
+        assert 0 < result.limit.recommended_limit < plain / 4
 
     def test_hard_zero_rules_still_apply(self, distressed_company: CompanyFinancials) -> None:
         result = assess(distressed_company, risk_context=context(sector_grade="A"))

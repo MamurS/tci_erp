@@ -733,11 +733,14 @@
     "scaleHint": "Scale 1–100, lower is better",
     "coverage": "Data covers factors carrying {{pct}} of the total weight; the rest have none",
     "limitTitle": "Recommended credit limit",
-    "model": "Method",
+    "model": "The limit was set by",
     "models": {
       "benchmark": "capital and trade turnover",
       "equity_based": "share of equity",
-      "none": "no limit recommended"
+      "none": "no limit recommended",
+      "equity_capacity": "share of the buyer's equity",
+      "payables_capacity": "share of what the buyer owes its suppliers",
+      "grade_ceiling": "ceiling for this rating"
     },
     "trace": "How the limit was calculated",
     "componentsTitle": "Rating component",
@@ -885,7 +888,10 @@
       "trade_component": "Trade turnover component",
       "dso_days": "Days sales outstanding",
       "equity_usd": "Equity",
-      "limit_usd": "Limit before rounding"
+      "limit_usd": "Limit before rounding",
+      "share": "Share for this score",
+      "supplier_debt": "Owed to suppliers",
+      "ceiling_usd": "Ceiling for this score"
     },
     "scoreChange": {
       "better": "{{delta}} points better than the previous rating",
@@ -903,7 +909,11 @@
       "intangiblesUnknown": "Intangible assets not given: taken as zero",
       "dsoDefault": "Days sales outstanding unknown: {{days}} days assumed",
       "belowMinimum": "The recommended limit is below the minimum ({{amount}} USD equivalent)",
-      "other": "The calculation noted a reservation — see “How the limit was calculated”"
+      "other": "The calculation noted a reservation — see “How the limit was calculated”",
+      "tangibleNegative": "Tangible equity is zero or negative",
+      "payablesUnknown": "Trade payables and purchases are unknown: the limit rests on equity alone",
+      "payablesDefault": "Trade payables unknown: {{days}} days of purchases assumed",
+      "payablesCapped": "Trade payables counted up to {{days}} days of purchases: paying late does not raise the limit"
     },
     "units": {
       "days": "days",
@@ -1240,7 +1250,18 @@
         "claims": "Claims",
         "revocations": "Limit revocations"
       }
-    }
+    },
+    "reductions": {
+      "loss": "Loss",
+      "profit_fell": "Profit fell by half or more",
+      "revenue_fell": "Revenue fell by a fifth or more",
+      "equity_melted": "Equity ratio fell by 10 points or more",
+      "unaudited": "Statements are not audited",
+      "free_zone": "Free zone, owners unknown"
+    },
+    "reductionsTitle": "What lowered the limit",
+    "reductionsTotal": "In all",
+    "oldMethod": "This limit was calculated by the former method and is too high. Calculate the rating again."
   },
   "report": {
     "title": "Risk report",
@@ -2827,7 +2848,16 @@
         "downgraded": "Rating lowered",
         "upgraded": "Rating raised",
         "aboveRecommended": "Request is above the recommended limit",
-        "withinRecommended": "Request is within the recommended limit"
+        "withinRecommended": "Request is within the recommended limit",
+        "unaudited": "Statements are not audited",
+        "profitFell": "Profit is {{pct}}% below {{year}}",
+        "equityMelted": "Equity fell from {{from}}% of assets in {{year}} to {{to}}%",
+        "cashShort": "Cash covers only {{pct}}% of the debt due within a year",
+        "freeZone": "Registered in a free zone, owners unknown",
+        "sectorC": "Weak sector: grade C",
+        "sectorD": "Weak sector: grade D",
+        "sectorOutlook": "Negative sector outlook",
+        "oldLimit": "The recommended limit comes from the former method: calculate the rating again"
       }
     },
     "chooseOutcome": "Choose the outcome first.",

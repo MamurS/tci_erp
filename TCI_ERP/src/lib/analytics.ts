@@ -22,6 +22,13 @@ export interface AnalyticsPeriod {
   income_statement: Record<string, number | null>
 }
 
+/** What we know of the buyer beyond its figures (credit_engine 0.5.0). */
+export interface LimitFacts {
+  audited: boolean | null
+  free_zone: boolean
+  owners_known: boolean
+}
+
 export interface StatementPayload {
   buyer: { name: string | null; country_code: string | null; age_years: number | null }
   currency: string
@@ -33,6 +40,8 @@ export interface StatementPayload {
   /** Sector grade + country risk category (engine 0.2.0). Omitted ⇒ the grade
    * and the limit rest on the financials alone, exactly as before. */
   risk_context?: RiskContext
+  /** Read by /credit-limit only. */
+  limit_facts?: LimitFacts
 }
 
 // ---------------------------------------------------------------------------
@@ -149,9 +158,13 @@ export interface LimitModelTrace {
 export interface CreditLimitResponse {
   suggested_limit: number
   currency: string
+  /** The smallest capacity, the one that decided. */
   model_used: string
   trace: LimitModelTrace[]
   reasons: string[]
+  /** What was taken off it, and the factor in all; absent before 0.5.0. */
+  reductions?: { code: string; factor: number }[]
+  reduction_factor?: number
   engine_version: string
   // Present only when the request carried a risk_context (send /rating's
   // `score` as rating_score, not its effective_score).

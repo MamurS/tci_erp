@@ -14,6 +14,7 @@ export interface LimitReason {
   params: Record<string, string>
 }
 
+// Reasons of engines before 0.5.0 stay: stored assessments carry them.
 const PATTERNS: [RegExp, string, string[]][] = [
   [/^rating not computable/, 'noRating', []],
   [/^rating (\d+) is worse than (\d+)/, 'ratingTooWeak', ['rating', 'threshold']],
@@ -24,6 +25,11 @@ const PATTERNS: [RegExp, string, string[]][] = [
   [/^net result is a loss or unknown/, 'netLoss', []],
   [/^intangible assets unknown/, 'intangiblesUnknown', []],
   [/^DSO unavailable - default (\d+) days used/, 'dsoDefault', ['days']],
+  [/^equity is unknown/, 'equityMissing', []],
+  [/^tangible equity is zero or negative/, 'tangibleNegative', []],
+  [/^trade payables and purchases unknown/, 'payablesUnknown', []],
+  [/^trade payables unknown - (\d+) days of purchases used/, 'payablesDefault', ['days']],
+  [/^trade payables counted up to (\d+) days of purchases/, 'payablesCapped', ['days']],
   [/^calculated limit is below the minimum ticket \(([\d,]+) USD/, 'belowMinimum', ['amount']],
 ]
 

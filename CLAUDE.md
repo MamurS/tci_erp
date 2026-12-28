@@ -1533,6 +1533,12 @@ itself.
   before merge (ledger text md5-identical to the file; functions and policies
   identical to a local replay before and after; a read-only check with role
   impersonation, counts unchanged). The letters stay switched off
+- [x] The recommended limit redone (credit_engine 0.5.0, owner 2026-12-28; NO
+  migration): a weak free-zone trader was recommended 1.54 M USD because the
+  limit was a share of ITS receivables. Now the smallest of a share of tangible
+  equity, a share of what it owes suppliers and a ceiling by score, less what
+  has worsened. The rating itself does not move. See **Recommended limit
+  rules** below. `e2e/shell/recommended-limit.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3949,6 +3955,26 @@ never reported on goes out again after ten minutes, under the same Message-ID.
 **SMTP, any provider**, always encrypted; the password only in the service's
 environment, never shown. A refused address is final; other trouble is retried
 for about a day.
+
+### Recommended limit rules (credit_engine 0.5.0)
+
+**One supplier's safe share, never the buyer's size.** The numbers (shares,
+ceilings, reductions) are `LimitConfig` in `limits.py`, tabled in
+`credit_engine/README.md` §3; they are underwriting judgement, not a fit, and a
+change of them is the owner's.
+
+**What we know travels with the request** (`limit_facts`: audited, free zone,
+owners known — `rating/limitFacts.ts`, kept in `inputs_snapshot`). A free zone is
+read from the legal form, name or address; entering an owner or shareholder on
+the card lifts that reduction.
+
+**The sector or country alone never ends cover**: a D by adjustment keeps the
+limit of the last creditable score (75). Sanctions and the cover rules refuse.
+
+**A limit of an engine before 0.5.0 is not comparable** (`limitMethodOutdated`):
+the rating card and the buyer dossier say to calculate again, and it never
+counts «for» a request. SQL does not know this: before auto decisions (0061)
+are switched on, every buyer with an ADT must be rated again.
 
 ### Exchange rate rules (migration 0127)
 

@@ -7,6 +7,7 @@
 
 import { computeRatios } from '../entities/financials/ratios'
 import { annualSeries, equityRatio } from '../entities/report/model'
+import type { Outlook } from '../risk/rules'
 import type { ReportType, StatementBundle } from '../entities/types'
 
 /** Thresholds, stated once. Changes between two years are compared only when
@@ -20,6 +21,11 @@ export const DOSSIER_RULES = {
   payablesDaysRise: 15,
   equityStrong: 0.3,
   equityThin: 0.1,
+  /** Against the earliest of the years shown, as credit_engine's limit does. */
+  profitFallPct: 0.5,
+  equityFall: 0.1,
+  /** Cash below this share of the debt due within a year. */
+  cashToShortDebt: 0.2,
 } as const
 
 export interface DossierYear {
@@ -29,6 +35,8 @@ export interface DossierYear {
   netProfit: number | null
   equityRatio: number | null
   payablesDays: number | null
+  /** Cash over borrowings due within a year; null without such debt. */
+  cashCover: number | null
 }
 
 /** Up to three latest annual statements, newest first. The statutory ones,
@@ -49,12 +57,24 @@ export function dossierYears(statements: readonly StatementBundle[]): DossierYea
       equityRatio: equityRatio(s),
       payablesDays:
         computeRatios('annual', s.balance_sheets, s.income_statements).payables_days?.value ?? null,
+      cashCover:
+        s.balance_sheets?.cash_and_equivalents != null && (s.balance_sheets.short_term_borrowings ?? 0) > 0
+          ? s.balance_sheets.cash_and_equivalents / s.balance_sheets.short_term_borrowings!
+          : null,
     }))
 }
 
 export interface DossierFacts {
   years: readonly DossierYear[]
   latestPeriodEnd: string | null
+  /** The latest statement; null = none held. */
+  audited: boolean | null
+  freeZone: boolean
+  ownersKnown: boolean
+  sectorGrade: 'A' | 'B' | 'C' | 'D' | null
+  sectorOutlook: Outlook | null
+  /** The recommended limit comes from the former method (limitFacts.ts). */
+  limitOutdated: boolean
   /** Newest first: the grades given to the buyer. */
   grades: readonly string[]
   openOverdues: readonly { days_past_due: number }[]
@@ -112,17 +132,32 @@ export function dossierPoints(f: DossierFacts): DossierPoint[] {
   else {
     const months = monthsBetween(f.latestPeriodEnd, f.today)
     if (months > R.staleMonths) no('staleStatements', { months })
+    if (f.audited === false) no('unaudited')
   }
+  // Three years where held: a fall is not forgotten after one flat year.
+  const first = f.years.length > 1 ? f.years[f.years.length - 1] : undefined
+  const profitFell =
+    now?.netProfit != null && now.netProfit >= 0 && first?.netProfit != null && first.netProfit > 0 &&
+    first.currency === now.currency && now.netProfit <= first.netProfit * (1 - R.profitFallPct)
+  const equityMelted =
+    now?.equityRatio != null && first?.equityRatio != null && first.equityRatio - now.equityRatio >= R.equityFall - 1e-9
   if (now) {
     if (now.netProfit !== null && now.netProfit < 0) no('loss', { year: now.year })
-    else if (f.years.length >= 2 && f.years.every((y) => (y.netProfit ?? -1) > 0)) {
+    else if (profitFell && first) {
+      no('profitFell', { pct: Math.round((1 - now.netProfit! / first.netProfit!) * 100), year: first.year })
+    } else if (f.years.length >= 2 && f.years.every((y) => (y.netProfit ?? -1) > 0)) {
       yes('profitable', { count: f.years.length })
     }
     if (now.equityRatio !== null) {
       const pct = Math.round(now.equityRatio * 100)
       if (now.equityRatio < 0) no('negativeEquity')
       else if (now.equityRatio < R.equityThin) no('thinEquity', { pct })
-      else if (now.equityRatio >= R.equityStrong) yes('strongEquity', { pct })
+      else if (equityMelted && first) {
+        no('equityMelted', { from: Math.round(first.equityRatio! * 100), to: pct, year: first.year })
+      } else if (now.equityRatio >= R.equityStrong) yes('strongEquity', { pct })
+    }
+    if (now.cashCover !== null && now.cashCover < R.cashToShortDebt) {
+      no('cashShort', { pct: Math.round(now.cashCover * 100) })
     }
     if (before && before.year === now.year - 1 && before.currency === now.currency) {
       if (now.revenue !== null && before.revenue !== null && before.revenue > 0) {
@@ -137,6 +172,10 @@ export function dossierPoints(f: DossierFacts): DossierPoint[] {
     }
   }
 
+  if (f.freeZone && !f.ownersKnown) no('freeZone')
+  if (f.sectorGrade === 'C' || f.sectorGrade === 'D') no(f.sectorGrade === 'D' ? 'sectorD' : 'sectorC')
+  if (f.sectorOutlook === 'negative') no('sectorOutlook')
+
   const [grade, previous] = f.grades.map(gradeRank)
   if (grade === undefined) no('unrated')
   else if (previous !== undefined && grade >= 0 && previous >= 0) {
@@ -144,9 +183,11 @@ export function dossierPoints(f: DossierFacts): DossierPoint[] {
     else if (grade < previous) yes('upgraded')
   }
 
+  // A limit of the former method supports nothing until it is recalculated.
+  if (f.limitOutdated) no('oldLimit')
   if (f.requested !== null && f.recommended !== null) {
     if (f.requested > f.recommended) no('aboveRecommended')
-    else yes('withinRecommended')
+    else if (!f.limitOutdated) yes('withinRecommended')
   }
   return [...against, ...pro]
 }

@@ -163,7 +163,7 @@ Avtomatik qaror chegarasi (auto decision threshold): bayer bo‘yicha limit so�
 
 ### Tavsiya etilgan limit {#term-recommended-limit}
 
-(recommended limit) Model bayer hisoboti bo‘yicha hisoblagan limit.
+(recommended limit) Model hisoblagan limit: bayer kapitali ulushi, yetkazib beruvchilar oldidagi qarzi ulushi va reyting uchun yuqori chegaradan eng kichigi, yomonlashuvlar hisobga olingan holda.
 
 ### Tavsiya etilgan reyting {#term-recommended-grade}
 
