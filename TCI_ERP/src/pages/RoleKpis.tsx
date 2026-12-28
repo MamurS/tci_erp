@@ -3,6 +3,7 @@
 
 import { useTranslation } from 'react-i18next'
 import {
+  Radar,
   AlarmClock,
   CalendarClock,
   ClipboardList,
@@ -15,7 +16,6 @@ import {
   KeyRound,
   Lock,
   ShieldAlert,
-  TrendingDown,
   UserRoundSearch,
   Users,
   Wallet,
@@ -37,6 +37,8 @@ import { useLimitQueue, useRatingWorklist } from '../features/limits/workbench/a
 import { countByReason } from '../features/limits/workbench/model'
 import { useOverdueNotifications } from '../features/overdue/api'
 import { useAllPolicyPremium } from '../features/policies/premiumApi'
+import { useBuyerWatchlist } from '../features/limits/signals/api'
+import { awaits } from '../features/limits/signals/model'
 import { useCreditPortfolio, usePolicyPortfolio } from '../features/portfolio/api'
 import { useInsuranceRequests } from '../features/requests/api'
 import type { UserRole } from '../lib/roles'
@@ -87,6 +89,7 @@ function CreditKpis({ short = false }: { short?: boolean }) {
   const { t, i18n } = useTranslation()
   const queue = useLimitQueue()
   const book = useCreditPortfolio()
+  const signals = useBuyerWatchlist(!short)
   const q = queue.data ? creditQueueFigures(queue.data, new Date().toISOString()) : null
   const b = book.data ? creditBookFigures(book.data) : null
   return (
@@ -117,7 +120,7 @@ function CreditKpis({ short = false }: { short?: boolean }) {
             note={b?.reviewsOverdue ? t('dashboard.role.reviewsOverdue', { count: b.reviewsOverdue }) : null}
             bad
           />
-          <Tile to="/limits?view=monitoring" icon={TrendingDown} k="deteriorated" value={b?.deteriorated} />
+          <Tile to="/limits?view=signals" icon={Radar} k="signals" value={signals.data?.filter(awaits).length} bad />
           <OverdueTile />
         </>
       )}

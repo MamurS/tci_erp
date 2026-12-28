@@ -134,6 +134,7 @@ export function systemNote(task: Pick<Task, 'task_type' | 'params' | 'source_eve
         : { key: 'agenda.note.oecd_review_due_none', values: {} }
     case 'sanctions_match_review':
       return { key: 'agenda.note.sanctions_match_review', values: { count: num(p.matches) ?? 1 } }
+    case 'buyer_early_warning':
     case 'reinsurance_account_due':
     case 'reinsurance_payment_due':
     case 'reinsurance_treaty_ending':

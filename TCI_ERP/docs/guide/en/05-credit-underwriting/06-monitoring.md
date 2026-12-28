@@ -1,7 +1,7 @@
 ---
 id: credit-monitoring
 title: Monitoring, overdue accounts and revoking a limit
-roles: [credit_underwriter, commercial_underwriter, claims, sales]
+roles: [credit_underwriter, credit_analyst, commercial_underwriter, claims, sales]
 pages: ["/overdues", "/overdues/:id"]
 order: 6
 ---
@@ -17,6 +17,16 @@ A limit review, a worse grade, or an {{term:noa|overdue notification}} from the 
 3. Payment of the debt closes the notification as {{ui:overdues.statuses.resolved_paid}}, but does **not** reinstate the limit: the next limit is a fresh credit decision.
 4. If the debt is still unpaid when the waiting period ends, the notification becomes a claim.
 5. The risk has worsened — {{ui:limits.actions.revoke}}: a revocation reaches the policyholder at once, bypassing the commercial stage and the sales window.
+
+## Early signals
+
+{{ui:limits.views.signals}} lists buyers with active limits where something got worse: an open or repeated overdue account, a claim, an overdue amount in a declaration, a loss, falling revenue or equity, a downgrade, trouble in the group, a worse country or sector, several policyholders asking for more at once. All policies count, so it shows what no single policyholder knows.
+
+1. Press a row. On the left is what happened; each entry leads to its source.
+2. Choose the answer: {{ui:limits.signals.outcomes.keep.title}}, {{ui:limits.signals.outcomes.watch.title}} (name the day to look again) or {{ui:limits.signals.outcomes.cut.title}} — then the buyer's limits open and the decision is made there.
+3. Say why.
+
+The buyer comes back when something new happens or on the day you named. {{ui:limits.signals.levels.note}} needs no answer. “{{ui:limits.signals.levels.act}}” and “{{ui:limits.signals.levels.watch}}” open a task in the Agenda; the answer closes it. The credit underwriter answers; the credit analyst sees the same signals. A signal by itself changes no limit and forbids no decision.
 
 ## Result
 

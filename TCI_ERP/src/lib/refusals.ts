@@ -381,6 +381,12 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   // the working calendar and the decision term (0105)
   { fragment: 'limit_decision_days_invalid', key: 'limits.deadline.errors.daysServer' },
   { fragment: 'calendar_day_required', key: 'limits.deadline.errors.dayRequired' },
+  // early warning (0132)
+  { fragment: 'signals_note_required', key: 'limits.signals.errors.note' },
+  { fragment: 'signals_date_required', key: 'limits.signals.errors.date' },
+  { fragment: 'signals_date_range', key: 'limits.signals.errors.dateRange' },
+  { fragment: 'signals_changed', key: 'limits.signals.errors.changed' },
+  { fragment: 'signals_none', key: 'limits.signals.errors.none' },
   // demo data is a world of its own; sector grades are shared (0096)
   { fragment: 'demo_shared_write', key: 'demo.errors.sharedWrite' },
   { fragment: 'demo_name_reserved', key: 'demo.errors.nameReserved' },

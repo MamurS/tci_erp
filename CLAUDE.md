@@ -254,6 +254,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
 | credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
 | hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — proposed, awaiting the owner | Buxgalteriya uchun; To‘lovchi STIRi — proposed, awaiting the owner |
+| early signals (0132) | **Ранние сигналы**; Срочно / Наблюдать / К сведению; Лимиты оставить, Наблюдать, Уменьшить или отозвать — proposed, awaiting the owner | Dastlabki belgilar; Shoshilinch / Kuzatish / Ma’lumot uchun — proposed, awaiting the owner |
 | letters to clients (0130) | **Письма клиентам**; Письма на почту, Обо всех уведомлениях / О важном / Только о срочном — proposed, awaiting the owner | Mijozlarga xatlar; Pochtaga xatlar — proposed, awaiting the owner |
 | premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — proposed, awaiting the owner | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — proposed, awaiting the owner |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
@@ -1545,6 +1546,12 @@ itself.
   made of as bars, larger type on paper, blocks that stack on a phone. FIX
   riding along: the company's name and the date were white on a pale header, on
   screen and in the PDF. `e2e/shell/report.spec.ts`
+- [x] Early signals (migrations 0131–0133, 2026-12-28): the buyers under cover
+  that got worse, across all policies, found from what the system already holds;
+  the underwriter answers keep / watch / reduce, and a buyer comes back only for
+  something new or on the day named — «Ранние сигналы» of «Кредитные лимиты»,
+  an Agenda task, the dashboard. See **Early signal rules** below.
+  `tests/db/early_warning.sql`, `e2e/shell/signals.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3987,6 +3994,27 @@ limit of the last creditable score (75). Sanctions and the cover rules refuse.
 the rating card and the buyer dossier say to calculate again, and it never
 counts «for» a request. SQL does not know this: before auto decisions (0061)
 are switched on, every buyer with an ADT must be rated again.
+
+### Early signal rules (migrations 0131–0133)
+
+**It informs, it never refuses.** No limit, decision, rating or auto decision
+reads a signal (asserted in 0132).
+
+**Derived, never stored.** `buyer_signals_of` reads the facts at every call; the
+only record is the answer, an event `buyer.signals_reviewed` in the append-only
+stream. A signal carries the MARKS of its facts (`overdue:<id>`); it is new while
+the last answer has not seen one of them, or once the day named has come. An
+answer names the marks shown, and is refused if another appeared meanwhile.
+
+**Levels**: «act» with any signal of weight 3 or a sum of 5, «watch» from 2, else
+«for information», which asks for no answer and opens no task. Thresholds are
+those of the buyer dossier (`DOSSIER_RULES`); statements are compared only in one
+currency, consecutive years, whole units.
+
+**The underwriter answers** (the limit is theirs); the analyst and admin read.
+«Reduce or revoke» records the intent and opens the buyer's limits: the decision
+itself is made there, by the ordinary rules. A new signal goes into the function,
+`SIGNAL_KEYS` and three locales together (`limits/signals/model.test.ts`).
 
 ### Exchange rate rules (migration 0127)
 

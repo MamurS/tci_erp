@@ -1,6 +1,6 @@
 /**
  * «Кредитные лимиты» — the credit underwriter's workbench: the portfolio
- * overview, the decision queue, the in-force register, monitoring,
+ * overview, the decision queue, the in-force register, early signals, monitoring,
  * corporate groups against their caps, and the caller's own
  * authority, as views of one section (?view=). Sales and commercial
  * underwriting see the queue and the register only (views.ts).
@@ -16,6 +16,8 @@ import { useCreditPortfolio } from '../../portfolio/api'
 import { CreditBookFigures } from '../../portfolio/BookFigures'
 import { useOverdueNotifications } from '../../overdue/api'
 import { LimitsPage } from '../LimitsPage'
+import { useBuyerWatchlist } from '../signals/api'
+import { awaits } from '../signals/model'
 import { useGroupLimitStatus, useLimitQueue } from './api'
 import { REVIEW_WINDOW_DAYS, groupsAtRisk, ratingDeteriorated, reviewsDueOrOverdue } from './model'
 import { isCreditDesk, limitViewsFor, movedToRatings, parseLimitView } from './views'
@@ -26,6 +28,7 @@ const CreditPortfolioPage = lazy(() =>
 )
 const InForceView = lazy(() => import('./InForceView').then((m) => ({ default: m.InForceView })))
 const MonitoringView = lazy(() => import('./MonitoringView').then((m) => ({ default: m.MonitoringView })))
+const SignalsView = lazy(() => import('../signals/SignalsView').then((m) => ({ default: m.SignalsView })))
 const GroupsView = lazy(() => import('./GroupsView').then((m) => ({ default: m.GroupsView })))
 const AutoDecisionsView = lazy(() =>
   import('./AutoDecisionsView').then((m) => ({ default: m.AutoDecisionsView })),
@@ -44,6 +47,7 @@ export function LimitsSection() {
   const portfolio = useCreditPortfolio()
   const groups = useGroupLimitStatus(desk)
   const noas = useOverdueNotifications()
+  const watched = useBuyerWatchlist(limitViewsFor(roles).includes('signals'))
 
   const rows = portfolio.data ?? []
   const monitoringCount = desk
@@ -56,6 +60,7 @@ export function LimitsSection() {
   const counts: Partial<Record<LimitView, number>> = {
     queue: desk ? queue.data?.length : undefined,
     inforce: portfolio.data?.length,
+    signals: watched.data?.filter(awaits).length,
     monitoring: desk && (portfolio.data || noas.data) ? monitoringCount : undefined,
   }
 
@@ -84,6 +89,8 @@ export function LimitsSection() {
         return <CreditPortfolioPage />
       case 'inforce':
         return <InForceView />
+      case 'signals':
+        return <SignalsView />
       case 'monitoring':
         return <MonitoringView />
       case 'groups':
