@@ -1551,7 +1551,11 @@ itself.
   the underwriter answers keep / watch / reduce, and a buyer comes back only for
   something new or on the day named — «Ранние сигналы» of «Кредитные лимиты»,
   an Agenda task, the dashboard. See **Early signal rules** below.
-  `tests/db/early_warning.sql`, `e2e/shell/signals.spec.ts`
+  `tests/db/early_warning.sql`, `e2e/shell/signals.spec.ts`. **Canonical:
+  0131–0133 applied 2026-12-28** before merge (ledger texts md5-identical to the
+  files; functions identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback, counts unchanged). The two demo buyers of
+  0133 were not added there: the older demo book has no second USD policy
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
