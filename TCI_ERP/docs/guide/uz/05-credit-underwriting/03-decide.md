@@ -18,6 +18,18 @@ Limit so‘rovi kredit qarorini kutmoqda.
 4. {{ui:limits.actions.decide}}. Agar UZS dagi summa reyting diapazoni uchun vakolatingizdan yuqori bo‘lsa, qaror yozilmaydi: tizim {{ui:limits.validation.send}} ni taklif qiladi ({{link:credit-authority}} ga qarang).
 5. Agar qaror {{term:group-limit|guruh limitidan}} oshsa, so‘rov {{ui:limits.statuses.escalated}} holatiga o‘tadi, kredit bo‘limi esa vazifa oladi.
 
+## So‘rovsiz limit belgilash
+
+Bayerni o‘zingiz qayta ko‘rib chiqsangiz, so‘rov kerak emas.
+
+1. Bayer kartasida {{ui:entities.actions.setLimit}} tugmasini yoki {{ui:entities.tabs.limits}} bo‘limida polis qatoridagi {{ui:limits.set.change}} tugmasini bosing.
+2. Sug‘urtalanuvchi va polisni tanlang. Polis bo‘yicha ochiq so‘rov bo‘lsa, qaror shu so‘rov bo‘yicha qabul qilinadi: shakl sizni o‘sha yerga olib boradi.
+3. Yangi limit, to‘lov muddati, amal qilish muddati va sababni kiriting. O‘ngda amaldagi va tavsiya etilgan limit, vakolatingiz, guruh limiti va bayer haqidagi ma’lumotlar turadi.
+4. Vakolat doirasida limit darhol belgilanadi; undan yuqorisi uchun {{ui:limits.validation.send}}. Yuqori turuvchi hamkasb rad etsa, amaldagi limit o‘zgarmaydi.
+5. Shu yerda amaldagi limitni bekor qilish ham mumkin: {{ui:limits.actions.revoke}}.
+
+Tarixda bunday qaror «{{ui:limits.set.ownInitiative}}» deb belgilanadi. Sug‘urtalanuvchi so‘rovni emas, limitning o‘zini ko‘radi.
+
 ## Natija
 
 Qaror o‘zgarmaydi: yangi qaror oldingisini almashtiradi, butun tarix ko‘rinadi. Tasdiqlash tijorat bosqichi va sotuv oynasiga ketadi; rad etish — darhol.

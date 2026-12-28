@@ -500,8 +500,8 @@ export function DecisionForm({
 }
 
 /** Conditions of the cover: the standard ones added by a press and then
- * worded as needed, or one of one's own. */
-function Conditions({
+ * worded as needed, or one of one's own. Shared with «Задать лимит». */
+export function Conditions({
   conditions,
   onChange,
 }: {

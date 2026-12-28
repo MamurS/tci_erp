@@ -39,6 +39,8 @@ export interface CreditLimitRequest {
    * (migration 0019); null for standalone in-force requests. */
   insurance_request_id: string | null
   requested_by: string
+  /** 0134: set by the credit underwriter, not asked for by anyone. */
+  own_initiative?: boolean
   submitted_at: string | null
   /** 0105: decide by this day; null while nobody can decide yet. */
   decision_due_on?: string | null

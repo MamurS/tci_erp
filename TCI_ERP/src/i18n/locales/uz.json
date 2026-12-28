@@ -3024,6 +3024,48 @@
         "changed": "Oyna ochiqligida bayerda yangi belgi paydo bo‘ldi. Oynani yopib, qayta oching.",
         "none": "Bu bayerda hozir belgilar yo‘q."
       }
+    },
+    "set": {
+      "title": "Kredit limitini belgilash",
+      "policy": "Sug‘urtalanuvchi va polis",
+      "otherPolicy": "Boshqa polisni topish: sug‘urtalanuvchi yoki raqam",
+      "noLimit": "Limit yo‘q",
+      "noPolicies": "Amaldagi polislar yo‘q",
+      "noPoliciesHint": "Limit sug‘urtalanuvchining amaldagi polisi bo‘yicha belgilanadi.",
+      "openRequest": "Ochiq so‘rov",
+      "openRequestNote": "Bu polis bo‘yicha {{amount}} miqdoridagi so‘rov qaror kutmoqda. Qaror shu so‘rov bo‘yicha qabul qilinadi.",
+      "toRequest": "So‘rovni ochish",
+      "sanctionsPending": "Sanksiyalar ro‘yxati bilan ehtimoliy moslik bor. Limit u ko‘rib chiqilgandan keyin belgilanadi.",
+      "toSanctions": "Sanksiyalarni ochish",
+      "amount": "Yangi limit",
+      "termsHint": "Polis bo‘yicha ko‘pi bilan {{days}} kun.",
+      "reason": "Sababi",
+      "reasonHint": "So‘rov yo‘q, shuning uchun sabab qaror tarixida qoladi.",
+      "missing": "Qoldi:",
+      "need": {
+        "amount": "limit summasi",
+        "terms": "to‘lov muddati ko‘pi bilan {{days}} kun",
+        "reason": "sabab"
+      },
+      "do": {
+        "set": "{{amount}} belgilash",
+        "raise": "{{amount}} gacha oshirish",
+        "lower": "{{amount}} gacha kamaytirish",
+        "renew": "{{amount}} limitni uzaytirish"
+      },
+      "change": "O‘zgartirish",
+      "ownInitiative": "Anderrayter tashabbusi bilan",
+      "emptyHint": "Polisni tanlang va limit belgilang.",
+      "revokeTitle": "Limitni bekor qilish",
+      "revokeNote": "Bugundan boshlab bu bayerga polis bo‘yicha yangi yuklamalar qoplanmaydi. Sug‘urtalanuvchi darhol xabardor bo‘ladi.",
+      "errors": {
+        "policy": "Limit faqat amaldagi polis bo‘yicha belgilanadi.",
+        "holder": "Sug‘urtalanuvchi o‘z polisi bo‘yicha bayer bo‘la olmaydi.",
+        "amount": "Noldan katta limit summasini kiriting.",
+        "reason": "Limit nima uchun belgilanishini yozing.",
+        "terms": "To‘lov muddati polis ruxsat berganidan uzun.",
+        "origin": "So‘rovni kim berganini o‘zgartirib bo‘lmaydi."
+      }
     }
   },
   "entities": {
@@ -3119,7 +3161,8 @@
       "KZ": "Qozog‘iston tashkilotining BIN raqami 12 ta raqamdan iborat."
     },
     "actions": {
-      "setRating": "Reyting belgilash"
+      "setRating": "Reyting belgilash",
+      "setLimit": "Limit belgilash"
     }
   },
   "access": {

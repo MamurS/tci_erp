@@ -48,6 +48,9 @@ export function canDecideAs(status: LimitRequestStatus, roles: readonly UserRole
   return hasRole(roles, 'credit_underwriter')
 }
 
+/** 0134: who sets a buyer's limit on a policy without a request. */
+export const maySetLimit = (roles: readonly UserRole[]): boolean => hasRole(roles, 'credit_underwriter')
+
 /** Sales, commercial and credit underwriting may raise limit requests. */
 export function canCreateRequest(roles: readonly UserRole[]): boolean {
   return hasRole(roles, 'sales', 'commercial_underwriter', 'credit_underwriter')

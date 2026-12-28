@@ -181,6 +181,13 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'adt_block_reason', key: 'limits.adt.errors.blockReason' },
   // four eyes and the acting role (0063). The four-eyes texts come from
   // tci.limit_four_eyes_refusal, raised as '%' by each function that asks it.
+  // a limit set without a request (0134)
+  { fragment: 'own_limit_policy', key: 'limits.set.errors.policy' },
+  { fragment: 'own_limit_holder', key: 'limits.set.errors.holder' },
+  { fragment: 'own_limit_amount', key: 'limits.set.errors.amount' },
+  { fragment: 'own_limit_reason', key: 'limits.set.errors.reason' },
+  { fragment: 'own_limit_terms', key: 'limits.set.errors.terms' },
+  { fragment: 'limit_request_origin', key: 'limits.set.errors.origin' },
   { fragment: 'four_eyes_own_request', key: 'limits.errors.fourEyesOwnRequest' },
   { fragment: 'four_eyes_own_credit_decision', key: 'limits.errors.fourEyesOwnCredit' },
   { fragment: 'only credit underwriting may take a request into review', key: 'limits.errors.reviewCreditOnly' },

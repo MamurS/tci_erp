@@ -3024,6 +3024,48 @@
         "changed": "A new signal appeared while the form was open. Close it and open it again.",
         "none": "This buyer has no signals now."
       }
+    },
+    "set": {
+      "title": "Set a credit limit",
+      "policy": "Policyholder and policy",
+      "otherPolicy": "Find another policy: policyholder or number",
+      "noLimit": "No limit",
+      "noPolicies": "No active policies",
+      "noPoliciesHint": "A limit is set on an active policy of a policyholder.",
+      "openRequest": "Open request",
+      "openRequestNote": "A request for {{amount}} on this policy is already waiting for a decision. Decide it there.",
+      "toRequest": "Open the request",
+      "sanctionsPending": "There is a possible sanctions match. The limit can be set once it is resolved.",
+      "toSanctions": "Open sanctions",
+      "amount": "New limit",
+      "termsHint": "The policy allows up to {{days}} days.",
+      "reason": "Why",
+      "reasonHint": "Nobody asked for this limit, so the reason stays in the decision history.",
+      "missing": "Still needed:",
+      "need": {
+        "amount": "the limit amount",
+        "terms": "payment terms of at most {{days}} days",
+        "reason": "the reason"
+      },
+      "do": {
+        "set": "Set {{amount}}",
+        "raise": "Raise to {{amount}}",
+        "lower": "Lower to {{amount}}",
+        "renew": "Extend {{amount}}"
+      },
+      "change": "Change",
+      "ownInitiative": "Underwriter's initiative",
+      "emptyHint": "Choose a policy and set a limit.",
+      "revokeTitle": "Revoke the limit",
+      "revokeNote": "New shipments to this buyer under the policy are not covered from today. The policyholder is told at once.",
+      "errors": {
+        "policy": "A limit is set on an active policy only.",
+        "holder": "The policyholder cannot be a buyer under its own policy.",
+        "amount": "Enter a limit above zero.",
+        "reason": "Say why the limit is set.",
+        "terms": "The payment terms are longer than the policy allows.",
+        "origin": "Who raised a request cannot be changed."
+      }
     }
   },
   "entities": {
@@ -3119,7 +3161,8 @@
       "KZ": "A company in Kazakhstan has a 12-digit number (BIN)."
     },
     "actions": {
-      "setRating": "Set rating"
+      "setRating": "Set rating",
+      "setLimit": "Set limit"
     }
   },
   "access": {

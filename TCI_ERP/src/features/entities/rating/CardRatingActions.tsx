@@ -1,10 +1,10 @@
 /**
- * «Задать рейтинг» and «Установить ADT» in the company card's header (owner,
- * 2026-12-28): the analyst's two tools open over whatever tab is being read.
- * Offered to whoever may rate and set an ADT; the database decides.
+ * The tools in the company card's header (owner, 2026-12-28), open over
+ * whatever tab is being read: the analyst sets the rating and the ADT, the
+ * credit underwriter the limit. The database decides.
  */
 
-import { Gauge, Zap } from 'lucide-react'
+import { Gauge, ShieldCheck, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
@@ -15,6 +15,8 @@ import { useGradeScale } from '../../../lib/gradeScale'
 import { SetAdtModal } from '../../limits/AdtSection'
 import { canSetAdt } from '../../limits/adt'
 import { useBuyerAdtState } from '../../limits/adtApi'
+import { maySetLimit } from '../../limits/machine'
+import { SetLimitStudio } from '../../limits/SetLimitStudio'
 import { mayRate } from '../access'
 import { useStatements } from '../api'
 import { sortChronological } from '../financials/analysis'
@@ -29,6 +31,7 @@ export function CardRatingActions({ entityId }: { entityId: string }) {
     <>
       {mayRate(roles) && <SetRating entityId={entityId} />}
       {canSetAdt(roles) && <SetAdt entityId={entityId} />}
+      {maySetLimit(roles) && <SetLimit entityId={entityId} />}
     </>
   )
 }
@@ -66,6 +69,31 @@ function SetRating({ entityId }: { entityId: string }) {
           bands={bands}
           locale={i18n.resolvedLanguage ?? 'en'}
           onClose={() => setOpen(false)}
+        />
+      )}
+    </>
+  )
+}
+
+/** The underwriter's tool: a limit on one of the policies (0134). */
+function SetLimit({ entityId }: { entityId: string }) {
+  const { t } = useTranslation()
+  const [, setParams] = useSearchParams()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>
+        <ShieldCheck aria-hidden />
+        {t('entities.actions.setLimit')}
+      </Button>
+      {open && (
+        <SetLimitStudio
+          entityId={entityId}
+          onClose={() => setOpen(false)}
+          onDone={() => {
+            setOpen(false)
+            setParams({ tab: 'limits' }, { replace: true })
+          }}
         />
       )}
     </>

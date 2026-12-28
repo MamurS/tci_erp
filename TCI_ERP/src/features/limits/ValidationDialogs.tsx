@@ -28,7 +28,8 @@ function names(people: readonly PersonRef[]): string {
 }
 
 export interface SendForValidationProps {
-  requestId: string
+  /** Null: a limit set on one's own initiative has no request yet (0134). */
+  requestId: string | null
   stream: AuthorityScope
   band: GradeBand
   amount: number | null
