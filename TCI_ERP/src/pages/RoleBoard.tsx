@@ -259,7 +259,7 @@ function EarlySignals() {
   const query = useBuyerWatchlist()
   return (
     <ListPanel
-      title={t('limits.views.signals')}
+      title={t('agenda.taskTypes.buyer_early_warning')}
       to="/limits?view=signals"
       query={query}
       empty={t('limits.signals.empty')}
