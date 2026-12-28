@@ -2250,13 +2250,14 @@
     },
     "views": {
       "overview": "Overview",
-      "queue": "Decision queue",
+      "queue": "Queue",
       "inforce": "Active limits",
       "signals": "Signals",
       "monitoring": "Monitoring",
       "groups": "Groups",
-      "authority": "My authority",
-      "auto": "Auto decisions"
+      "authority": "Authority",
+      "auto": "Auto decisions",
+      "debt": "Debt"
     },
     "workbench": {
       "queue": {
@@ -2802,7 +2803,8 @@
       "thisDecision": "This decision",
       "decided": "Active decision",
       "ofRequested": "{{pct}}% of requested",
-      "noDecision": "No decision yet."
+      "noDecision": "No decision yet.",
+      "owed": "Debt"
     },
     "meters": {
       "authority": "Your authority · rating band {{band}}",
@@ -2873,8 +2875,13 @@
         "sectorC": "Weak sector: grade C",
         "sectorD": "Weak sector: grade D",
         "sectorOutlook": "Negative sector outlook",
-        "oldLimit": "The recommended limit comes from the former method: calculate the rating again"
-      }
+        "oldLimit": "The recommended limit comes from the former method: calculate the rating again",
+        "debtOverLimit": "Owes more than the limit on policies: {{count}}",
+        "limitUnused": "Uses only {{pct}}% of the limits in force"
+      },
+      "debt": "Debt",
+      "debtOn": "as of {{date}}",
+      "debtNone": "not reported"
     },
     "chooseOutcome": "Choose the outcome first.",
     "assessmentHint": "The buyer's current rating by default: it sets which of your authorities applies.",
@@ -2982,7 +2989,7 @@
         "overdue_open": "Overdue",
         "claim_open": "Claim",
         "overdue_repeat": "Repeated overdues",
-        "overdue_declared": "Overdue in a declaration",
+        "overdue_declared": "Past due, reported by the policyholder",
         "negative_equity": "Negative equity",
         "loss": "Loss",
         "equity_fell": "Equity shrank",
@@ -2995,13 +3002,14 @@
         "group_trouble": "Trouble in the group",
         "sector_down": "Sector got worse",
         "country_worse": "Country got worse",
-        "demand": "More cover asked"
+        "demand": "More cover asked",
+        "debt_over_limit": "Debt over the limit"
       },
       "points": {
         "overdue_open": "Open overdue accounts: {{count}}, the oldest {{days}} days",
         "claim_open": "Claims in progress: {{count}}",
         "overdue_repeat": "Overdue accounts within a year: {{count}}",
-        "overdue_declared": "Policyholders declared overdue amounts: {{amount}}",
+        "overdue_declared": "Policyholders reported amounts past due: {{amount}}",
         "negative_equity": "Negative equity in {{year}}",
         "loss": "Loss in {{year}}",
         "equity_fell": "Equity shrank from {{from}}% to {{to}}% of assets",
@@ -3015,7 +3023,8 @@
         "group_trouble": "Overdue account or claim in the group: {{name}}",
         "sector_down": "Sector grade lowered: {{from}} → {{to}}",
         "country_worse": "Country risk category: {{from}} → {{to}}",
-        "demand": "Policyholders asking for a higher limit at once: {{count}}"
+        "demand": "Policyholders asking for a higher limit at once: {{count}}",
+        "debt_over_limit": "Debt over the limit on {{count}} policies, by {{amount}}"
       },
       "errors": {
         "note": "Say why you decided so.",
@@ -3065,7 +3074,8 @@
         "reason": "Say why the limit is set.",
         "terms": "The payment terms are longer than the policy allows.",
         "origin": "Who raised a request cannot be changed."
-      }
+      },
+      "owes": "owes {{amount}}"
     }
   },
   "entities": {
@@ -5038,7 +5048,8 @@
       "overdues": "Overdue accounts",
       "claims": "Claims",
       "contracts": "Contracts",
-      "offers": "Offers"
+      "offers": "Offers",
+      "debt": "Buyers’ debt"
     },
     "policies": {
       "title": "My policies",
@@ -5372,7 +5383,8 @@
       "limits": "Search by buyer, policy, amount or status — separate terms with commas",
       "overdues": "Search by buyer, amount or status — separate terms with commas",
       "claims": "Search by claim number, buyer, policy or status — separate terms with commas",
-      "declarations": "Search by period, policy, amount or status — separate terms with commas"
+      "declarations": "Search by period, policy, amount or status — separate terms with commas",
+      "debt": "Search by buyer, policy or currency — separate terms with commas"
     },
     "notices": {
       "title": "Notifications",
@@ -5559,6 +5571,11 @@
         "title": "Statement {{number}} awaits your answer",
         "hint": "Premium account as at {{date}}: agree or say what differs",
         "action": "Answer"
+      },
+      "debtReport": {
+        "title": "Report what your buyers owe",
+        "hint": "Policy {{policy}}: the debts as of {{date}} or later",
+        "action": "Report"
       }
     },
     "list": {
@@ -5604,6 +5621,15 @@
       "refused_one": "{{count}} request not accepted",
       "refused_other": "{{count}} requests not accepted",
       "matchFailed": "The buyers could not be checked against the registry. Try again."
+    },
+    "debt": {
+      "title": "Buyers’ debt",
+      "subtitle": "What your buyers owe you now and how much of each limit is taken up.",
+      "report": "Report debts",
+      "sent": "Sent to the insurer",
+      "due": "Please report what your buyers owe as of {{date}} or later",
+      "empty": "No buyers with limits yet",
+      "emptyHint": "Once your policy has limits, you will see here how much of them is used."
     }
   },
   "declarations": {
@@ -8987,7 +9013,8 @@
       "reinsurance": "Reinsurance",
       "reserves": "Reserves",
       "tariff": "Pricing",
-      "receivables": "Premium accounts"
+      "receivables": "Premium accounts",
+      "debt": "Buyers’ debt"
     },
     "admin": {
       "title": "Demo data",
@@ -10448,5 +10475,69 @@
       "footer": "This e-mail was sent automatically. You can choose in the portal what we write to you about.",
       "settings": "E-mail settings"
     }
+  },
+  "debt": {
+    "hint": "What buyers owe now, as policyholders report it, and how much of the limit it takes up.",
+    "enter": "Enter debts",
+    "silent": "No recent report",
+    "noCover": "No cover",
+    "over": "over by {{amount}}",
+    "pastDue": "{{amount}} past due",
+    "underDl": "discretionary limit",
+    "filter": "What to show",
+    "filters": {
+      "all": "All",
+      "over": "Over the limit",
+      "high": "Nearly full",
+      "low": "Hardly used",
+      "overdue": "Past due",
+      "silent": "No recent report"
+    },
+    "columns": {
+      "limit": "Limit",
+      "owed": "Debt",
+      "used": "Used",
+      "asOf": "As of"
+    },
+    "totals": {
+      "debt": "Owed by buyers",
+      "used": "Limits used",
+      "usedNote": "where the debt is known",
+      "over": "Over the limits",
+      "overdue": "Of it past due"
+    },
+    "empty": "No debts reported yet",
+    "emptyHint": "Buyers with limits and the amounts policyholders report in the portal appear here. You can also enter a policyholder's list yourself.",
+    "form": {
+      "title": "What buyers owe",
+      "description": "How much each buyer owes for shipments on the chosen day.",
+      "asOf": "As of",
+      "filled": "{{count}} of {{of}} filled in",
+      "send": "Send to the insurer",
+      "save": "Save",
+      "restZero": "The others owe nothing",
+      "listHint": "Copy buyers, registration numbers, debts and past-due amounts from Excel. The order of columns does not matter.",
+      "fill_one": "Fill in {{count}} row",
+      "fill_other": "Fill in {{count}} rows",
+      "unknown_one": "{{count}} buyer is not in the registry — the row was left out",
+      "unknown_other": "{{count}} buyers are not in the registry — the rows were left out",
+      "overdue": "Of it past due",
+      "last": "last time {{amount}}",
+      "aboveLimit": "over the limit",
+      "problems": {
+        "overdueMore": "more than the whole debt",
+        "overdueAlone": "enter the whole debt"
+      },
+      "noBuyers": "This policy has no buyers yet: add them below or paste a list.",
+      "add": "Add a buyer",
+      "emptyNote": "Buyers left empty stay without a figure for this date: a zero is never assumed."
+    },
+    "errors": {
+      "policy": "Debts are reported on a policy in force.",
+      "day": "The date must be no later than today and no older than a year.",
+      "amounts": "Check the amounts: the past-due part cannot exceed the debt."
+    },
+    "grew": "Up since last time by",
+    "fell": "Down since last time by"
   }
 }

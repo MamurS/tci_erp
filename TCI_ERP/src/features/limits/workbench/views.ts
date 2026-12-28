@@ -14,6 +14,8 @@ export const LIMIT_VIEWS = [
   'overview',
   'queue',
   'inforce',
+  // What the buyers owe today (0135)
+  'debt',
   // Early warning (0132): buyers under cover that got worse
   'signals',
   'monitoring',
@@ -25,9 +27,9 @@ export const LIMIT_VIEWS = [
 ] as const
 export type LimitView = (typeof LIMIT_VIEWS)[number]
 
-const SHARED_VIEWS: readonly LimitView[] = ['queue', 'inforce']
+const SHARED_VIEWS: readonly LimitView[] = ['queue', 'inforce', 'debt']
 
-const ANALYST_VIEWS: readonly LimitView[] = ['signals', 'monitoring', 'inforce', 'groups']
+const ANALYST_VIEWS: readonly LimitView[] = ['signals', 'monitoring', 'inforce', 'debt', 'groups']
 
 /** Credit underwriting and admin see the whole workbench. */
 export function isCreditDesk(roles: readonly UserRole[]): boolean {

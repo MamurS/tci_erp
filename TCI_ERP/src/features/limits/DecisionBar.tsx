@@ -22,20 +22,23 @@ export interface DecisionBarProps {
   recommended: number | null
   /** The limit in force on this scope today, same currency (null: none). */
   current: number | null
+  /** What the buyer owes today by the policyholder's last report. */
+  owed?: number | null
   /** The decision: being typed (live) or taken. `declined` draws no bar. */
   decision: { amount: number | null; outcome: 'approved' | 'partial' | 'declined' | null; live: boolean } | null
 }
 
-type RowKey = 'requested' | 'recommended' | 'current' | 'decision'
+type RowKey = 'requested' | 'recommended' | 'current' | 'owed' | 'decision'
 
 const BAR: Record<RowKey, string> = {
   requested: 'bg-slate-300',
   recommended: 'border-2 border-dashed border-sky-500 bg-sky-50',
   current: 'bg-slate-500',
+  owed: 'bg-warn-500',
   decision: 'bg-accent-600',
 }
 
-export function DecisionBar({ currency, requested, recommended, current, decision }: DecisionBarProps) {
+export function DecisionBar({ currency, requested, recommended, current, owed = null, decision }: DecisionBarProps) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const declined = decision?.outcome === 'declined'
@@ -44,12 +47,14 @@ export function DecisionBar({ currency, requested, recommended, current, decisio
     requested,
     recommended,
     current,
+    owed,
     decision: decided,
   })
   const rows: { key: RowKey; label: string; value: number | null; note?: string }[] = [
     ...(requested !== null ? [{ key: 'requested' as const, label: t('limits.bar.requested'), value: requested }] : []),
     { key: 'recommended', label: t('limits.bar.recommended'), value: recommended },
     ...(current !== null ? [{ key: 'current' as const, label: t('limits.bar.current'), value: current }] : []),
+    ...(owed !== null ? [{ key: 'owed' as const, label: t('limits.bar.owed'), value: owed }] : []),
     ...(decision
       ? [
           {

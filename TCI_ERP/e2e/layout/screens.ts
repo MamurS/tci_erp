@@ -39,6 +39,7 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/portal': { role: 'client' },
   '/portal/policies': { role: 'client' },
   '/portal/limits': { role: 'client' },
+  '/portal/debt': { skip: 'PENDING (0135): not in the recorded fixtures; e2e/shell/debt.spec.ts opens it at 1440 and 390 px' },
   '/portal/declarations': { role: 'client' },
   '/portal/premium': { role: 'client' },
   '/portal/overdues': { role: 'client' },

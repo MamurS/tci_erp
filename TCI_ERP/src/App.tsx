@@ -94,6 +94,7 @@ const portal = () => import('./features/portal')
 const PortalShell = lazyPage(portal, 'PortalShell')
 const PortalHomePage = lazyPage(portal, 'PortalHomePage')
 const PortalPoliciesPage = lazyPage(portal, 'PortalPoliciesPage')
+const PortalDebtPage = lazyPage(portal, 'PortalDebtPage')
 const PortalLimitsPage = lazyPage(portal, 'PortalLimitsPage')
 const PortalDeclarationsPage = lazyPage(portal, 'PortalDeclarationsPage')
 const PortalPremiumPage = lazyPage(portal, 'PortalPremiumPage')
@@ -152,6 +153,7 @@ export default function App() {
               <Route index element={<PortalHomePage />} />
               <Route path="policies" element={<PortalPoliciesPage />} />
               <Route path="limits" element={<PortalLimitsPage />} />
+              <Route path="debt" element={<PortalDebtPage />} />
               <Route path="declarations" element={<PortalDeclarationsPage />} />
               <Route path="premium" element={<PortalPremiumPage />} />
               <Route path="premium/statements/:statementId" element={<PortalStatementPage />} />

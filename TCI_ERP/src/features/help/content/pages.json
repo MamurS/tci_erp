@@ -545,5 +545,13 @@
     "client"
    ]
   }
+ ],
+ "/portal/debt": [
+  {
+   "id": "portal-debt",
+   "roles": [
+    "client"
+   ]
+  }
  ]
 }

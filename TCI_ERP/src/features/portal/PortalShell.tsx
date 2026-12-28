@@ -15,7 +15,7 @@ import { TourHost } from '../tour/TourHost'
 import { useNewVersion } from '../../lib/useNewVersion'
 import { DemoBanner, useDemoModeTabSync } from '../demo'
 import { useTranslation } from 'react-i18next'
-import { AlarmClock, CircleUserRound, ClipboardList, FileCheck2, FileText, FileWarning, Handshake, House, Inbox, LogOut, Menu, ShieldCheck, Wallet, X } from 'lucide-react'
+import { AlarmClock, CircleUserRound, ClipboardList, FileCheck2, FileText, FileWarning, Handshake, House, Inbox, LogOut, Menu, Scale, ShieldCheck, Wallet, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { useAuth } from '../../auth/AuthContext'
@@ -33,6 +33,7 @@ const ICONS: Record<string, LucideIcon> = {
   policies: FileText,
   limits: ShieldCheck,
   declarations: ClipboardList,
+  debt: Scale,
   premium: Wallet,
   overdues: AlarmClock,
   claims: FileWarning,

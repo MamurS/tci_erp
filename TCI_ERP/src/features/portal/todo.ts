@@ -12,6 +12,7 @@ export type TodoKind =
   | 'submissionAnswer'
   | 'declarationDisputed'
   | 'claimReady'
+  | 'debtReport'
   | 'declarationDraft'
   | 'premiumSoon'
 
@@ -50,6 +51,7 @@ export interface TodoFacts {
   }[]
   instalments: readonly { id: string; policy_id: string; due_date: string; outstanding: number; overdue: boolean; derived_status: string }[]
   statements: readonly { id: string; statement_number: string; status: string; period_to: string }[]
+  debtsDue: readonly { policy_id: string; policy_number: string; date: string }[]
   premiums: readonly { policy_id: string; policy_number: string; currency_code: string }[]
 }
 
@@ -62,6 +64,7 @@ export const TODO_ORDER: readonly TodoKind[] = [
   'submissionAnswer',
   'declarationDisputed',
   'claimReady',
+  'debtReport',
   'declarationDraft',
   'premiumSoon',
 ]
@@ -111,6 +114,8 @@ export function portalTodos(facts: TodoFacts, now: Date): PortalTodo[] {
       date: d.period_end,
     })
   }
+  for (const d of facts.debtsDue)
+    out.push({ id: `t-${d.policy_id}`, kind: 'debtReport', to: '/portal/debt', late: false, params: { policy: d.policy_number }, date: d.date })
   for (const c of facts.claimable)
     if (c.claimable_now && !c.claim_exists)
       out.push({

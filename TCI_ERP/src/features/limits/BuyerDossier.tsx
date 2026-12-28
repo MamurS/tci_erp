@@ -61,7 +61,7 @@ export function BuyerDossier({
     )
   }
 
-  const { overdues, openOverdues, claims, openClaims, decisions: past, years, points } = record
+  const { overdues, openOverdues, claims, openClaims, decisions: past, years, points, debt } = record
   const against = points.filter((p) => p.side === 'against')
   const pro = points.filter((p) => p.side === 'for')
   const exposureUzs = record.exposure?.exposure_uzs ?? null
@@ -91,6 +91,13 @@ export function BuyerDossier({
             .join(' · ')}
         >
           <HumanAmount value={Number(exposureUzs ?? 0)} decimals={1} /> UZS
+        </Fact>
+        <Fact
+          label={t('limits.dossier.debt')}
+          note={debt.asOf ? t('limits.dossier.debtOn', { date: formatDate(debt.asOf, locale) }) : t('limits.dossier.debtNone')}
+          tone={debt.overLimits > 0 ? 'neg' : undefined}
+        >
+          {debt.uzs === null ? EM_DASH : <><HumanAmount value={debt.uzs} decimals={1} /> UZS</>}
         </Fact>
         <Fact
           label={t('limits.dossier.overdues')}

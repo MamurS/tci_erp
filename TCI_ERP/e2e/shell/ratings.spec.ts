@@ -92,7 +92,7 @@ test('the underwriter keeps the limits and has no ratings section', async ({ bro
   test.skip(!loadFixture('credit'), 'no recorded fixtures')
   const { context, page } = await open(browser, 1440, ['credit_underwriter'], 'credit_underwriter', 'separate')
   await page.goto('/limits')
-  await expect(page.getByRole('tab', { name: /Очередь решений/ })).toBeVisible()
+  await expect(page.getByRole('tab', { name: /Очередь/ })).toBeVisible()
   await expect(page.locator('nav').getByRole('link', { name: 'Кредитные рейтинги' })).toHaveCount(0)
   await context.close()
 })

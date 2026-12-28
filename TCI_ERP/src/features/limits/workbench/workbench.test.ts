@@ -93,10 +93,10 @@ describe('limit views', () => {
     // the auto decisions stand with the ratings for whoever has that section
     expect(limitViewsFor(['admin'])).toEqual(LIMIT_VIEWS.filter((v) => v !== 'auto'))
     expect(limitViewsFor(['credit_analyst', 'credit_underwriter'])).toEqual(limitViewsFor(['admin']))
-    expect(limitViewsFor(['sales'])).toEqual(['queue', 'inforce'])
-    expect(limitViewsFor(['commercial_underwriter', 'sales'])).toEqual(['queue', 'inforce'])
+    expect(limitViewsFor(['sales'])).toEqual(['queue', 'inforce', 'debt'])
+    expect(limitViewsFor(['commercial_underwriter', 'sales'])).toEqual(['queue', 'inforce', 'debt'])
     // the credit analyst (0069): the analysis views, never the decision queue
-    expect(limitViewsFor(['credit_analyst'])).toEqual(['signals', 'monitoring', 'inforce', 'groups'])
+    expect(limitViewsFor(['credit_analyst'])).toEqual(['signals', 'monitoring', 'inforce', 'debt', 'groups'])
   })
 
   it('opens the requested view, an old ?tab= link on the queue, otherwise the first view', () => {

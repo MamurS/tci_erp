@@ -94,12 +94,15 @@ export interface PastedBuyer {
   registrationNumber: string | null
   amount: number | null
   days: number | null
+  /** Only where it was asked for. */
+  overdue?: number | null
 }
 
 const HEAD = {
+  overdue: /просроч|overdue|past.?due|kechik|muddati o/i,
   reg: /инн|стир|stir|бин|регистр|рег\. ?ном|reg|tax|vat|inn/i,
   days: /отсроч|срок|дн|days|terms|kun|muddat/i,
-  amount: /сумм|лимит|оборот|отгруз|реализ|amount|limit|turnover|sales|summa|aylanma/i,
+  amount: /сумм|лимит|оборот|долг|задолж|остат|сальдо|debt|owed|balance|outstanding|qarz|qoldiq|отгруз|реализ|amount|limit|turnover|sales|summa|aylanma/i,
   name: /наимен|назван|байер|покупат|организац|компан|name|buyer|company|debtor|bayer|tashkilot|nomi/i,
 }
 
@@ -109,18 +112,20 @@ const HEAD = {
  * first column with words; of the figures, a column of whole numbers up to
  * 365 beside a larger one is the days, a column of 8–14 unbroken digits
  * beside another figure column is the registration number, the rest is the
- * amount.
+ * amount. A list of debts has the past-due part in place of the days: a zero
+ * debt is a figure there, and the second figure column is what is past due.
  */
-export function pastedBuyers(text: string): PastedBuyer[] {
+export function pastedBuyers(text: string, kind: 'amounts' | 'debts' = 'amounts'): PastedBuyer[] {
+  const debts = kind === 'debts'
   const cells = pastedCells(text)
   if (!cells.length) return []
   const head = cells[0]!
   const isHead = cells.length > 1 && !head.some((c) => pastedFigure(c) !== null) && head.some((c) => Object.values(HEAD).some((re) => re.test(c)))
   const rows = isHead ? cells.slice(1) : cells
   const width = Math.max(...cells.map((r) => r.length))
-  const col: { name: number | null; reg: number | null; amount: number | null; days: number | null } = { name: null, reg: null, amount: null, days: null }
+  const col: Record<keyof typeof HEAD, number | null> = { overdue: null, name: null, reg: null, amount: null, days: null }
   if (isHead)
-    for (const what of ['reg', 'days', 'amount', 'name'] as const) {
+    for (const what of [debts ? 'overdue' : 'days', 'reg', 'amount', 'name'] as const) {
       const i = head.findIndex((c, at) => HEAD[what].test(c) && !Object.values(col).includes(at))
       if (i >= 0) col[what] = i
     }
@@ -138,11 +143,12 @@ export function pastedBuyers(text: string): PastedBuyer[] {
     if (i !== undefined) col.reg = i
   }
   const rest = () => free.filter((i) => !taken(i))
-  if (col.days === null && (rest().length > 1 || col.amount !== null)) {
+  if (!debts && col.days === null && (rest().length > 1 || col.amount !== null)) {
     const i = [...rest()].reverse().find((at) => column(at).every((v) => Number.isInteger(pastedFigure(v)) && pastedFigure(v)! >= 0 && pastedFigure(v)! <= 365))
     if (i !== undefined) col.days = i
   }
   if (col.amount === null) col.amount = rest()[0] ?? null
+  if (debts && col.overdue === null) col.overdue = rest()[0] ?? null
   if (col.name === null)
     col.name = Array.from({ length: width }, (_, i) => i).find((i) => !taken(i) && column(i).some((v) => /\p{L}{2}/u.test(v))) ?? null
   if (col.name === null) return []
@@ -154,8 +160,9 @@ export function pastedBuyers(text: string): PastedBuyer[] {
       return {
         name: r[col.name!] ?? '',
         registrationNumber: (col.reg === null ? '' : (r[col.reg] ?? '')) || null,
-        amount: amount !== null && amount > 0 ? amount : null,
+        amount: amount !== null && (debts ? amount >= 0 : amount > 0) ? amount : null,
         days: days !== null && days >= 0 ? Math.round(days) : null,
+        ...(debts && { overdue: Math.max(figure(col.overdue) ?? 0, 0) }),
       }
     })
     .filter((r) => /\p{L}{2}/u.test(r.name) && !/^(итого|всего|total|jami)\b/i.test(r.name))

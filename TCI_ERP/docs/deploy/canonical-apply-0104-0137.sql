@@ -1,9 +1,9 @@
--- canonical-apply-0104-0126.sql — run ONCE in the SQL Editor of the canonical
--- project (tci_erp, reunqrpeumokqgarknge), after 0125 is applied. It
+-- canonical-apply-0104-0137.sql — run ONCE in the SQL Editor of the canonical
+-- project (tci_erp, reunqrpeumokqgarknge), after 0135 is applied. It
 -- removes nothing: it teaches «Удалить демо-данные» to remove demo endorsements
 -- (0104), demo reinsurance (0111), the accounts with reinsurers (0115) and the
 -- reserves (0119), the tariff calculations (0121) and the premium statements
--- (0126) as well. All or nothing; a second run changes nothing, also where an
+-- (0126) and the buyers' debts (0137) as well. All or nothing; a second run changes nothing, also where an
 -- earlier version of this script was run.
 begin;
 
@@ -28,7 +28,7 @@ end $$;
 
 insert into supabase_migrations.schema_migrations (version, name, statements)
 select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 0, '0104_demo_unload_endorsements',
-       array['applied by the owner with docs/deploy/canonical-apply-0104-0126.sql']
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
  where not exists (select 1 from supabase_migrations.schema_migrations where name = '0104_demo_unload_endorsements');
 
 -- 0111 ---------------------------------------------------------------------
@@ -61,7 +61,7 @@ end $$;
 
 insert into supabase_migrations.schema_migrations (version, name, statements)
 select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 1, '0111_demo_unload_reinsurance',
-       array['applied by the owner with docs/deploy/canonical-apply-0104-0126.sql']
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
  where not exists (select 1 from supabase_migrations.schema_migrations where name = '0111_demo_unload_reinsurance');
 
 -- 0115 ---------------------------------------------------------------------
@@ -92,7 +92,7 @@ end $$;
 
 insert into supabase_migrations.schema_migrations (version, name, statements)
 select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 2, '0115_demo_unload_reinsurance_accounts',
-       array['applied by the owner with docs/deploy/canonical-apply-0104-0126.sql']
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
  where not exists (select 1 from supabase_migrations.schema_migrations where name = '0115_demo_unload_reinsurance_accounts');
 
 -- 0119 ---------------------------------------------------------------------
@@ -123,7 +123,7 @@ end $$;
 
 insert into supabase_migrations.schema_migrations (version, name, statements)
 select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 3, '0119_demo_unload_reserves',
-       array['applied by the owner with docs/deploy/canonical-apply-0104-0126.sql']
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
  where not exists (select 1 from supabase_migrations.schema_migrations where name = '0119_demo_unload_reserves');
 
 -- 0121 ---------------------------------------------------------------------
@@ -148,7 +148,7 @@ end $$;
 
 insert into supabase_migrations.schema_migrations (version, name, statements)
 select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 4, '0121_demo_unload_tariff',
-       array['applied by the owner with docs/deploy/canonical-apply-0104-0126.sql']
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
  where not exists (select 1 from supabase_migrations.schema_migrations where name = '0121_demo_unload_tariff');
 
 -- 0126 ---------------------------------------------------------------------
@@ -176,8 +176,36 @@ end $$;
 
 insert into supabase_migrations.schema_migrations (version, name, statements)
 select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 5, '0126_demo_unload_receivables',
-       array['applied by the owner with docs/deploy/canonical-apply-0104-0126.sql']
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
  where not exists (select 1 from supabase_migrations.schema_migrations where name = '0126_demo_unload_receivables');
+
+-- 0137 ---------------------------------------------------------------------
+create or replace trigger zz_demo_guard before insert or update or delete on tci.debt_reports
+  for each row execute function tci.demo_guard();
+create or replace trigger zz_demo_guard before insert or update or delete on tci.debt_report_lines
+  for each row execute function tci.demo_guard();
+
+do $$
+declare
+  v_def text;
+  v_a   constant text := 'd80 as (delete from tci.premium_followups where is_demo returning 1),';
+begin
+  if exists (select 1 from supabase_migrations.schema_migrations where name = '0137_demo_unload_debt') then
+    return;
+  end if;
+  v_def := replace(pg_get_functiondef('tci.delete_demo_data()'::regprocedure), chr(13), '');
+  if position(v_a in v_def) = 0 then
+    raise exception '0137: delete_demo_data has another text';
+  end if;
+  execute replace(v_def, v_a, v_a || chr(10) ||
+    '    d81 as (delete from tci.debt_report_lines where is_demo returning 1),' || chr(10) ||
+    '    d82 as (delete from tci.debt_reports where is_demo returning 1),');
+end $$;
+
+insert into supabase_migrations.schema_migrations (version, name, statements)
+select to_char(clock_timestamp() at time zone 'utc', 'YYYYMMDDHH24MISS')::bigint + 6, '0137_demo_unload_debt',
+       array['applied by the owner with docs/deploy/canonical-apply-0104-0137.sql']
+ where not exists (select 1 from supabase_migrations.schema_migrations where name = '0137_demo_unload_debt');
 
 commit;
 
@@ -187,4 +215,5 @@ select case when pg_get_functiondef('tci.delete_demo_data()'::regprocedure) like
              and pg_get_functiondef('tci.delete_demo_data()'::regprocedure) like '%tci.reserve_valuations%'
              and pg_get_functiondef('tci.delete_demo_data()'::regprocedure) like '%tci.tariff_calculations%'
              and pg_get_functiondef('tci.delete_demo_data()'::regprocedure) like '%tci.premium_statements%'
-            then 'OK: 0104, 0111, 0115, 0119, 0121 и 0126 применены' else 'НЕ применены' end as "Результат";
+             and pg_get_functiondef('tci.delete_demo_data()'::regprocedure) like '%tci.debt_reports%'
+            then 'OK: 0104, 0111, 0115, 0119, 0121, 0126 и 0137 применены' else 'НЕ применены' end as "Результат";

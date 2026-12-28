@@ -5,7 +5,7 @@ import { PORTAL_NAV_GROUPS, PORTAL_NAV_ITEMS } from './navigation'
 import { portalTodos, TODO_ORDER } from './todo'
 import type { TodoFacts } from './todo'
 
-const NONE: TodoFacts = { submissions: [], claims: [], claimable: [], endorsements: [], declarations: [], instalments: [], premiums: [], statements: [] }
+const NONE: TodoFacts = { submissions: [], claims: [], claimable: [], endorsements: [], declarations: [], instalments: [], premiums: [], statements: [], debtsDue: [] }
 const NOW = new Date('2026-12-25T08:00:00Z')
 const premium = { policy_id: 'p', policy_number: 'TCI-1', currency_code: 'USD' }
 const instalment = (id: string, due_date: string, outstanding: number, overdue: boolean) => ({
@@ -54,6 +54,11 @@ describe('what waits on the policyholder', () => {
     expect(kinds({})).toEqual(['claimReady'])
     expect(kinds({ claimable_now: false })).toEqual([])
     expect(kinds({ claim_exists: true })).toEqual([])
+  })
+
+  it('asks for the debts before the draft declaration', () => {
+    const [todo] = portalTodos({ ...NONE, debtsDue: [{ policy_id: 'p', policy_number: 'TCI-1', date: '2026-11-30' }] }, NOW)
+    expect(todo).toMatchObject({ kind: 'debtReport', to: '/portal/debt', date: '2026-11-30', params: { policy: 'TCI-1' } })
   })
 
   it('every kind and every group has its words, and leads to a portal section', () => {

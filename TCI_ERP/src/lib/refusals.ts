@@ -182,6 +182,9 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   // four eyes and the acting role (0063). The four-eyes texts come from
   // tci.limit_four_eyes_refusal, raised as '%' by each function that asks it.
   // a limit set without a request (0134)
+  { fragment: 'debt_policy', key: 'debt.errors.policy' },
+  { fragment: 'debt_day', key: 'debt.errors.day' },
+  { fragment: 'debt_amounts', key: 'debt.errors.amounts' },
   { fragment: 'own_limit_policy', key: 'limits.set.errors.policy' },
   { fragment: 'own_limit_holder', key: 'limits.set.errors.holder' },
   { fragment: 'own_limit_amount', key: 'limits.set.errors.amount' },

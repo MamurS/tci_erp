@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../auth/AuthContext'
 import { Badge, Button, Card, COL, EmptyState, labelCol, LinkRow, Segmented, Spinner, Table, Truncate } from '../../components/ui'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
+import { useBuyerDebts } from '../debt/api'
 import { useBuyerDecisions, useBuyerExposure, useLimitRequests } from './api'
 import { DecisionMark } from './DecisionMark'
 import { buildLimitChains } from './exposure'
@@ -23,6 +24,7 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
 
   const decisions = useBuyerDecisions(entityId)
   const exposure = useBuyerExposure(entityId)
+  const { data: debts } = useBuyerDebts(entityId)
   const { roles } = useAuth()
   const requests = useLimitRequests()
   const [setting, setSetting] = useState<{ policyId?: string } | null>(null)
@@ -134,6 +136,7 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
                   request: r,
                 })),
             ].map((row) => {
+              const owed = debts?.find((d) => d.policy_id === row.key && d.outstanding !== null)
               const covers = row.now !== null && row.now.approved_amount !== null && Number(row.now.approved_amount) > 0
               return (
                 <LinkRow key={row.key} to={`/limits/${row.request?.id ?? row.now?.request_id ?? chains.find((c) => c.policyId === row.key)?.decisions[0].request_id}`}>
@@ -145,6 +148,11 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
                   </td>
                   <td className="num font-semibold">
                     {covers ? `${formatAmount(Number(row.now?.approved_amount), locale, 0)} ${row.now?.currency_code}` : EM_DASH}
+                    {owed && (
+                      <span className={`block text-caption font-normal ${(owed.over_limit ?? 0) > 0 ? 'text-danger-700' : 'text-slate-500'}`}>
+                        {t('limits.set.owes', { amount: `${formatAmount(owed.outstanding, locale, 0)} ${owed.currency_code}` })}
+                      </span>
+                    )}
                   </td>
                   <td className="text-slate-600">
                     {row.now === null ? (

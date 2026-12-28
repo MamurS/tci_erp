@@ -215,26 +215,31 @@ export function useEntitySearch(query: string) {
 }
 
 /** The registry company each pasted row means: one exact match or none (0128). */
-export function useMatchBuyers(rows: readonly { name: string; registration_number: string | null }[]) {
+type AskedBuyer = { name: string; registration_number: string | null }
+
+/** The registry companies a list means, by row: exact matches only (0128). */
+export async function matchBuyers(rows: readonly AskedBuyer[]): Promise<Map<number, EntitySearchHit>> {
+  const found = new Map<number, EntitySearchHit>()
+  const chunks: number[] = []
+  for (let at = 0; at < rows.length; at += MATCH_AT_ONCE) chunks.push(at)
+  await Promise.all(
+    chunks.map(async (at) => {
+      const { data, error } = await tci().rpc('client_match_buyers', { p_rows: rows.slice(at, at + MATCH_AT_ONCE) })
+      if (error) throw error
+      for (const m of (data ?? []) as unknown as (Omit<EntitySearchHit, 'id'> & { ord: number; entity_id: string })[])
+        found.set(at + m.ord - 1, { id: m.entity_id, name: m.name, country_code: m.country_code, registration_number: m.registration_number })
+    }),
+  )
+  return found
+}
+
+export function useMatchBuyers(rows: readonly AskedBuyer[]) {
   return useQuery({
     queryKey: ['portal', 'match-buyers', rows],
     enabled: rows.length > 0,
     staleTime: Infinity,
     placeholderData: (before: Map<number, EntitySearchHit> | undefined) => before,
-    queryFn: async (): Promise<Map<number, EntitySearchHit>> => {
-      const found = new Map<number, EntitySearchHit>()
-      const chunks: number[] = []
-      for (let at = 0; at < rows.length; at += MATCH_AT_ONCE) chunks.push(at)
-      await Promise.all(
-        chunks.map(async (at) => {
-          const { data, error } = await tci().rpc('client_match_buyers', { p_rows: rows.slice(at, at + MATCH_AT_ONCE) })
-          if (error) throw error
-          for (const m of (data ?? []) as unknown as (Omit<EntitySearchHit, 'id'> & { ord: number; entity_id: string })[])
-            found.set(at + m.ord - 1, { id: m.entity_id, name: m.name, country_code: m.country_code, registration_number: m.registration_number })
-        }),
-      )
-      return found
-    },
+    queryFn: () => matchBuyers(rows),
   })
 }
 const MATCH_AT_ONCE = 200
