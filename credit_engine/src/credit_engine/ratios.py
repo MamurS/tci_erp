@@ -110,6 +110,8 @@ def compute_period_ratios(p: FinancialPeriod) -> dict[str, float | None]:
         "equity": p.equity,
         "interest_expenses": p.interest_expenses,
         "accounts_payable": p.accounts_payable,
+        # Only real purchases: revenue would overstate what suppliers are owed.
+        "purchases_per_day": _div(_abs(p.cost_of_sales), days),
         "non_current_assets": p.non_current_assets,
         "intangible_assets": p.intangible_assets,
         "current_assets": p.current_assets,
@@ -171,3 +173,17 @@ def build_ratio_reports(
                 dynamics[field] = compute_dynamic(ratios.get(field), prev.get(field))
         reports.append(RatioReport(year=period.year, ratios=ratios, dynamics=dynamics))
     return reports
+
+
+def comparable_history(
+    company: CompanyFinancials, reports: list[RatioReport]
+) -> list[dict[str, float | None]]:
+    """The ratios of the periods of the latest period's kind, oldest first: a
+    quarter's profit is never compared with a year's."""
+    periods = company.sorted_periods()
+    kind = periods[-1].period_type
+    return [
+        report.ratios
+        for period, report in zip(periods, reports, strict=True)
+        if period.period_type == kind
+    ]

@@ -733,11 +733,14 @@
     "scaleHint": "1–100 shkala, kam — yaxshi",
     "coverage": "Ma’lumot umumiy vaznning {{pct}}ini tashkil etuvchi omillar bo‘yicha bor, qolganlari bo‘yicha yo‘q",
     "limitTitle": "Tavsiya etilgan kredit limiti",
-    "model": "Hisoblash usuli",
+    "model": "Limitni belgilagan omil",
     "models": {
       "benchmark": "kapital va savdo aylanmasi bo‘yicha",
       "equity_based": "o‘z kapitalining ulushi",
-      "none": "limit tavsiya etilmaydi"
+      "none": "limit tavsiya etilmaydi",
+      "equity_capacity": "bayer kapitalining ulushi",
+      "payables_capacity": "bayerning yetkazib beruvchilar oldidagi qarzi ulushi",
+      "grade_ceiling": "bu reyting uchun yuqori chegara"
     },
     "trace": "Limit qanday hisoblangan",
     "componentsTitle": "Reyting komponenti",
@@ -885,7 +888,10 @@
       "trade_component": "Savdo aylanmasi tarkibiy qismi",
       "dso_days": "Debitorlik qarzi aylanish muddati, kun",
       "equity_usd": "O‘z kapitali",
-      "limit_usd": "Yaxlitlashdan oldingi limit"
+      "limit_usd": "Yaxlitlashdan oldingi limit",
+      "share": "Reyting bali bo‘yicha ulush",
+      "supplier_debt": "Yetkazib beruvchilar oldidagi qarz",
+      "ceiling_usd": "Bu ball uchun yuqori chegara"
     },
     "scoreChange": {
       "better": "Oldingi baholashdan {{delta}} ball yaxshiroq",
@@ -903,7 +909,11 @@
       "intangiblesUnknown": "Nomoddiy aktivlar ko‘rsatilmagan — nolga teng deb olindi",
       "dsoDefault": "Debitorlik qarzi aylanish muddati noma’lum — {{days}} kun deb olindi",
       "belowMinimum": "Tavsiya etilgan limit minimaldan past ({{amount}} USD ekvivalentida)",
-      "other": "Hisob-kitobda izoh bor — «Limit qanday hisoblangan» bo‘limiga qarang"
+      "other": "Hisob-kitobda izoh bor — «Limit qanday hisoblangan» bo‘limiga qarang",
+      "tangibleNegative": "Moddiy kapital nol yoki manfiy",
+      "payablesUnknown": "Kreditorlik qarzi va xaridlar noma’lum — limit faqat kapitaldan hisoblandi",
+      "payablesDefault": "Kreditorlik qarzi noma’lum — {{days}} kunlik xaridlar olindi",
+      "payablesCapped": "Kreditorlik qarzi ko‘pi bilan {{days}} kunlik xaridlar hajmida hisobga olindi: kech to‘lash limitni oshirmaydi"
     },
     "units": {
       "days": "kun",
@@ -1239,8 +1249,20 @@
         "allOverdues": "Jami kechikishlar",
         "claims": "Da’volar",
         "revocations": "Limit bekor qilingan holatlar"
-      }
-    }
+      },
+      "chooseReason": "Sababni tanlang"
+    },
+    "reductions": {
+      "loss": "Zarar",
+      "profit_fell": "Foyda ikki baravar yoki undan ko‘p kamaygan",
+      "revenue_fell": "Tushum beshdan bir yoki undan ko‘p kamaygan",
+      "equity_melted": "Kapital ulushi 10 punkt yoki undan ko‘p qisqargan",
+      "unaudited": "Hisobot auditdan o‘tmagan",
+      "free_zone": "Erkin zona, egalari noma’lum"
+    },
+    "reductionsTitle": "Limitni nima kamaytirdi",
+    "reductionsTotal": "Jami",
+    "oldMethod": "Bu limit avvalgi usulda hisoblangan va oshirib yuborilgan. Reytingni qayta hisoblang."
   },
   "report": {
     "title": "Qaltislik hisoboti",
@@ -1500,7 +1522,6 @@
     "pageOf": "{{page}}-sahifa / {{pages}}",
     "nm": "m/e",
     "pp": "f.p.",
-    "endOfReport": "Hisobot yakuni",
     "disclaimer": "Ushbu hisobot qat’iy maxfiylik asosida faqat sizning foydalanishingiz uchun tayyorlangan; uning biror qismi uchinchi shaxslarga oshkor etilmasligi kerak. Hisobotni tuzuvchi ushbu hisobot ma’lumotlariga asoslangan qarorlar natijasida yetkazilgan zarar yoki ziyon uchun javobgar emas. Tavsiya etilgan kredit limiti — tasdiqlangan limit emas, balki hisoblash natijasi.",
     "noStatements": "Bu turdagi yillik hisobot mavjud emas — moliyaviy bo‘limlar tushirib qoldirildi.",
     "sections2": {
@@ -1559,7 +1580,6 @@
       "debtToEquity": "Qarz / o‘z kapitali"
     },
     "overall": {
-      "title": "Umumiy qaltislik bahosi",
       "rating": "Kredit reytingi {{score}} «{{band}}» toifasiga kiradi ({{point}}).",
       "ratingBetween": "Kredit reytingi {{score}} «{{lower}}» ({{lowerPoint}}) va «{{upper}}» ({{upperPoint}}) toifalari oralig‘ida.",
       "strengths": "Asosiy kuchli tomonlar: {{list}}.",
@@ -1619,7 +1639,6 @@
     "manualRating": "{{grade}} reytingi qo‘lda belgilangan va ikkinchi shaxs tomonidan tasdiqlangan; tavsiya etilgan limit yo‘q.",
     "summary": {
       "title": "Qaror uchun asosiysi",
-      "score": "ball {{score}} / 100",
       "confirmed": "{{date}} da tasdiqlangan",
       "calculated": "{{date}} da hisoblangan, tasdiqlanmagan",
       "noLimit": "hisoblanmagan",
@@ -1662,7 +1681,26 @@
       "statement": "{{year}}-yil hisoboti"
     },
     "expand": "To‘liq hisobotni ko‘rsatish",
-    "collapse": "Tafsilotlarni yig‘ish"
+    "collapse": "Tafsilotlarni yig‘ish",
+    "units": {
+      "thousand": "ming {{currency}}",
+      "million": "mln {{currency}}"
+    },
+    "scale": {
+      "best": "0 — ishonchliroq",
+      "worst": "qaltisroq — 100",
+      "position": "100 balldan {{score}}: {{band}}"
+    },
+    "factors": {
+      "title": "Reyting nimalardan tashkil topgan",
+      "note": "Har bir ko‘rsatkich 0 dan 100 gacha baholanadi: chiziq qancha uzun bo‘lsa, qaltislik shuncha yuqori. Eng zaif joylar tepada."
+    },
+    "zoom": {
+      "label": "Hisobot masshtabi",
+      "in": "Kattaroq",
+      "out": "Kichikroq",
+      "fit": "Eni bo‘yicha"
+    }
   },
   "policyholders": {
     "subtitle": "Sug‘urtalanuvchilar (sotuvchilar) — TCI polislari egalari",
@@ -2827,7 +2865,16 @@
         "downgraded": "Reyting pasaytirilgan",
         "upgraded": "Reyting ko‘tarilgan",
         "aboveRecommended": "So‘rov tavsiya etilgan limitdan yuqori",
-        "withinRecommended": "So‘rov tavsiya etilgan limit doirasida"
+        "withinRecommended": "So‘rov tavsiya etilgan limit doirasida",
+        "unaudited": "Hisobot auditdan o‘tmagan",
+        "profitFell": "Foyda {{year}}-yildagidan {{pct}} % past",
+        "equityMelted": "Kapitalning aktivlardagi ulushi {{year}}-yildagi {{from}} % dan {{to}} % ga tushgan",
+        "cashShort": "Pul mablag‘lari bir yil ichida to‘lanadigan qarzning atigi {{pct}} %ini qoplaydi",
+        "freeZone": "Erkin zonada ro‘yxatdan o‘tgan, egalari noma’lum",
+        "sectorC": "Zaif sektor: C reytingi",
+        "sectorD": "Zaif sektor: D reytingi",
+        "sectorOutlook": "Sektor bo‘yicha salbiy prognoz",
+        "oldLimit": "Tavsiya etilgan limit avvalgi usulda hisoblangan — reytingni qayta hisoblang"
       }
     },
     "chooseOutcome": "Avval qarorni tanlang.",
@@ -2965,6 +3012,9 @@
     "numberHint": {
       "UZ": "O‘zbekiston tashkilotining STIRi 9 ta raqamdan iborat. Bank to‘lovlari shu raqam orqali aniqlanadi.",
       "KZ": "Qozog‘iston tashkilotining BIN raqami 12 ta raqamdan iborat."
+    },
+    "actions": {
+      "setRating": "Reyting belgilash"
     }
   },
   "access": {

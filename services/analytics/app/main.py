@@ -22,8 +22,8 @@ from fastapi.responses import JSONResponse
 
 from credit_engine import CompanyFinancials
 from credit_engine import __version__ as engine_version
-from credit_engine.limits import calculate_limit
-from credit_engine.ratios import build_ratio_reports
+from credit_engine.limits import calculate_limit, limit_score
+from credit_engine.ratios import build_ratio_reports, comparable_history
 from credit_engine.risk_context import (
     GradeAdjustment,
     adjust_grade,
@@ -183,19 +183,22 @@ def credit_limit(payload: CreditLimitRequest) -> CreditLimitResponse:
 
     # The limit follows the grade IN FORCE: with a risk context the score is
     # placed in the adjusted grade's band first (credit_engine.risk_context).
-    limit_score = payload.rating_score
+    score = effective = payload.rating_score
     base_grade: str | None = None
     adjustment: GradeAdjustment | None = None
     if payload.risk_context is not None:
         base_grade = grade_for(payload.rating_score).code
         adjustment = adjust_grade(base_grade, payload.risk_context)
-        limit_score = effective_score(payload.rating_score, base_grade, adjustment.grade)
+        effective = effective_score(payload.rating_score, base_grade, adjustment.grade)
+        score = limit_score(payload.rating_score, effective)
 
     result = calculate_limit(
-        limit_score,
+        score,
         inputs.ratios,
         payload.currency,
         company.exchange_rate_usd,
+        history=comparable_history(company, build_ratio_reports(company)),
+        facts=payload.limit_facts,
     )
     return CreditLimitResponse(
         suggested_limit=result.recommended_limit,
@@ -211,10 +214,12 @@ def credit_limit(payload: CreditLimitRequest) -> CreditLimitResponse:
             for m in result.models
         ],
         reasons=result.reasons,
+        reductions=result.reductions,
+        reduction_factor=result.reduction_factor,
         engine_version=engine_version,
         base_grade=base_grade,
         grade=adjustment.grade if adjustment else None,
-        effective_score=limit_score if adjustment else None,
+        effective_score=effective if adjustment else None,
         risk_context=payload.risk_context,
         risk_adjustments=adjustment.lines if adjustment else None,
     )

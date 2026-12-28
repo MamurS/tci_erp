@@ -159,7 +159,7 @@ The grade the model calculates, before a person confirms it.
 
 ### Recommended limit {#term-recommended-limit}
 
-The limit the model calculates from the buyer's statements.
+The limit the model calculates: the smallest of a share of the buyer's equity, a share of what it owes its suppliers and the ceiling for its grade, less what has worsened.
 
 ### Reinsurance {#term-reinsurance}
 

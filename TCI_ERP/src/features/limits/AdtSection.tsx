@@ -43,6 +43,7 @@ import { bandForGrade } from '../../lib/roles'
 import { DEEP_LINK_SCROLL_MARGIN } from '../../lib/useDeepLinkFocus'
 import { useCurrencies } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
+import { limitMethodOutdated } from '../entities/rating/limitFacts'
 import { ADT_ACTION } from '../ratings/views'
 import {
   ADT_COUNT_BOUNDS,
@@ -262,7 +263,8 @@ function LiveAdt({ live, locale, reason }: { live: AdtLive; locale: string; reas
 // Dialogs
 // ---------------------------------------------------------------------------
 
-function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtLive | null; onClose: () => void }) {
+/** Also opened from the company card's header (CardRatingActions). */
+export function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtLive | null; onClose: () => void }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const assessments = useAssessments(entityId)
@@ -330,12 +332,19 @@ function SetAdtModal({ entityId, live, onClose }: { entityId: string; live: AdtL
             <p>{t('limits.adt.latestRating', { grade: latest.rating_grade, band: bandLabel })}</p>
             <p className="mt-0.5 tabular-nums">
               {t('limits.adt.recommended', {
-                amount: `${formatAmount(Number(latest.suggested_limit), locale)} ${latest.limit_currency}`,
+                amount:
+                  latest.suggested_limit === null
+                    ? EM_DASH
+                    : `${formatAmount(Number(latest.suggested_limit), locale)} ${latest.limit_currency}`,
               })}
             </p>
           </div>
         ) : (
           <Callout tone="neg" title={t('limits.adt.errors.noRating')} />
+        )}
+
+        {latest?.suggested_limit != null && limitMethodOutdated(latest.engine_version) && (
+          <Callout tone="warn" title={t('rating.oldMethod')} />
         )}
 
         <div className="form-row">

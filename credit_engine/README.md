@@ -32,7 +32,7 @@ result.rating.grade            # "B2"
 result.rating.factors          # per-factor score, weight, band, status
 result.rating.adjustments      # named rules that changed the rating
 result.limit.recommended_limit # in statement currency
-result.limit.models            # both models with components and reasons
+result.limit.models            # the three capacities with their components
 result.findings                # structured strengths / weaknesses
 result.commentary              # narrative paragraphs per report section
 result.model_dump_json()       # everything is JSON-serializable
@@ -98,7 +98,7 @@ Post-processing rules, each recorded as a named `Adjustment`:
 | `litigation_pressure` | defendant claims > 50% of revenue or > 50 cases → toward 74 |
 | `insufficient_data` | < 50% of factor weight scored → floor at 70 |
 
-Grade bands (aligned with the limit model's risk coefficients):
+Grade bands:
 
 | Score | Grade | RC | | Score | Grade | RC |
 |---|---|---|---|---|---|---|
@@ -129,9 +129,8 @@ applies it:
 The score never moves; `base_grade` keeps the grade before the adjustment,
 `grade` is the grade in force, and `effective_score` places the score in the
 adjusted band (same relative position as in the base band, 1 decimal). The
-limit is computed on `effective_score`, so the risk coefficient, the
-equity-share bands and the no-credit threshold all follow the adjusted grade;
-an unchanged grade keeps its score exactly. `risk_adjustments` traces it:
+limit is computed on `effective_score` - for a buyer creditable by its own
+figures never on worse than 75, the last creditable score; an unchanged grade keeps its score exactly. `risk_adjustments` traces it:
 `sector_adjustment` (when a sector grade is given), `country_adjustment`
 (always) and `grade_cap` (only when a cap bit). Without a risk context none of
 these fields is serialized and the output is byte-for-byte what 0.1.0
@@ -139,21 +138,36 @@ returned (`tests/golden/`).
 
 ### 3. Credit limit (`limits.py`)
 
-Primary **benchmark** model (Basel-style):
+How much ONE supplier may safely be owed (since 0.5.0). The limit is the
+SMALLEST of three figures, each falling smoothly with the score:
 
-```
-material_capital = max(0, equity − intangible_assets)
-limit = (0.1 × material_capital × RC  +  revenue × DSO/365 × RC) / 2
-```
+| Score | share of tangible equity | share of trade payables | ceiling, USD |
+|---|---|---|---|
+| ≤ 30 | 18% | 22% | 12,000,000 |
+| 38 | 15% | 18% | 10,000,000 |
+| 46 | 12% | 15% | 7,000,000 |
+| 55 | 9% | 11% | 4,000,000 |
+| 65 | 4% | 5% | 1,000,000 |
+| 75 | 1.5% | 2% | 300,000 |
 
-Secondary **equity_based** model: equity in USD × band share
-(0.9 / 0.7 / 0.5 / 0.3 / 0.1 / 0.05 capped at $10k), zeroed on negative
-equity or a net loss.
+Tangible equity is equity less intangible assets. Payables above 60 days of
+purchases do not count - paying late must not raise a limit; unknown payables
+are taken as 45 days of purchases.
 
-Shared hard-zero rules: rating worse than 75, equity ≤ 0, equity ratio
-< 1%, or a result below the minimum ticket ($5,000 equivalent). Every zero
-carries an explicit reason. Both models are always reported with their
-components; the recommendation uses the benchmark when computable.
+Then the reductions, multiplied together but never below 0.35: a loss (0.5); a
+profit down by half or more (0.8); revenue down by a fifth or more (0.85); an
+equity ratio down by 10 points or more (0.85); unaudited statements (0.8); a
+free-zone company whose owners are not known (0.7). Falls are measured against
+the earliest of the last three periods of the same kind.
+
+Hard zeros: score worse than 75, equity ≤ 0 or unknown, equity ratio < 1%, or a
+result below the minimum ticket ($5,000 equivalent). A sector or country alone
+never takes a creditable buyer to zero (`limit_score`). The result is rounded
+DOWN to two significant digits.
+
+The shares, ceilings and factors are underwriting judgement, not a statistical
+fit. Until 0.4 the limit was a share of the buyer's own receivables - what
+others owe IT - and gave a C2 company 1.5 million USD.
 
 ### 4. Findings & commentary (`commentary/`)
 
@@ -228,8 +242,8 @@ live limits to preserve):
    *up* toward 74 too).
 4. Court-case thresholds use the assessed company's own revenue (legacy
    read a leftover loop variable — usually another company's revenue).
-5. Benchmark limit subtracts **intangible assets** only (legacy subtracted
-   all non-current assets, crushing limits for asset-heavy companies).
+5. The limit subtracts **intangible assets** only from equity (legacy
+   subtracted all non-current assets, crushing asset-heavy companies).
 6. The low-interest-rate leverage relief triggers at interest/debt < 1%
    (legacy formula `interest/debt − 1 < 0.01` was true almost always).
 7. At a net loss the revenue-trend weight increases by +3 (legacy applied
@@ -247,6 +261,8 @@ live limits to preserve):
 12. The weights, three tables and the grade bounds are calibrated on known
     failures (since 0.4.0, `calibration/README.md`): the legacy A1 could not
     be reached by any company, and the fastest growth was scored the best.
+13. The credit limit rests on what the buyer owes and can lose, not on what
+    it is owed (since 0.5.0, section 3).
 
 ## FastAPI service (`credit_engine_api`)
 

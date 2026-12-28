@@ -11,7 +11,7 @@ Bayerda reyting yo‘q, yangi hisobot keldi yoki reyting eskirgan.
 
 ## Qadamlar
 
-1. Tashkilot kartochkasi › {{ui:entities.tabs.rating}} › hisoblash. Model {{term:recommended-grade|tavsiya etilgan reyting}} va {{term:recommended-limit|tavsiya etilgan limitni}} omillar bo‘yicha taqsimot bilan beradi.
+1. Tashkilot kartochkasi › {{ui:entities.tabs.rating}} › hisoblash. Reyting va ADTni darhol belgilash ham mumkin: kartochka tepasidagi {{ui:entities.actions.setRating}} va {{ui:limits.adt.actions.set}} tugmalari. Model {{term:recommended-grade|tavsiya etilgan reyting}} va {{term:recommended-limit|tavsiya etilgan limitni}} omillar bo‘yicha taqsimot bilan beradi. Limit uchtadan eng kichigi: bayer moddiy kapitalining ulushi, uning yetkazib beruvchilar oldidagi qarzi ulushi va shu reyting uchun yuqori chegara. Zarar, foyda, tushum yoki kapitalning kamayishi, auditsiz hisobot va egalari kartochkaga kiritilmagan erkin zonadagi kompaniya uni kamaytiradi.
 2. **O‘zgarishsiz tasdiqlash** — {{ui:rating.confirmation.confirm}}. Reytingni hisoblagan xodim uni o‘zi tasdiqlamaydi.
 3. **O‘z reytingingiz** — {{term:scorecard|baholash kartasini}} tuzing: to‘rt blok (umumiy, kapital va qarz, foyda va zarar, to‘lov intizomi), har birida subreyting, vazn va standart sabab. Tizim tortilgan reytingni hisoblaydi; yakuniy reyting undan faqat mos yo‘nalishdagi sabab bilan farq qilishi mumkin. Asoslash majburiy. Hisobot ko‘rsatkichlari va to‘lov tajribasi blokning o‘zida ko‘rinadi; reyting va sabab bosib tanlanadi, baholab bo‘lmaydigan blok o‘tkazib yuboriladi. Natija o‘ng tomonda qayta hisoblanadi.
 4. Tasdiqlash yo‘nalishini tanlang:

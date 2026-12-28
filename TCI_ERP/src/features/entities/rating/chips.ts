@@ -82,6 +82,13 @@ export function displayBand(c: Pick<RatingComponent, 'factor' | 'value' | 'band'
   return negativeDenominator(c) ?? c.band ?? null
 }
 
+/** The report prints the name and the reading apart. */
+function factorParts(c: RatingComponent & { value: number }, t: TFunction, locale: string) {
+  const text = factorText(c, t, locale)
+  const name = t(`rating.factors.${c.factor}`)
+  return { name, reading: text.slice(name.length + 2) }
+}
+
 function factorText(c: RatingComponent & { value: number }, t: TFunction, locale: string): string {
   const name = t(`rating.factors.${c.factor}`)
   if (isUnchangedDynamic(c.factor, c.value)) return `${name}: ${t('rating.bands.unchanged')}`
@@ -141,10 +148,16 @@ export function buildFactorChips(
 export interface FactorBullet {
   factor: string
   text: string
+  name: string
+  /** The band and the value: «очень низкий (3.0%)». */
+  reading: string
   /** strength ≤ 40, weakness ≥ 60, otherwise neutral (the reference
    * report's green / amber / red squares). */
   tone: 'strength' | 'neutral' | 'weakness'
   score: number
+  /** The score as drawn: a debt over a loss is the worst there is, also in
+   * ratings of engines before 0.3.0, which scored it low. */
+  risk: number
 }
 
 /** Every scored factor, best first — the bullet list beside the gauge. */
@@ -159,7 +172,9 @@ export function buildFactorBullets(
     .map((c) => ({
       factor: c.factor,
       score: c.score,
+      risk: negativeDenominator(c) ? Math.max(c.score, 95) : c.score,
       tone: toneOf(c),
       text: factorText(c, t, locale),
+      ...factorParts(c, t, locale),
     }))
 }

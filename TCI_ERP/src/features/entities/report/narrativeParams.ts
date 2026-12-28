@@ -3,7 +3,7 @@
 
 import type { TFunction } from 'i18next'
 
-import { formatAmount, formatRatio } from '../../../lib/format'
+import { formatAmount, formatCompact, formatRatio } from '../../../lib/format'
 import type { NarrativeBullet } from './narrative'
 
 export function formatNarrativeParams(
@@ -13,7 +13,7 @@ export function formatNarrativeParams(
 ): Record<string, string | number> {
   const p = bullet.params
   const currency = String(p.currency ?? '')
-  const money = (v: number | string) => `${formatAmount(Number(v), locale)} ${currency}`
+  const money = (v: number | string) => `${formatCompact(Number(v), locale, 2)} ${currency}`
   const out: Record<string, string | number> = { ...p }
 
   if ('amount' in p) out.amount = money(p.amount)

@@ -12,13 +12,14 @@ describe('limit reasons', () => {
     for (const opening of [
       'rating not computable',
       'is worse than',
-      'rating outside creditable bands',
       'equity is zero or negative',
-      'equity is zero, negative or unknown',
+      'equity is unknown',
+      'tangible equity is zero or negative',
       'equity ratio below 1%',
-      'net result is a loss or unknown',
       'intangible assets unknown',
-      'DSO unavailable - default',
+      'trade payables and purchases unknown',
+      'trade payables unknown - ',
+      'trade payables counted up to ',
       'calculated limit is below the minimum ticket',
     ])
       expect(ENGINE, opening).toContain(opening)

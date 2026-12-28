@@ -14,11 +14,11 @@ import { Calculator, FilePlus2, FileText } from 'lucide-react'
 
 import { tci } from '../../../lib/supabase'
 import { Button, LinkButton } from '../../../components/ui'
-import { formatAmount, formatLongDate } from '../../../lib/format'
+import { formatAmount } from '../../../lib/format'
 import { ReportModal } from '../rating/ReportModal'
 import { useAuth } from '../../../auth/AuthContext'
 import { mayEnterStatements } from '../financials/access'
-import { ReportHeader, RiskReportBody } from '../report/RiskReportDocument'
+import { RiskReportBody } from '../report/RiskReportDocument'
 import { useRiskReport } from '../report/useRiskReport'
 import type { BuyerPageTarget } from '../report/targets'
 import { factorChipTarget, narrativeTarget, targetSearchParams } from '../report/targets'
@@ -74,12 +74,6 @@ export function OverviewTab({
 
       <div data-paper className="rpt rpt-embedded" lang={locale}>
         <article className="rpt-paper">
-          <ReportHeader
-            t={t}
-            name={entity.name}
-            registration={entity.registration_number}
-            date={formatLongDate(report.today, locale)}
-          />
           <RiskReportBody
             report={{ ...report, entity }}
             t={t}

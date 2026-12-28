@@ -6,12 +6,13 @@ the Claude API. See README.md for the model methodology.
 """
 
 from credit_engine.assessment import assess
-from credit_engine.limits import LimitConfig, round_limit
+from credit_engine.limits import LimitAnchor, LimitConfig, calculate_limit, limit_score, round_limit
 from credit_engine.models import (
     CompanyFinancials,
     CourtCasesSummary,
     CreditAssessment,
     FinancialPeriod,
+    LimitFacts,
     PeriodType,
     RiskAdjustmentRule,
     RiskAdjustmentTable,
@@ -23,7 +24,7 @@ from credit_engine.narrative import (
     NarrativeUnavailableError,
     narrate,
 )
-from credit_engine.ratios import build_ratio_reports, compute_period_ratios
+from credit_engine.ratios import build_ratio_reports, comparable_history, compute_period_ratios
 from credit_engine.risk_context import adjust_grade, apply_risk_context, effective_score
 from credit_engine.scoring.tables import GRADE_BANDS, RatingConfig, grade_for
 
@@ -34,7 +35,9 @@ __all__ = [
     "CourtCasesSummary",
     "CreditAssessment",
     "FinancialPeriod",
+    "LimitAnchor",
     "LimitConfig",
+    "LimitFacts",
     "NarrativeConfig",
     "NarrativeUnavailableError",
     "PeriodType",
@@ -46,11 +49,14 @@ __all__ = [
     "apply_risk_context",
     "assess",
     "build_ratio_reports",
+    "calculate_limit",
+    "comparable_history",
     "compute_period_ratios",
     "effective_score",
     "grade_for",
+    "limit_score",
     "narrate",
     "round_limit",
 ]
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"

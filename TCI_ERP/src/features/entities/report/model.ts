@@ -421,6 +421,8 @@ export interface KeyFigure {
   unchanged: boolean
   trend: Trend
   tone: Tone
+  /** The displayed years, oldest first, for the little bars. */
+  history: { year: number; value: number | null }[]
   /** amount = currency figure, percent = fraction, ratio = multiple */
   format: 'amount' | 'percent' | 'ratio'
 }
@@ -478,6 +480,7 @@ export function keyFigures(
       unchanged,
       trend,
       tone: toneFor(trend, direction),
+      history: series.map((s, i) => ({ year: s.fiscal_year, value: fn(display[i] ?? s) })),
       format,
     }
   }
@@ -748,4 +751,18 @@ export function isStale(periodEnd: string | null | undefined, today: string): bo
   const limit = new Date(`${today}T00:00:00Z`)
   limit.setUTCFullYear(limit.getUTCFullYear() - 1)
   return end < limit
+}
+
+// ---------------------------------------------------------------------------
+// Units of the tables
+// ---------------------------------------------------------------------------
+
+export type TableUnit = 1 | 1_000 | 1_000_000
+
+/** Amounts are printed in the largest unit that still leaves the biggest
+ * figure at least four digits: whole, thousands or millions. One unit per
+ * table, named in its head. */
+export function tableUnit(values: readonly (number | null)[]): TableUnit {
+  const max = values.reduce<number>((m, v) => Math.max(m, Math.abs(v ?? 0)), 0)
+  return max >= 1e10 ? 1_000_000 : max >= 1e7 ? 1_000 : 1
 }

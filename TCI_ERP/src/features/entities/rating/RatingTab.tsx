@@ -25,6 +25,7 @@ import { Plus } from 'lucide-react'
 
 import {
   Button,
+  Callout,
   Card,
   COL,
   EmptyState,
@@ -66,10 +67,12 @@ import { useFxRates, usdRateFor } from '../financials/fxApi'
 import { useAssessments } from './assessmentsApi'
 import { useBuyerRiskContext, useCountryRisk, useRiskSettings } from '../../risk/api'
 import { engineRiskContext } from '../../risk/rules'
+import { useBeneficialOwners } from '../../sanctions/api'
 import type { AssessmentRow } from './assessmentsApi'
 import { buildFactorChips, displayBand, formatFactorValue } from './chips'
 import type { FactorChip } from './chips'
 import { FactorChipList } from './FactorChips'
+import { limitFacts, limitMethodOutdated } from './limitFacts'
 import { limitReason } from './limitReasons'
 import { ScoreChangeNote } from './ScoreChangeNote'
 import { mayEnterStatements } from '../financials/access'
@@ -160,6 +163,8 @@ export function RatingTab({ entityId }: { entityId: string }) {
   const riskContext = useBuyerRiskContext(entityId)
   const riskSettings = useRiskSettings()
   const countryRisk = useCountryRisk()
+  // A free-zone company whose owners we do not know gets less (0.5.0).
+  const owners = useBeneficialOwners(entityId)
   const oecdImported = Boolean(countryRisk.data?.some((c) => c.latest_import_effective))
 
   // ?anchor=factors (dashboard chip click) → scroll to the factor table.
@@ -196,6 +201,7 @@ export function RatingTab({ entityId }: { entityId: string }) {
         ...(riskContext.data && riskSettings.data
           ? { risk_context: engineRiskContext(riskContext.data, riskSettings.data.adjustments, oecdImported) }
           : {}),
+        ...(buyer ? { limit_facts: limitFacts(buyer, statement.audited, owners.data) } : {}),
         periods: windowed.map((s) => ({
           fiscal_year: s.fiscal_year,
           statement_kind: s.statement_kind,
@@ -318,7 +324,7 @@ export function RatingTab({ entityId }: { entityId: string }) {
           {mayRate(myRoles) && (
             <Button
               onClick={() => selected && calculate.mutate(selected)}
-              disabled={!selected}
+              disabled={!selected || !buyer || owners.isLoading}
               loading={calculate.isPending}
               title={calculate.isPending ? t('rating.calculating') : undefined}
             >
@@ -478,6 +484,26 @@ function ResultView({
         <span className="text-small text-slate-500">
           {t('rating.model')}: {t(`rating.models.${limit.model_used}`, { defaultValue: t('rating.models.none') })}
         </span>
+        {limitMethodOutdated(limit.engine_version) && (
+          <Callout tone="warn" title={t('rating.oldMethod')} />
+        )}
+        {(limit.reductions?.length ?? 0) > 0 && (
+          <div className="text-small text-slate-600">
+            <p className="font-medium">{t('rating.reductionsTitle')}</p>
+            <ul className="mt-1 flex flex-col gap-0.5">
+              {limit.reductions?.map((r) => (
+                <li key={r.code} className="flex justify-between gap-4">
+                  <span>{t(`rating.reductions.${r.code}`)}</span>
+                  <span className="num whitespace-nowrap">−{formatPercent(1 - r.factor, locale, 0)}</span>
+                </li>
+              ))}
+              <li className="flex justify-between gap-4 font-medium">
+                <span>{t('rating.reductionsTotal')}</span>
+                <span className="num whitespace-nowrap">−{formatPercent(1 - (limit.reduction_factor ?? 1), locale, 0)}</span>
+              </li>
+            </ul>
+          </div>
+        )}
         {limit.reasons.length > 0 && (
           <ul className="list-inside list-disc text-small text-slate-500">
             {limit.reasons.map((r) => {
@@ -570,6 +596,7 @@ function FactorGroup({ title, chips, none }: { title: string; chips: FactorChip[
 /** A limit-trace component, read as what it is: a coefficient, days, money. */
 function traceValue(key: string, value: number, currency: string, locale: string): string {
   if (key === 'risk_coefficient') return formatAmount(value, locale, 2)
+  if (key === 'share') return formatPercent(value, locale, 1)
   if (key === 'dso_days') return formatAmount(value, locale, 0)
   if (key.endsWith('_usd')) return `${formatAmount(value, locale, 0)} USD`
   return `${formatAmount(value, locale, 0)} ${currency}`

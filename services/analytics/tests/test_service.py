@@ -125,11 +125,18 @@ class TestCreditLimitEndpoint:
         body = response.json()
         assert body["suggested_limit"] > 0
         assert body["currency"] == "UZS"
-        assert body["model_used"] == "benchmark"
-        models = {m["model"] for m in body["trace"]}
-        assert models == {"benchmark", "equity_based"}
-        benchmark = next(m for m in body["trace"] if m["model"] == "benchmark")
-        assert "risk_coefficient" in benchmark["components"]
+        limits = {m["model"]: m["limit"] for m in body["trace"]}
+        assert set(limits) == {"equity_capacity", "payables_capacity", "grade_ceiling"}
+        assert body["model_used"] == min(limits, key=limits.__getitem__)
+
+    def test_what_we_know_lowers_the_limit(self) -> None:
+        plain = client.post("/credit-limit", json=payload(rating_score=42.0)).json()
+        facts = {"audited": False, "free_zone": True, "owners_known": False}
+        body = client.post(
+            "/credit-limit", json=payload(rating_score=42.0, limit_facts=facts)
+        ).json()
+        assert {"unaudited", "free_zone"} <= {r["code"] for r in body["reductions"]}
+        assert body["suggested_limit"] < plain["suggested_limit"]
 
     def test_bad_rating_zeroes_limit(self) -> None:
         body = client.post("/credit-limit", json=payload(rating_score=90.0)).json()

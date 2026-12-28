@@ -79,8 +79,8 @@ class TestNoContextRegression:
         assert response.content + b"\n" == golden(f"credit_limit_{name}.json")
 
     def test_engine_version_is_the_bumped_one(self) -> None:
-        assert engine_version == "0.4.0"
-        assert client.get("/health").json()["engine_version"] == "0.4.0"
+        assert engine_version == "0.5.0"
+        assert client.get("/health").json()["engine_version"] == "0.5.0"
 
 
 class TestRating:
@@ -177,21 +177,19 @@ class TestCreditLimit:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="A"))
         assert body["grade"] == "A2"
-        assert body["trace"][0]["components"]["risk_coefficient"] == 1.0
         assert body["suggested_limit"] > plain["suggested_limit"]
 
     def test_downgrade_lowers_the_limit(self) -> None:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="C"))
         assert body["grade"] == "B2"
-        assert body["trace"][0]["components"]["risk_coefficient"] == 0.7
         assert body["suggested_limit"] < plain["suggested_limit"]
 
     def test_cap_drives_the_limit(self) -> None:
         body = self.limit(risk_context(country_category=6))
         assert body["grade"] == "C1"
         assert grade_for(body["effective_score"]).code == "C1"
-        assert body["trace"][0]["components"]["risk_coefficient"] == 0.4
+        assert body["suggested_limit"] < self.limit(None)["suggested_limit"]
 
     def test_limit_matches_the_rating_endpoint(self) -> None:
         used = risk_context(sector_grade="D", country_category=7)

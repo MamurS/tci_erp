@@ -1529,7 +1529,22 @@ itself.
   letter, log), the person's choice on the portal account page, and what went
   out on the limit request. OFF until the owner connects a mailbox and switches
   it on. See **Client letter rules** below. `tests/db/client_emails.sql`,
-  `e2e/shell/client-emails.spec.ts`
+  `e2e/shell/client-emails.spec.ts`. **Canonical: 0130 applied 2026-12-28**
+  before merge (ledger text md5-identical to the file; functions and policies
+  identical to a local replay before and after; a read-only check with role
+  impersonation, counts unchanged). The letters stay switched off
+- [x] The recommended limit redone (credit_engine 0.5.0, owner 2026-12-28; NO
+  migration): a weak free-zone trader was recommended 1.54 M USD because the
+  limit was a share of ITS receivables. Now the smallest of a share of tangible
+  equity, a share of what it owes suppliers and a ceiling by score, less what
+  has worsened. The rating itself does not move. See **Recommended limit
+  rules** below. `e2e/shell/recommended-limit.spec.ts`
+- [x] Credit report 3.0 (owner, 2026-12-28; NO migration): opens fitted to the
+  window with its own zoom, the grade in its colour on a 0–100 scale, a bar per
+  year under each key figure, charts on the second page, what the rating is
+  made of as bars, larger type on paper, blocks that stack on a phone. FIX
+  riding along: the company's name and the date were white on a pale header, on
+  screen and in the PDF. `e2e/shell/report.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3552,7 +3567,13 @@ it names our policies and other policyholders' experience, so no part of it
 may be shown to a client. On the company card the financial sections open on
 request.
 
-**Read as a credit insurer.** DPO is `up_bad` (a buyer paying suppliers later
+**It opens large, and paper never knows (3.0, 2026-12-28).** `report/zoom.ts`
+fits the sheet to the window (up to 180 %), the toolbar steps it, and
+`report.css` applies `zoom` under `@media screen` only. Sizes in `report.css`
+are multiples of `--e`; nothing on paper is under 7 pt. Amounts in the tables
+are in one unit per table (`tableUnit`), named in its head.
+
+**Read as a credit insurer. DPO is `up_bad` (a buyer paying suppliers later
 pays our policyholders later) and the cycle it shortens is `neutral` — no
 colour — on the report, the ratio tables, the commentary and the risk table.
 A margin's change is in percentage points, a turnover period's in days, never
@@ -3946,6 +3967,26 @@ never reported on goes out again after ten minutes, under the same Message-ID.
 **SMTP, any provider**, always encrypted; the password only in the service's
 environment, never shown. A refused address is final; other trouble is retried
 for about a day.
+
+### Recommended limit rules (credit_engine 0.5.0)
+
+**One supplier's safe share, never the buyer's size.** The numbers (shares,
+ceilings, reductions) are `LimitConfig` in `limits.py`, tabled in
+`credit_engine/README.md` §3; they are underwriting judgement, not a fit, and a
+change of them is the owner's.
+
+**What we know travels with the request** (`limit_facts`: audited, free zone,
+owners known — `rating/limitFacts.ts`, kept in `inputs_snapshot`). A free zone is
+read from the legal form, name or address; entering an owner or shareholder on
+the card lifts that reduction.
+
+**The sector or country alone never ends cover**: a D by adjustment keeps the
+limit of the last creditable score (75). Sanctions and the cover rules refuse.
+
+**A limit of an engine before 0.5.0 is not comparable** (`limitMethodOutdated`):
+the rating card and the buyer dossier say to calculate again, and it never
+counts «for» a request. SQL does not know this: before auto decisions (0061)
+are switched on, every buyer with an ADT must be rated again.
 
 ### Exchange rate rules (migration 0127)
 
