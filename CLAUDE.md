@@ -1572,7 +1572,11 @@ itself.
   «Задолженность» of «Кредитные лимиты» sets it beside the limits, and it stands
   on the buyer's card, in the dossier, in «Задать лимит» and among the early
   signals. See **Buyer debt rules** below. `tests/db/buyer_debt.sql`,
-  `e2e/shell/debt.spec.ts`
+  `e2e/shell/debt.spec.ts` **Canonical: 0135–0136 applied
+  2026-12-28 AT MERGE** (ledger texts md5-identical to the files; functions and
+  policies identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback, counts unchanged but for the nine demo
+  reports); 0137 waits for the owner (`docs/deploy/canonical-apply-0104-0137.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
