@@ -1583,7 +1583,11 @@ itself.
   broker with its commission on premium received — «Участники» of the policy, the
   submission's broker, «Брокеры» of «Расчёты по премии», the recipient of a claim
   payment, the company card and the portal. See **Beneficiary and broker rules**
-  below. `tests/db/payees_and_brokers.sql`, `e2e/shell/parties.spec.ts`
+  below. `tests/db/payees_and_brokers.sql`, `e2e/shell/parties.spec.ts`. **Canonical:
+  0138–0139 applied 2026-12-28 AT MERGE** (ledger texts md5-identical to the files;
+  functions and policies identical to a local replay before and after; smoke with
+  role impersonation and a forced rollback, counts unchanged but for the demo rows
+  of 0139); 0140 waits for the owner (`docs/deploy/canonical-apply-0104-0140.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
