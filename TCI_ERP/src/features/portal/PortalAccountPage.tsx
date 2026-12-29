@@ -154,6 +154,7 @@ export function PortalAccountPage() {
 
         <MfaSection />
         <SessionsSection />
+        <p className="text-small text-slate-600">{t('accessLog.note')}</p>
       </PanelGrid>
     </div>
   )

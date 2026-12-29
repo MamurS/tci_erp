@@ -9,6 +9,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useAuth } from '../../auth/AuthContext'
+import { reportAccess } from '../../lib/access'
 import { optimistic, rowAt, rowInList, rowInLists, rowOutOfList } from '../../lib/optimistic'
 import { supabase, tci } from '../../lib/supabase'
 import { claimErrorKey } from './errors'
@@ -571,5 +572,7 @@ export async function signedDocumentUrl(
     .from(CLAIM_DOCUMENTS_BUCKET)
     .createSignedUrl(storagePath, SIGNED_URL_TTL_SECONDS, download ? { download } : undefined)
   if (error) throw error
+  const claimId = storagePath.split('/')[0]
+  if (claimId) reportAccess('download', file?.filename, { type: 'claim', id: claimId })
   return data.signedUrl
 }

@@ -1,11 +1,14 @@
 /** Excel export of a rendered analysis table (SheetJS). */
 import * as XLSX from 'xlsx'
 
+import { reportAccess } from './access'
+
 export function exportTableToExcel(container: HTMLElement | null, fileName: string): void {
   const table = container?.querySelector('table')
   if (!table) return
   const workbook = XLSX.utils.table_to_book(table)
   XLSX.writeFile(workbook, fileName)
+  reportAccess('export', fileName)
 }
 
 export function exportFileName(buyer: string, tab: string): string {
@@ -27,4 +30,5 @@ export function exportRowsToExcel(
   const workbook = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(workbook, sheet, 'TCI')
   XLSX.writeFile(workbook, fileName)
+  reportAccess('export', fileName)
 }

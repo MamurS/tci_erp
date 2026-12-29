@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-import { LinkButton, PageHeader, Tabs } from '../../components/ui'
+import { LinkButton, PageHeader, Segmented, Tabs } from '../../components/ui'
 import { AuthoritiesTab } from './AuthoritiesTab'
 import { AutoDecisionSettingsCard } from './AutoDecisionSettingsCard'
 import { LimitDeadlineCard } from './LimitDeadlineCard'
@@ -15,6 +15,7 @@ import { RatingWeightsCard } from './RatingWeightsCard'
 import { TierThresholdsCard } from '../tiers'
 import { AuthorityLevelsCard } from './AuthorityLevelsCard'
 import { RiskTab } from './risk/RiskTab'
+import { AccessTab } from '../access/AccessTab'
 import { SecurityTab } from './SecurityTab'
 import { RoleGroupingCard } from './RoleGroupingCard'
 import { UsersRolesTab } from './UsersRolesTab'
@@ -25,7 +26,7 @@ import { RatesTab } from '../rates/RatesTab'
 import { ClientEmailsTab } from '../clientEmails/ClientEmailsTab'
 import { TariffAssumptionsCard } from '../tariff/AssumptionsCard'
 
-type TabKey = 'users' | 'authorities' | 'risk' | 'rates' | 'tiers' | 'tariff' | 'reserves' | 'emails' | 'security' | 'demo'
+type TabKey = 'users' | 'authorities' | 'risk' | 'rates' | 'tiers' | 'tariff' | 'reserves' | 'emails' | 'security' | 'access' | 'demo'
 
 export function AdminPage() {
   const { t } = useTranslation()
@@ -43,6 +44,7 @@ export function AdminPage() {
     requested === 'reserves' ||
     requested === 'emails' ||
     requested === 'security' ||
+    requested === 'access' ||
     requested === 'demo'
       ? requested
       : 'users'
@@ -74,7 +76,7 @@ export function AdminPage() {
             { key: 'security', label: t('admin.tabs.security') },
             { key: 'demo', label: t('admin.tabs.demo') },
           ]}
-          active={activeTab}
+          active={activeTab === 'access' ? 'security' : activeTab}
           onChange={(key) => setSearchParams({ tab: key }, { replace: true })}
         />
       </div>
@@ -119,7 +121,22 @@ export function AdminPage() {
         {activeTab === 'reserves' && <ReserveAssumptionsCard />}
         {/* The portal's notices by e-mail (0130). */}
         {activeTab === 'emails' && <ClientEmailsTab />}
-        {activeTab === 'security' && <SecurityTab />}
+        {/* Two halves of one subject: signing in, and what was opened,
+            printed and exported afterwards (0145). */}
+        {(activeTab === 'security' || activeTab === 'access') && (
+          <div className="flex flex-col items-start gap-5">
+            <Segmented
+              ariaLabel={t('admin.tabs.security')}
+              value={activeTab}
+              options={[
+                { key: 'security', label: t('accessLog.signIns') },
+                { key: 'access', label: t('accessLog.title') },
+              ]}
+              onChange={(key) => setSearchParams({ tab: key }, { replace: true })}
+            />
+            <div className="w-full">{activeTab === 'security' ? <SecurityTab /> : <AccessTab />}</div>
+          </div>
+        )}
         {/* Demo data: load, check, unload (0096–0097). */}
         {activeTab === 'demo' && <DemoDataTab />}
       </div>

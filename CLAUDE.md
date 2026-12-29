@@ -256,6 +256,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — proposed, awaiting the owner | Buxgalteriya uchun; To‘lovchi STIRi — proposed, awaiting the owner |
 | beneficiary, broker (0138) | **Выгодоприобретатель**, **Брокер**; Участники, Комиссия, Документ об уступке, К выплате — proposed, awaiting the owner | Naf oluvchi, Broker; Ishtirokchilar, Komissiya, Huquqni berish hujjati — proposed, awaiting the owner |
 | debt collection (0142) | **Взыскание**; Досудебное / Суд / Исполнение / Банкротство; Мы сами / Внешняя фирма / Страхователь; План погашения, Срок давности, Осталось взыскать, Мировое соглашение, Безнадёжный долг — proposed, awaiting the owner | Undirish; To‘lov rejasi, Da’vo muddati, Undirib bo‘lmaydi — proposed, awaiting the owner |
+| access log (0145) | **Журнал просмотров**; «Кто открывал» — proposed, awaiting the owner | Ko‘rishlar jurnali; Kim ochgan — proposed, awaiting the owner |
 | limit without a request (0134) | **Задать лимит**; **По инициативе андеррайтера** — proposed, awaiting the owner | Limit belgilash; Anderrayter tashabbusi bilan — proposed, awaiting the owner |
 | what buyers owe (0135) | **Задолженность байеров**; Выше лимита, Почти исчерпан, Почти не используется, Нет свежих сведений; «Внести / Сообщить задолженность» — proposed, awaiting the owner | Bayerlar qarzi; Limitdan ortiq, Deyarli to‘lgan, Deyarli ishlatilmaydi, Yangi ma’lumot yo‘q — proposed, awaiting the owner |
 | early signals (0132) | **Ранние сигналы**; Срочно / Наблюдать / К сведению; Лимиты оставить, Наблюдать, Уменьшить или отозвать — proposed, awaiting the owner | Dastlabki belgilar; Shoshilinch / Kuzatish / Ma’lumot uchun — proposed, awaiting the owner |
@@ -1600,6 +1601,11 @@ itself.
   smoke with role impersonation and a forced rollback, counts unchanged but for
   the demo rows of 0143); 0144 waits for the owner
   (`docs/deploy/canonical-apply-0104-0144.sql`)
+- [x] Access log (migration 0145, owner 2026-12-29): who opened, printed, exported
+  or downloaded what — Admin › «Безопасность» › «Журнал просмотров», «Кто
+  открывал» on the company card, and a security alert for a day far above a
+  person's usual. See **Access log rules** below. `tests/db/access_log.sql`,
+  `e2e/shell/access-log.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4115,6 +4121,27 @@ costs, the next step or the agent's terms. Claims writes; staff read.
 
 **0144 alone names a deletion** (the demo unload): the owner runs
 `docs/deploy/canonical-apply-0104-0144.sql`.
+
+### Access log rules (migration 0145)
+
+**The browser reports, the database writes.** `reportAccess` (`src/lib/access.ts`)
+sends an action, an object and a file name; `record_access` takes the person, the
+role, the label and the companies concerned from the database. It never gets in
+the way: a failed report is silent. A read past the application is NOT here, only
+in the platform's own API log — say so whenever the log is used as evidence.
+
+**One opening per object and quarter of an hour; every print, export and download
+is a row.** A new page of one object goes into `PATHS` and `access_subject`
+(`access.test.ts` fails until then); a new download calls `reportAccess`. The
+quick view over a list is not an opening.
+
+**Admin alone reads it, nobody edits it.** No API role has any right on the table;
+rows carry no foreign key and outlive the object. Each data world has its own.
+Nothing removes old rows yet: a retention period is the owner's to set.
+
+**«Far more than usual»** (`unusual_access`): 15 files a day, or 40 objects and
+over three times the person's average of thirty days — starting values without
+statistics behind them. It informs, it never blocks.
 
 ### Buyer debt rules (migrations 0135–0137)
 

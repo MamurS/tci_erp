@@ -3249,7 +3249,8 @@
         "title": "Ogohlantirishlar",
         "lockout_burst": "So‘nggi bir soatda bloklangan hisoblar: {{count}} ({{since}} dan).",
         "failed_login_spike": "So‘nggi 15 daqiqada muvaffaqiyatsiz kirishlar: {{count}} ({{since}} dan).",
-        "admin_role_granted": "So‘nggi 24 soatda administrator roli {{count}} marta berildi ({{since}} dan)."
+        "admin_role_granted": "So‘nggi 24 soatda administrator roli {{count}} marta berildi ({{since}} dan).",
+        "unusual_access": "Odatdagidan ancha ko‘p ochgan yoki yuklab olganlar: {{count}} ({{since}} dan). Batafsil — «Ko‘rishlar jurnali»da."
       },
       "lockouts": {
         "title": "Bloklashlar",
@@ -10938,5 +10939,72 @@
       "notPaid": "Qarzning bir qismi hali qaytmagan.",
       "reason": "Sababini yozing."
     }
+  },
+  "accessLog": {
+    "title": "Ko‘rishlar jurnali",
+    "hint": "Kartochka va hujjatlarni kim ochgani, chop etgani va yuklab olgani. Yozuvni o‘zgartirib ham, olib tashlab ham bo‘lmaydi.",
+    "loadFailed": "Jurnalni yuklab bo‘lmadi. Sahifani yangilang.",
+    "period": "Davr",
+    "today": "Bugun",
+    "days_one": "{{count}} kun",
+    "days_other": "{{count}} kun",
+    "empty": "Bu davrda yozuv yo‘q",
+    "emptyHint": "Uzunroq davrni tanlang yoki shartlarni olib tashlang.",
+    "unusual": {
+      "title": "{{person}}: odatdagidan ancha ko‘p",
+      "day": "{{date}}: {{opened}} ta ochilgan, {{files}} ta fayl. Odatda bir kunda {{usual}} ta ochadi."
+    },
+    "people": {
+      "title": "Xodimlar va mijozlar bo‘yicha",
+      "show": "Ko‘rsatish",
+      "all": "Olib tashlash"
+    },
+    "log": {
+      "title": "Barcha yozuvlar",
+      "titleOf": "Yozuvlar: {{person}}",
+      "company": "Tashkilot",
+      "what": "Nimani ko‘rsatish",
+      "everything": "Hammasi",
+      "filesOnly": "Chop etish va fayllar",
+      "more": "Yana ko‘rsatish"
+    },
+    "fields": {
+      "person": "Kim",
+      "opened": "Ochilgan",
+      "companies": "Tashkilotlar",
+      "files": "Fayllar",
+      "last": "Oxirgi amal",
+      "at": "Qachon",
+      "action": "Amal",
+      "object": "Nima",
+      "network": "Tarmoq"
+    },
+    "actions": {
+      "open": "Ochish",
+      "print": "Chop etish",
+      "export": "Eksport",
+      "download": "Yuklab olish"
+    },
+    "types": {
+      "legal_entity": "Tashkilot",
+      "policy": "Polis",
+      "credit_limit_request": "Limit so‘rovi",
+      "claim": "Da’vo",
+      "collection_case": "Undirish ishi",
+      "overdue_notification": "Muddati o‘tgan qarz haqida xabarnoma",
+      "declaration": "Aylanma deklaratsiyasi",
+      "insurance_request": "Sug‘urta arizasi",
+      "commercial_offer": "Tijorat taklifi",
+      "contract_draft": "Shartnoma loyihasi",
+      "premium_statement": "Solishtirma dalolatnoma",
+      "entity_request": "Ma’lumot so‘rovi",
+      "reinsurance_treaty": "Qayta sug‘urtalash shartnomasi",
+      "reinsurance_account": "Texnik hisob",
+      "reserve_valuation": "Zaxira hisobi",
+      "list": "Ro‘yxat"
+    },
+    "whoOpened": "Kim ochgan",
+    "note": "Tizim qaysi kartochka va hujjatlarni ochganingiz, chop etganingiz va yuklab olganingizni yozib boradi. Jurnalni administrator ko‘radi.",
+    "signIns": "Kirishlar va seanslar"
   }
 }

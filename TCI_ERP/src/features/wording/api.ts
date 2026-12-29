@@ -3,6 +3,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { reportAccess } from '../../lib/access'
 import { supabase, tci } from '../../lib/supabase'
 import type { MergeData } from './context'
 import { DOCX_MIME, inspectTemplate, renderTemplate, WordingError } from './docx'
@@ -268,10 +269,12 @@ export function useGenerateDocument() {
 export async function wordingDownloadUrl(path: string, fileName: string): Promise<string> {
   const { data, error } = await supabase.storage.from(WORDING_BUCKET).createSignedUrl(path, 60, { download: fileName })
   if (error) throw error
+  reportAccess('download', fileName)
   return data.signedUrl
 }
 
 export function saveBlob(blob: Blob, fileName: string): void {
+  reportAccess('download', fileName)
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url

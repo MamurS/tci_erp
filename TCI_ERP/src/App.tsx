@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { useUiBadgeInkSync, useUiEyeCareSync, useUiScaleSync, useUiTextScaleSync, useUiThemeSync } from './features/account/uiScaleApi'
+import { useAccessLog } from './features/access/useAccessLog'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { RequirePasswordChange } from './auth/RequirePasswordChange'
@@ -120,6 +121,8 @@ export default function App() {
   useUiThemeSync()
   useUiBadgeInkSync()
   useUiEyeCareSync()
+  // What was opened and printed (0145).
+  useAccessLog()
   return (
     <ErrorBoundary page resetKey={pathname}>
     <Suspense fallback={<LoadingScreen />}>
