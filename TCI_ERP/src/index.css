@@ -122,6 +122,13 @@
        tables size their columns, `anywhere` would. */
     overflow-wrap: break-word;
   }
+  /* The page under an open dialog holds still (Modal). The gutter above keeps
+     the scrollbar's width, so nothing moves sideways; paper is not cut. */
+  @media screen {
+    html[data-modal-open] {
+      overflow: hidden;
+    }
+  }
   /* The app's frame continues into the reserved scrollbar gutter. */
   html {
     background-color: var(--color-frame);

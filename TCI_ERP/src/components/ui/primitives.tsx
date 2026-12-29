@@ -812,6 +812,10 @@ interface ModalProps {
 /** Open modals, innermost last: Escape closes only the one on top. */
 const openModals: string[] = []
 
+/** While any dialog is open the page under it does not scroll (index.css):
+ * it would carry the demo bar away, and a dialog is sized from that bar. */
+const holdPage = () => document.documentElement.toggleAttribute('data-modal-open', openModals.length > 0)
+
 /**
  * A dialog. It is portalled to <body> on the modal layer (layers.ts), so it
  * is never clipped or sized by whatever opened it — the top bar, a table row,
@@ -861,6 +865,7 @@ export function Modal({
     if (!open) return
     typed.current = false
     openModals.push(titleId)
+    holdPage()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !e.defaultPrevented && openModals[openModals.length - 1] === titleId) closeRef.current()
     }
@@ -870,6 +875,7 @@ export function Modal({
       setAsking(false)
       const at = openModals.lastIndexOf(titleId)
       if (at >= 0) openModals.splice(at, 1)
+      holdPage()
     }
   }, [open, titleId])
 
