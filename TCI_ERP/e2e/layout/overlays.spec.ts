@@ -390,8 +390,18 @@ async function run(
     if (banner) await expect(page.getByTestId('demo-banner')).toBeVisible({ timeout: 10_000 })
     const box = await scenario.open(page, lang)
     await expect(box).toBeVisible({ timeout: 10_000 })
-    // Let the entrance (150 ms) finish before measuring.
-    await page.waitForTimeout(250)
+    // Measure once the entrance has finished: its end, not a guess at its length
+    // (a busy machine takes longer than its 150 ms). An endless one, a spinner's,
+    // is not waited for.
+    await page.waitForTimeout(100)
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+          .map((a) => a.finished.catch(() => undefined)),
+      ),
+    )
     const g = await geometry(box)
 
     expect(g.portalled, `${label}: rendered outside the app root (portal)`).toBe(true)
