@@ -1594,7 +1594,12 @@ itself.
   the stage, a journal of steps, the repayment plan, costs, the limitation
   period, how it ended — «Взыскание» of «Претензии» (`/claims/collection/:id`),
   three Agenda reminders, the dashboard and the portal. See **Debt collection
-  rules** below. `tests/db/collections.sql`, `e2e/shell/collection.spec.ts`
+  rules** below. `tests/db/collections.sql`, `e2e/shell/collection.spec.ts`. **Canonical:
+  0141–0143 applied 2026-12-29 AT MERGE** (ledger texts md5-identical to the
+  files; functions and policies identical to a local replay before and after;
+  smoke with role impersonation and a forced rollback, counts unchanged but for
+  the demo rows of 0143); 0144 waits for the owner
+  (`docs/deploy/canonical-apply-0104-0144.sql`)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
