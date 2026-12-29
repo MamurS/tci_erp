@@ -11,6 +11,7 @@ import { attemptsLeft, interruptionReason, lockSeconds, parseLoginBegin } from '
 import type { SignInFailure } from './signInErrors'
 import { parseAuthStatus } from './mfaGate'
 import type { AuthStatus } from './mfaGate'
+import { watchAccess } from './accessWatch'
 import { ACTING_ROLE_KEY, chooseActingRole } from './actingRole'
 import { WORKSPACE_KEY } from '../components/layout/workspaces'
 import { effectiveRoles, isRoleGrouping } from '../lib/roleGrouping'
@@ -49,6 +50,9 @@ interface AuthContextValue {
    * token. The error is already classified for display. */
   signIn: (email: string, password: string, captchaToken?: string) => Promise<{ error: SignInFailure | null }>
   signOut: () => Promise<void>
+  /** This window was signed out because admin ended its session or disabled
+   * the account (0146); the sign-in page says so. */
+  accessEnded: boolean
   /** Called by the change-password page once the rotation succeeded. */
   clearPasswordChangeFlag: () => void
   /** Re-reads tci.my_auth_status() - after an MFA verification or enrolment. */
@@ -139,7 +143,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [grouping, setGrouping] = useState<RoleGrouping>('separate')
   const [mustChangePassword, setMustChangePassword] = useState(false)
   const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null)
+  const [accessEnded, setAccessEnded] = useState(false)
   const [loading, setLoading] = useState(true)
+
+  // The database has closed already; this only empties the window and says why.
+  const endHere = useCallback(async () => {
+    setAccessEnded(true)
+    await supabase.auth.signOut({ scope: 'local' })
+    queryClient.clear()
+  }, [queryClient])
 
   useEffect(() => {
     let cancelled = false
@@ -178,8 +190,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!userId) return
 
     setLoading(true)
+    setAccessEnded(false)
     Promise.all([fetchRoles(userId), fetchMustChangePassword(userId), fetchAuthStatus(), fetchActingRole(), fetchGrouping()]).then(
       async ([nextRoles, mustChange, status, serverRole, nextGrouping]) => {
+        if (status?.accessEnded) {
+          if (!cancelled) await endHere()
+          return
+        }
         // The acting role is settled BEFORE the screens load: with several
         // roles and none chosen, every gate is closed (0063).
         const choice = chooseActingRole(nextRoles, serverRole, readStorage(WORKSPACE_KEY), nextGrouping)
@@ -204,7 +221,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true
     }
-  }, [userId, accessToken])
+  }, [userId, accessToken, endHere])
+
+  useEffect(() => {
+    if (!userId) return
+    return watchAccess(async () => {
+      const status = await fetchAuthStatus()
+      if (status?.accessEnded) await endHere()
+    })
+  }, [userId, endHere])
 
   const switchActingRole = useCallback(
     async (role: UserRole) => {
@@ -315,6 +340,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       authStatus,
       signIn,
       signOut,
+      accessEnded,
       clearPasswordChangeFlag,
       refreshAuthStatus,
     }),
@@ -331,6 +357,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       authStatus,
       signIn,
       signOut,
+      accessEnded,
       clearPasswordChangeFlag,
       refreshAuthStatus,
     ],

@@ -22,6 +22,7 @@ Yangi xodim, vazifalar o‘zgarishi, unutilgan parol, bloklanish.
 3. Kredit tahlilchiga «katta» belgisini qo‘yish mumkin — u guruh reytinglarini belgilaydi va ichki mamlakat toifalarini tasdiqlaydi.
 4. Xodimning rahbari, bloklash va blokdan chiqarish, parolni tiklash (foydalanuvchi kirishda vaqtinchalik parolni almashtiradi).
 5. Foydalanuvchilar foydalanuvchilarni tayyorlash xizmati orqali yaratiladi. U joylashtirilmaguncha ekran «xizmat mavjud emas» deb ko‘rsatadi va hisoblar tizim egasining ko‘rsatmasi bo‘yicha qo‘lda yaratiladi.
+6. **Xodim ketmoqda.** Avval vazifalarini o‘zi topshirsin: {{ui:nav.agenda}}. Keyin uning menyusida {{ui:provisioning.disable}} bandini tanlang: kirish darhol yopiladi. Vazifalar qolgan bo‘lsa, har bir bo‘lim uchun hamkasb tanlanadigan oyna ochiladi; shu oyna menyuda ham bor — {{ui:admin.handOver.action}}. Tasdiqlash bosqichlari topshirilmaydi: ularga vakolati bor boshqa xodim javob beradi.
 
 ## Natija
 

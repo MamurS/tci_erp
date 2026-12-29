@@ -9,6 +9,8 @@
 export interface AuthStatus {
   /** Assurance level of the current JWT: aal2 once a second factor was verified. */
   aal: 'aal1' | 'aal2'
+  /** Admin ended this session or disabled the account (0146): every gate is closed. */
+  accessEnded: boolean
   rotationPending: boolean
   /** A verified TOTP factor exists for this user. */
   mfaEnrolled: boolean
@@ -63,6 +65,8 @@ export function parseAuthStatus(raw: unknown): AuthStatus {
   const r = (raw ?? {}) as Record<string, unknown>
   return {
     aal: r.aal === 'aal2' ? 'aal2' : 'aal1',
+    // Only a plain yes signs the person out; a missing field never does.
+    accessEnded: r.access_ended === true,
     rotationPending: r.rotation_pending === true,
     mfaEnrolled: r.mfa_enrolled === true,
     mfaRequired: r.mfa_required === true,

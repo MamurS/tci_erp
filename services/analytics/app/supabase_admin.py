@@ -115,6 +115,23 @@ class SupabaseAdmin:
         body = response.json()
         return body if isinstance(body, dict) else {}
 
+    async def end_sessions_as_caller(self, access_token: str, user_id: str) -> None:
+        """tci.revoke_user_sessions() AS THE CALLER, so the database checks that
+        they are an administrator and its log names them."""
+        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
+            response = await client.post(
+                f"{self.url}/rest/v1/rpc/revoke_user_sessions",
+                headers={
+                    "apikey": self._key,
+                    "Authorization": f"Bearer {access_token}",
+                    "Content-Type": "application/json",
+                    "Content-Profile": "tci",
+                    "Accept-Profile": "tci",
+                },
+                json={"p_user_id": user_id, "p_keep_current": False},
+            )
+        self._raise_for_status(response)
+
     # -- REST (service role: bypasses RLS) ----------------------------------
 
     async def select(

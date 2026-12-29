@@ -108,7 +108,8 @@
     "forgotPasswordHelp": "Passwords are reset by the system administrator. Contact them: you will receive a temporary password and will be asked to set a new one when you sign in.",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "capsLockOn": "Caps Lock is on"
+    "capsLockOn": "Caps Lock is on",
+    "accessEnded": "An administrator ended your session, or your account is disabled. Sign in again. If you cannot, contact your administrator."
   },
   "roles": {
     "admin": "Administrator",
@@ -3285,7 +3286,7 @@
         "agent": "Browser",
         "current": "(this session)",
         "revoke": "Sign out everywhere",
-        "confirmRevoke": "Sign {{email}} out of every device? Sessions already open end within an hour at most."
+        "confirmRevoke": "End the sessions of {{email}} on every device? Access to the data closes at once, in windows already open too."
       },
       "events": {
         "title": "Recent events",
@@ -3722,6 +3723,19 @@
         "invalid": "Choose one of the three options."
       },
       "giveRoles": "Give missing roles ({{n}})"
+    },
+    "handOver": {
+      "action": "Hand over tasks",
+      "title": "Tasks: {{name}}",
+      "intro": "This person can no longer work them. Choose a colleague for each department.",
+      "personal": "Personal notices",
+      "nobody": "No other active person works in this department.",
+      "nothing": "Nothing to hand over",
+      "stillWorks_one": "There is {{count}} open task, but the person works here and hands it over themselves.",
+      "stillWorks_other": "There are {{count}} open tasks, but the person works here and hands them over themselves.",
+      "staying_one": "{{count}} more validation step stays: another person with the authority will answer it.",
+      "staying_other": "{{count}} more validation steps stay: another person with the authority will answer them.",
+      "submit": "Hand over ({{count}})"
     }
   },
   "requests": {
@@ -4125,7 +4139,9 @@
       "unknown": "Something went wrong. Try again.",
       "rotationRequired": "Change your temporary password before managing users.",
       "mfaRequired": "Complete two-factor authentication before managing users.",
-      "accountLocked": "Your account is temporarily locked. Try again later."
+      "accountLocked": "Your account is temporarily locked. Try again later.",
+      "sessionEnded": "Your session has ended. Sign in again.",
+      "sessionsNotEnded": "The account is disabled and access is closed, but its old sessions were not ended. End them under Security before you enable the account again."
     },
     "copyBoth": "Copy both",
     "copyValue": "Copy: {{label}}",
@@ -5046,7 +5062,10 @@
         "closed": "The task is no longer open.",
         "notYours": "This task is not yours to hand on.",
         "tooMany": "At most 200 tasks at a time.",
-        "none": "Tick the tasks to hand over."
+        "none": "Tick the tasks to hand over.",
+        "samePerson": "Choose another person.",
+        "notTheirs": "This task is no longer with this person. Open the dialog again.",
+        "stillWorks": "The person works here and hands tasks over themselves."
       }
     }
   },

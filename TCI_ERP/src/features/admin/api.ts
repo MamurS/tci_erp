@@ -8,11 +8,13 @@ import { tci } from '../../lib/supabase'
 import { isUserRole, USER_ROLES } from '../../lib/roles'
 import type { AuthorityScope, GradeBand, UserRole } from '../../lib/roles'
 import type { AuthorityGrant } from '../limits/types'
+import type { LeftBehind } from './handOver'
 
 const KEYS = {
   users: ['admin', 'users'] as const,
   managers: ['admin', 'managers'] as const,
   seniors: ['admin', 'senior-analysts'] as const,
+  left: (userId: string) => ['admin', 'tasks-left', userId] as const,
   grants: (userId: string) => ['admin', 'grants', userId] as const,
 }
 
@@ -51,6 +53,39 @@ export function useAdminUsers() {
         disabled: row.disabled === true,
       }))
     },
+  })
+}
+
+/** The open tasks a person can no longer work, and who may take them (0146). */
+export async function fetchTasksLeftBy(userId: string): Promise<LeftBehind> {
+  const { data, error } = await tci().rpc('tasks_left_by', { p_user: userId })
+  if (error) throw error
+  return data as LeftBehind
+}
+
+export function useTasksLeftBy(userId: string) {
+  return useQuery({ queryKey: KEYS.left(userId), staleTime: 0, queryFn: () => fetchTasksLeftBy(userId) })
+}
+
+export function useHandOverTasks() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationKey: ['admin', 'hand-over'],
+    mutationFn: async (v: { from: string; taskIds: string[]; to: string; note: string | null }): Promise<number> => {
+      const { data, error } = await tci().rpc('hand_over_tasks', {
+        p_from: v.from,
+        p_tasks: v.taskIds,
+        p_to: v.to,
+        p_note: v.note,
+      })
+      if (error) throw error
+      return Number(data ?? 0)
+    },
+    onSettled: (_n, _e, v) =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: KEYS.left(v.from) }),
+        queryClient.invalidateQueries({ queryKey: ['agenda'] }),
+      ]),
   })
 }
 

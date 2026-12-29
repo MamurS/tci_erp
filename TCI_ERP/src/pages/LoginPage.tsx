@@ -18,7 +18,7 @@ import { reloadIntoNewBuild } from '../lib/appVersion'
 
 export function LoginPage() {
   const { t } = useTranslation()
-  const { session, roles, signIn } = useAuth()
+  const { session, roles, signIn, accessEnded } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -164,6 +164,12 @@ export function LoginPage() {
             </h1>
             <p className="mt-1 text-body text-slate-600">{t('auth.signInSubtitle')}</p>
           </div>
+
+          {accessEnded && !failure && (
+            <p className="rounded-md border border-warn-500/30 bg-warn-50 px-3 py-2 text-small text-slate-800" role="status">
+              {t('auth.accessEnded')}
+            </p>
+          )}
 
           <Field label={t('auth.email')}>
             <Input

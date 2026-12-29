@@ -151,6 +151,8 @@ class TestAuthStatusRefusal:
         assert auth_status_refusal(self.OK) is None
 
     def test_each_closed_gate_refuses_by_name(self) -> None:
+        assert auth_status_refusal({**self.OK, "access_ended": True}) == "session_ended"
+        assert auth_status_refusal({**self.OK, "access_ended": False}) is None
         assert auth_status_refusal({**self.OK, "rotation_pending": True}) == "password_rotation_required"
         assert auth_status_refusal({**self.OK, "mfa_satisfied": False}) == "mfa_required"
         assert auth_status_refusal({**self.OK, "locked_until": "2026-10-19T12:00:00Z"}) == "account_locked"

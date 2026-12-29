@@ -26,10 +26,17 @@ class FakeSupabase:
         self.updated: list[tuple[str, dict[str, Any]]] = []
         self.inserted: list[tuple[str, list[dict[str, Any]]]] = []
         self.deleted_users: list[str] = []
+        self.ended_sessions: list[tuple[str, str]] = []
+        self.end_sessions_error: SupabaseAdminError | None = None
         self.rows: dict[str, list[dict[str, Any]]] = {}
         self.fail_on_insert_into: str | None = None
         self.create_error: SupabaseAdminError | None = None
         self.auth_status: dict[str, Any] = {"rotation_pending": False, "mfa_satisfied": True, "locked_until": None}
+
+    async def end_sessions_as_caller(self, access_token: str, user_id: str) -> None:
+        if self.end_sessions_error:
+            raise self.end_sessions_error
+        self.ended_sessions.append((access_token, user_id))
 
     async def auth_status_as_caller(self, access_token: str) -> dict[str, Any]:
         return self.auth_status
@@ -306,7 +313,8 @@ class TestResetPassword:
 class TestDisableEnable:
     def test_admin_disables_and_enables(self, fake: FakeSupabase) -> None:
         as_caller({"admin"}, user_id="admin-1")
-        assert client.post("/users/target-1/disable").json() == {
+        headers = {"Authorization": "Bearer admin-token"}
+        assert client.post("/users/target-1/disable", headers=headers).json() == {
             "user_id": "target-1",
             "disabled": True,
         }
@@ -316,6 +324,16 @@ class TestDisableEnable:
         }
         assert fake.updated[0][1]["ban_duration"] != "none"
         assert fake.updated[1][1]["ban_duration"] == "none"
+        # Their sessions are ended by the database, as the administrator.
+        assert fake.ended_sessions == [("admin-token", "target-1")]
+
+    def test_a_disabled_account_whose_sessions_stay_is_said_so(self, fake: FakeSupabase) -> None:
+        as_caller({"admin"}, user_id="admin-1")
+        fake.end_sessions_error = SupabaseAdminError(500, "down")
+        response = client.post("/users/target-1/disable")
+        assert response.status_code == 502
+        assert response.json()["detail"]["code"] == "sessions_not_ended"
+        assert fake.updated[0][1]["ban_duration"] != "none"
 
     @pytest.mark.parametrize("caller", ["sales", "commercial_underwriter", "credit_underwriter", "client"])
     def test_nobody_else_may_disable_or_enable(self, fake: FakeSupabase, caller: str) -> None:
@@ -376,6 +394,7 @@ class TestCallerGate:
     @pytest.mark.parametrize(
         ("status", "code"),
         [
+            ({"access_ended": True, "rotation_pending": False, "mfa_satisfied": True, "locked_until": None}, "session_ended"),
             ({"rotation_pending": True, "mfa_satisfied": True, "locked_until": None}, "password_rotation_required"),
             ({"rotation_pending": False, "mfa_satisfied": False, "locked_until": None}, "mfa_required"),
             ({"rotation_pending": False, "mfa_satisfied": True, "locked_until": "2099-01-01T00:00:00Z"}, "account_locked"),
