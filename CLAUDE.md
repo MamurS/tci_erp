@@ -1636,10 +1636,14 @@ itself.
   2026-12-29): daily, with the service key, the last check on the screen and
   «Обновить сейчас»; the feed account and its GitHub job are gone, so a CAPTCHA can
   guard the sign-in page. See **Sanctions feed rules** below.
-  `tests/db/sanctions_feed.sql`, `services/analytics/tests/test_sanctions.py`
+  `tests/db/sanctions_feed.sql`, `services/analytics/tests/test_sanctions.py`. **Canonical: 0153
+  applied 2026-12-29 AT MERGE** (ledger text md5-identical to the file; functions, policies,
+  views and grants identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback). The feed login is blocked for good, not
+  deleted: 23 screenings and an event name it
 - [x] The score beside every buyer's grade, and each grade's interval in the rating
   form (migration 0154, owner 2026-12-29). See **Score beside a grade** below.
-  `src/lib/gradeScore.test.ts`
+  `src/lib/gradeScore.test.ts`. **Canonical: 0154 applied 2026-12-29 AT MERGE** (as 0153)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
