@@ -74,6 +74,11 @@ deployed with the next build. Migrations are numbered
 (`TCI_ERP/supabase/migrations/`) and the deployed schema is always the
 latest one.
 
+## If something happens
+
+Our response plan (roles, containment, notification, templates) is
+`docs/INCIDENT-PLAN.md`, in Russian; its SQL is `docs/incident.sql`.
+
 ## What we already do
 
 For a tester's orientation (details in `docs/PENTEST-BRIEF.md`):
