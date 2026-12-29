@@ -1605,7 +1605,10 @@ itself.
   or downloaded what — Admin › «Безопасность» › «Журнал просмотров», «Кто
   открывал» on the company card, and a security alert for a day far above a
   person's usual. See **Access log rules** below. `tests/db/access_log.sql`,
-  `e2e/shell/access-log.spec.ts`
+  `e2e/shell/access-log.spec.ts`. **Canonical: 0145 applied 2026-12-29
+  AT MERGE** (ledger text md5-identical to the file; functions, policies and the
+  alerts view identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
