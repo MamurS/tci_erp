@@ -28,7 +28,7 @@ import {
 import { todayIso } from '../../components/ui/dateEntry'
 import { formatDate, formatMoment } from '../../lib/format'
 import { refusalKey } from '../../lib/refusals'
-import { useImportSanctionsList, useSanctionsLists } from './api'
+import { useImportSanctionsList, useSanctionsLists, useUpdateSanctionsLists } from './api'
 import type { ImportProgress } from './api'
 import { useListName } from './useListName'
 import {
@@ -51,6 +51,7 @@ export function ListsView() {
   const lists = useSanctionsLists()
   const listName = useListName()
   const writer = mayImportLists(roles)
+  const update = useUpdateSanctionsLists()
   const [importing, setImporting] = useState(false)
   const rows = lists.data ?? []
 
@@ -61,22 +62,36 @@ export function ListsView() {
         hint={t('sanctions.lists.hint')}
         actions={
           writer ? (
-            <Button size="sm" onClick={() => setImporting(true)}>
-              {t('sanctions.lists.import')}
-            </Button>
+            <>
+              <Button size="sm" variant="secondary" onClick={() => setImporting(true)}>
+                {t('sanctions.lists.import')}
+              </Button>
+              <Button size="sm" loading={update.isPending} onClick={() => update.mutate()}>
+                {t('sanctions.lists.update')}
+              </Button>
+            </>
           ) : undefined
         }
       >
+        {(update.isPending || update.isError) && (
+          <div className="mb-4">
+            <Callout
+              tone={update.isPending ? 'info' : 'neg'}
+              title={t(update.isPending ? 'sanctions.lists.updating' : 'sanctions.lists.updateFailed')}
+            />
+          </div>
+        )}
         {lists.isLoading ? null : rows.length === 0 ? (
           <EmptyState pictogram="documents" title={t('sanctions.lists.empty')} />
         ) : (
-          <Table columns={[COL.fill, '10rem', '9rem', '10rem', '12rem']}>
+          <Table columns={[COL.fill, '8rem', '7.5rem', '10rem', '11.5rem', '10.5rem']}>
             <thead>
               <tr>
                 <th>{t('sanctions.lists.list')}</th>
                 <th>{t('sanctions.lists.published')}</th>
                 <th>{t('sanctions.lists.parties')}</th>
                 <th>{t('sanctions.lists.activated')}</th>
+                <th>{t('sanctions.lists.checked')}</th>
                 <th>{t('sanctions.lists.state')}</th>
               </tr>
             </thead>
@@ -97,11 +112,19 @@ export function ListsView() {
                     ) : null}
                   </td>
                   <td className="tabular-nums text-small">{l.activated_at ? formatMoment(l.activated_at, locale) : '—'}</td>
+                  <td className="text-small whitespace-normal tabular-nums">
+                    {l.checked_at ? formatMoment(l.checked_at, locale) : '—'}
+                    {l.check_outcome && (
+                      <span className={`block text-caption ${l.check_outcome === 'shrunk' || l.check_outcome === 'failed' ? 'text-neg-600' : 'text-slate-500'}`}>
+                        {t(`sanctions.lists.outcome.${l.check_outcome}`)}
+                      </span>
+                    )}
+                  </td>
                   <td>
                     {!l.import_id ? (
                       <Badge tone="warn">{t('sanctions.lists.missing')}</Badge>
                     ) : l.stale ? (
-                      <Badge tone="warn">{t('sanctions.lists.stale')}</Badge>
+                      <Badge tone="warn">{t(l.check_outcome === 'shrunk' || l.check_outcome === 'failed' ? 'sanctions.lists.attention' : 'sanctions.lists.stale')}</Badge>
                     ) : (
                       <Badge tone="neutral">{t('sanctions.lists.fresh')}</Badge>
                     )}

@@ -16,5 +16,7 @@ order: 7
 
 Tashkilotlar va ularning {{term:beneficial-owner|benefitsiar mulkdorlari}} avtomatik tekshiriladi — tashkilot reyestrga qo‘shilganda, reyting yaratilganda, limit so‘rovi yuborilganda, mulkdorlar yoki nom o‘zgarganda; yangi ro‘yxat yuklangandan keyin esa reyestrdagi barcha tashkilotlar qayta tekshiriladi. Mosliklarni kredit tahlilchi ko‘rib chiqadi ({{link:analysis-sanctions}} ga qarang).
 
+Ro‘yxatlarning o‘zini tizim har kuni ertalab nashr etuvchilardan oladi. Ro‘yxatlar yorlig‘idagi {{ui:sanctions.lists.checked}} bu qachon bo‘lgani va nima bilan tugaganini ko‘rsatadi.
+
 > [!WARNING]
 > Sanksiya belgisi **qoplash yo‘qligini** bildiradi: ma’lumotlar bazasi belgilangan tashkilot yoki mamlakat bo‘yicha yangi limit so‘rovini, limitni tasdiqlashni, sug‘urta arizasini va polisni rad etadi — kim urinishidan qat’i nazar.

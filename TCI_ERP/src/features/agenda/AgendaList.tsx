@@ -26,6 +26,7 @@ import { ROW_GRID, TRACK } from './rowGrid'
 import { snoozedText } from './snooze'
 import { buyerOf, companyOf, itemMoney, referenceOf, rowFacts, rowTitle } from './rowText'
 import type { Task } from './types'
+import type { LatestRating } from '../entities/api'
 
 export interface RowSnippet {
   text: string
@@ -38,7 +39,7 @@ export interface ListContext {
   locale: string
   subjects: TaskSubjects | undefined
   /** The latest grade per company: a buyer's row carries it in its colour. */
-  grades: Map<string, string> | undefined
+  grades: Map<string, LatestRating> | undefined
   staff: Map<string, StaffMember> | undefined
   rateFor: (currency: string) => number | null
   snippetOf: (row: AgendaRow) => RowSnippet | null
@@ -173,7 +174,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
   const focused = ctx.focusedKey === row.key
   const commenting = ctx.commentingKey === row.key
   const buyer = buyerOf(row.lead, ctx.subjects)
-  const buyerGrade = buyer ? (ctx.grades?.get(buyer) ?? null) : null
+  const buyerGrade = buyer ? (ctx.grades?.get(buyer)?.grade ?? null) : null
 
   return (
     <li
@@ -217,7 +218,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
                 {title}
               </Link>
               {/* The buyer's grade in its signature colour (Prompt 30). */}
-              <GradeBadge grade={buyerGrade} size="sm" title={t('agenda.buyerGrade', { grade: buyerGrade ?? '' })} />
+              <GradeBadge grade={buyerGrade} score={buyer ? ctx.grades?.get(buyer)?.score : null} size="sm" title={t('agenda.buyerGrade', { grade: buyerGrade ?? '' })} />
             </div>
             <p data-agenda-context className="mt-0.5 truncate text-small text-slate-600 tabular-nums">
               {snoozed && (

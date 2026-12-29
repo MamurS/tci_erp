@@ -116,7 +116,7 @@ export function RatingsView() {
                 </td>
                 <td>
                   {/* Unrated is already the row's reason; the column stays a dash. */}
-                  {r.grade ? <BandBadge band={r.band} grade={r.grade} /> : <span className="text-slate-500">{EM_DASH}</span>}
+                  {r.grade ? <BandBadge band={r.band} grade={r.grade} entityId={r.entity_id} /> : <span className="text-slate-500">{EM_DASH}</span>}
                 </td>
                 <td className="whitespace-nowrap text-slate-500">{formatDate(r.rated_at, locale)}</td>
                 <td className="num">{r.latest_fiscal_year ?? EM_DASH}</td>

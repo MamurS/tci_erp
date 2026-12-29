@@ -74,6 +74,7 @@ import type {
   ValidationStep,
 } from './validation'
 import { useCommitteeActions, useResolveLimitValidation, useValidationProposal } from './validationApi'
+import { gradeText, scoreOf } from '../../lib/gradeScore'
 
 // ---------------------------------------------------------------------------
 // Status line
@@ -336,7 +337,7 @@ function ProposalFacts({
       label: t('admin.fields.band'),
       value: t(`limits.bands.${step.grade_band}`),
       hint: basedOn
-        ? t('limits.validation.panel.basedOn', { grade: basedOn.rating_grade, date: formatDate(basedOn.created_at, locale) })
+        ? t('limits.validation.panel.basedOn', { grade: gradeText(basedOn.rating_grade, scoreOf(basedOn)), date: formatDate(basedOn.created_at, locale) })
         : t('limits.validation.panel.noAssessment'),
     },
   ]

@@ -4763,7 +4763,7 @@
       "oecd_review_due": "IHTT mamlakat riski ro‘yxatini yiliga taxminan uch marta (har bir ishtirokchilar yig‘ilishidan keyin) qayta ko‘rib chiqadi, amaldagi ro‘yxat esa {{months}} oydan eski. oecd.org dan joriy PDF faylini yuklab oling va Administratsiya › Risklar bo‘limida import qiling.",
       "oecd_review_due_none": "IHTT mamlakat riski ro‘yxati hali import qilinmagan, shuning uchun mamlakat riski qarorlarda hozircha hisobga olinmaydi. oecd.org dan joriy PDF faylini yuklab oling va Administratsiya › Risklar bo‘limida import qiling.",
       "sanctions_match_review": "Skrining rasmiy sanksiya ro‘yxatlaridagi shaxslar bilan ehtimoliy mosliklarni topdi: {{count}} — tashkilotning o‘zi, egasi bo‘lgan tashkilot yoki uning ortidagi shaxs. Ma’lumotlarni (ro‘yxatdan o‘tish raqami, manzil, tug‘ilgan sana) solishtiring va har bir moslikni izoh bilan tasdiqlang yoki yolg‘on deb belgilang. Shu paytgacha bu bayerga limit ma’qullanmaydi va avtoqaror qabul qilinmaydi.",
-      "sanctions_list_due": "Majburiy sanksiya ro‘yxati yo‘q yoki u {{days}} kundan oldin e’lon qilingan. Amaldagi faylni nashr etuvchidan yuklab oling va Sanksiyalar › Ro‘yxatlar bo‘limida import qiling — nazoratdagi barcha tashkilotlar u bo‘yicha tekshiriladi.",
+      "sanctions_list_due": "Majburiy sanksiya ro‘yxati e’tibor talab qiladi: u yo‘q, {{days}} kundan oldin e’lon qilingan, uch kundan beri o‘zi yuklanmayapti yoki keskin qisqargan. Sababini Sanksiyalar › Ro‘yxatlar bo‘limida ko‘ring. Faylni nashr etuvchidan yuklab oling va import qiling — barcha tashkilotlar u bo‘yicha tekshiriladi.",
       "policy_renewal_due": "Polis tez orada tugaydi, uzaytirish esa yo‘q. Uzaytirishni tayyorlang yoki polis uzaytirilmasligini belgilang.",
       "reinsurance_account_due": "Shartnoma bo‘yicha chorak tugadi, qayta sug‘urtalovchilar esa hali hisob olmagan.",
       "reinsurance_payment_due": "Hisob muddati yaqinlashdi yoki o‘tdi. Pul yuborilgach yoki olingach, to‘lovni yozing.",
@@ -8754,7 +8754,7 @@
     },
     "lists": {
       "title": "Amaldagi sanksiya ro‘yxatlari",
-      "hint": "Har bir ro‘yxat nashr etuvchi e’lon qilgan ko‘rinishda. Yangi fayl eskisini almashtiradi; unda yo‘q shaxs ro‘yxatdan chiqarilgan deb belgilanadi, o‘chirilmaydi.",
+      "hint": "Har bir ro‘yxat nashr etuvchi e’lon qilgan ko‘rinishda. Yangi fayl eskisini almashtiradi; unda yo‘q shaxs ro‘yxatdan chiqarilgan deb belgilanadi, o‘chirilmaydi. Har kuni ertalab tizim yangi fayllarni o‘zi oladi.",
       "import": "Ro‘yxatni import qilish",
       "empty": "Ro‘yxatlar belgilanmagan va import qilinmagan",
       "list": "Ro‘yxat",
@@ -8768,7 +8768,7 @@
       "optional": "Majburiy emas",
       "delisted": "U bilan chiqarilgan: {{count}}",
       "whereTitle": "Fayllarni qayerdan yuklab olish mumkin",
-      "whereHint": "Nashr etuvchilarning o‘z fayllari, bepul. Yuklab oling va shu yerda import qiling.",
+      "whereHint": "Odatda kerak emas: ro‘yxatlar o‘zi yuklanadi. Yuklanmasa, faylni yuklab oling va shu yerda import qiling.",
       "name": {
         "ofac_sdn": "OFAC SDN ro‘yxati (AQSh)",
         "un": "BMT Xavfsizlik Kengashining yig‘ma ro‘yxati",
@@ -8782,6 +8782,17 @@
         "eu": "YeI",
         "uk": "Buyuk Britaniya",
         "other": "Boshqa"
+      },
+      "update": "Hozir yangilash",
+      "updating": "Ro‘yxatlar nashr etuvchilardan yuklanmoqda. Bu bir necha daqiqa oladi; sahifani yopish mumkin, ish davom etadi.",
+      "updateFailed": "Yangilab bo‘lmadi: xizmat javob bermayapti. Keyinroq urinib ko‘ring yoki faylni qo‘lda import qiling.",
+      "checked": "Oxirgi tekshiruv",
+      "attention": "E’tibor talab qiladi",
+      "outcome": {
+        "imported": "yangi ro‘yxat yuklandi",
+        "unchanged": "o‘zgarishsiz",
+        "shrunk": "ro‘yxat o‘ndan bir qismidan ko‘proq qisqargan — qo‘lda import qiling",
+        "failed": "yuklab bo‘lmadi"
       }
     },
     "import": {

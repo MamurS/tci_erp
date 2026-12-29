@@ -88,11 +88,3 @@ union all
 select u.created_at at time zone 'Asia/Tashkent', 'учётная запись создана', u.email, null, null
   from auth.users u where u.created_at > now() - interval '30 days'
 order by 1 desc;
-
--- ---------------------------------------------------------------------
--- 6. ПОСЛЕ СМЕНЫ ПАРОЛЯ СЛУЖЕБНОЙ ЗАПИСИ САНКЦИОННЫХ СПИСКОВ
--- ---------------------------------------------------------------------
--- Фрагмент 2 из create-user.sql требует сменить пароль при входе. Служебная
--- запись сделать этого не может, и списки перестают обновляться.
-update tci.user_profiles p set must_change_password = false
- where p.user_id in (select f.user_id from tci.feed_accounts f where f.scope = 'sanctions_lists');

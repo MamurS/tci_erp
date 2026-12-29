@@ -125,7 +125,7 @@ export function MonitoringView() {
                   <BandBadge band={r.decision_band} />
                 </td>
                 <td>
-                  <BandBadge band={r.current_band} grade={r.current_grade} />
+                  <BandBadge band={r.current_band} grade={r.current_grade} entityId={r.buyer_entity_id} />
                 </td>
                 <td className="num">
                   <Uzs value={r.amount_uzs} />

@@ -16,5 +16,7 @@ order: 7
 
 Companies and their {{term:beneficial-owner|beneficial owners}} are screened automatically — when a company is added to the registry, a rating is created, a limit request is submitted, owners or the name change; and every company in the registry is screened again after a new list is loaded. A credit analyst reviews the matches (see {{link:analysis-sanctions}}).
 
+The system fetches the lists themselves from their publishers every morning. {{ui:sanctions.lists.checked}} on the lists tab shows when that was and how it ended.
+
 > [!WARNING]
 > A sanctions flag means **no cover**: the database refuses a new limit request, a limit approval, a submission and a policy for the flagged company or country — whoever tries.

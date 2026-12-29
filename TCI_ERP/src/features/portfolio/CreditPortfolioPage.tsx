@@ -167,7 +167,7 @@ export function CreditPortfolioPage() {
                   <Truncate text={countryName(b.country)} className="max-w-none" />
                 </td>
                 <td>
-                  <BandBadge band={b.band} grade={b.grade} />
+                  <BandBadge band={b.band} grade={b.grade} entityId={b.buyerId} />
                 </td>
                 <td className="num">{b.limits}</td>
                 <td className="num">{b.policies}</td>

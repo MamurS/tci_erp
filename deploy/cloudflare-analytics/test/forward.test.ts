@@ -9,12 +9,14 @@ import { fileURLToPath } from 'node:url'
 
 import {
   CONTAINER_PORT,
+  followSanctionsRun,
   LETTERS_CRON,
   SERVICE_ENV_VARS,
   containerEnvVars,
   forwardHeaders,
   isProxyFailure,
   lettersDueRequest,
+  SANCTIONS_CRON,
   scheduledRequest,
 } from '../src/forward.ts'
 
@@ -137,5 +139,27 @@ test('letters are asked for only when a mailbox is connected', () => {
 test('the letters have their own schedule in wrangler.jsonc', () => {
   const config = readFileSync(join(here, '..', 'wrangler.jsonc'), 'utf8')
   assert.ok(config.includes(`"${LETTERS_CRON}"`))
+  assert.ok(config.includes(`"${SANCTIONS_CRON}"`))
   assert.ok(config.includes('"keep_vars": true'))
+})
+
+test('the sanctions run is followed to its end, and a failure is a failed run', async () => {
+  const follow = (answers: { running: boolean; lists: Record<string, string> }[]) => {
+    const asked: string[] = []
+    const run = followSanctionsRun(
+      async (method) => {
+        asked.push(method)
+        return answers[Math.min(asked.length, answers.length) - 1]!
+      },
+      async () => {},
+      3,
+    )
+    return { asked, run }
+  }
+  const good = follow([{ running: true, lists: {} }, { running: true, lists: { un: 'unchanged' } }, { running: false, lists: { un: 'unchanged', uk: 'shrunk' } }])
+  assert.deepEqual((await good.run).lists, { un: 'unchanged', uk: 'shrunk' })
+  assert.deepEqual(good.asked, ['POST', 'GET', 'GET'])
+  await assert.rejects(follow([{ running: false, lists: { un: 'failed' } }]).run, /failed: un/)
+  await assert.rejects(follow([{ running: true, lists: {} }, { running: false, lists: {} }]).run, /lost/)
+  await assert.rejects(follow([{ running: true, lists: {} }]).run, /still running/)
 })

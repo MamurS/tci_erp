@@ -179,7 +179,7 @@ export function InForceView() {
                       <Uzs value={r.amount_uzs} />
                     </td>
                     <td>
-                      <BandBadge band={r.current_band} grade={r.current_grade} />
+                      <BandBadge band={r.current_band} grade={r.current_grade} entityId={r.buyer_entity_id} />
                     </td>
                     <td className={SANCTIONS_CELL}>
                       <SanctionsCell entityId={r.buyer_entity_id} />

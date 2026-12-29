@@ -1,175 +1,104 @@
--- tests/db/sanctions_feed.sql — migration 0095 (the sanctions feed account),
--- with role impersonation, in one transaction rolled back at the end:
+-- tests/db/sanctions_feed.sql — migration 0153, one transaction rolled back.
 --
---   1. A feed account (no role, scope 'sanctions_lists') imports a list:
---      begin, batches, finish, rescreen.
---   2. It may not confirm a shrunken list; a person may.
---   3. It can do nothing else: the search, the registry and the flags are
---      closed to it, as to any account without a role.
---   4. It stops being a feed when it gets a role, must change its password
---      or is banned; an account without a role and without the row is
---      refused.
---   5. Admin reads the feed accounts; nobody writes them through the API.
+-- The service imports the official lists with its own key, may not confirm a
+-- shrunken one, and writes down how each check ended; the reminder follows.
 \set ON_ERROR_STOP on
 begin;
 
 insert into auth.users (id, email) values
-  ('99999999-0000-4000-8000-0000000095a1', 'sfd-feed@t'),
-  ('99999999-0000-4000-8000-0000000095a2', 'sfd-norole@t'),
-  ('99999999-0000-4000-8000-0000000095b1', 'sfd-analyst@t'),
-  ('99999999-0000-4000-8000-0000000095b2', 'sfd-admin@t'),
-  ('99999999-0000-4000-8000-0000000095b3', 'sfd-sales@t');
+  ('99999999-0000-4000-8000-0000000153a1', 'sfd-analyst@t'), ('99999999-0000-4000-8000-0000000153a2', 'sfd-sales@t');
 insert into tci.user_roles (user_id, role) values
-  ('99999999-0000-4000-8000-0000000095b1', 'credit_analyst'),
-  ('99999999-0000-4000-8000-0000000095b2', 'admin'),
-  ('99999999-0000-4000-8000-0000000095b3', 'sales');
-insert into tci.user_profiles (user_id, full_name, must_change_password)
-select u.id, 'SFD ' || split_part(u.email, '@', 1), false from auth.users u where u.email like 'sfd-%@t'
-on conflict (user_id) do update set must_change_password = false;
-insert into tci.feed_accounts (user_id, scope, note) values
-  ('99999999-0000-4000-8000-0000000095a1', 'sanctions_lists', 'test feed');
-select set_config('tci.internal_call', '', true);
+  ('99999999-0000-4000-8000-0000000153a1', 'credit_analyst'), ('99999999-0000-4000-8000-0000000153a2', 'sales');
+update tci.sanctions_list_imports set status = 'superseded' where status = 'active';
+delete from tci.sanctions_list_checks where true;
+update tci.tasks set status = 'done' where task_type = 'sanctions_list_due' and status = 'open';
+update tci.workflow_settings set sanctions_required_lists = '{un}', sanctions_list_stale_days = 30 where id;
 
--- The feed signs in with a password alone (aal1); admin has MFA (aal2).
-create function pg_temp.act(p_user uuid, p_aal text default 'aal1') returns void language plpgsql as $$
+create function pg_temp.act(p_user uuid, p_role text default 'authenticated') returns void language plpgsql as $$
 begin
   perform set_config('role', 'postgres', true);
-  perform set_config('request.jwt.claims', jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aal', p_aal)::text, true);
+  perform set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', p_user, 'role', p_role, 'aal', 'aal2'))::text, true);
   perform set_config('tci.internal_call', '', true);
-  perform set_config('role', 'authenticated', true);
+  perform set_config('role', p_role, true);
 end $$;
-grant execute on function pg_temp.act(uuid, text) to authenticated;
-
-create function pg_temp.owner() returns void language plpgsql as $$
-begin
-  perform set_config('role', 'postgres', true);
-  perform set_config('tci.internal_call', '', true);
-end $$;
-grant execute on function pg_temp.owner() to authenticated;
-
-create function pg_temp.refused(p_sql text, p_state text, p_label text, p_fragment text default null) returns void language plpgsql as $$
+create function pg_temp.refused(p_sql text, p_state text, p_fragment text) returns void language plpgsql as $$
 declare v_state text; v_msg text;
 begin
-  begin
-    execute p_sql;
+  begin execute p_sql;
   exception when others then
     get stacked diagnostics v_state = returned_sqlstate, v_msg = message_text;
-    if v_state = p_state and (p_fragment is null or position(p_fragment in v_msg) > 0) then return; end if;
-    raise exception 'sanctions_feed: % refused with % (%) instead of % %', p_label, v_state, v_msg, p_state, coalesce(p_fragment, '');
+    if v_state = p_state and position(p_fragment in v_msg) > 0 then return; end if;
+    raise exception 'sanctions_feed: [%] refused with % (%)', p_sql, v_state, v_msg;
   end;
-  raise exception 'sanctions_feed: % was NOT refused', p_label;
+  raise exception 'sanctions_feed: [%] was NOT refused', p_sql;
 end $$;
-grant execute on function pg_temp.refused(text, text, text, text) to authenticated;
+create function pg_temp.same(p_label text, p_got anyelement, p_want anyelement) returns void language plpgsql as $$
+begin
+  if p_got is distinct from p_want then raise exception 'sanctions_feed: % — got %, want %', p_label, p_got, p_want; end if;
+end $$;
+grant execute on function pg_temp.act(uuid, text), pg_temp.refused(text, text, text), pg_temp.same(text, anyelement, anyelement) to authenticated, service_role;
 
 do $$
 declare
-  c_feed    constant uuid := '99999999-0000-4000-8000-0000000095a1';
-  c_norole  constant uuid := '99999999-0000-4000-8000-0000000095a2';
-  c_analyst constant uuid := '99999999-0000-4000-8000-0000000095b1';
-  c_admin   constant uuid := '99999999-0000-4000-8000-0000000095b2';
-  c_sales   constant uuid := '99999999-0000-4000-8000-0000000095b3';
-  v_rows    jsonb;
-  v_imp     uuid;
-  v_imp2    uuid;
-  v         jsonb;
-  v_n       integer;
+  c_analyst constant uuid := '99999999-0000-4000-8000-0000000153a1'; c_sales constant uuid := '99999999-0000-4000-8000-0000000153a2';
+  v_rows jsonb; v_id uuid; v_small uuid; v jsonb;
 begin
-  select jsonb_agg(jsonb_build_object('ref', 'SFD-' || g, 'kind', 'entity',
-                                      'names', jsonb_build_array(jsonb_build_object('n', 'SFD FEED PARTY ' || g, 'p', true))))
+  select jsonb_agg(jsonb_build_object('ref', 'SFD-' || g, 'kind', 'entity', 'names', jsonb_build_array(jsonb_build_object('n', 'SFD PARTY ' || g, 'p', true))))
     into v_rows from generate_series(1, 10) g;
 
-  -- 1. The feed imports a list -------------------------------------------------
-  perform pg_temp.act(c_feed);
-  if tci.has_role('credit_analyst', 'admin') or tci.is_staff() then
-    raise exception 'sanctions_feed: the feed account answers as staff';
-  end if;
-  v_imp := tci.begin_sanctions_list_import('other', 'SFD feed test list', current_date - 2, 'feed.csv', repeat('b', 64));
-  perform tci.add_sanctions_list_entries(v_imp, v_rows);
-  v := tci.finish_sanctions_list_import(v_imp);
-  if (v ->> 'entries')::int <> 10 then
-    raise exception 'sanctions_feed: the feed import counted %', v;
-  end if;
-  v := tci.rescreen_sanctions_due(5);
-  if v ->> 'screened' is null then
-    raise exception 'sanctions_feed: the feed could not rescreen (%)', v;
-  end if;
-  perform pg_temp.refused(format('select tci.begin_sanctions_list_import(''other'', ''SFD feed test list'', current_date - 2, ''again.csv'', %L)', repeat('b', 64)),
-                          'P0001', 'the same file from the feed', 'sanctions_list_same');
+  -- 1. The service imports a list, published long ago: nobody's name on it.
+  perform pg_temp.act(null, 'service_role');
+  v_id := tci.begin_sanctions_list_import('un', null, current_date - 60, 'un.xml', repeat('b', 64));
+  perform tci.add_sanctions_list_entries(v_id, v_rows);
+  v := tci.finish_sanctions_list_import(v_id);
+  perform pg_temp.same('parties', (v ->> 'entries')::int, 10);
+  perform pg_temp.same('screening', tci.rescreen_sanctions_due(5) ->> 'screened' is not null, true);
+  perform pg_temp.refused(format('select tci.begin_sanctions_list_import(''un'', null, current_date, ''un.xml'', %L)', repeat('b', 64)), 'P0001', 'sanctions_list_same');
 
-  -- 2. A shrunken list is a person's call ---------------------------------------
-  v_imp2 := tci.begin_sanctions_list_import('other', 'SFD feed test list', current_date - 1, 'feed-2.csv');
-  perform tci.add_sanctions_list_entries(v_imp2, jsonb_build_array(v_rows -> 0, v_rows -> 1));
-  perform pg_temp.refused(format('select tci.finish_sanctions_list_import(%L)', v_imp2),
-                          'P0001', 'a shrunken list from the feed', 'sanctions_list_shrunk');
-  perform pg_temp.refused(format('select tci.finish_sanctions_list_import(%L, true)', v_imp2),
-                          '42501', 'a feed confirming a shrunken list', 'sanctions_shrink_needs_person');
   perform pg_temp.act(c_analyst);
-  v := tci.finish_sanctions_list_import(v_imp2, true);
-  if (v ->> 'delisted')::int <> 8 then
-    raise exception 'sanctions_feed: the analyst''s confirmation delisted %', v;
-  end if;
+  perform pg_temp.same('nobody''s name', (select imported_by from tci.v_sanctions_lists where list_key = 'un'), null::uuid);
+  perform pg_temp.same('old and not checked: stale', (select stale from tci.v_sanctions_lists where list_key = 'un'), true);
+  perform set_config('role', 'postgres', true);
+  perform pg_temp.same('reminder', (select count(*)::int from tci.tasks where task_type = 'sanctions_list_due' and status = 'open'), 1);
 
-  -- 3. Nothing else is open to the feed ----------------------------------------
-  perform pg_temp.act(c_feed);
-  perform pg_temp.refused('select * from tci.sanctions_search(''SFD FEED PARTY 1'')', '42501', 'a search by the feed');
-  perform pg_temp.refused('select tci.task_transfer_candidates(array[]::uuid[])', '42501', 'the colleague list for the feed');
-  select count(*) into v_n from tci.legal_entities;
-  if v_n <> 0 then
-    raise exception 'sanctions_feed: the feed reads % companies', v_n;
-  end if;
-  select count(*) into v_n from tci.sanctions_list_imports;
-  if v_n <> 0 then
-    raise exception 'sanctions_feed: the feed reads the list imports';
-  end if;
-  select count(*) into v_n from tci.feed_accounts;
-  if v_n <> 0 then
-    raise exception 'sanctions_feed: the feed reads the feed accounts';
-  end if;
+  -- 2. The publisher confirms it unchanged: fresh, and the reminder goes.
+  perform pg_temp.act(null, 'service_role');
+  perform tci.record_sanctions_list_check('un', 'unchanged');
+  perform pg_temp.act(c_analyst);
+  perform pg_temp.same('fresh', (select row(stale, check_outcome)::text from tci.v_sanctions_lists where list_key = 'un'), '(f,unchanged)');
+  perform set_config('role', 'postgres', true);
+  perform pg_temp.same('no reminder', (select count(*)::int from tci.tasks where task_type = 'sanctions_list_due' and status = 'open'), 0);
 
-  -- 4. Who is not a feed -------------------------------------------------------
-  perform pg_temp.act(c_norole);
-  perform pg_temp.refused('select tci.begin_sanctions_list_import(''other'', ''SFD x'', current_date, ''x.csv'')',
-                          '42501', 'an account without a role and without a feed row');
+  -- 3. One failed day is no work for anybody; three days are.
+  perform pg_temp.act(null, 'service_role');
+  perform tci.record_sanctions_list_check('un', 'failed');
+  perform set_config('role', 'postgres', true);
+  perform pg_temp.same('one failure', tci.sanctions_list_stale('un'), false);
+  update tci.sanctions_list_checks set failing_since = now() - interval '4 days' where list = 'un';
+  perform pg_temp.act(null, 'service_role');
+  perform tci.record_sanctions_list_check('un', 'failed');
+  perform set_config('role', 'postgres', true);
+  perform pg_temp.same('four days', (select count(*)::int from tci.tasks where task_type = 'sanctions_list_due' and status = 'open'), 1);
+
+  -- 4. A shrunken list waits for a person.
+  perform pg_temp.act(null, 'service_role');
+  v_small := tci.begin_sanctions_list_import('un', null, current_date, 'un.xml', repeat('c', 64));
+  perform tci.add_sanctions_list_entries(v_small, jsonb_build_array(v_rows -> 0));
+  perform pg_temp.refused(format('select tci.finish_sanctions_list_import(%L)', v_small), 'P0001', 'sanctions_list_shrunk');
+  perform pg_temp.refused(format('select tci.finish_sanctions_list_import(%L, true)', v_small), '42501', 'sanctions_shrink_needs_person');
+  perform tci.record_sanctions_list_check('un', 'shrunk');
+  perform pg_temp.same('stale at once', tci.sanctions_list_stale('un'), true);
+  perform pg_temp.act(c_analyst);
+  perform pg_temp.same('a person confirms', (tci.finish_sanctions_list_import(v_small, true) ->> 'delisted')::int, 9);
+
+  -- 5. Everybody else is gated as before.
   perform pg_temp.act(c_sales);
-  perform pg_temp.refused('select tci.begin_sanctions_list_import(''other'', ''SFD x'', current_date, ''x.csv'')',
-                          '42501', 'sales', 'sanctions_import_only');
+  perform pg_temp.refused('select tci.begin_sanctions_list_import(''un'', null, current_date, ''x'')', '42501', 'sanctions_import_only');
+  perform pg_temp.refused('select tci.record_sanctions_list_check(''un'', ''unchanged'')', '42501', 'permission denied');
+  perform pg_temp.refused('update tci.sanctions_list_checks set outcome = ''unchanged'' where true', '42501', 'permission denied');
+  perform pg_temp.same('staff read the checks', (select count(*)::int from tci.sanctions_list_checks), 1);
 
-  perform pg_temp.owner();
-  update tci.user_profiles set must_change_password = true where user_id = c_feed;
-  perform pg_temp.act(c_feed);
-  perform pg_temp.refused('select tci.begin_sanctions_list_import(''other'', ''SFD x'', current_date, ''x.csv'')',
-                          '42501', 'a feed that must change its password');
-  perform pg_temp.owner();
-  update tci.user_profiles set must_change_password = false where user_id = c_feed;
-  update auth.users set banned_until = now() + interval '1 day' where id = c_feed;
-  perform pg_temp.act(c_feed);
-  perform pg_temp.refused('select tci.begin_sanctions_list_import(''other'', ''SFD x'', current_date, ''x.csv'')',
-                          '42501', 'a banned feed');
-  perform pg_temp.owner();
-  update auth.users set banned_until = null where id = c_feed;
-  insert into tci.user_roles (user_id, role) values (c_feed, 'sales');
-  perform pg_temp.act(c_feed);
-  perform pg_temp.refused('select tci.begin_sanctions_list_import(''other'', ''SFD x'', current_date, ''x.csv'')',
-                          '42501', 'a feed that was given a role', 'sanctions_import_only');
-  perform pg_temp.owner();
-
-  -- 5. Admin reads the feed accounts; nobody writes them -----------------------
-  perform pg_temp.act(c_admin, 'aal2');
-  select count(*) into v_n from tci.feed_accounts f where f.user_id = c_feed;
-  if v_n <> 1 then
-    raise exception 'sanctions_feed: admin does not read the feed account';
-  end if;
-  perform pg_temp.refused(format('insert into tci.feed_accounts (user_id, scope) values (%L, ''sanctions_lists'')', c_admin),
-                          '42501', 'admin writing a feed account');
-  perform pg_temp.act(c_sales);
-  select count(*) into v_n from tci.feed_accounts;
-  if v_n <> 0 then
-    raise exception 'sanctions_feed: sales reads the feed accounts';
-  end if;
-  perform pg_temp.refused('select tci.is_feed_account(''sanctions_lists'')', '42501', 'the feed check called through the API');
-
-  perform pg_temp.owner();
-  raise notice 'sanctions_feed: OK — a feed account without a role imports a list in batches, finishes and rescreens; it may not confirm a shrunken list (a person may); search, registry, imports and feed rows are closed to it; a role, a forced password change or a ban ends it; an account without the row and sales are refused; admin reads feed accounts, nobody writes them';
+  perform set_config('role', 'postgres', true);
+  raise notice 'sanctions_feed: OK — the service imports and records its checks, a person confirms a shrunken list, the reminder follows';
 end $$;
-
 rollback;

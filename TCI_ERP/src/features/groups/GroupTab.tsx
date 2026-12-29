@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next'
 import { Badge, Button, Card, ConfirmDialog, Spinner, SectionTitle } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
 import { hasRole } from '../../lib/roles'
-import { useEntities, useLatestGrades } from '../entities/api'
+import { useEntities, useLatestRatings } from '../entities/api'
 import { useClaims } from '../claims'
 import {
   useCurrentGroupLimit,
@@ -67,7 +67,7 @@ export function GroupTab({ entityId, entityName }: { entityId: string; entityNam
   const financials = useGroupFinancials(parentId)
   const memberFinancials = useGroupMemberFinancials(parentId, memberIds)
   const { data: entities } = useEntities()
-  const grades = useLatestGrades()
+  const grades = useLatestRatings()
   const claims = useClaims()
   const endRelationship = useEndRelationship()
   const endGroupLimit = useEndGroupLimit()

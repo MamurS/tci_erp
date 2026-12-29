@@ -6,6 +6,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { analyticsCall } from '../../lib/provisioning'
 import { tci } from '../../lib/supabase'
 import { useIsStaffReader } from '../risk/api'
 import { batches } from './lists/parse'
@@ -85,6 +86,31 @@ export interface SanctionsListRow {
   imported_by: string | null
   activated_at: string | null
   stale: boolean
+  /** The service's daily check (0153); null before the first one. */
+  checked_at: string | null
+  check_outcome: 'imported' | 'unchanged' | 'shrunk' | 'failed' | null
+}
+
+interface FeedRun {
+  running: boolean
+  lists: Record<string, string>
+}
+
+/** «Update now»: the service brings the lists (app/sanctions.py) in the
+ * background; asked every few seconds until it has finished. */
+export function useUpdateSanctionsLists() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (): Promise<FeedRun> => {
+      let run = await analyticsCall<FeedRun>('/sanctions/run', { method: 'POST' })
+      while (run.running) {
+        await new Promise((resolve) => setTimeout(resolve, 5000))
+        run = await analyticsCall<FeedRun>('/sanctions/run', { method: 'GET' })
+      }
+      return run
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: SANCTIONS_KEYS.lists }),
+  })
 }
 
 export function useSanctionsLists() {

@@ -11,8 +11,7 @@ import {
   Card,
   Chips,
   EmptyState,
-  GradeBadge,
-  LinkRow,
+    LinkRow,
   SkeletonRows,
   Table,
   Truncate,
@@ -27,6 +26,7 @@ import { useBuyerWatchlist } from './api'
 import { LEVEL_TONE, awaits, countByFilter, matchesFilter } from './model'
 import type { SignalFilter, WatchedBuyer } from './model'
 import { useSignalText } from './words'
+import { BuyerGrade } from '../../entities/rating/BuyerGrade'
 
 const COLUMNS = [COL.fill, COL.fill, COL.moneyShort, COL.review]
 const FILTERS: readonly SignalFilter[] = ['all', 'new', 'act', 'watch', 'note']
@@ -115,7 +115,7 @@ export function SignalsView() {
                     <Truncate text={r.name} className="max-w-none font-medium" />
                     <span className="mt-1 flex flex-wrap items-center gap-2">
                       <Badge tone={LEVEL_TONE[r.level]}>{t(`limits.signals.levels.${r.level}`)}</Badge>
-                      {r.grade && <GradeBadge grade={r.grade} size="sm" />}
+                      {r.grade && <BuyerGrade entityId={r.entity_id} grade={r.grade} size="sm" />}
                     </span>
                   </td>
                   <td className="whitespace-normal">

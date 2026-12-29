@@ -73,3 +73,9 @@ export function gradeChange(
   if (Math.abs(scoreDelta) < 0.05 && gradeSteps === 0) return null
   return { scoreDelta, gradeSteps, improved: scoreDelta < 0 }
 }
+
+/** Each grade's interval of scores («38–46»), from the served bands. A score on
+ * a boundary belongs to the better grade, as in the engine. */
+export function gradeIntervals(bands: GradeBand[] | undefined): Record<string, string> {
+  return Object.fromEntries((bands ?? []).map((b) => [b.code, `${Math.round(b.lower)}–${Math.round(b.upper)}`]))
+}

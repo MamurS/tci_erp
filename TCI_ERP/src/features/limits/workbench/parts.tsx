@@ -7,17 +7,31 @@ import { useTranslation } from 'react-i18next'
 import { Badge } from '../../../components/ui'
 import { formatCompact } from '../../../lib/format'
 import { num } from '../../portfolio/aggregate'
+import { useLatestRatings } from '../../entities/api'
+import { gradeText } from '../../../lib/gradeScore'
 
 const BAND_TONE = { A: 'pos', B: 'accent', C: 'warn', D: 'neg', unrated: 'neutral' } as const
 
 /** The rating as ONE badge: the grade ("C2") coloured by its band, or the
  * band's name when there is no grade. Never the band and the grade side by
  * side ("C C2"), which says the same thing twice. */
-export function BandBadge({ band, grade }: { band: string; grade?: string | null }) {
+export function BandBadge({
+  band,
+  grade,
+  entityId,
+}: {
+  band: string
+  grade?: string | null
+  /** The buyer whose current grade it is: its score follows the grade. */
+  entityId?: string
+}) {
   const { t } = useTranslation()
+  const latest = useLatestRatings().data?.get(entityId ?? '')
   return (
     <span title={grade ? t(`limits.bands.${band}`) : undefined}>
-      <Badge tone={BAND_TONE[band as keyof typeof BAND_TONE] ?? 'neutral'}>{grade || t(`limits.bands.${band}`)}</Badge>
+      <Badge tone={BAND_TONE[band as keyof typeof BAND_TONE] ?? 'neutral'}>
+        {grade ? gradeText(grade, latest?.grade === grade ? latest.score : null) : t(`limits.bands.${band}`)}
+      </Badge>
     </span>
   )
 }

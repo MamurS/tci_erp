@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next'
 
 import { useAuth } from '../auth/AuthContext'
 import { canAccessPath } from '../components/layout/navigation'
-import { ErrorBoundary, GradeBadge, PanelGrid } from '../components/ui'
+import { ErrorBoundary, PanelGrid } from '../components/ui'
 import type { BadgeTone } from '../components/ui/badgeStyles'
 import { todayIso } from '../components/ui/dateEntry'
 import { useAdminUsers } from '../features/admin/api'
@@ -63,6 +63,7 @@ import {
   usersByRole,
 } from './roleBoards'
 import { useReferenceSources } from './useReferenceSources'
+import { BuyerGrade } from '../features/entities/rating/BuyerGrade'
 
 export function RoleBoard({ roles }: { roles: readonly UserRole[] }) {
   if (roles.length > 1) return <JoinedBoard roles={roles} />
@@ -360,7 +361,7 @@ function RatingsToWork() {
             r.open_requests ? b('openRequests', { count: r.open_requests }) : null,
             r.limits_in_force ? b('limitsInForce', { count: r.limits_in_force }) : null,
           ),
-          badge: r.grade ? <GradeBadge grade={r.grade} size="sm" /> : undefined,
+          badge: r.grade ? <BuyerGrade entityId={r.entity_id} grade={r.grade} size="sm" /> : undefined,
         }))
       }
     />

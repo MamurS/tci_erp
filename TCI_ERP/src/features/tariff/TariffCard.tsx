@@ -18,6 +18,7 @@ import { useKeepTariff, useKeptTariffs, useTariff } from './api'
 import { VERDICT_TONE, mayKeepTariff } from './model'
 import type { KeptTariff, Tariff, TariffScope } from './model'
 import { RateParts, RateScale } from './parts'
+import { BuyerGrade } from '../entities/rating/BuyerGrade'
 
 export function TariffCard({ scope, id, terms, version }: { scope: TariffScope; id: string; terms: TermsRow; version: string }) {
   const { t, i18n } = useTranslation()
@@ -151,7 +152,7 @@ function How({ tariff, money, locale }: { tariff: Tariff; money: (v: number | nu
                     b.name
                   )}
                 </td>
-                <td>{b.grade === 'unrated' ? <span className="text-slate-500">{t('tariff.columns.unrated')}</span> : <GradeBadge grade={b.grade} />}</td>
+                <td>{b.grade === 'unrated' ? <span className="text-slate-500">{t('tariff.columns.unrated')}</span> : (b.entity_id ? <BuyerGrade entityId={b.entity_id} grade={b.grade} /> : <GradeBadge grade={b.grade} />)}</td>
                 <td className="num">{b.limit === null ? t(`tariff.states.${b.status}`) : formatAmount(b.limit, locale, 0)}</td>
                 <td className="num">{b.limit === null ? EM_DASH : formatRate(b.default_pct, locale)}</td>
                 <td className="num">{b.expected === null ? EM_DASH : formatAmount(b.expected, locale, 0)}</td>
