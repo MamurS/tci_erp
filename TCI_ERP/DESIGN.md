@@ -171,7 +171,9 @@ edge — under the portal's header, nothing once scrolled away), at most the
 viewport less 1 rem margins, head and buttons fixed and the body scrolling
 between them — never off-screen at 1280×720, whatever the zoom. The
 backdrop spans the whole window (`w-screen`, not `inset-0`, which stops at
-the reserved scrollbar gutter). Focus moves into the dialog when it opens
+the reserved scrollbar gutter). The page under an open dialog does not scroll
+(`data-modal-open` on `<html>`): it would carry the demo banner away and
+resize the dialog. Focus moves into the dialog when it opens
 (to the dialog itself, or to a field it focuses), Tab and Shift+Tab go
 round inside it, Esc closes the top dialog only, and focus returns to what
 opened it. Guarded by `e2e/layout/overlays.spec.ts`: every overlay, banner

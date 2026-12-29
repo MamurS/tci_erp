@@ -410,6 +410,17 @@ async function run(
           g.bannerBottom - EPS,
         )
       expect(g.focusInside, `${label}: focus inside the dialog`).toBe(true)
+      // The page under a dialog holds still, and so does the dialog.
+      const top = () => page.evaluate(() => window.scrollY)
+      const scrolled = await top()
+      for (const [x, y] of [[4, g.viewport.height - 4], [g.box.left + 24, g.box.top + 12]] as const) {
+        await page.mouse.move(x, y)
+        await page.mouse.wheel(0, 400)
+      }
+      await page.waitForTimeout(100)
+      expect(await top(), `${label}: the page does not scroll under it`).toBe(scrolled)
+      const after = await geometry(box)
+      expect(after.box, `${label}: keeps its place and size`).toEqual(g.box)
       // Tab goes round inside the dialog.
       for (let i = 0; i < 12; i++) await page.keyboard.press('Tab')
       expect(

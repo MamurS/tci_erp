@@ -65,6 +65,59 @@ const SHOWN = Array.from({ length: 9 }, () => 'Wide').join('-')
 
 const COLLEAGUES = [{ user_id: '00000000-0000-4000-8000-0000000000c1', name: 'Gulnora Ergasheva' }]
 
+/** Owner, 2026-12-29: the wheel moved the page under the form, the demo bar
+ * with it, and the form — sized from the bar's lower edge — changed height. */
+test('rating studio: turning the wheel changes neither its size nor the page', async ({ browser }) => {
+  const fixture = loadFixture('credit')!
+  const context = await browser.newContext({ viewport: { width: 1660, height: 900 } })
+  await sealNetwork(context)
+  const recorded = replay(fixture)
+  await stubBackend(context, {
+    lang: 'ru',
+    user: fixture.user,
+    demoMode: true,
+    roles: ['credit_analyst'],
+    respond: (r) => {
+      if (r.resource === 'user_roles') return { json: [{ role: 'credit_analyst' }] }
+      if (r.resource === 'acting_role') return { json: 'credit_analyst' }
+      if (r.resource === 'held_roles') return { json: ['credit_analyst'] }
+      if (r.resource === 'buyer_adt_state') return { json: { enabled: false, live: null, block: null, history: [] } }
+      if (r.resource === 'entity_beneficial_owners') return { json: [] }
+      if (r.resource === 'rating_proposal_state') return { json: { pending: null, history: [], can_propose: true } }
+      if (r.resource === 'rating_scorecard_of') return { json: null }
+      if (r.resource === 'rating_proposals' && r.method === 'GET') return { json: [] }
+      if (r.resource === 'rating_send_options')
+        return { json: { can_self: true, colleagues: COLLEAGUES, level: { rank: 1, is_committee: false, members: COLLEAGUES } } }
+      if (r.resource === 'rating_scorecard_settings')
+        return { json: { weights: { general: 25, balance_sheet: 30, profit_loss: 25, payment: 20 } } }
+      return recorded(r)
+    },
+  })
+  const page = await context.newPage()
+  await page.goto('/entities/1fdc50be-d2aa-b05a-3083-92fa34f1ae73')
+  await expect(page.getByTestId('demo-banner')).toBeVisible()
+  // The button in the card's header: the page is at its top, the bar in view.
+  await page.getByRole('button', { name: 'Задать рейтинг', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('[data-pillar]')).toHaveCount(4)
+  await page.waitForTimeout(250)
+  const scrollable = () => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
+  expect(await scrollable(), 'the page is long enough to scroll').toBeGreaterThan(100)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  const before = await dialog.boundingBox()
+  await page.mouse.move(800, 300)
+  await page.mouse.wheel(0, 500)
+  await page.waitForTimeout(200)
+  expect(await dialog.boundingBox()).toEqual(before)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  // Closed, the page scrolls again.
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await page.mouse.wheel(0, 500)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
+  await context.close()
+})
+
 for (const size of WIDTHS) {
   test(`rating studio: a grade from four presses @${size.width}`, async ({ browser }) => {
     const sent: Row[] = []
