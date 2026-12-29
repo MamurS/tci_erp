@@ -3965,7 +3965,9 @@
     },
     "errors": {
       "buyerTwice": "Bu tashkilot to‘plamda allaqachon bor.",
-      "closed": "Ariza allaqachon yopilgan."
+      "closed": "Ariza allaqachon yopilgan.",
+      "termsClosed": "Ariza yopilgan: uning shartlari endi o‘zgarmaydi.",
+      "packageClosed": "Bayerlar ro‘yxati faqat anderrayting boshlanguncha o‘zgaradi."
     },
     "edit": {
       "open": "To‘plamni o‘zgartirish",
@@ -4000,7 +4002,8 @@
       "total": "So‘ralgan {{asked}} · tasdiqlangan {{approved}}",
       "confirmAll_one": "{{count}} ta qarorni tasdiqlash",
       "confirmAll_other": "Barcha {{count}} ta qarorni tasdiqlash"
-    }
+    },
+    "termsAgreed": "Bu shartlar sug‘urtalanuvchida. Ularni o‘zgartirish uchun avval arizani qaytaring."
   },
   "account": {
     "changePassword": "Parolni o‘zgartirish",
@@ -5766,7 +5769,8 @@
       "draftOnly": "Deklaratsiyani faqat qoralama holatida o‘zgartirish mumkin.",
       "policyNotActive": "Deklaratsiyalar faqat amaldagi polis bo‘yicha topshiriladi.",
       "periodTaken": "Bu davr uchun deklaratsiya allaqachon mavjud.",
-      "negativeTurnover": "Aylanma manfiy bo‘lishi mumkin emas."
+      "negativeTurnover": "Aylanma manfiy bo‘lishi mumkin emas.",
+      "linesClosed": "Qatorlar faqat qoralama yoki e’tiroz bildirilgan deklaratsiyada o‘zgaradi."
     },
     "eyebrow": "Aylanma deklaratsiyasi",
     "disputeHint": "Deklaratsiya ushbu izoh bilan sug‘urtalanuvchiga qaytariladi; u uni tuzatib, qayta topshiradi. Qabul qilinmaguncha u bo‘yicha mukofot hisoblanmaydi.",

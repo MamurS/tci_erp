@@ -3965,7 +3965,9 @@
     },
     "errors": {
       "buyerTwice": "This company is already in the package.",
-      "closed": "The submission is already closed."
+      "closed": "The submission is already closed.",
+      "termsClosed": "The submission is closed: its terms no longer change.",
+      "packageClosed": "The buyers change only before underwriting starts."
     },
     "edit": {
       "open": "Change the package",
@@ -4000,7 +4002,8 @@
       "total": "Requested {{asked}} · approved {{approved}}",
       "confirmAll_one": "Confirm {{count}} decision",
       "confirmAll_other": "Confirm all {{count}} decisions"
-    }
+    },
+    "termsAgreed": "The policyholder already has these terms. To change them, take the submission back first."
   },
   "account": {
     "changePassword": "Change password",
@@ -5766,7 +5769,8 @@
       "draftOnly": "A declaration can only be edited while it is a draft.",
       "policyNotActive": "Declarations are made only under an active policy.",
       "periodTaken": "A declaration for this period already exists.",
-      "negativeTurnover": "Turnover cannot be negative."
+      "negativeTurnover": "Turnover cannot be negative.",
+      "linesClosed": "Lines change only while the declaration is a draft or disputed."
     },
     "eyebrow": "Turnover declaration",
     "disputeHint": "The declaration goes back to the policyholder with this note; they correct it and submit it again. It earns no premium until it is accepted.",

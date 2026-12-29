@@ -212,6 +212,12 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'own_limit_amount', key: 'limits.set.errors.amount' },
   { fragment: 'own_limit_reason', key: 'limits.set.errors.reason' },
   { fragment: 'own_limit_terms', key: 'limits.set.errors.terms' },
+  // terms, packages and lines past their stage (0151)
+  { fragment: 'submission_terms_commercial_only', key: 'requests.termsReadOnly' },
+  { fragment: 'submission_terms_closed', key: 'requests.errors.termsClosed' },
+  { fragment: 'submission_terms_agreed', key: 'requests.termsAgreed' },
+  { fragment: 'submission_package_closed', key: 'requests.errors.packageClosed' },
+  { fragment: 'declaration_lines_closed', key: 'declarations.errors.linesClosed' },
   { fragment: 'limit_request_origin', key: 'limits.set.errors.origin' },
   { fragment: 'four_eyes_own_request', key: 'limits.errors.fourEyesOwnRequest' },
   { fragment: 'four_eyes_own_credit_decision', key: 'limits.errors.fourEyesOwnCredit' },

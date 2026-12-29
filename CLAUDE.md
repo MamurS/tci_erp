@@ -1632,6 +1632,10 @@ itself.
   everybody (30 minutes by default), with a warning a minute before. See
   **Automatic sign-out rules** below. `tests/db/idle_logout.sql`,
   `e2e/shell/idle.spec.ts`
+- [x] Own security check (owner, 2026-12-29; migration 0151): the order of steps on
+  limit requests, submissions, declarations stands in the database, agreed terms
+  are final, premium payments are recorded one after another. See **Direct write
+  rules** below. `tests/db/workflow_tables.sql`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4203,6 +4207,23 @@ of one browser. During the warning only its button counts.
 **The lower of the two holds** (`idle_limit_minutes`): lowering the maximum binds
 everybody at once, their own choice is kept. The times are `idle_logout_choices()`,
 mirrored by `IDLE_CHOICES`. Clients are under the same rule.
+
+### Direct write rules (migration 0151)
+
+**A table a workflow moves is written by its functions.** `is_direct_write()` is
+true for an API role outside trusted code; the guards on limit requests,
+submissions and their packages, declarations and their lines, and buyer proposals
+let such a write through only in the stage a screen writes it: a draft request, a
+draft or disputed declaration, a package before underwriting. A new SECURITY
+INVOKER function that writes them calls `begin_internal_call()` BEFORE the write.
+
+**Terms the policyholder has are final** (`client_review`, `accepted`): only a term
+a policy cannot be issued without, never stated, may still be filled in
+(`canEditTerms`, `TERMS_AGREED` mirror it). Terms are commercial underwriting's.
+
+**A check against a balance locks first**: the policy, the claim or the account
+`for update`, before the balance is read. Test it with two real connections; one
+transaction cannot show it.
 
 ### Access log rules (migration 0145)
 

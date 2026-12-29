@@ -17,20 +17,20 @@ import { validatePolicy } from '../policies/validation'
 import { TariffReading } from '../tariff/TariffReading'
 import { useUpdateProposedTerms } from './api'
 import { missingTerms } from './bind'
-import { canEditTerms } from './machine'
+import { TERMS_AGREED, canEditTerms } from './machine'
 import type { InsuranceRequestWithRefs, ProposedTerms } from './types'
 
 export function ProposedTermsSection({ request }: { request: InsuranceRequestWithRefs }) {
   const { t } = useTranslation()
   const { roles } = useAuth()
   const [editing, setEditing] = useState(false)
-  const editable = canEditTerms(request.status, roles)
+  const editable = canEditTerms(request.status, roles, missingTerms(request).length > 0)
 
   return (
     <Card className="p-5" id="terms">
       <SectionTitle
         className="mb-4"
-        hint={editable ? undefined : t('requests.termsReadOnly')}
+        hint={editable ? undefined : t(TERMS_AGREED.includes(request.status) ? 'requests.termsAgreed' : 'requests.termsReadOnly')}
         actions={
           editable && (
             <Button variant="secondary" size="sm" onClick={() => setEditing(true)}>

@@ -156,13 +156,19 @@ export function canCreateSubmission(roles: readonly UserRole[]): boolean {
   return hasRole(roles, 'sales', 'commercial_underwriter', 'credit_underwriter')
 }
 
-/** Only commercial underwriting shapes the proposed terms, and only while
- * the submission is still being worked (never once terminal). */
+/** The policyholder has the terms: they do not change under them (0151). */
+export const TERMS_AGREED: readonly InsuranceRequestStatus[] = ['client_review', 'accepted']
+
+/** Only commercial underwriting shapes the proposed terms, while the
+ * submission is still being worked and until the policyholder has them. A term
+ * a policy cannot be issued without may still be filled in afterwards. */
 export function canEditTerms(
   status: InsuranceRequestStatus,
   roles: readonly UserRole[],
+  incomplete = false,
 ): boolean {
   if (isTerminal(status)) return false
+  if (TERMS_AGREED.includes(status) && !incomplete) return false
   return hasRole(roles, 'commercial_underwriter')
 }
 
