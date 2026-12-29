@@ -119,6 +119,10 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   sanctions_list_due: 'auto',
   // Early warning (0132): closed by the underwriter's answer.
   buyer_early_warning: 'auto',
+  // Debt collection (0142): a case opened, the step taken, the suit filed.
+  collection_to_open: 'auto',
+  collection_step_due: 'auto',
+  collection_limitation: 'auto',
   // The policyholder's answer is read by the author, the eleventh manual type
   // (0102); a renewal or the decision not to renew closes the reminder (0103).
   endorsement_answered: 'manual',

@@ -1,4 +1,4 @@
-export { ClaimsPage } from './ClaimsPage'
+export { ClaimsHub } from './ClaimsHub'
 export { ClaimDetailPage } from './ClaimDetailPage'
 export { ClaimsSection } from './ClaimsSection'
 export { useClaims, usePolicyLiability } from './api'

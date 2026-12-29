@@ -11,6 +11,8 @@ import type { BadgeTone } from '../components/ui/badgeStyles'
 import { todayIso } from '../components/ui/dateEntry'
 import { useAdminUsers } from '../features/admin/api'
 import { useClaims } from '../features/claims'
+import { useCollections } from '../features/collection/api'
+import { attentionOf, casesToWork } from '../features/collection/model'
 import { itemLink } from '../features/data/worklist'
 import { useDataFreshness, useEntityRequests } from '../features/data/api'
 import { useDeclarations } from '../features/declarations/api'
@@ -110,7 +112,7 @@ export function RoleBoard({ roles }: { roles: readonly UserRole[] }) {
       return (
         <Board>
           <ClaimsToWork />
-          <ClaimStages />
+          <Collections />
           <AgendaPanel />
           <LongestOverdues />
         </Board>
@@ -605,15 +607,33 @@ function ClaimsToWork() {
   )
 }
 
-function ClaimStages() {
-  const { b, t } = useWords()
+function Collections() {
+  const { b, t, join, locale } = useWords()
+  const today = todayIso()
   return (
-    <BarsPanel
-      title={b('claimStages')}
-      to="/claims"
-      query={useClaims()}
-      empty={b('claimStagesEmpty')}
-      bars={(rows) => claimStages(rows).map((s) => ({ ...s, label: t(`claims.statuses.${s.key}`) }))}
+    <ListPanel
+      title={b('collection')}
+      to="/claims?view=collection"
+      query={useCollections()}
+      empty={b('collectionEmpty')}
+      lines={(rows) =>
+        casesToWork(rows, today).map((c) => {
+          const why = attentionOf(c, today)[0]
+          return {
+            id: c.id,
+            to: `/claims/collection/${c.id}`,
+            title: c.debtor_name,
+            meta: join(
+              `${formatAmount(c.remaining, locale)} ${c.currency_code}`,
+              c.next_on && formatDate(c.next_on, locale),
+              c.next_action,
+            ),
+            badge: why
+              ? { label: t(`collection.attention.${why}`), tone: why === 'limitation' || why === 'plan' ? 'neg' : 'warn' }
+              : { label: t(`collection.stages.${c.stage}`) },
+          }
+        })
+      }
     />
   )
 }

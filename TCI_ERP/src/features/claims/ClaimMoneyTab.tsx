@@ -17,6 +17,7 @@ import {
   Truncate,
 } from '../../components/ui'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
+import { useCollections } from '../collection/api'
 import {
   useClaimPayments,
   useClaimPosition,
@@ -32,6 +33,7 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
   const { data: position, isLoading } = useClaimPosition(claim.id)
   const { data: payments } = useClaimPayments(claim.id)
   const { data: recoveries } = useRecoveries(claim.id)
+  const { data: collections } = useCollections()
   const [paying, setPaying] = useState(false)
   const [recovering, setRecovering] = useState(false)
 
@@ -176,6 +178,7 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
           claim={claim}
           paid={Number(position?.paid_total ?? 0)}
           claimable={Number(position?.claimable_amount ?? 0)}
+          costsOpen={collections?.find((c) => c.claim_id === claim.id && !c.closed_at)?.costs_open}
           onClose={() => setRecovering(false)} />}
     </div>
   )

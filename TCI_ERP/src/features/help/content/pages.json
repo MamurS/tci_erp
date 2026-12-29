@@ -412,6 +412,16 @@
    ]
   }
  ],
+ "/claims/collection/:caseId": [
+  {
+   "id": "claims-collection",
+   "roles": [
+    "claims",
+    "commercial_underwriter",
+    "credit_underwriter"
+   ]
+  }
+ ],
  "/admin": [
   {
    "id": "admin-users",

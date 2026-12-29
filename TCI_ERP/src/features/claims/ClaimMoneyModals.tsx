@@ -133,18 +133,21 @@ export function RecoveryModal({
   claim,
   paid,
   claimable,
+  costsOpen = 0,
   onClose,
 }: {
-  claim: Claim
+  claim: Pick<Claim, 'id' | 'currency_code'>
   /** Indemnity paid so far and the claimable debt: the two sides' loss. */
   paid: number
   claimable: number
+  /** Collection costs already paid and not yet covered by a recovery (0142). */
+  costsOpen?: number
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
   const record = useRecordRecovery()
   const [gross, setGross] = useState('')
-  const [costs, setCosts] = useState('')
+  const [costs, setCosts] = useState(costsOpen > 0 ? String(costsOpen) : '')
   const [receivedAt, setReceivedAt] = useState(todayIso())
   const [note, setNote] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -208,6 +211,7 @@ export function RecoveryModal({
         <Field
           label={t('claims.fields.recoveryCosts')}
           error={costsTooMuch ? t('claims.money.costsTooMuch') : undefined}
+          hint={costsOpen > 0 ? t('collection.costs.open', { amount: money(costsOpen) }) : undefined}
         >
           <AmountInput value={costs} onChange={setCosts} invalid={costsTooMuch} suffix={claim.currency_code} />
         </Field>

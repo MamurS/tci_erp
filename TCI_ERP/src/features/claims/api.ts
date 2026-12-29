@@ -230,6 +230,7 @@ function useInvalidateClaims() {
     void qc.invalidateQueries({ queryKey: ['agenda', 'tasks'] })
     // What is held for the claim moves with it (0117).
     void qc.invalidateQueries({ queryKey: ['reserves'] })
+    void qc.invalidateQueries({ queryKey: ['collections'] })
     // Approving suspends the buyer's limit.
     void qc.invalidateQueries({ queryKey: ['limits'] })
   }

@@ -22,7 +22,6 @@ import {
   labelCol,
   LinkButton,
   LinkRow,
-  PageHeader,
   QuickView,
   QuickViewButton,
   RowActions,
@@ -164,26 +163,16 @@ export function ClaimsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        band
-        title={t('claims.title')}
-        subtitle={t('claims.subtitle')}
-        actions={
-          <Segmented
-            ariaLabel={t('claims.scope.label')}
-            value={scope}
-            onChange={(v) => setScope(v as 'open' | 'all')}
-            options={[
-              { key: 'open', label: t('claims.scope.open') },
-              { key: 'all', label: t('claims.scope.all') },
-            ]}
-          />
-        }
-      />
-
-      {/* The table view on its own, right-aligned: the band above cannot hold
-          its popover (it clips what overflows it). */}
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Segmented
+          ariaLabel={t('claims.scope.label')}
+          value={scope}
+          onChange={(v) => setScope(v as 'open' | 'all')}
+          options={[
+            { key: 'open', label: t('claims.scope.open') },
+            { key: 'all', label: t('claims.scope.all') },
+          ]}
+        />
         <TableSettings table="claims" columns={columnLabels} />
       </div>
 

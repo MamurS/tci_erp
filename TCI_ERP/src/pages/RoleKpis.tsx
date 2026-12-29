@@ -18,17 +18,20 @@ import {
   ShieldAlert,
   UserRoundSearch,
   Users,
+  Scale,
   Wallet,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { useAuth } from '../auth/AuthContext'
 import { KpiCard } from '../components/ui'
-import { todayIso } from '../components/ui/dateEntry'
 import { useAdminUsers } from '../features/admin/api'
 import { useSecurityAlerts, useUserSecurity } from '../features/admin/securityApi'
 import { useClaims } from '../features/claims'
 import { isOpen as claimIsOpen } from '../features/claims/machine'
+import { useCollections } from '../features/collection/api'
+import { attentionOf } from '../features/collection/model'
+import { todayIso } from '../components/ui/dateEntry'
 import { useDataFreshness, useEntityRequests, useBuyerProposals } from '../features/data/api'
 import { useUzsRates } from '../features/declarations/api'
 import { premiumAccrualUzs } from '../features/declarations/summary'
@@ -180,6 +183,7 @@ function SalesKpis() {
 }
 
 function ClaimsKpis() {
+  const { data: collections } = useCollections()
   const { data } = useClaims()
   const month = new Date()
   const start = new Date(month.getFullYear(), month.getMonth(), 1).toISOString()
@@ -191,6 +195,12 @@ function ClaimsKpis() {
         icon={FileQuestion}
         k="claimsAwaitingInfo"
         value={data?.filter((c) => c.status === 'info_requested').length}
+      />
+      <Tile
+        to="/claims?view=collection"
+        icon={Scale}
+        k="collection"
+        value={collections?.filter((c) => attentionOf(c, todayIso()).length > 0).length}
       />
       <Tile
         to="/claims"

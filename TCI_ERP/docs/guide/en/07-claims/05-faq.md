@@ -2,7 +2,7 @@
 id: claims-faq
 title: Questions from claims
 roles: [claims]
-order: 5
+order: 6
 ---
 
 **Why is the claim "partly approved" when I pressed "approve"?**

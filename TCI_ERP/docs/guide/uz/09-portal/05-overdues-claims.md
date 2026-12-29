@@ -25,3 +25,7 @@ Da’vo ko‘rib chiqiladi; qaror va to‘lov portalda ko‘rinadi.
 ## Ko‘p uchraydigan xatolar
 
 - **Muddati o‘tganlik haqida kech xabar berish.** Xabarnoma muddati polisda ko‘rsatilgan; kechikkan xabarnoma butun da’vo bo‘yicha qoplashdan mahrum qilishi mumkin.
+
+## Qarzni undirish
+
+Qarzni undirish boshlangan bo‘lsa, da’vo sahifasida (da’vogacha — muddati o‘tgan qarzlar ro‘yxati ostida) uning bosqichi, to‘lov rejasi va sug‘urtalovchi siz bilan bo‘lishgan qadamlar ko‘rinadi.

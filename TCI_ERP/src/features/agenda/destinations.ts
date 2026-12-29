@@ -277,6 +277,17 @@ const informationNeeded: Builder = (_row, lead, names) => {
   }
 }
 
+/** A collection case (0142): its own page. */
+const collectionCase: Builder = (_row, lead) => ({
+  path: `/claims/collection/${lead.object_id}`,
+  action: 'open',
+  crumbs: [
+    { key: 'nav.claims' },
+    { key: 'agenda.dest.place.collection' },
+    { text: String(lead.params?.case_number ?? '') },
+  ],
+})
+
 /** A policy's endorsement (0102) or its renewal (0103): both on its page. */
 const policyWork =
   (action: ActionKey, tab: 'endorsements' | null): Builder =>
@@ -387,6 +398,13 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
     action: 'review',
     crumbs: [{ key: 'nav.limits' }, named({ subject: names.subject }, 'agenda.dest.place.signals')],
   }),
+  collection_to_open: (_row, lead) => ({
+    path: `/claims/${lead.object_id}`,
+    action: 'open',
+    crumbs: [{ key: 'nav.claims' }, { text: String(lead.params?.claim_number ?? '') }],
+  }),
+  collection_step_due: collectionCase,
+  collection_limitation: collectionCase,
   sanctions_list_due: () => ({
     path: '/sanctions?view=lists',
     action: 'open',

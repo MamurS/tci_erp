@@ -79,6 +79,8 @@ function useInvalidateOverdues() {
   const qc = useQueryClient()
   return () => {
     void qc.invalidateQueries({ queryKey: ['overdues'] })
+    // a paid notification closes its collection case (0142)
+    void qc.invalidateQueries({ queryKey: ['collections'] })
     // Filing suspends a limit, so the limits views move too.
     void qc.invalidateQueries({ queryKey: ['limits'] })
     void qc.invalidateQueries({ queryKey: ['agenda', 'tasks'] })

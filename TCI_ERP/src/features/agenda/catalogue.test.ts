@@ -17,6 +17,8 @@ import ACCOUNTS from '../../../supabase/migrations/0113_reinsurance_accounts.sql
 import RESERVE_ENUMS from '../../../supabase/migrations/0116_reserve_enums.sql?raw'
 import RECEIVABLE_ENUMS from '../../../supabase/migrations/0123_receivable_enums.sql?raw'
 import RECEIVABLES from '../../../supabase/migrations/0124_receivables.sql?raw'
+import COLLECTION_ENUMS from '../../../supabase/migrations/0141_collection_enums.sql?raw'
+import COLLECTION from '../../../supabase/migrations/0142_collections.sql?raw'
 import SIGNALS_ENUMS from '../../../supabase/migrations/0131_early_warning_enum.sql?raw'
 import SIGNALS from '../../../supabase/migrations/0132_early_warning.sql?raw'
 import RESERVES from '../../../supabase/migrations/0117_reserves.sql?raw'
@@ -127,6 +129,7 @@ describe('task type enum', () => {
       ...RESERVE_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
       ...RECEIVABLE_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
       ...SIGNALS_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
+      ...COLLECTION_ENUMS.matchAll(/alter type tci\.task_type add value if not exists '([a-z_]+)'/g),
     ].map((m) => m[1])
     expect([...created, ...appended]).toEqual([...TASK_TYPES])
   })
@@ -200,7 +203,9 @@ describe('task type enum', () => {
     expect([...RECEIVABLE_ENUMS.matchAll(/alter type tci\.task_type add value/g)]).toHaveLength(3)
     // 0131 adds the early warning's (0132 uses it).
     expect(SIGNALS_ENUMS).toContain("add value if not exists 'buyer_early_warning'")
-    expect(TASK_TYPES).toHaveLength(62)
+    // 0141 adds the three of debt collection (0142 uses them).
+    expect([...COLLECTION_ENUMS.matchAll(/alter type tci\.task_type add value/g)]).toHaveLength(3)
+    expect(TASK_TYPES).toHaveLength(65)
   })
 
   it('lists exactly the values of tci.task_priority', () => {
@@ -272,7 +277,7 @@ describe('completion rules', () => {
     // Each header row is "<type>  <target>  AUTO ..." or "... MANUAL - ...".
     // A row may continue on the next comment lines (0060 wraps
     // limit_validation's), so the rule is read up to the next type's row.
-    const headers = `${MIGRATION}\n${PHASE4}\n${PHASE5}\n${PHASE6}\n${DATA}\n${AGENDA}\n${PAYMENTS}\n${CONTRACTS}\n${OFFERS}\n${VALIDATION}\n${INFO}\n${LEVELS}\n${PROPOSALS}\n${RISK}\n${UPKEEP}\n${SANCTIONS}\n${ENDORSEMENTS}\n${RENEWAL}\n${ACCOUNTS}\n${RESERVES}\n${RECEIVABLES}\n${SIGNALS}`.split('\n')
+    const headers = `${MIGRATION}\n${PHASE4}\n${PHASE5}\n${PHASE6}\n${DATA}\n${AGENDA}\n${PAYMENTS}\n${CONTRACTS}\n${OFFERS}\n${VALIDATION}\n${INFO}\n${LEVELS}\n${PROPOSALS}\n${RISK}\n${UPKEEP}\n${SANCTIONS}\n${ENDORSEMENTS}\n${RENEWAL}\n${ACCOUNTS}\n${RESERVES}\n${RECEIVABLES}\n${SIGNALS}\n${COLLECTION}`.split('\n')
     // 0061 has no catalogue table in its header: adt_review's rule is read
     // from its mapping instead (the next test).
     for (const type of TASK_TYPES.filter((t) => t !== 'adt_review')) {
