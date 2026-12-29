@@ -147,7 +147,7 @@ def parse_ofac_sdn(sdn: str, alt: str | None) -> ParsedList:
         _add_name(entry["names"], _ofac(r, 1), True)
         entry["birth_dates"] = [clean(m).removesuffix(".") for m in re.findall(r"\bDOB ([^;]+)", remarks)]
         entry["countries"] = [
-            clean(m).removesuffix(".") for m in re.findall(r"\b(?:nationality|citizen) ([^;]+)", remarks, re.I)
+            clean(m).removesuffix(".") for m in re.findall(r"\b(?:nationality|citizen) ([^;]+)", remarks, re.IGNORECASE)
         ]
         if entry["names"]:
             by_ref[entry["ref"]] = entry
@@ -173,7 +173,7 @@ _NAMED = {"&quot;": '"', "&apos;": "'", "&lt;": "<", "&gt;": ">"}
 
 
 def _decode_xml(text: str) -> str:
-    text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", text, flags=re.S)
+    text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", text, flags=re.DOTALL)
     text = re.sub(r"&#x([0-9a-fA-F]+);", lambda m: chr(int(m[1], 16)), text)
     text = re.sub(r"&#([0-9]+);", lambda m: chr(int(m[1])), text)
     for name, char in _NAMED.items():

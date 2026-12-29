@@ -18,8 +18,8 @@ from app.sanctions_lists import (
     batches,
     parse_eu,
     parse_ofac_sdn,
-    parse_un,
     parse_uk,
+    parse_un,
     published_on,
 )
 from app.supabase_admin import SupabaseAdminError
