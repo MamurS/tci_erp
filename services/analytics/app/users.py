@@ -376,7 +376,10 @@ async def reset_password(
 
 @router.post("/{user_id}/disable", response_model=UserStateResponse)
 async def disable_user(
-    request: Request, user_id: str, caller: CallerDep
+    request: Request,
+    user_id: str,
+    caller: CallerDep,
+    authorization: Annotated[str | None, Header()] = None,
 ) -> UserStateResponse:
     _throttle_caller(request, caller.user_id)
     try:
@@ -390,6 +393,17 @@ async def disable_user(
         )
     await _set_ban(user_id, "876000h")  # ~100 years: Supabase has no "forever".
     logger.info("disabled user %s by %s", user_id, caller.user_id)
+    # The ban closes the data at once (tci.access_ended); ending the sessions
+    # keeps an old window from coming back to life when the account is enabled.
+    token = (authorization or "").split(" ", 1)[-1].strip()
+    try:
+        await _admin().end_sessions_as_caller(token, user_id)
+    except SupabaseAdminError as exc:
+        logger.warning("sessions of disabled user %s were not ended: %s", user_id, exc.status)
+        raise HTTPException(
+            status_code=502,
+            detail={"code": "sessions_not_ended", "message": "disabled, but the sessions were not ended"},
+        ) from exc
     return UserStateResponse(user_id=user_id, disabled=True)
 
 

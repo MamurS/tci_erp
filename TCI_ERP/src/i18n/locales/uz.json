@@ -108,7 +108,8 @@
     "forgotPasswordHelp": "Parolni tizim administratori tiklaydi. Unga murojaat qiling: siz vaqtinchalik parol olasiz va kirishda uni yangisiga almashtirishingiz kerak bo‘ladi.",
     "showPassword": "Parolni ko‘rsatish",
     "hidePassword": "Parolni yashirish",
-    "capsLockOn": "Caps Lock yoqilgan"
+    "capsLockOn": "Caps Lock yoqilgan",
+    "accessEnded": "Administrator seansingizni yakunladi yoki hisobingiz o‘chirilgan. Qaytadan kiring. Kira olmasangiz, administratorga murojaat qiling."
   },
   "roles": {
     "admin": "Administrator",
@@ -3285,7 +3286,7 @@
         "agent": "Brauzer",
         "current": "(bu seans)",
         "revoke": "Barcha seanslarni yakunlash",
-        "confirmRevoke": "{{email}} seanslarini barcha qurilmalarda tugatasizmi? Ochiq seanslar ko‘pi bilan bir soat ichida tugaydi."
+        "confirmRevoke": "{{email}} seanslari barcha qurilmalarda yakunlansinmi? Ma’lumotlarga kirish darhol yopiladi, ochiq turgan oynalarda ham."
       },
       "events": {
         "title": "So‘nggi hodisalar",
@@ -3722,6 +3723,19 @@
         "invalid": "Uchta variantdan birini tanlang."
       },
       "giveRoles": "Yetishmayotgan rollarni berish ({{n}})"
+    },
+    "handOver": {
+      "action": "Vazifalarni topshirish",
+      "title": "Vazifalar: {{name}}",
+      "intro": "Bu odam ularni endi bajara olmaydi. Har bir bo‘lim uchun hamkasbni tanlang.",
+      "personal": "Shaxsiy bildirishlar",
+      "nobody": "Bu bo‘limda boshqa faol xodim yo‘q.",
+      "nothing": "Topshiradigan narsa yo‘q",
+      "stillWorks_one": "{{count}} ta ochiq vazifa bor, lekin bu odam ishlayapti va uni o‘zi topshiradi.",
+      "stillWorks_other": "{{count}} ta ochiq vazifa bor, lekin bu odam ishlayapti va ularni o‘zi topshiradi.",
+      "staying_one": "Yana {{count}} ta tasdiqlash bosqichi topshirilmaydi: unga vakolati bor boshqa xodim javob beradi.",
+      "staying_other": "Yana {{count}} ta tasdiqlash bosqichi topshirilmaydi: ularga vakolati bor boshqa xodim javob beradi.",
+      "submit": "Topshirish ({{count}})"
     }
   },
   "requests": {
@@ -4125,7 +4139,9 @@
       "unknown": "Nimadir noto‘g‘ri ketdi. Qayta urinib ko‘ring.",
       "rotationRequired": "Foydalanuvchilarni boshqarishdan oldin vaqtinchalik parolni o‘zgartiring.",
       "mfaRequired": "Foydalanuvchilarni boshqarishdan oldin ikki bosqichli autentifikatsiyadan o‘ting.",
-      "accountLocked": "Hisobingiz vaqtincha bloklangan. Keyinroq urinib ko‘ring."
+      "accountLocked": "Hisobingiz vaqtincha bloklangan. Keyinroq urinib ko‘ring.",
+      "sessionEnded": "Seansingiz yakunlangan. Qaytadan kiring.",
+      "sessionsNotEnded": "Hisob o‘chirildi va kirish yopildi, lekin eski seanslar yakunlanmadi. Hisobni qayta yoqishdan oldin ularni «Xavfsizlik» bo‘limida yakunlang."
     },
     "copyBoth": "Ikkalasini nusxalash",
     "copyValue": "Nusxalash: {{label}}",
@@ -5046,7 +5062,10 @@
         "closed": "Vazifa allaqachon yopilgan.",
         "notYours": "Bu vazifani faqat uning ijrochisi topshira oladi.",
         "tooMany": "Bir vaqtda 200 tadan ortiq emas.",
-        "none": "Topshiriladigan vazifalarni belgilang."
+        "none": "Topshiriladigan vazifalarni belgilang.",
+        "samePerson": "Boshqa odamni tanlang.",
+        "notTheirs": "Bu vazifa endi bu odamda emas. Oynani qaytadan oching.",
+        "stillWorks": "Bu odam ishlayapti va vazifalarni o‘zi topshiradi."
       }
     }
   },

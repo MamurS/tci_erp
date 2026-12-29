@@ -1612,10 +1612,13 @@ itself.
 - [x] Incident plan (owner, 2026-12-29; NO migration): `docs/INCIDENT-PLAN.md`
   (ru: roles, levels, first 30 minutes, eight cases, whom to tell and on what
   ground, ready letters, drills) with `docs/incident.sql`; guide topics
-  `start-incident` (all staff) and `admin-incident`. What closes access AT ONCE
-  is `must_change_password` (reset password): a ban and ended sessions leave an
-  issued token alive for up to an hour, so the order is sessions → password →
-  disable. Names and phones stay out of the repository
+  `start-incident` (all staff) and `admin-incident`. Names and phones stay out of
+  the repository
+- [x] Access ends at once, tasks left behind (migration 0146, owner 2026-12-29):
+  «Отключить» and «Завершить сеансы» close the data immediately, in open windows
+  too; admin hands the tasks of a person who no longer works to colleagues. See
+  **Ended access rules** below. `tests/db/access_ends.sql`,
+  `e2e/shell/access-ends.spec.ts`. Canonical: waits for the owner's yes
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4131,6 +4134,29 @@ costs, the next step or the agent's terms. Claims writes; staff read.
 
 **0144 alone names a deletion** (the demo unload): the owner runs
 `docs/deploy/canonical-apply-0104-0144.sql`.
+
+### Ended access rules (migration 0146)
+
+**The check is `tci.access_ended()` inside `acting_role()`**: a banned or deleted
+account, or a token whose `session_id` is not in `auth.sessions`, has no acting
+role, so every gate is closed. A token without a session id is not refused (the
+seed and tests that impersonate); a test that sets `session_id` needs the row in
+`auth.sessions`. An intruder who knows the password signs in again after «Завершить
+сеансы»: disable or reset the password.
+
+**«Tasks: read mine» asks `access_open()` once per query** and writes
+`task_is_mine` out; change both together. A pending password or second factor now
+closes a person's tasks too.
+
+**The window notices, the database refuses.** `src/auth/accessWatch.ts` asks
+`my_auth_status` after a 42501, on return to the window and every minute; only
+`access_ended = true` signs out.
+
+**Admin moves only what was left behind** (`task_left_by`: the person is disabled
+or no longer holds the task's role): `hand_over_tasks`, same colleague rule and
+record as 0092. Validation and rating steps stay with the rules. The service ends
+the sessions after the ban, as the administrator, so enabling an account does not
+revive an old window.
 
 ### Access log rules (migration 0145)
 

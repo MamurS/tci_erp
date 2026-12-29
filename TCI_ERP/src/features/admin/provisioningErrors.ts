@@ -23,6 +23,8 @@ export const PROVISIONING_ERROR_KEYS = {
   password_rotation_required: 'rotationRequired',
   mfa_required: 'mfaRequired',
   account_locked: 'accountLocked',
+  session_ended: 'sessionEnded',
+  sessions_not_ended: 'sessionsNotEnded',
 } as const
 
 export type ProvisioningErrorKey =

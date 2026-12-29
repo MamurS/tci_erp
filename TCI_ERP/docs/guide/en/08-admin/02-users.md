@@ -22,6 +22,7 @@ A new colleague, a change of duties, a forgotten password, a lockout.
 3. A credit analyst may be marked "senior" — they set group ratings and approve internal country categories.
 4. The person's manager, ban and unban, password reset (the user changes the temporary password at sign-in).
 5. Users are created through the user-provisioning service. Until it is hosted, the screen says "service unavailable" and accounts are created by hand following the system owner's instructions.
+6. **Somebody leaves.** Let them hand their tasks over first, in {{ui:nav.agenda}}. Then choose {{ui:provisioning.disable}} in their menu: access closes at once. If tasks are left, a dialog opens where you choose a colleague for each department; the same dialog is in the menu — {{ui:admin.handOver.action}}. Validation steps are not handed on: another person with the authority answers them.
 
 ## Result
 

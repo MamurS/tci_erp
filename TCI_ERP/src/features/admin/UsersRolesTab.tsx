@@ -29,6 +29,7 @@ import type { UserRole } from '../../lib/roles'
 import { useAuth } from '../../auth/AuthContext'
 import { canDisableUser, canManageUser } from './provisioningAccess'
 import {
+  fetchTasksLeftBy,
   useAdminUsers,
   useSeniorAnalysts,
   useSetSeniorAnalyst,
@@ -38,6 +39,7 @@ import {
 } from './api'
 import type { AdminUser } from './api'
 import { CreateUserModal } from './CreateUserModal'
+import { HandOverModal } from './HandOverModal'
 import { ServiceUnavailableNotice } from './ServiceUnavailableNotice'
 import { TempPasswordPanel } from './TempPasswordPanel'
 import { provisioningErrorKey } from './provisioningErrors'
@@ -69,6 +71,7 @@ export function UsersRolesTab({
 
   const [editing, setEditing] = useState<AdminUser | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
+  const [handOverFor, setHandOverFor] = useState<AdminUser | null>(null)
   const [credentials, setCredentials] = useState<ProvisionedUser | null>(null)
   const [actionErrorKey, setActionErrorKey] = useState<string | null>(null)
   // The roles dialog closes at once (the chips repaint optimistically), so
@@ -88,6 +91,11 @@ export function UsersRolesTab({
     setActionErrorKey(null)
     try {
       await setDisabled.mutateAsync({ userId: user.user_id, disabled: !user.disabled })
+      // Work must not leave with the person: offered at once, when there is any.
+      if (!user.disabled && user.roles.some((r) => STAFF_ROLES.includes(r))) {
+        const left = await fetchTasksLeftBy(user.user_id).catch(() => null)
+        if (left?.tasks.length) setHandOverFor(user)
+      }
     } catch (error) {
       setActionErrorKey(provisioningErrorKey(error))
     }
@@ -238,6 +246,10 @@ export function UsersRolesTab({
                           },
                         ]
                       : []),
+                    // Staff's work only; the dialog says when there is none.
+                    ...(u.user_id !== session?.user.id && !u.roles.includes('client')
+                      ? [{ key: 'handOver', label: t('admin.handOver.action'), onSelect: () => setHandOverFor(u) }]
+                      : []),
                     // Hidden rather than disabled for your own row: the
                     // service refuses it, so a dead entry would only puzzle.
                     ...(canDisableUser(callerRoles, u.user_id, session?.user.id)
@@ -277,6 +289,7 @@ export function UsersRolesTab({
           onFailed={setRolesError}
         />
       )}
+      {handOverFor && <HandOverModal user={handOverFor} onClose={() => setHandOverFor(null)} />}
       <CreateUserModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}

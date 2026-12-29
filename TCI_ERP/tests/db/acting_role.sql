@@ -68,6 +68,10 @@ begin
   perform set_config('role', 'postgres', true);
   perform set_config('request.jwt.claims',
     jsonb_strip_nulls(jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aal', 'aal2', 'session_id', p_session))::text, true);
+  -- The session has to exist: an ended one opens nothing (0146).
+  insert into auth.sessions (id, user_id)
+  select tci.jwt_session_id(), auth.uid() where tci.jwt_session_id() is not null
+  on conflict (id) do update set user_id = excluded.user_id;
   perform set_config('tci.internal_call', '', true);
   perform set_config('tci.resolving_validation', '', true);
   perform set_config('role', 'authenticated', true);

@@ -265,6 +265,9 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'agency_rating_outlook', key: 'agencyRatings.errors.outlook' },
   { fragment: 'agency_rating_unchanged', key: 'agencyRatings.errors.unchanged' },
   // handing Agenda tasks to a colleague (0092)
+  { fragment: 'task_handover_same_person', key: 'agenda.transfer.errors.samePerson' },
+  { fragment: 'task_handover_not_theirs', key: 'agenda.transfer.errors.notTheirs' },
+  { fragment: 'task_handover_still_works', key: 'agenda.transfer.errors.stillWorks' },
   { fragment: 'task_transfer_self', key: 'agenda.transfer.errors.self' },
   { fragment: 'task_transfer_wrong_colleague', key: 'agenda.transfer.errors.wrongColleague' },
   { fragment: 'task_transfer_not_allowed', key: 'agenda.transfer.errors.notAllowed' },

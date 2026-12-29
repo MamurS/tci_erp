@@ -165,9 +165,13 @@ def requires_entity(roles: list[str]) -> bool:
 
 def auth_status_refusal(status: dict[str, object]) -> str | None:
     """Why a caller in this tci.my_auth_status() state may not provision, or
-    None. Mirrors the predicates inside has_role/is_staff: a pending rotation,
+    None. Mirrors the predicates inside has_role/is_staff: an ended session
+    or disabled account, a pending rotation,
     an unmet MFA policy and an active lockout each close every gate. Anything
     unreadable refuses - a missing field is not a pass."""
+    # Absent from a database before migration 0146, where GoTrue alone decides.
+    if status.get("access_ended", False) is not False:
+        return "session_ended"
     if status.get("rotation_pending") is not False:
         return "password_rotation_required"
     if status.get("mfa_satisfied") is not True:
