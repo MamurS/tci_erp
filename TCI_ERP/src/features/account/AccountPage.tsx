@@ -47,6 +47,7 @@ export function AccountPage() {
 
         <MfaSection />
         <SessionsSection />
+        <p className="text-small text-slate-600">{t('accessLog.note')}</p>
       </div>
     </div>
   )

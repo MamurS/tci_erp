@@ -3,6 +3,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { reportAccess } from '../../lib/access'
 import { supabase, tci } from '../../lib/supabase'
 import type { MergeData } from '../wording/context'
 import type { WordingTarget } from '../wording/api'
@@ -367,6 +368,7 @@ export function useSignDraft() {
 export async function scanDownloadUrl(path: string, fileName: string): Promise<string> {
   const { data, error } = await supabase.storage.from(SCANS_BUCKET).createSignedUrl(path, 60, { download: fileName })
   if (error) throw error
+  reportAccess('download', fileName)
   return data.signedUrl
 }
 

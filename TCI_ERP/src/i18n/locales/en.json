@@ -3249,7 +3249,8 @@
         "title": "Alerts",
         "lockout_burst": "{{count}} accounts locked in the last hour (since {{since}}).",
         "failed_login_spike": "{{count}} failed sign-ins in the last 15 minutes (since {{since}}).",
-        "admin_role_granted": "The administrator role was granted {{count}} time(s) in the last 24 hours (since {{since}})."
+        "admin_role_granted": "The administrator role was granted {{count}} time(s) in the last 24 hours (since {{since}}).",
+        "unusual_access": "People who opened or exported far more than usual: {{count}} (since {{since}}). See the “Access log” tab."
       },
       "lockouts": {
         "title": "Lockouts",
@@ -10938,5 +10939,72 @@
       "notPaid": "A part of the debt has not come back.",
       "reason": "Give a reason."
     }
+  },
+  "accessLog": {
+    "title": "Access log",
+    "hint": "Who opened, printed and exported records and documents. An entry can be neither changed nor removed.",
+    "loadFailed": "The log could not be loaded. Refresh the page.",
+    "period": "Period",
+    "today": "Today",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "empty": "Nothing recorded in this period",
+    "emptyHint": "Choose a longer period or clear the conditions.",
+    "unusual": {
+      "title": "{{person}}: far more than usual",
+      "day": "{{date}}: {{opened}} opened, {{files}} files. A usual day is {{usual}} opened."
+    },
+    "people": {
+      "title": "By person",
+      "show": "Show",
+      "all": "Clear"
+    },
+    "log": {
+      "title": "All entries",
+      "titleOf": "Entries: {{person}}",
+      "company": "Company",
+      "what": "What to show",
+      "everything": "Everything",
+      "filesOnly": "Print and files",
+      "more": "Show more"
+    },
+    "fields": {
+      "person": "Who",
+      "opened": "Opened",
+      "companies": "Companies",
+      "files": "Files",
+      "last": "Last action",
+      "at": "When",
+      "action": "Action",
+      "object": "What",
+      "network": "Network"
+    },
+    "actions": {
+      "open": "Opened",
+      "print": "Printed",
+      "export": "Exported",
+      "download": "Downloaded"
+    },
+    "types": {
+      "legal_entity": "Company",
+      "policy": "Policy",
+      "credit_limit_request": "Limit request",
+      "claim": "Claim",
+      "collection_case": "Collection case",
+      "overdue_notification": "Overdue notification",
+      "declaration": "Turnover declaration",
+      "insurance_request": "Submission",
+      "commercial_offer": "Commercial offer",
+      "contract_draft": "Contract draft",
+      "premium_statement": "Reconciliation statement",
+      "entity_request": "Data request",
+      "reinsurance_treaty": "Reinsurance treaty",
+      "reinsurance_account": "Technical account",
+      "reserve_valuation": "Reserve calculation",
+      "list": "List"
+    },
+    "whoOpened": "Who opened it",
+    "note": "The system records which records and documents you open, print and export. The administrator sees this log.",
+    "signIns": "Sign-ins and sessions"
   }
 }

@@ -88,7 +88,8 @@ test('a condition is a chip that comes off by itself; the list as it stands is k
   const { page, done } = await open(browser, WIDTHS[0], 'commercial')
   await page.goto('/policies?view=registry')
   const rows = page.locator('main tbody tr')
-  await expect(rows.first()).toBeVisible()
+  // the rows themselves, not their placeholders
+  await expect(rows.first()).toContainText(/\d/)
   const all = await rows.count()
   const field = page.locator('[data-global-search]')
   const chips = page.locator('[data-search-chips] li')

@@ -6,6 +6,8 @@
  * Cyrillic and Uzbek letters.
  */
 
+import { reportAccess } from '../../lib/access'
+
 export function csvCell(value: string | number | null | undefined): string {
   let text = value === null || value === undefined ? '' : String(value)
   if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`
@@ -23,5 +25,6 @@ export function downloadCsv(filename: string, csv: string): void {
   a.href = url
   a.download = filename
   a.click()
+  reportAccess('export', filename)
   window.setTimeout(() => URL.revokeObjectURL(url), 0)
 }

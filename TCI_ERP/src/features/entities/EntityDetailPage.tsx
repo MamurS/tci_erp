@@ -183,6 +183,11 @@ export function EntityDetailPage() {
               {t('entities.facts.open')}
             </Button>
             <RequestStatementsButton entityId={entity.id} />
+            {hasRole(callerRoles, 'admin') && (
+              <LinkButton variant="secondary" to={`/admin?tab=access&company=${entity.id}`}>
+                {t('accessLog.whoOpened')}
+              </LinkButton>
+            )}
             {mayWriteEntities(callerRoles) && (
               <Button variant="secondary" onClick={() => setEditOpen(true)}>
                 {t('common.edit')}
