@@ -7,7 +7,7 @@ order: 1
 
 ### ADT {#term-adt}
 
-Avtomatik qaror chegarasi (auto decision threshold): bayer bo‘yicha limit so‘rovlari avtomatik hal qilinadigan summa va bunday qarorlar soni (1–5). Vakolat doirasida belgilanadi; avtoqaror — faqat barcha shartlar bajarilganda va to‘xtatuvchi omillar bo‘lmaganda.
+Avtoqarorlar chegarasi (auto decision threshold): bayer bo‘yicha limit so‘rovlari avtomatik hal qilinadigan summa va bunday qarorlar soni (1–5). Vakolat doirasida belgilanadi; avtoqaror — faqat barcha shartlar bajarilganda va to‘xtatuvchi omillar bo‘lmaganda.
 
 ### Agregat franshiza {#term-afl}
 
