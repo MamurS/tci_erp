@@ -25,3 +25,7 @@ The claim is assessed; the decision and the payment are visible in the portal.
 ## Common mistakes
 
 - **Reporting an overdue account late.** The notification deadline is in your policy; a late notification can take the cover away from the whole claim.
+
+## Debt collection
+
+Once collection has started, the claim page (before a claim, the space under the list of overdue accounts) shows its stage, the repayment plan and the steps the insurer shared with you.

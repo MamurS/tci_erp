@@ -53,7 +53,8 @@ const overdue = () => import('./features/overdue')
 const OverduesPage = lazyPage(overdue, 'OverduesPage')
 const OverdueDetailPage = lazyPage(overdue, 'OverdueDetailPage')
 const claims = () => import('./features/claims')
-const ClaimsPage = lazyPage(claims, 'ClaimsPage')
+const ClaimsHub = lazyPage(claims, 'ClaimsHub')
+const CollectionPage = lazyPage(() => import('./features/collection'), 'CollectionPage')
 const ClaimDetailPage = lazyPage(claims, 'ClaimDetailPage')
 const reinsurance = () => import('./features/reinsurance')
 const ReinsuranceSection = lazyPage(reinsurance, 'ReinsuranceSection')
@@ -236,7 +237,8 @@ export default function App() {
                 <Route path="declarations/:id" element={<DeclarationDetailPage />} />
                 <Route path="overdues" element={<OverduesPage />} />
                 <Route path="overdues/:id" element={<OverdueDetailPage />} />
-                <Route path="claims" element={<ClaimsPage />} />
+                <Route path="claims" element={<ClaimsHub />} />
+                <Route path="claims/collection/:caseId" element={<CollectionPage />} />
                 <Route path="claims/:id" element={<ClaimDetailPage />} />
                 {/* Contracts and their templates are views of «Полисы» now. */}
                 <Route path="contracts" element={<Navigate to={LEGACY_POLICY_VIEW_PATHS['/contracts']} replace />} />

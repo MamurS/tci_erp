@@ -92,6 +92,13 @@ export const DEMO_AREAS = {
   reserves: ['claim_estimates', 'reserve_valuations', 'reserve_valuation_lines'],
   tariff: ['tariff_calculations'],
   parties: ['policy_payees', 'policy_payee_buyers', 'policy_brokers', 'broker_payments'],
+  collection: [
+    'collection_cases',
+    'collection_steps',
+    'collection_costs',
+    'collection_plans',
+    'collection_plan_payments',
+  ],
   debt: ['debt_reports', 'debt_report_lines'],
   receivables: ['premium_followups', 'premium_statements'],
   agenda: ['tasks', 'task_comments', 'task_transfers', 'workflow_events'],

@@ -233,7 +233,8 @@
       "adminsNoMfa": "Administrators without a second factor",
       "alerts": "Security alerts",
       "sourcesOutdated": "Outdated outside data",
-      "signals": "Early signals to answer"
+      "signals": "Early signals to answer",
+      "collection": "Collection steps due"
     },
     "board": {
       "all_one": "All ({{n}})",
@@ -298,7 +299,6 @@
       "claimsToWork": "Claims to assess or pay",
       "claimsToWorkEmpty": "No claim to assess or pay.",
       "filedOn": "filed on {{date}}",
-      "claimStages": "Claims by stage",
       "claimStagesEmpty": "No claim in progress.",
       "dataRequests": "Data requests",
       "dataRequestsEmpty": "No open request.",
@@ -331,7 +331,9 @@
         "missing": "Missing",
         "stale": "Outdated",
         "current": "Current"
-      }
+      },
+      "collection": "Debt collection",
+      "collectionEmpty": "Nothing is being collected."
     },
     "next": {
       "title": "Next up",
@@ -4179,7 +4181,8 @@
       "policy_endorsement": "Endorsement",
       "reinsurance_treaty": "Reinsurance treaty",
       "reinsurance_account": "Technical account",
-      "reserve_valuation": "Reporting day"
+      "reserve_valuation": "Reporting day",
+      "collection_case": "Collection case"
     },
     "taskTypes": {
       "buyer_needs_entity": "Identify buyer",
@@ -4243,7 +4246,10 @@
       "additional_premium_due": "Additional premium to bill",
       "premium_promise_broken": "Promise to pay not kept",
       "premium_statement_disputed": "Statement disputed",
-      "buyer_early_warning": "Early signals"
+      "buyer_early_warning": "Early signals",
+      "collection_to_open": "Start collection",
+      "collection_step_due": "Collection step",
+      "collection_limitation": "Limitation period"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -4328,7 +4334,10 @@
       "additional_premium_due": "Bill additional premium of {{amount}} on policy {{policy_number}}",
       "premium_promise_broken": "{{entity_name}}: the payment promised by {{promised_on}} has not come",
       "premium_statement_disputed": "{{entity_name}} disputes statement {{statement_number}}",
-      "buyer_early_warning": "Early signals: check buyer {{subject}}"
+      "buyer_early_warning": "Early signals: check buyer {{subject}}",
+      "collection_to_open": "A claim was paid: start collecting the debt",
+      "collection_step_due": "Collection: the next step is due",
+      "collection_limitation": "The limitation period is running out: file the suit"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -4443,7 +4452,8 @@
       "policy": "Policy",
       "reinsurance": "Reinsurance",
       "reserves": "Reserves",
-      "signals": "Signals"
+      "signals": "Signals",
+      "collection": "Collection"
     },
     "due": {
       "days_one": "{{count}} day",
@@ -4583,7 +4593,10 @@
       "additional_premium_due": "Additional premium to bill",
       "premium_promise_broken": "Promise to pay not kept",
       "premium_statement_disputed": "Statement disputed",
-      "buyer_early_warning": "Early signals"
+      "buyer_early_warning": "Early signals",
+      "collection_to_open": "Start collection",
+      "collection_step_due": "Collection step",
+      "collection_limitation": "Limitation period"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -4699,7 +4712,12 @@
       "additional_premium_due": "The declarations earned more premium than was billed.",
       "premium_promise_broken": "The promised day has passed and the debt remains. Contact them again.",
       "premium_statement_disputed": "The policyholder sees a difference. Resolve it and prepare a new statement.",
-      "buyer_early_warning": "A buyer with active limits shows signs of getting worse. See what happened and answer: keep the limits, watch, or reduce. Your answer closes the task."
+      "buyer_early_warning": "A buyer with active limits shows signs of getting worse. See what happened and answer: keep the limits, watch, or reduce. Your answer closes the task.",
+      "collection_to_open": "We paid the claim, the debt has not come back and nobody is collecting it. Open a case on the claim page.",
+      "collection_step_due_next": "The day of the next step has come. Record what was done and set a new one.",
+      "collection_step_due_plan": "The debtor missed a payment of the plan. Contact them and record the result.",
+      "collection_step_due_silent": "Nothing has happened for over a month and no next step is set.",
+      "collection_limitation": "After this date a court may refuse the claim. File the suit, or say in the case why the date is different."
     },
     "dest": {
       "opens": "Opens",
@@ -4734,7 +4752,8 @@
         "sanctionsLists": "Sanctions lists",
         "endorsements": "Endorsements",
         "renewal": "Renewal",
-        "signals": "Early signals"
+        "signals": "Early signals",
+        "collection": "Collection"
       },
       "with": {
         "task": "with this task’s context",
@@ -9028,7 +9047,8 @@
       "tariff": "Pricing",
       "receivables": "Premium accounts",
       "debt": "Buyers’ debt",
-      "parties": "Banks and brokers"
+      "parties": "Banks and brokers",
+      "collection": "Debt collection"
     },
     "admin": {
       "title": "Demo data",
@@ -10683,6 +10703,240 @@
       "brokerReversed": "This payment was already reversed.",
       "brokerReverseReason": "Say why.",
       "final": "This record is closed and does not change."
+    }
+  },
+  "collection": {
+    "views": {
+      "queue": "Claims",
+      "collection": "Collection"
+    },
+    "eyebrow": "Debt collection",
+    "notFound": "Case not found",
+    "back": "Back to collection",
+    "claim": "Claim {{number}}",
+    "notification": "Overdue notification",
+    "journal": "What was done",
+    "note": "Comment",
+    "reason": "Reason",
+    "save": "Save",
+    "reference": "Court case number",
+    "sharedMark": "The policyholder sees this",
+    "stages": {
+      "amicable": "Out of court",
+      "legal": "In court",
+      "enforcement": "Enforcement",
+      "insolvency": "Insolvency"
+    },
+    "conductors": {
+      "insurer": "We do",
+      "agent": "An outside firm",
+      "policyholder": "The policyholder"
+    },
+    "conductorHints": {
+      "insurer": "Our department writes, negotiates and sues.",
+      "agent": "Lawyers or a collection agency.",
+      "policyholder": "It runs the case, we watch."
+    },
+    "outcomes": {
+      "paid": "Paid in full",
+      "settled": "Settled",
+      "uncollectable": "Uncollectable",
+      "stopped": "Stopped"
+    },
+    "outcomeHints": {
+      "paid": "The whole amount came back.",
+      "settled": "A smaller amount was agreed.",
+      "uncollectable": "There is nothing left to take.",
+      "stopped": "No point or no ground to go on."
+    },
+    "costKinds": {
+      "court_fee": "Court fee",
+      "lawyer": "Lawyers",
+      "agent": "Outside firm",
+      "enforcement": "Enforcement",
+      "other": "Other"
+    },
+    "kinds": {
+      "letter": "Letter",
+      "call": "Call",
+      "meeting": "Meeting",
+      "promise": "Promise to pay",
+      "demand": "Formal demand",
+      "lawsuit": "Lawsuit filed",
+      "hearing": "Court hearing",
+      "judgment": "Judgment",
+      "enforcement": "Enforcement opened",
+      "insolvency": "Filed in the insolvency",
+      "debtor_paid": "The debtor paid the policyholder",
+      "note": "Note",
+      "opened": "Case opened",
+      "stage": "New stage",
+      "conduct": "Conducted by another",
+      "limitation": "Limitation date changed",
+      "claim": "Claim filed",
+      "plan": "Repayment plan agreed",
+      "plan_ended": "Repayment plan ended",
+      "closed": "Case closed",
+      "reopened": "Case reopened"
+    },
+    "attention": {
+      "limitation": "Limitation running out",
+      "plan": "Plan missed",
+      "late": "Step due",
+      "silent": "No movement"
+    },
+    "columns": {
+      "debtor": "Debtor",
+      "stage": "Stage",
+      "next": "Next step",
+      "remaining": "Left to collect",
+      "limitation": "Limitation date"
+    },
+    "list": {
+      "hint": "Cases that need action come first: the limitation period is running out, a plan was missed or a step is due.",
+      "scope": "Which cases to show",
+      "open": "Open",
+      "closed": "Closed",
+      "of": "of {{amount}}",
+      "empty_open": "Nothing is being collected",
+      "empty_closed": "No closed cases yet",
+      "emptyHint": "A case is opened on the page of a claim or an overdue notification."
+    },
+    "card": {
+      "title": "Collection",
+      "collected": "{{amount}} of {{debt}} came back",
+      "next": "Next step: {{date}}",
+      "open": "Open case {{number}}",
+      "none": "Nobody is collecting this debt yet."
+    },
+    "open": {
+      "title": "Collect the debt",
+      "submit": "Start collection"
+    },
+    "conduct": {
+      "label": "Who collects",
+      "title": "Change who collects",
+      "agent": "Which firm",
+      "terms": "Terms",
+      "termsHint": "For example, a share of what is collected and the agreement number."
+    },
+    "panel": {
+      "collected": "Came back",
+      "of": "{{amount}} of {{debt}}"
+    },
+    "step": {
+      "title": "Record a step",
+      "submit": "Record",
+      "what": "What was done",
+      "on": "When",
+      "amount": "Amount",
+      "most": "{{amount}} left to collect",
+      "stage": "Stage after this",
+      "note": "Details",
+      "shared": "Show to the policyholder",
+      "sharedHint": "The step, its details and amount appear in the portal.",
+      "next": "What comes next",
+      "nextHint": "Replaces the previous next step.",
+      "nextOn": "By which day"
+    },
+    "limitation": {
+      "title": "Change the limitation date",
+      "from": "Overdue since {{date}}",
+      "hint": "The system counts three years from the oldest unpaid due date. If another law governs the contract or the debtor acknowledged the debt in writing, enter your own date.",
+      "on": "Sue by",
+      "reason": "Ground"
+    },
+    "plan": {
+      "heading": "Repayment plan",
+      "title": "Agree a plan",
+      "replace": "Replace the plan",
+      "hint": "What comes in after the agreement pays the instalments in order.",
+      "submit": "Save the plan",
+      "agreedOn": "Agreed on",
+      "agreed": "Agreed on {{date}}",
+      "total": "Plan total",
+      "count": "Number of payments",
+      "first": "First payment",
+      "payments": "Payments",
+      "sum": "{{amount}} in total",
+      "dayOf": "Day of payment {{n}}",
+      "amountOf": "Amount of payment {{n}}",
+      "day": "Day",
+      "state": "State",
+      "none": "There is no plan.",
+      "logged": "payments: {{count}}, {{amount}} in total",
+      "states": {
+        "paid": "Paid",
+        "missed": "Missed",
+        "part": "In part",
+        "due": "Expected"
+      }
+    },
+    "costs": {
+      "heading": "Collection costs",
+      "title": "Record a cost",
+      "submit": "Record the cost",
+      "what": "What for",
+      "currency": "Currency",
+      "paidOn": "Paid on",
+      "reference": "Payment document",
+      "none": "No costs.",
+      "open": "Not yet covered: {{amount}}"
+    },
+    "close": {
+      "title": "Close the case",
+      "submit": "Close the case",
+      "outcome": "How it ended",
+      "left": "{{amount}} not collected"
+    },
+    "reasons": {
+      "endPlan": {
+        "title": "End the repayment plan",
+        "submit": "End the plan",
+        "hint": "The plan stays in the history of the case."
+      },
+      "reopen": {
+        "title": "Reopen the case",
+        "submit": "Reopen",
+        "hint": "The journal, the plan and the costs go on in the same case."
+      },
+      "reverseCost": {
+        "title": "Reverse the cost",
+        "submit": "Reverse",
+        "hint": "The entry stays and an opposite one is added."
+      }
+    },
+    "portal": {
+      "title": "Debt collection",
+      "by": "Collected by: {{who}}",
+      "insurer": "The insurer",
+      "policyholder": "You"
+    },
+    "errors": {
+      "target": "A case is opened on a claim or an overdue notification.",
+      "claim": "This claim is not one we collect on: it is not filed, withdrawn or declined.",
+      "settled": "This overdue account is already closed.",
+      "exists": "This debt already has an open case.",
+      "conduct": "Say who collects and, for an outside firm, which one.",
+      "agentSelf": "The debtor cannot collect from itself.",
+      "closed": "The case is closed. Reopen it first.",
+      "isOpen": "The case is already open.",
+      "stepKind": "Choose what was done.",
+      "stepDay": "A step has happened, so its day cannot be in the future.",
+      "stepNote": "Write the note.",
+      "useRecovery": "This debt has a claim: record the money as a recovery.",
+      "paidAmount": "This is more than is left to collect.",
+      "limitation": "Enter a day after the debt fell due and the ground.",
+      "planDay": "A plan cannot be agreed in the future.",
+      "planRows": "Every payment needs an amount and a day not before the agreement.",
+      "planAmount": "The plan is more than is left to collect.",
+      "noPlan": "There is no plan any more.",
+      "cost": "Enter what the cost was for, the amount, the day and the payment document.",
+      "rate": "There is no exchange rate for that day.",
+      "costReversed": "This cost was already reversed.",
+      "outcome": "Choose how the case ended.",
+      "notPaid": "A part of the debt has not come back.",
+      "reason": "Give a reason."
     }
   }
 }

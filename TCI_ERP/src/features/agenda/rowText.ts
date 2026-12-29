@@ -287,6 +287,10 @@ export function rowFacts(
       facts.push(...keys.slice(0, 2).map((k) => t(`limits.signals.names.${k}`)), keys.length > 2 ? t('limits.signals.more', { count: keys.length - 2 }) : null)
       break
     }
+    case 'collection_step_due':
+    case 'collection_limitation':
+      facts.push(str(p.case_number), str(p.next_action))
+      break
     case 'sanctions_list_due': {
       // the required lists missing or older than the setting (0091)
       const lists = Array.isArray(p.lists) ? (p.lists as unknown[]).map((l) => str(l)).filter((l): l is string => Boolean(l)) : []

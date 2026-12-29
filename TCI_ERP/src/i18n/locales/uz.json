@@ -233,7 +233,8 @@
       "adminsNoMfa": "Ikkinchi omilsiz administratorlar",
       "alerts": "Xavfsizlik signallari",
       "sourcesOutdated": "Eskirgan tashqi ma’lumotlar",
-      "signals": "Javob kutayotgan belgilar"
+      "signals": "Javob kutayotgan belgilar",
+      "collection": "Undirish qadamlari"
     },
     "board": {
       "all_one": "Hammasi ({{n}})",
@@ -298,7 +299,6 @@
       "claimsToWork": "Ko‘rib chiqiladigan yoki to‘lanadigan da’volar",
       "claimsToWorkEmpty": "Ko‘rib chiqiladigan yoki to‘lanadigan da’vo yo‘q.",
       "filedOn": "{{date}} da berilgan",
-      "claimStages": "Da’volar bosqichlar bo‘yicha",
       "claimStagesEmpty": "Ishda da’vo yo‘q.",
       "dataRequests": "Ma’lumot so‘rovlari",
       "dataRequestsEmpty": "Ochiq so‘rov yo‘q.",
@@ -331,7 +331,9 @@
         "missing": "Ma’lumot yo‘q",
         "stale": "Eskirgan",
         "current": "Dolzarb"
-      }
+      },
+      "collection": "Qarzlarni undirish",
+      "collectionEmpty": "Hozir hech narsa undirilmayapti."
     },
     "next": {
       "title": "Navbatdagi ish",
@@ -4179,7 +4181,8 @@
       "policy_endorsement": "Qo‘shimcha kelishuv",
       "reinsurance_treaty": "Qayta sug‘urtalash shartnomasi",
       "reinsurance_account": "Texnik hisob",
-      "reserve_valuation": "Hisobot kuni"
+      "reserve_valuation": "Hisobot kuni",
+      "collection_case": "Undirish ishi"
     },
     "taskTypes": {
       "buyer_needs_entity": "Bayerni aniqlash",
@@ -4243,7 +4246,10 @@
       "additional_premium_due": "Qo‘shimcha mukofot",
       "premium_promise_broken": "To‘lov va’dasi bajarilmagan",
       "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan",
-      "buyer_early_warning": "Dastlabki belgilar"
+      "buyer_early_warning": "Dastlabki belgilar",
+      "collection_to_open": "Undirishni boshlash",
+      "collection_step_due": "Undirish qadami",
+      "collection_limitation": "Da’vo muddati"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -4328,7 +4334,10 @@
       "additional_premium_due": "{{policy_number}} polisi bo‘yicha {{amount}} qo‘shimcha mukofotga hisob bering",
       "premium_promise_broken": "{{entity_name}}: {{promised_on}} gacha va’da qilingan to‘lov kelmadi",
       "premium_statement_disputed": "{{entity_name}} {{statement_number}} solishtirma dalolatnomasiga rozi emas",
-      "buyer_early_warning": "Dastlabki belgilar: bayer {{subject}}ni tekshiring"
+      "buyer_early_warning": "Dastlabki belgilar: bayer {{subject}}ni tekshiring",
+      "collection_to_open": "Da’vo to‘landi: qarzni undirishni boshlang",
+      "collection_step_due": "Undirish: keyingi qadam vaqti keldi",
+      "collection_limitation": "Da’vo muddati tugayapti: sudga murojaat qiling"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -4443,7 +4452,8 @@
       "policy": "Polis",
       "reinsurance": "Qayta sug‘urta",
       "reserves": "Zaxiralar",
-      "signals": "Belgilar"
+      "signals": "Belgilar",
+      "collection": "Undirish"
     },
     "due": {
       "days_one": "{{count}} kun",
@@ -4583,7 +4593,10 @@
       "additional_premium_due": "Qo‘shimcha mukofot",
       "premium_promise_broken": "To‘lov va’dasi bajarilmagan",
       "premium_statement_disputed": "Solishtirma dalolatnoma kelishilmagan",
-      "buyer_early_warning": "Dastlabki belgilar"
+      "buyer_early_warning": "Dastlabki belgilar",
+      "collection_to_open": "Undirishni boshlash",
+      "collection_step_due": "Undirish qadami",
+      "collection_limitation": "Da’vo muddati"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -4699,7 +4712,12 @@
       "additional_premium_due": "Deklaratsiyalar bo‘yicha mukofot hisob berilganidan ko‘p.",
       "premium_promise_broken": "Va’da qilingan muddat o‘tdi, qarz esa qoldi. Yana bog‘laning.",
       "premium_statement_disputed": "Sug‘urtalanuvchi farqni ko‘rsatdi. Aniqlab, yangi dalolatnoma tayyorlang.",
-      "buyer_early_warning": "Amaldagi limiti bor bayerda yomonlashish belgilari paydo bo‘ldi. Nima yuz berganini ko‘ring va javob bering: limitlarni qoldirish, kuzatish yoki kamaytirish. Javobingiz vazifani yopadi."
+      "buyer_early_warning": "Amaldagi limiti bor bayerda yomonlashish belgilari paydo bo‘ldi. Nima yuz berganini ko‘ring va javob bering: limitlarni qoldirish, kuzatish yoki kamaytirish. Javobingiz vazifani yopadi.",
+      "collection_to_open": "Biz qoplama to‘ladik, qarz esa qaytmagan va uni hech kim undirmayapti. Da’vo sahifasida ish oching.",
+      "collection_step_due_next": "Keyingi qadam kuni keldi. Nima qilinganini yozing va yangisini belgilang.",
+      "collection_step_due_plan": "Qarzdor reja bo‘yicha to‘lovni o‘tkazib yubordi. Bog‘laning va natijani yozing.",
+      "collection_step_due_silent": "Bir oydan ortiq hech narsa bo‘lmadi va keyingi qadam belgilanmagan.",
+      "collection_limitation": "Bu sanadan keyin sud undirishni rad etishi mumkin. Sudga murojaat qiling yoki ishda muddat nega boshqaligini ko‘rsating."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -4734,7 +4752,8 @@
         "sanctionsLists": "Sanksiya ro‘yxatlari",
         "endorsements": "Qo‘shimcha kelishuvlar",
         "renewal": "Uzaytirish",
-        "signals": "Dastlabki belgilar"
+        "signals": "Dastlabki belgilar",
+        "collection": "Undirish"
       },
       "with": {
         "task": "shu vazifa konteksti bilan",
@@ -9028,7 +9047,8 @@
       "tariff": "Tarif",
       "receivables": "Mukofot hisob-kitoblari",
       "debt": "Bayerlar qarzi",
-      "parties": "Banklar va brokerlar"
+      "parties": "Banklar va brokerlar",
+      "collection": "Qarzlarni undirish"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -10683,6 +10703,240 @@
       "brokerReversed": "Bu to‘lov allaqachon storno qilingan.",
       "brokerReverseReason": "Sababini yozing.",
       "final": "Yozuv yopilgan va o‘zgarmaydi."
+    }
+  },
+  "collection": {
+    "views": {
+      "queue": "Da’volar",
+      "collection": "Undirish"
+    },
+    "eyebrow": "Qarzni undirish",
+    "notFound": "Ish topilmadi",
+    "back": "Undirish ro‘yxatiga",
+    "claim": "Da’vo {{number}}",
+    "notification": "Muddati o‘tgani haqida xabarnoma",
+    "journal": "Nima qilindi",
+    "note": "Izoh",
+    "reason": "Sabab",
+    "save": "Saqlash",
+    "reference": "Suddagi ish raqami",
+    "sharedMark": "Sug‘urtalanuvchi ko‘radi",
+    "stages": {
+      "amicable": "Sudgacha",
+      "legal": "Sudda",
+      "enforcement": "Ijro",
+      "insolvency": "Bankrotlik"
+    },
+    "conductors": {
+      "insurer": "O‘zimiz",
+      "agent": "Tashqi firma",
+      "policyholder": "Sug‘urtalanuvchi"
+    },
+    "conductorHints": {
+      "insurer": "Xat, muzokara va sudni bo‘limimiz olib boradi.",
+      "agent": "Yuristlar yoki undiruv agentligi.",
+      "policyholder": "Ishni u olib boradi, biz kuzatamiz."
+    },
+    "outcomes": {
+      "paid": "Qarz to‘landi",
+      "settled": "Kelishuv bilan yopildi",
+      "uncollectable": "Undirib bo‘lmaydi",
+      "stopped": "Undirish to‘xtatildi"
+    },
+    "outcomeHints": {
+      "paid": "Butun summa qaytdi.",
+      "settled": "Kamroq summaga kelishildi.",
+      "uncollectable": "Undiradigan narsa qolmagan.",
+      "stopped": "Davom ettirishga asos yo‘q."
+    },
+    "costKinds": {
+      "court_fee": "Davlat boji",
+      "lawyer": "Yuristlar",
+      "agent": "Tashqi firma",
+      "enforcement": "Ijro",
+      "other": "Boshqa"
+    },
+    "kinds": {
+      "letter": "Xat",
+      "call": "Qo‘ng‘iroq",
+      "meeting": "Uchrashuv",
+      "promise": "To‘lov va’dasi",
+      "demand": "To‘lov talabi",
+      "lawsuit": "Sudga ariza berildi",
+      "hearing": "Sud majlisi",
+      "judgment": "Sud qarori",
+      "enforcement": "Ijro ishi boshlandi",
+      "insolvency": "Bankrotlik ishida ariza",
+      "debtor_paid": "Qarzdor sug‘urtalanuvchiga to‘ladi",
+      "note": "Qayd",
+      "opened": "Ish ochildi",
+      "stage": "Yangi bosqich",
+      "conduct": "Olib boruvchi o‘zgardi",
+      "limitation": "Da’vo muddati o‘zgartirildi",
+      "claim": "Da’vo topshirildi",
+      "plan": "To‘lov rejasi kelishildi",
+      "plan_ended": "To‘lov rejasi tugatildi",
+      "closed": "Ish yopildi",
+      "reopened": "Ish qayta ochildi"
+    },
+    "attention": {
+      "limitation": "Da’vo muddati tugayapti",
+      "plan": "Reja buzildi",
+      "late": "Qadam vaqti keldi",
+      "silent": "Harakat yo‘q"
+    },
+    "columns": {
+      "debtor": "Qarzdor",
+      "stage": "Bosqich",
+      "next": "Keyingi qadam",
+      "remaining": "Undirish qoldi",
+      "limitation": "Da’vo muddati"
+    },
+    "list": {
+      "hint": "Yuqorida harakat kerak bo‘lgan ishlar: da’vo muddati tugayapti, reja buzilgan yoki keyingi qadam kuni kelgan.",
+      "scope": "Qaysi ishlarni ko‘rsatish",
+      "open": "Ishda",
+      "closed": "Yopilgan",
+      "of": "jami {{amount}}",
+      "empty_open": "Hozir hech narsa undirilmayapti",
+      "empty_closed": "Yopilgan ishlar hali yo‘q",
+      "emptyHint": "Ish da’vo yoki xabarnoma sahifasida ochiladi."
+    },
+    "card": {
+      "title": "Undirish",
+      "collected": "{{debt}} dan {{amount}} qaytdi",
+      "next": "Keyingi qadam: {{date}}",
+      "open": "{{number}} ishini ochish",
+      "none": "Bu qarzni hali hech kim undirmayapti."
+    },
+    "open": {
+      "title": "Qarzni undirish",
+      "submit": "Undirishni boshlash"
+    },
+    "conduct": {
+      "label": "Kim undiradi",
+      "title": "Olib boruvchini o‘zgartirish",
+      "agent": "Qaysi firma",
+      "terms": "Shartlar",
+      "termsHint": "Masalan, undirilgan summadan foiz va shartnoma raqami."
+    },
+    "panel": {
+      "collected": "Qaytdi",
+      "of": "{{debt}} dan {{amount}}"
+    },
+    "step": {
+      "title": "Qadamni yozish",
+      "submit": "Yozish",
+      "what": "Nima qilindi",
+      "on": "Qachon",
+      "amount": "Summa",
+      "most": "Undirish qoldi: {{amount}}",
+      "stage": "Shundan keyingi bosqich",
+      "note": "Tafsilotlar",
+      "shared": "Sug‘urtalanuvchiga ko‘rsatish",
+      "sharedHint": "Portalda qadam, tafsilot va summa chiqadi.",
+      "next": "Keyin nima",
+      "nextHint": "Avvalgi keyingi qadam o‘rniga yoziladi.",
+      "nextOn": "Qaysi kungacha"
+    },
+    "limitation": {
+      "title": "Da’vo muddatini o‘zgartirish",
+      "from": "Qarz muddati {{date}} da o‘tgan",
+      "hint": "Tizim eng erta to‘lanmagan muddatdan uch yil hisoblaydi. Shartnomaga boshqa huquq qo‘llansa yoki qarzdor qarzni yozma tan olgan bo‘lsa, o‘z sanangizni kiriting.",
+      "on": "Sudga murojaat muddati",
+      "reason": "Asos"
+    },
+    "plan": {
+      "heading": "To‘lov rejasi",
+      "title": "Rejani kelishish",
+      "replace": "Rejani almashtirish",
+      "hint": "Kelishuvdan keyin tushgan pul to‘lovlarni tartib bilan yopadi.",
+      "submit": "Rejani saqlash",
+      "agreedOn": "Kelishilgan kun",
+      "agreed": "{{date}} da kelishilgan",
+      "total": "Reja summasi",
+      "count": "To‘lovlar soni",
+      "first": "Birinchi to‘lov",
+      "payments": "To‘lovlar",
+      "sum": "Jami {{amount}}",
+      "dayOf": "{{n}}-to‘lov kuni",
+      "amountOf": "{{n}}-to‘lov summasi",
+      "day": "Kun",
+      "state": "Holat",
+      "none": "Reja yo‘q.",
+      "logged": "to‘lovlar: {{count}}, jami {{amount}}",
+      "states": {
+        "paid": "To‘langan",
+        "missed": "Muddati o‘tgan",
+        "part": "Qisman",
+        "due": "Kutilmoqda"
+      }
+    },
+    "costs": {
+      "heading": "Undirish xarajatlari",
+      "title": "Xarajatni yozish",
+      "submit": "Xarajatni yozish",
+      "what": "Nima uchun",
+      "currency": "Valyuta",
+      "paidOn": "To‘langan kun",
+      "reference": "To‘lov hujjati",
+      "none": "Xarajatlar yo‘q.",
+      "open": "Hali qoplanmagan: {{amount}}"
+    },
+    "close": {
+      "title": "Ishni yopish",
+      "submit": "Ishni yopish",
+      "outcome": "Qanday tugadi",
+      "left": "Undirilmadi: {{amount}}"
+    },
+    "reasons": {
+      "endPlan": {
+        "title": "To‘lov rejasini tugatish",
+        "submit": "Rejani tugatish",
+        "hint": "Reja ish tarixida qoladi."
+      },
+      "reopen": {
+        "title": "Ishni qayta ochish",
+        "submit": "Qayta ochish",
+        "hint": "Jurnal, reja va xarajatlar shu ishda davom etadi."
+      },
+      "reverseCost": {
+        "title": "Xarajatni storno qilish",
+        "submit": "Storno qilish",
+        "hint": "Yozuv qoladi, yoniga teskarisi qo‘shiladi."
+      }
+    },
+    "portal": {
+      "title": "Qarzni undirish",
+      "by": "Kim undiradi: {{who}}",
+      "insurer": "Sug‘urtalovchi",
+      "policyholder": "Siz"
+    },
+    "errors": {
+      "target": "Ish da’vo yoki xabarnoma bo‘yicha ochiladi.",
+      "claim": "Bu da’vo bo‘yicha undirilmaydi: topshirilmagan, qaytarib olingan yoki rad etilgan.",
+      "settled": "Bu muddati o‘tgan qarz allaqachon yopilgan.",
+      "exists": "Bu qarz bo‘yicha ochiq ish bor.",
+      "conduct": "Kim undirishini, tashqi firma bo‘lsa qaysi ekanini ko‘rsating.",
+      "agentSelf": "Qarzdor o‘zidan undira olmaydi.",
+      "closed": "Ish yopilgan. Avval qayta oching.",
+      "isOpen": "Ish allaqachon ochiq.",
+      "stepKind": "Nima qilinganini tanlang.",
+      "stepDay": "Qadam qilingan, shuning uchun kuni kelajakda bo‘lolmaydi.",
+      "stepNote": "Qayd matnini yozing.",
+      "useRecovery": "Bu qarz bo‘yicha da’vo bor: pulni qaytarilgan summa sifatida kiriting.",
+      "paidAmount": "Bu undirish qolganidan ko‘p.",
+      "limitation": "Qarz muddati o‘tganidan keyingi kunni va asosni kiriting.",
+      "planDay": "Reja kelajakda kelishilgan bo‘lolmaydi.",
+      "planRows": "Har bir to‘lovga summa va kelishuvdan oldin bo‘lmagan kun kerak.",
+      "planAmount": "Reja undirish qolganidan ko‘p.",
+      "noPlan": "Reja endi yo‘q.",
+      "cost": "Xarajat nima uchunligini, summa, kun va to‘lov hujjatini kiriting.",
+      "rate": "Bu kunga valyuta kursi yo‘q.",
+      "costReversed": "Bu xarajat allaqachon storno qilingan.",
+      "outcome": "Ish qanday tugaganini tanlang.",
+      "notPaid": "Qarzning bir qismi hali qaytmagan.",
+      "reason": "Sababini yozing."
     }
   }
 }

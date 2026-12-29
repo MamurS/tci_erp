@@ -34,6 +34,7 @@ import {
 import { usePageSearch } from '../../components/layout/usePageSearch'
 import { formatAmount, formatDate, formatMoment } from '../../lib/format'
 import { searchRows } from '../../lib/pageSearch'
+import { MyCollections } from '../collection/portal'
 import { isReportedLate, noaDeadline } from '../overdue/noa'
 import {
   useClientFileNoa,
@@ -245,6 +246,7 @@ export function PortalOverduesPage() {
           </Table>
         )}
       </Card>
+      <MyCollections />
     </div>
   )
 }

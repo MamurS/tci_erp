@@ -23,6 +23,7 @@ import {
 import { formatAmount, formatDate, formatMoment } from '../../lib/format'
 import { useAuth } from '../../auth/AuthContext'
 import { hasRole } from '../../lib/roles'
+import { CollectionCard } from '../collection/parts'
 import { useClaimSlots, useOverdueNotification, useResolveNoa } from './api'
 import { canResolve, RESOLUTION_STATUSES } from './noa'
 import { mayOpenClaimFromNoa, OPEN_CLAIM_ROLES } from './openClaim'
@@ -140,6 +141,13 @@ export function OverdueDetailPage() {
           },
         ]}
       />
+
+      <div className="mb-6 empty:hidden">
+        <CollectionCard
+          target={{ notificationId: noa.id, debtorId: noa.buyer_entity_id, debtorName: noa.buyer_name }}
+          mayOpen={open}
+        />
+      </div>
 
       {noa.resolution_note && (
         <Panel title={t('overdues.fields.resolutionNote')}>

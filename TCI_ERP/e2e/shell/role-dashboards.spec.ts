@@ -35,6 +35,9 @@ const EXTRA: Record<string, unknown> = {
     list_key, required: true, import_id: ID(40 + i), published_at: day(-10 * i), stale: i === 3,
   })),
   v_country_risk: [{ country_code: 'DE', latest_import_effective: day(-60), latest_import_at: day(-59), import_stale: false }],
+  v_collection_cases: [
+    { id: ID(51), case_number: 'COL-2026-0001', debtor_name: 'DEMO Example Trading', policyholder_name: 'DEMO Orient Textile', stage: 'amicable', currency_code: 'USD', remaining: 48000, next_action: 'Позвонить о втором платеже', next_on: day(-1), limitation_on: day(900), last_step_on: day(-9), plan_missed: null, closed_at: null, rate_uzs: 12000 },
+  ],
   fx_feed_days: [],
   fx_rates: [{ currency_code: 'USD', rate_to_uzs: 12650, rate_date: day(-200), source: 'manual' }],
 }
@@ -44,7 +47,7 @@ const CASES = [
   { role: 'credit_analyst', fixture: 'credit', panels: ['Рейтинги к работе', 'Возможные санкционные совпадения', 'Сектора к пересмотру'] },
   { role: 'commercial_underwriter', fixture: 'commercial', panels: ['На коммерческом рассмотрении', 'Самая высокая убыточность', 'Полисы к продлению'] },
   { role: 'sales', fixture: 'commercial', panels: ['Ваш ход по заявкам', 'Заявки по этапам', 'Предложения у клиентов'] },
-  { role: 'claims', fixture: 'claims', panels: ['Претензии: рассмотреть или выплатить', 'Претензии по этапам', 'Самые давние просрочки'] },
+  { role: 'claims', fixture: 'claims', panels: ['Претензии: рассмотреть или выплатить', 'Взыскание долгов', 'Самые давние просрочки'] },
   { role: 'information_manager', fixture: 'info', panels: ['Запросы данных', 'Лимиты ждут ваших данных', 'Организации, которым не хватает данных'] },
   { role: 'admin', fixture: 'commercial', panels: ['Внешние данные, на которых держатся решения', 'Пользователи по ролям', 'Портфель коротко'] },
 ] as const

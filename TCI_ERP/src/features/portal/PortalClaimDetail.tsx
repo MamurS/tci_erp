@@ -2,6 +2,7 @@
  * still needed, what has been paid, and the policyholder's share of anything
  * recovered from the buyer. */
 
+import { MyCollections } from '../collection/portal'
 import { ShieldAlert } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -174,6 +175,8 @@ export function PortalClaimDetail({ claim }: { claim: ClientClaim }) {
           </ul>
         )}
       </Card>
+
+      <MyCollections claimId={claim.id} />
 
       {((payments ?? []).length > 0 || (recoveries ?? []).length > 0) && (
         <Card className="p-5">

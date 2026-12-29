@@ -77,6 +77,9 @@ export const TASK_FAMILY: Readonly<Record<TaskType, Family>> = {
   country_downgrade_review: 'limits',
   sanctions_match_review: 'limits',
   buyer_early_warning: 'limits',
+  collection_to_open: 'claims',
+  collection_step_due: 'claims',
+  collection_limitation: 'claims',
   sanctions_list_due: 'data',
 
   contract_review: 'contracts',
@@ -103,6 +106,8 @@ export const TAGS = [
   'reserves',
   // early warning (0132)
   'signals',
+  // debt collection (0142)
+  'collection',
   'data',
   'sector',
   'country',
@@ -159,6 +164,9 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
   country_downgrade_review: 'country',
   sanctions_match_review: 'sanctions',
   buyer_early_warning: 'signals',
+  collection_to_open: 'collection',
+  collection_step_due: 'collection',
+  collection_limitation: 'collection',
   sanctions_list_due: 'sanctions',
   endorsement_answered: 'policy',
   policy_renewal_due: 'policy',
@@ -179,6 +187,7 @@ export const TASK_TAG: Readonly<Record<TaskType, Tag>> = {
  * owner's mockup; everything else neutral, so colour keeps its meaning. */
 export const TAG_TONE: Readonly<Record<Tag, 'neutral' | 'warn' | 'neg'>> = {
   signals: 'warn',
+  collection: 'neutral',
   premium: 'neutral',
   limit: 'neutral',
   escalated: 'warn',

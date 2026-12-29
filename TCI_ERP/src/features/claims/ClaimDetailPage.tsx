@@ -12,6 +12,8 @@ import type { TabDef } from '../../components/ui'
 import { todayIso } from '../../components/ui/dateEntry'
 import { GroupChip } from '../groups'
 import { ClaimAssessmentTab } from './ClaimAssessmentTab'
+import { collectable } from '../collection/model'
+import { CollectionCard } from '../collection/parts'
 import { ClaimReserveCard } from '../reserves/ClaimReserveCard'
 import { ClaimCasePanel } from './ClaimCasePanel'
 import { ClaimDocumentsTab } from './ClaimDocumentsTab'
@@ -120,6 +122,10 @@ export function ClaimDetailPage() {
             missing={missing}
           />
           <ClaimReserveCard claim={claim} />
+          <CollectionCard
+            target={{ claimId: claim.id, debtorId: claim.buyer_entity_id, debtorName: claim.buyer_name }}
+            mayOpen={collectable(claim.status)}
+          />
         </aside>
         <div className="order-2 min-w-0 xl:order-1 xl:col-span-2">
           <Tabs tabs={tabs} active={active} onChange={(key) => setParams({ tab: key })} />

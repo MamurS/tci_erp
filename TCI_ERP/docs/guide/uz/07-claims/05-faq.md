@@ -2,7 +2,7 @@
 id: claims-faq
 title: Sug‘urta da’volari bo‘limi savollari
 roles: [claims]
-order: 5
+order: 6
 ---
 
 **Nega «tan olish» ni bosganimda da’vo «qisman tan olingan» bo‘ldi?**

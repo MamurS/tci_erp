@@ -109,6 +109,8 @@ export const LABEL_SETS = {
   reinsuranceAccount: { keys: ['reinsurance.accountStates.*'], chars: 18, kind: 'badge' },
   payReinsurer: { keys: ['reinsurance.actions.pay', 'reinsurance.actions.reversePayment'], chars: 15, kind: 'button' },
   acceptAction: { keys: ['reinsurance.actions.accept'], chars: 18, kind: 'button' },
+  collectionStage: { keys: ['collection.stages.*', 'collection.outcomes.*'], chars: 22, kind: 'badge' },
+  collectionPlan: { keys: ['collection.plan.states.*'], chars: 14, kind: 'badge' },
   claimStatus: { keys: ['claims.statuses.*'], chars: 21, kind: 'badge' },
   claimVerdict: { keys: ['claims.verdicts.*'], chars: 16, kind: 'badge' },
   overdueStatus: { keys: ['overdues.statuses.*'], chars: 30, kind: 'badge' },
