@@ -44,16 +44,14 @@ export function AccessTab() {
     company: params.get('company'),
     filesOnly: params.get('files') === '1',
   }
-  const set = (key: string, value: string | null) =>
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev)
-        if (value) next.set(key, value)
-        else next.delete(key)
-        return next
-      },
-      { replace: true },
-    )
+  // From the address itself: `prev` is the last render's, and a second filter
+  // pressed before the next render would undo the first.
+  const set = (key: string, value: string | null) => {
+    const next = new URLSearchParams(window.location.search)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
   const people = useAccessPeople(filter.days)
   const rows = useAccessRows(filter)
   const shown = rows.data?.pages.flat() ?? []

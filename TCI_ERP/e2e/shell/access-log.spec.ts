@@ -70,12 +70,17 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
     await expect(page.locator('[data-access-row]')).toHaveCount(3)
     await expect(page.locator('[data-access-row="export"]')).toContainText('companies.csv')
     await expect(page.locator('[data-access-row="print"]').getByRole('link')).toHaveAttribute('href', `/policies/${COMPANY}`)
+    // On a slow computer the second filter is pressed before the first has been
+    // drawn, and must not undo it.
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 12 })
     await page.locator('[data-access-person]').getByRole('button', { name: 'Показать' }).click()
     await page.getByRole('button', { name: 'Печать и файлы' }).click()
     await expect.poll(() => sent.filter((s) => s.fn === 'access_log_page').at(-1)?.body).toEqual({
       p_days: 30, p_user_id: PERSON, p_entity_id: COMPANY, p_files_only: true, p_before: null,
     })
     await expect(page.getByText('Записи: Анна Каримова')).toBeVisible()
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
     if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/access-${size.width}.png`, fullPage: true })
     await context.close()
