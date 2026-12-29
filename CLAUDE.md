@@ -1635,7 +1635,10 @@ itself.
 - [x] Own security check (owner, 2026-12-29; migration 0151): the order of steps on
   limit requests, submissions, declarations stands in the database, agreed terms
   are final, premium payments are recorded one after another. See **Direct write
-  rules** below. `tests/db/workflow_tables.sql`
+  rules** below. `tests/db/workflow_tables.sql`. **Canonical: 0147–0151
+  applied 2026-12-29 AT MERGE** (ledger texts md5-identical to the files;
+  functions, policies, triggers and grants identical to a local replay before and
+  after; smoke with role impersonation and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
