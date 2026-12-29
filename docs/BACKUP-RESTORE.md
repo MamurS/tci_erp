@@ -35,7 +35,9 @@ age-keygen -y tci-backup.key   # prints the public key again at any time
   or on paper (it is one line). Never commit it, never put it in a GitHub
   secret, never upload it anywhere. **Without it no backup can be restored;
   if it is lost, every existing backup is lost with it.**
-* The `age1…` line is the **public key**. It is not secret.
+* The `age1…` line is the **public key**. It is not secret. A long one that
+  starts with `age1pq1…` is a post-quantum key: it works too, but restoring
+  then needs age 1.3 or newer (`age --version`).
 
 ### 1.2 Get the session-pooler connection string
 

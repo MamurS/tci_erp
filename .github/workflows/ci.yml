@@ -99,15 +99,15 @@ jobs:
 
 
   e2e:
-    # Four shards: the suite (589 tests, the layout guard most of them) took
-    # 39 minutes in one job and outgrew its 40-minute budget. Each shard runs
-    # its own dev server and a quarter of the tests.
-    name: Browser tests (shard ${{ matrix.shard }}/4)
+    # Eight shards: a shard is a run of neighbouring tests, and of four the
+    # third held the slowest ones (the layout guard over every screen) — 20 to
+    # 29 minutes against 11 to 17, then over its 30-minute budget (2026-12-29).
+    name: Browser tests (shard ${{ matrix.shard }}/8)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     defaults:
       run:
         working-directory: TCI_ERP
@@ -130,10 +130,10 @@ jobs:
 
       # Includes the layout guard (e2e/layout): every table/list screen in
       # en/ru/uz at 1440 and 1280 px, replayed from recorded fixtures with the
-      # network sealed — nothing reaches Supabase or any other host. About
-      # 10 minutes per shard on two workers.
+      # network sealed — nothing reaches Supabase or any other host. 5 to
+      # 15 minutes per shard on two workers.
       - name: Playwright
-        run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/8
         timeout-minutes: 30
 
       - name: Upload traces of failures
