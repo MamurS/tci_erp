@@ -40,8 +40,8 @@ export function signedNotch(notch: number): string {
 }
 
 /** The country part was not in force when the grade was computed: the
- * screen sends an empty country table until an OECD list is imported or the
- * country has an internal category (rules.ts engineRiskContext). */
+ * database sends an empty country table until an OECD list is imported or the
+ * country has an internal category (0152, rating_inputs_internal). */
 export function countryInactive(context: RiskContext | undefined): boolean {
   if (!context) return false
   return Object.keys(context.adjustments?.country ?? {}).length === 0 && !context.country_classified

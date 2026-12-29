@@ -748,6 +748,15 @@
     "calculate": "Hisoblash",
     "calculating": "Hisoblanmoqda…",
     "serviceUnavailable": "Analitik xizmat mavjud emas. Keyinroq urinib ko‘ring.",
+    "tooLittleData": "Bu hisobot bo‘yicha reytingni hisoblab bo‘lmaydi: unda ko‘rsatkichlar juda kam.",
+    "errors": {
+      "notAllowed": "Reytingni faqat kredit tahlilchi hisoblaydi. Agar bu rol sizda ham bo‘lsa, unga o‘ting.",
+      "rateMissing": "Hisobot sanasida dollar yoki hisobot valyutasining kursi yo‘q, uni Markaziy bankdan olib ham bo‘lmadi. Keyinroq qayta urining yoki administratordan kursni kiritishni so‘rang.",
+      "inputsChanged": "Hisoblash paytida tashkilot ma’lumotlari o‘zgardi. Qayta hisoblang.",
+      "statementUnknown": "Bu hisobot endi yo‘q. Sahifani yangilang.",
+      "noSession": "Kirish muddati tugagan. Qayta kiring va hisoblashni takrorlang.",
+      "unknown": "Reyting hisoblanmadi, hech narsa saqlanmadi. Qayta urinib ko‘ring."
+    },
     "gradeTitle": "Kredit reytingi",
     "scaleHint": "1–100 shkala, kam — yaxshi",
     "coverage": "Ma’lumot umumiy vaznning {{pct}}ini tashkil etuvchi omillar bo‘yicha bor, qolganlari bo‘yicha yo‘q",

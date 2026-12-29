@@ -1,5 +1,6 @@
 /** Client for the analytics service (services/analytics, FastAPI). */
 
+import { analyticsCall } from './provisioning'
 import { supabase } from './supabase'
 
 const BASE_URL: string = import.meta.env.VITE_ANALYTICS_API_URL ?? 'http://localhost:8000'
@@ -13,35 +14,6 @@ export class AnalyticsUnavailableError extends Error {
     this.name = 'AnalyticsUnavailableError'
     this.detail = detail
   }
-}
-
-export interface AnalyticsPeriod {
-  fiscal_year: number
-  statement_kind: 'annual' | 'quarterly'
-  balance_sheet: Record<string, number | null>
-  income_statement: Record<string, number | null>
-}
-
-/** What we know of the buyer beyond its figures (credit_engine 0.5.0). */
-export interface LimitFacts {
-  audited: boolean | null
-  free_zone: boolean
-  owners_known: boolean
-}
-
-export interface StatementPayload {
-  buyer: { name: string | null; country_code: string | null; age_years: number | null }
-  currency: string
-  unit: 'units' | 'thousands' | 'millions'
-  exchange_rate_usd?: number
-  /** Recorded in inputs_snapshot; trends never mix report types. */
-  report_type?: 'statutory' | 'management'
-  periods: AnalyticsPeriod[]
-  /** Sector grade + country risk category (engine 0.2.0). Omitted ⇒ the grade
-   * and the limit rest on the financials alone, exactly as before. */
-  risk_context?: RiskContext
-  /** Read by /credit-limit only. */
-  limit_facts?: LimitFacts
 }
 
 // ---------------------------------------------------------------------------
@@ -166,8 +138,7 @@ export interface CreditLimitResponse {
   reductions?: { code: string; factor: number }[]
   reduction_factor?: number
   engine_version: string
-  // Present only when the request carried a risk_context (send /rating's
-  // `score` as rating_score, not its effective_score).
+  // Present only when the request carried a risk_context .
   base_grade?: string
   grade?: string
   effective_score?: number
@@ -175,29 +146,17 @@ export interface CreditLimitResponse {
   risk_adjustments?: RiskAdjustmentLine[]
 }
 
-async function post<T>(path: string, body: unknown): Promise<T> {
-  let response: Response
-  try {
-    response = await fetch(`${BASE_URL}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
-  } catch (cause) {
-    throw new AnalyticsUnavailableError(cause)
-  }
-  if (!response.ok) throw new AnalyticsUnavailableError(`HTTP ${response.status}`)
-  return (await response.json()) as T
+export interface RateResult {
+  /** null = too little data for a grade; nothing was stored. */
+  assessment_id: string | null
+  rating: RatingResponse
+  limit: CreditLimitResponse | null
 }
 
-export function postRating(payload: StatementPayload): Promise<RatingResponse> {
-  return post<RatingResponse>('/rating', payload)
-}
-
-export function postCreditLimit(
-  payload: StatementPayload & { rating_score: number },
-): Promise<CreditLimitResponse> {
-  return post<CreditLimitResponse>('/credit-limit', payload)
+/** Rate a company on one of its statements. The service takes the figures from
+ * the database and stores the result there (0152). */
+export function rateStatement(statementId: string): Promise<RateResult> {
+  return analyticsCall<RateResult>('/rate', { method: 'POST', body: JSON.stringify({ statement_id: statementId }) })
 }
 
 async function get<T>(path: string, headers?: Record<string, string>): Promise<T> {

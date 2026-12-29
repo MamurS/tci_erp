@@ -748,6 +748,15 @@
     "calculate": "Calculate",
     "calculating": "Calculating…",
     "serviceUnavailable": "Analytics service unavailable. Try again later.",
+    "tooLittleData": "A rating cannot be calculated from this statement: it holds too few figures.",
+    "errors": {
+      "notAllowed": "Only a credit analyst calculates ratings. If you also hold that role, switch to it.",
+      "rateMissing": "There is no exchange rate for the dollar or the statement currency on the statement date, and it could not be taken from the Central Bank. Try again later or ask an administrator to enter the rate.",
+      "inputsChanged": "The company's data changed during the calculation. Calculate again.",
+      "statementUnknown": "This statement no longer exists. Refresh the page.",
+      "noSession": "Your sign-in has expired. Sign in again and repeat the calculation.",
+      "unknown": "The rating was not calculated and nothing was saved. Try again."
+    },
     "gradeTitle": "Credit rating",
     "scaleHint": "Scale 1–100, lower is better",
     "coverage": "Data covers factors carrying {{pct}} of the total weight; the rest have none",

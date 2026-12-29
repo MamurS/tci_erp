@@ -1,6 +1,6 @@
 /**
- * The recommended limit (credit_engine 0.5.0): the calculation is told what we
- * know beyond the figures, the card says which capacity decided and what was
+ * The recommended limit (credit_engine 0.5.0): the browser names the statement
+ * and the service calculates and stores (0152); the card says which capacity decided and what was
  * taken off, and a limit of the former method says it must be recalculated.
  *
  * SHOT_DIR=… keeps screenshots. The network is SEALED.
@@ -37,16 +37,18 @@ const limit = {
 }
 
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`recommended limit: facts sent, reductions shown @${size.width}`, async ({ browser }) => {
+  test(`recommended limit: asked of the service, reductions shown @${size.width}`, async ({ browser }) => {
     const fixture = loadFixture('credit')!
     const recorded = replay(fixture)
     const context = await browser.newContext({ viewport: size })
     await sealNetwork(context)
     const asked: Row[] = []
-    await context.route('**/rating', (r) => (r.request().method() === 'POST' ? r.fulfill({ json: rating }) : r.fallback()))
-    await context.route('**/credit-limit', (r) => {
-      asked.push(r.request().postDataJSON() as Row)
-      return r.fulfill({ json: limit })
+    let refuse = true
+    await context.route('**/rate', (r) => {
+      asked.push({ body: r.request().postDataJSON() as Row, token: r.request().headers().authorization })
+      return refuse
+        ? r.fulfill({ status: 409, json: { detail: { code: 'rating_rate_missing', message: 'no rate' } } })
+        : r.fulfill({ json: { assessment_id: 'new', rating, limit } })
     })
     await stubBackend(context, {
       lang: 'ru',
@@ -61,7 +63,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
         if (r.resource === 'rating_proposals') return { json: [] }
         if (r.resource === 'buyer_adt_state') return { json: { enabled: false, live: null, block: null, history: [] } }
         if (r.resource === 'entity_beneficial_owners') return { json: [] }
-        if (r.resource === 'credit_assessments' && r.method === 'POST') return { json: null, status: 201 }
+        if (r.resource === 'credit_assessments' && r.method === 'POST') throw new Error('the browser stores no rating (0152)')
         const reply = recorded(r)
         if (r.resource === 'legal_entities' && r.url.searchParams.get('id') === `eq.${COMPANY}` && reply?.json) {
           const patch = (e: Row) => ({ ...e, legal_form: 'FZE' })
@@ -85,7 +87,11 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
     await page.goto(`/entities/${COMPANY}?tab=rating`)
     // The stored one is the former method's, and says so.
     await expect(page.getByText('рассчитан по прежней методике и завышен')).toBeVisible()
-    await page.getByRole('button', { name: 'Рассчитать', exact: true }).click()
+    const calculate = page.getByRole('button', { name: 'Рассчитать', exact: true })
+    await calculate.click()
+    await expect(page.getByRole('alert').filter({ hasText: 'Нет курса доллара' })).toBeVisible()
+    refuse = false
+    await calculate.click()
 
     await expect(page.getByText('доля капитала байера').first()).toBeVisible()
     await expect(page.getByText('рассчитан по прежней методике и завышен')).toHaveCount(0)
@@ -93,7 +99,10 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
     await expect(page.getByText('−62%')).toBeVisible()
     await page.getByText('Как рассчитан лимит').click()
     await expect(page.getByText('потолок для этого рейтинга')).toBeVisible()
-    expect(asked[0].limit_facts).toEqual({ audited: false, free_zone: true, owners_known: false })
+    await expect(page.getByText('Нет курса доллара')).toHaveCount(0)
+    // Which statement, as whom, and nothing else: the figures are the database's.
+    expect(Object.keys(asked[1].body as Row)).toEqual(['statement_id'])
+    expect(asked[1].token).toMatch(/^Bearer .+/)
     if (process.env.SHOT_DIR) {
       await page.getByText('Что уменьшило лимит').scrollIntoViewIfNeeded()
       await page.screenshot({ path: `${process.env.SHOT_DIR}/limit-${size.width}.png` })

@@ -40,39 +40,27 @@ import {
   Table,
 } from '../../../components/ui'
 import { useAuth } from '../../../auth/AuthContext'
-import {
-  AnalyticsUnavailableError,
-  postCreditLimit,
-  postRating,
-} from '../../../lib/analytics'
-import type {
-  CreditLimitResponse,
-  RatingResponse,
-  StatementPayload,
-} from '../../../lib/analytics'
+import { rateStatement } from '../../../lib/analytics'
+import type { CreditLimitResponse, RatingResponse } from '../../../lib/analytics'
 import { EM_DASH, formatAmount, formatDate, formatMoment, formatPercent } from '../../../lib/format'
 import { gradeChange, useGradeScale } from '../../../lib/gradeScale'
 import type { GradeBand } from '../../../lib/gradeScale'
-import { tci } from '../../../lib/supabase'
 import { useUiTextFactor } from '../../../lib/uiScale'
 import { DEEP_LINK_SCROLL_MARGIN, useDeepLinkFocus } from '../../../lib/useDeepLinkFocus'
 import { AdtSection } from '../../limits/AdtSection'
 import { AgencyRatingsPanel } from './AgencyRatingsPanel'
 import { ADT_FOCUS } from '../../limits/adt'
-import { useEntity, useStatements } from '../api'
+import { useStatements } from '../api'
 import type { StatementBundle } from '../types'
 import { statementPeriodLabel } from '../types'
 import { sortChronological } from '../financials/analysis'
-import { useFxRates, usdRateFor } from '../financials/fxApi'
 import { useAssessments } from './assessmentsApi'
-import { useBuyerRiskContext, useCountryRisk, useRiskSettings } from '../../risk/api'
-import { engineRiskContext } from '../../risk/rules'
-import { useBeneficialOwners } from '../../sanctions/api'
 import type { AssessmentRow } from './assessmentsApi'
 import { buildFactorChips, displayBand, formatFactorValue } from './chips'
 import type { FactorChip } from './chips'
 import { FactorChipList } from './FactorChips'
-import { limitFacts, limitMethodOutdated } from './limitFacts'
+import { limitMethodOutdated } from './limitFacts'
+import { rateErrorKey } from './rateErrors'
 import { limitReason } from './limitReasons'
 import { ScoreChangeNote } from './ScoreChangeNote'
 import { mayEnterStatements } from '../financials/access'
@@ -96,20 +84,11 @@ export const FACTOR_TABLE_ANCHOR_ID = 'rating-factor-table'
 /** id of the statement selector + Calculate row — `?statement=` lands here. */
 const STATEMENT_ROW_ANCHOR_ID = 'rating-statement'
 
-/** Company age in years at the statement date (activates the age factor). */
-function ageAt(foundedDate: string | null | undefined, periodEnd: string): number | null {
-  if (!foundedDate) return null
-  const days =
-    (new Date(periodEnd).getTime() - new Date(foundedDate).getTime()) / 86_400_000
-  return days > 0 ? days / 365.2425 : null
-}
-
 export function RatingTab({ entityId }: { entityId: string }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const queryClient = useQueryClient()
 
-  const { data: buyer } = useEntity(entityId)
   const { roles: myRoles } = useAuth()
   const { data: statements, isLoading } = useStatements(entityId)
   const { data: gradeBands } = useGradeScale()
@@ -144,28 +123,9 @@ export function RatingTab({ entityId }: { entityId: string }) {
     rating: RatingResponse
     limit: CreditLimitResponse
   } | null>(null)
-  const [serviceDown, setServiceDown] = useState(false)
   const [reportModalOpen, setReportModalOpen] = useState(false)
 
-  const fxNeeds = useMemo(() => {
-    if (!selected) return []
-    const needs = [{ currency_code: 'USD', rate_date: selected.period_end_date }]
-    if (selected.currency_code !== 'UZS' && selected.currency_code !== 'USD') {
-      needs.push({ currency_code: selected.currency_code, rate_date: selected.period_end_date })
-    }
-    return needs
-  }, [selected])
-  const { data: fxRates } = useFxRates(fxNeeds)
-
   const assessments = useAssessments(entityId)
-  // Prompt 31: the buyer's sector grade and country category go to the
-  // engine with the admin's notches and caps (credit_engine 0.2.0).
-  const riskContext = useBuyerRiskContext(entityId)
-  const riskSettings = useRiskSettings()
-  const countryRisk = useCountryRisk()
-  // A free-zone company whose owners we do not know gets less (0.5.0).
-  const owners = useBeneficialOwners(entityId)
-  const oecdImported = Boolean(countryRisk.data?.some((c) => c.latest_import_effective))
 
   // ?anchor=factors (dashboard chip click) → scroll to the factor table.
   const anchor = searchParams.get('anchor')
@@ -175,70 +135,14 @@ export function RatingTab({ entityId }: { entityId: string }) {
     highlight: false,
   })
 
+  // The service asks the database for the figures, calculates and stores the
+  // result (0152); from here goes only which statement.
   const calculate = useMutation({
-    mutationFn: async (statement: StatementBundle) => {
-      // Up to 3 chronological periods of the SAME kind and report type.
-      const chronological = sortChronological(statements ?? [])
-      const upTo = chronological.filter(
-        (s) =>
-          s.period_end_date <= statement.period_end_date &&
-          s.statement_kind === statement.statement_kind &&
-          s.report_type === statement.report_type,
-      )
-      const windowed = upTo.slice(-3)
-
-      const usdRate = usdRateFor(statement.currency_code, statement.period_end_date, fxRates)
-      const payload: StatementPayload = {
-        buyer: {
-          name: buyer?.name ?? null,
-          country_code: buyer?.country_code ?? null,
-          age_years: ageAt(buyer?.founded_date, statement.period_end_date),
-        },
-        currency: statement.currency_code,
-        unit: statement.unit,
-        ...(usdRate !== null ? { exchange_rate_usd: usdRate } : {}),
-        report_type: statement.report_type,
-        ...(riskContext.data && riskSettings.data
-          ? { risk_context: engineRiskContext(riskContext.data, riskSettings.data.adjustments, oecdImported) }
-          : {}),
-        ...(buyer ? { limit_facts: limitFacts(buyer, statement.audited, owners.data) } : {}),
-        periods: windowed.map((s) => ({
-          fiscal_year: s.fiscal_year,
-          statement_kind: s.statement_kind,
-          balance_sheet: (s.balance_sheets ?? {}) as Record<string, number | null>,
-          income_statement: (s.income_statements ?? {}) as Record<string, number | null>,
-        })),
-      }
-
-      const rating = await postRating(payload)
-      if (rating.score === null) {
-        return { rating, limit: null as CreditLimitResponse | null }
-      }
-      const limit = await postCreditLimit({ ...payload, rating_score: rating.score })
-
-      // Persist (history preserved - always insert).
-      const { error } = await tci().from('credit_assessments').insert({
-        entity_id: entityId,
-        statement_id: statement.id,
-        rating_score: rating.score,
-        rating_grade: rating.grade,
-        suggested_limit: limit.suggested_limit,
-        limit_currency: limit.currency,
-        inputs_snapshot: payload,
-        calculation_trace: { rating, limit },
-        engine_version: rating.engine_version,
-      })
-      if (error) throw error
-      return { rating, limit }
-    },
-    onSuccess: (data) => {
-      setServiceDown(false)
-      if (data.limit) setResult({ rating: data.rating, limit: data.limit })
+    mutationFn: (statement: StatementBundle) => rateStatement(statement.id),
+    onSuccess: ({ rating, limit }) => {
+      if (limit) setResult({ rating, limit })
       void queryClient.invalidateQueries({ queryKey: ['buyers', entityId, 'assessments'] })
       void queryClient.invalidateQueries({ queryKey: ['buyers', entityId, 'latest-grade'] })
-    },
-    onError: (error) => {
-      if (error instanceof AnalyticsUnavailableError) setServiceDown(true)
     },
   })
 
@@ -324,7 +228,7 @@ export function RatingTab({ entityId }: { entityId: string }) {
           {mayRate(myRoles) && (
             <Button
               onClick={() => selected && calculate.mutate(selected)}
-              disabled={!selected || !buyer || owners.isLoading}
+              disabled={!selected}
               loading={calculate.isPending}
               title={calculate.isPending ? t('rating.calculating') : undefined}
             >
@@ -334,14 +238,14 @@ export function RatingTab({ entityId }: { entityId: string }) {
           <Button variant="secondary" onClick={() => setReportModalOpen(true)}>
             {t('rating.generateReport')}
           </Button>
-          {serviceDown && (
+          {calculate.isError && (
             <span className="text-small text-neg-500" role="alert">
-              {t('rating.serviceUnavailable')}
+              {t(rateErrorKey(calculate.error))}
             </span>
           )}
-          {calculate.isError && !serviceDown && (
-            <span className="text-small text-neg-500" role="alert">
-              {t('common.saveFailed')}
+          {calculate.data && !calculate.data.limit && (
+            <span className="text-small text-slate-600" role="status">
+              {t('rating.tooLittleData')}
             </span>
           )}
         </Card>
