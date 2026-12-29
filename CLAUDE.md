@@ -1643,7 +1643,10 @@ itself.
   browser names a statement; the database composes the figures, the service
   calculates and stores. See **Stored rating rules** below.
   `tests/db/rating_by_the_service.sql`, `services/analytics/tests/test_rate.py`,
-  `e2e/shell/recommended-limit.spec.ts`
+  `e2e/shell/recommended-limit.spec.ts`. **Canonical: 0152 applied 2026-12-29 AT
+  MERGE** (ledger text md5-identical to the file; functions, policies, triggers and
+  grants identical to a local replay before and after; smoke with role impersonation
+  and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
