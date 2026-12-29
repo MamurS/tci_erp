@@ -1308,7 +1308,7 @@ itself.
   function, policy, view and the policies' columns, constraints, indexes and
   triggers identical afterwards; `tests/db/policy_endorsements.sql`'s cases run
   with role impersonation (forced rollback, every policy and count unchanged).
-  0104 waits for the owner (`docs/deploy/canonical-apply-0104-0144.sql`)
+  0104 applied 2026-12-29
 - [x] Upgrade stage 3d — the response deadline (migration 0105): a credit
   limit request carries the day its decision is due (working days, admin's
   term, 3 by default) — in the queue (closest first, late in red), on the
@@ -1432,8 +1432,7 @@ itself.
   functions and views they rely on verified identical to a local replay of 0108
   first, every new object identical to a replay of 0110 afterwards; a shorter
   smoke than `tests/db/reinsurance.sql` run with role impersonation (forced
-  rollback). 0111 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0144.sql`)
+  rollback). 0111 applied 2026-12-29
 - [x] Settling with the reinsurers (migrations 0112–0115, owner 2026-12-25):
   a technical account per treaty and quarter (premium, commission, shares of
   claims paid and of recoveries, other items), each reinsurer's part of its
@@ -1446,8 +1445,7 @@ itself.
   applied 2026-12-25** before merge (ledger texts md5-identical to the files):
   every tci function and reinsurance view verified identical to a local replay
   of 0110 first and of 0114 afterwards; a shorter smoke than the DB test run with
-  role impersonation (forced rollback). 0115 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0144.sql`)
+  role impersonation (forced rollback). 0115 applied 2026-12-29
 - [x] Loss reserves (migrations 0116–0119, owner 2026-12-25): for any day the
   unearned premium, reported claims, overdue accounts without a claim, losses
   not reported and handling costs, on two bases side by side — the Regulation
@@ -1460,8 +1458,7 @@ itself.
   applied 2026-12-25** before merge (ledger texts md5-identical to the files):
   every tci function and reinsurance view verified identical to a local replay
   of 0115 first, functions, policies and reserve views identical to one of 0119
-  afterwards; a smoke with role impersonation (forced rollback). 0119 waits for
-  the owner (`docs/deploy/canonical-apply-0104-0144.sql`)
+  afterwards; a smoke with role impersonation (forced rollback). 0119 applied 2026-12-29
 - [x] The tariff (migrations 0120–0121, owner 2026-12-25): what a submission,
   a policy draft, a renewal or an endorsement should cost — the recommended
   rate built from the buyers' grades, the turnover, the terms and the
@@ -1470,8 +1467,7 @@ itself.
   below. `tests/db/tariff.sql`, `e2e/shell/tariff.spec.ts`. Next: receivables.
   **Canonical: 0120 applied
   2026-12-25** before merge (functions identical to a local replay before and
-  after; smoke with a forced rollback); 0121 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0144.sql`)
+  after; smoke with a forced rollback); 0121 applied 2026-12-29
 - [x] The analyst's section and joined roles (migration 0122, owner 2026-12-25):
   «Кредитные рейтинги» with the rating and ADT tools for credit analysts,
   limits for underwriters; admin joins or separates the underwriting roles
@@ -1491,8 +1487,7 @@ itself.
   below. `tests/db/receivables.sql`, `e2e/shell/premium.spec.ts`. **Canonical: 0123–0125 applied
   2026-12-26 AT MERGE** (ledger texts md5-identical to the files; every function
   identical to a local replay before and after; smoke with role impersonation
-  and a forced rollback); 0126 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0144.sql`)
+  and a forced rollback); 0126 applied 2026-12-29
 - [x] The Central Bank's rates by themselves (migration 0127, owner 2026-12-26):
   the analytics service takes them twice a day and fills the days missed;
   Admin › «Курсы валют» shows the rate in use, its move, a chart, «Обновить
@@ -1581,7 +1576,7 @@ itself.
   2026-12-28 AT MERGE** (ledger texts md5-identical to the files; functions and
   policies identical to a local replay before and after; smoke with role
   impersonation and a forced rollback, counts unchanged but for the nine demo
-  reports); 0137 waits for the owner (`docs/deploy/canonical-apply-0104-0144.sql`)
+  reports); 0137 applied 2026-12-29
 - [x] Beneficiaries and brokers (migrations 0138–0140, owner 2026-12-28): the bank
   a policy's claims are paid to (the whole policy or certain buyers) and the
   broker with its commission on premium received — «Участники» of the policy, the
@@ -1591,7 +1586,7 @@ itself.
   0138–0139 applied 2026-12-28 AT MERGE** (ledger texts md5-identical to the files;
   functions and policies identical to a local replay before and after; smoke with
   role impersonation and a forced rollback, counts unchanged but for the demo rows
-  of 0139); 0140 waits for the owner (`docs/deploy/canonical-apply-0104-0144.sql`)
+  of 0139); 0140 applied 2026-12-29
 - [x] Debt collection as a process (migrations 0141–0144, owner 2026-12-29): a
   case per debt from the overdue notification or the claim on — who collects,
   the stage, a journal of steps, the repayment plan, costs, the limitation
@@ -1601,8 +1596,7 @@ itself.
   0141–0143 applied 2026-12-29 AT MERGE** (ledger texts md5-identical to the
   files; functions and policies identical to a local replay before and after;
   smoke with role impersonation and a forced rollback, counts unchanged but for
-  the demo rows of 0143); 0144 waits for the owner
-  (`docs/deploy/canonical-apply-0104-0144.sql`)
+  the demo rows of 0143); 0144 applied 2026-12-29
 - [x] Access log (migration 0145, owner 2026-12-29): who opened, printed, exported
   or downloaded what — Admin › «Безопасность» › «Журнал просмотров», «Кто
   открывал» on the company card, and a security alert for a day far above a
@@ -2172,6 +2166,11 @@ migrations (0096's text, ~34 KB, with DELETE / DROP inside function bodies)
 was held for an approval question and timed out unanswered. Treat the hold as
 in force: check that nothing reached the database, then hand the statement to
 the owner (or have them answer the connector's question).
+
+*Update 2026-12-29:* the nine demo-unload steps 0104–0144 (16 KB, DELETE inside
+function bodies) ran whole through `execute_sql` at the owner's request, with no
+prompt; the script is in git history. Try such a statement plainly first, still
+only on the owner's word, and fall back to an owner script if it is held.
 
 **An owner script pasted into the SQL Editor arrives with CR LF line
 endings**, so the function bodies it creates carry `\r` and their text
@@ -3858,9 +3857,7 @@ reinsurer under sanctions.
 **The figures are the database's** (`v_reinsurance_buyers`, `_premium`,
 `_claims`, `_treaties`); the screen adds rows up and draws them.
 
-**0111 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0144.sql`; until then the unload refuses as a
-whole while demo treaties exist.
+**0111 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Reinsurance account rules (migrations 0112–0115)
 
@@ -3923,8 +3920,7 @@ what is still unpaid.
 check). The defaults — 50 % loss ratio, six months' delay, 10 / 25 / 50 / 75 %
 by age — are starting values without the company's own statistics behind them.
 
-**0119 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0144.sql`.
+**0119 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Tariff rules (migrations 0120–0121)
 
@@ -3983,8 +3979,7 @@ one prepared, never edited.
 records contacts and paper answers; admin reads. Debtors, ages and the
 suggested period are `receivables/model.ts`; the figures are the database's.
 
-**0126 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0144.sql`.
+**0126 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Portal list rules (migration 0128)
 
@@ -4111,8 +4106,7 @@ renewal by trigger, as the beneficiaries follow the renewal.
 
 **The portal sees the names, never the commission** (`client_policy_parties`).
 
-**0140 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0144.sql`.
+**0140 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Debt collection rules (migrations 0141–0144)
 
@@ -4137,8 +4131,7 @@ reason; it stops asking once the suit is filed. A lawyer checks it.
 steps marked `shared`, the stage and the plan (`client_collections`) — never
 costs, the next step or the agent's terms. Claims writes; staff read.
 
-**0144 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0144.sql`.
+**0144 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Ended access rules (migration 0146)
 
@@ -4202,8 +4195,7 @@ reads (`client_buyer_debts`), only decisions that reached them count.
 the credit analyst and admin read. The portal asks once a month has ended
 (`reportsDue`). A past-due part reported here is no overdue notification (NOA).
 
-**0137 alone names a deletion** (the demo unload): the owner runs
-`docs/deploy/canonical-apply-0104-0144.sql`.
+**0137 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Own-initiative limit rules (migration 0134)
 
