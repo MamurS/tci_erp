@@ -123,6 +123,11 @@ export const COMPLETION_RULES: Readonly<Record<TaskType, CompletionRule>> = {
   collection_to_open: 'auto',
   collection_step_due: 'auto',
   collection_limitation: 'auto',
+  // Payment permits (0148): closed by the director's answer; the outcome is
+  // read by whoever asked, the twelfth manual type.
+  payment_permit_general: 'auto',
+  payment_permit_finance: 'auto',
+  payment_permit_answered: 'manual',
   // The policyholder's answer is read by the author, the eleventh manual type
   // (0102); a renewal or the decision not to renew closes the reminder (0103).
   endorsement_answered: 'manual',

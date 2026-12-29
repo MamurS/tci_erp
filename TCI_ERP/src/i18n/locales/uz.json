@@ -69,6 +69,14 @@
       "underwriting": {
         "name": "Anderrayting",
         "hint": "Reytinglar, limitlar va polis shartlari bir joyda"
+      },
+      "general": {
+        "name": "Bosh direktor",
+        "hint": "Sizning ruxsatingiz kerak bo‘lgan to‘lovlar"
+      },
+      "finance": {
+        "name": "Moliyaviy direktor",
+        "hint": "Sizning ruxsatingiz kerak bo‘lgan to‘lovlar"
       }
     },
     "data": "Ma’lumotlarni boshqarish",
@@ -76,7 +84,8 @@
     "sanctions": "Sanksiyalar",
     "help": "Yordam",
     "ratings": "Kredit reytinglari",
-    "premium": "Mukofot hisob-kitoblari"
+    "premium": "Mukofot hisob-kitoblari",
+    "permits": "Ruxsatlar"
   },
   "auth": {
     "signInTitle": "Tizimga kirish",
@@ -128,7 +137,9 @@
       "claims": "Sug‘urta da’volari va subrogatsiya",
       "information_manager": "Tashkilot ma’lumotlari va moliyaviy hisobotlarni kiritadi",
       "client": "Portal foydalanuvchisi: faqat o‘z polislari va limitlari",
-      "credit_analyst": "Bayerlarni baholaydi va reytinglarni tasdiqlaydi; moliyaviy hisobotlarni kiritadi"
+      "credit_analyst": "Bayerlarni baholaydi va reytinglarni tasdiqlaydi; moliyaviy hisobotlarni kiritadi",
+      "general_director": "Sanksiya ostidagi sug‘urtalanuvchiga to‘lovga moliyaviy direktor bilan birga ruxsat beradi; qolganini faqat o‘qiydi",
+      "finance_director": "Yoki bosh buxgalter: sanksiya ostidagi sug‘urtalanuvchiga to‘lovga bosh direktor bilan birga ruxsat beradi; qolganini faqat o‘qiydi"
     },
     "actingAs": "Joriy rol: {{role}}",
     "held": "Sizning rollaringiz: {{roles}}",
@@ -136,7 +147,9 @@
       "notHeld": "Sizda bu rol yo‘q.",
       "noSession": "Kirish sessiyasi topilmadi. Qaytadan kiring."
     },
-    "credit_analyst": "Kredit tahlilchi"
+    "credit_analyst": "Kredit tahlilchi",
+    "general_director": "Bosh direktor",
+    "finance_director": "Moliyaviy direktor"
   },
   "common": {
     "loading": "Yuklanmoqda…",
@@ -235,7 +248,9 @@
       "alerts": "Xavfsizlik signallari",
       "sourcesOutdated": "Eskirgan tashqi ma’lumotlar",
       "signals": "Javob kutayotgan belgilar",
-      "collection": "Undirish qadamlari"
+      "collection": "Undirish qadamlari",
+      "permitsMine": "Javobingizni kutmoqda",
+      "permitsOpen": "Ochiq ruxsatlar"
     },
     "board": {
       "all_one": "Hammasi ({{n}})",
@@ -334,7 +349,10 @@
         "current": "Dolzarb"
       },
       "collection": "Qarzlarni undirish",
-      "collectionEmpty": "Hozir hech narsa undirilmayapti."
+      "collectionEmpty": "Hozir hech narsa undirilmayapti.",
+      "permits": "To‘lovga ruxsatlar",
+      "permitsEmpty": "Ruxsat kutayotgan to‘lov yo‘q",
+      "permitsYours": "Sizning javobingiz"
     },
     "next": {
       "title": "Navbatdagi ish",
@@ -4266,7 +4284,10 @@
       "buyer_early_warning": "Dastlabki belgilar",
       "collection_to_open": "Undirishni boshlash",
       "collection_step_due": "Undirish qadami",
-      "collection_limitation": "Da’vo muddati"
+      "collection_limitation": "Da’vo muddati",
+      "payment_permit_general": "Bosh direktor ruxsati",
+      "payment_permit_finance": "Moliyaviy direktor ruxsati",
+      "payment_permit_answered": "Direktorlarning to‘lov bo‘yicha javobi"
     },
     "tasks": {
       "buyer_needs_entity": "{{subject}} arizasidagi «{{name}}» ortidagi tashkilotni aniqlang",
@@ -4354,7 +4375,11 @@
       "buyer_early_warning": "Dastlabki belgilar: bayer {{subject}}ni tekshiring",
       "collection_to_open": "Da’vo to‘landi: qarzni undirishni boshlang",
       "collection_step_due": "Undirish: keyingi qadam vaqti keldi",
-      "collection_limitation": "Da’vo muddati tugayapti: sudga murojaat qiling"
+      "collection_limitation": "Da’vo muddati tugayapti: sudga murojaat qiling",
+      "payment_permit_general": "{{amount}} {{currency}} to‘lovga ruxsat bering yoki rad eting: {{entity_name}} sanksiya ostida",
+      "payment_permit_finance": "{{amount}} {{currency}} to‘lovga ruxsat bering yoki rad eting: {{entity_name}} sanksiya ostida",
+      "payment_permit_answered_approved": "Ikkala direktor {{amount}} {{currency}} to‘lovga ruxsat berdi: {{entity_name}}",
+      "payment_permit_answered_refused": "{{amount}} {{currency}} to‘lovga ruxsat berilmadi: {{entity_name}}"
     },
     "empty": {
       "title": "Sizni hech narsa kutmayapti",
@@ -4613,7 +4638,12 @@
       "buyer_early_warning": "Dastlabki belgilar",
       "collection_to_open": "Undirishni boshlash",
       "collection_step_due": "Undirish qadami",
-      "collection_limitation": "Da’vo muddati"
+      "collection_limitation": "Da’vo muddati",
+      "payment_permit_general": "Sanksiya ostidagi to‘lovga ruxsat berilsinmi?",
+      "payment_permit_finance": "Sanksiya ostidagi to‘lovga ruxsat berilsinmi?",
+      "payment_permit_answered": "Direktorlarning to‘lov bo‘yicha javobi",
+      "payment_permit_answered_approved": "Direktorlar to‘lovga ruxsat berdi",
+      "payment_permit_answered_refused": "To‘lovga ruxsat berilmadi"
     },
     "facts": {
       "policies_one": "{{count}} ta polis",
@@ -4683,7 +4713,8 @@
         "claims": "Sug‘urta da’volari",
         "informationManager": "Axborot menejeri",
         "validationAuthor": "Qaror muallifi",
-        "validator": "Tasdiqlovchi"
+        "validator": "Tasdiqlovchi",
+        "director": "Direktor"
       },
       "title_few": "Izohlar · {{count}}",
       "title_many": "Izohlar · {{count}}",
@@ -4734,7 +4765,10 @@
       "collection_step_due_next": "Keyingi qadam kuni keldi. Nima qilinganini yozing va yangisini belgilang.",
       "collection_step_due_plan": "Qarzdor reja bo‘yicha to‘lovni o‘tkazib yubordi. Bog‘laning va natijani yozing.",
       "collection_step_due_silent": "Bir oydan ortiq hech narsa bo‘lmadi va keyingi qadam belgilanmagan.",
-      "collection_limitation": "Bu sanadan keyin sud undirishni rad etishi mumkin. Sudga murojaat qiling yoki ishda muddat nega boshqaligini ko‘rsating."
+      "collection_limitation": "Bu sanadan keyin sud undirishni rad etishi mumkin. Sudga murojaat qiling yoki ishda muddat nega boshqaligini ko‘rsating.",
+      "payment_permit_general": "Sug‘urtalanuvchi sanksiya ostida. Pul faqat siz va ikkinchi direktor ruxsat bersangiz o‘tkaziladi.",
+      "payment_permit_finance": "Sug‘urtalanuvchi sanksiya ostida. Pul faqat siz va ikkinchi direktor ruxsat bersangiz o‘tkaziladi.",
+      "payment_permit_answered": "Direktorlar javob berdi. Ruxsat berilgan bo‘lsa, to‘lovni o‘sha summaga kiriting."
     },
     "dest": {
       "opens": "Ochiladi",
@@ -9068,7 +9102,8 @@
       "receivables": "Mukofot hisob-kitoblari",
       "debt": "Bayerlar qarzi",
       "parties": "Banklar va brokerlar",
-      "collection": "Qarzlarni undirish"
+      "collection": "Qarzlarni undirish",
+      "permits": "To‘lovga ruxsatlar"
     },
     "admin": {
       "title": "Demo ma’lumotlar",
@@ -9353,6 +9388,32 @@
       "demo": {
         "title": "Demo rejim",
         "text": "Demo rejim ekranlarni namunaviy ma’lumotlar bilan ko‘rsatadi — shunda ekranni haqiqiy ish paydo bo‘lishidan oldin o‘rganib olasiz. U shu yerda, foydalanuvchi menyusida yoki hisob sahifasida yoqiladi; yuqoridagi sariq chiziq ishchi ma’lumotlarga qaytaradi."
+      }
+    },
+    "generalDirector": {
+      "welcome": {
+        "text": "Bosh direktor ish maydoniga qisqa sharh: ruxsatingiz kerak bo‘lgan to‘lovlar va javobdan oldin o‘qish kerak bo‘lgan ma’lumotlar. Tugmalar yoki ← va → bilan varaqlang; Esc sharhni tugatadi."
+      },
+      "permits": {
+        "title": "To‘lovga ruxsatlar",
+        "text": "Sanksiya ostidagi sug‘urtalanuvchilarga to‘lovlar. Har bir direktor alohida va asos bilan javob beradi; bitta rad javobi yetarli."
+      },
+      "claims": {
+        "title": "Da’volar",
+        "text": "Nima uchun to‘laymiz: har bir da’voning hisob-fakturalari, qoplamasi va to‘lov hisobi. Bu yerda siz faqat o‘qiysiz."
+      }
+    },
+    "financeDirector": {
+      "welcome": {
+        "text": "Moliyaviy direktor ish maydoniga qisqa sharh: ruxsatingiz kerak bo‘lgan to‘lovlar va javobdan oldin o‘qish kerak bo‘lgan ma’lumotlar. Tugmalar yoki ← va → bilan varaqlang; Esc sharhni tugatadi."
+      },
+      "permits": {
+        "title": "To‘lovga ruxsatlar",
+        "text": "Sanksiya ostidagi sug‘urtalanuvchilarga to‘lovlar. Har bir direktor alohida va asos bilan javob beradi; bitta rad javobi yetarli."
+      },
+      "claims": {
+        "title": "Da’volar",
+        "text": "Nima uchun to‘laymiz: har bir da’voning hisob-fakturalari, qoplamasi va to‘lov hisobi. Bu yerda siz faqat o‘qiysiz."
       }
     }
   },
@@ -10961,7 +11022,7 @@
   },
   "accessLog": {
     "title": "Ko‘rishlar jurnali",
-    "hint": "Kartochka va hujjatlarni kim ochgani, chop etgani va yuklab olgani. Yozuvni o‘zgartirib ham, olib tashlab ham bo‘lmaydi.",
+    "hint": "Kartochkalar va hujjatlarni kim ochgani, chop etgani va yuklab olgani. Yozuvlar uch yil saqlanadi; undan oldin ularni o‘zgartirib yoki olib tashlab bo‘lmaydi.",
     "loadFailed": "Jurnalni yuklab bo‘lmadi. Sahifani yangilang.",
     "period": "Davr",
     "today": "Bugun",
@@ -11025,5 +11086,92 @@
     "whoOpened": "Kim ochgan",
     "note": "Tizim qaysi kartochka va hujjatlarni ochganingiz, chop etganingiz va yuklab olganingizni yozib boradi. Jurnalni administrator ko‘radi.",
     "signIns": "Kirishlar va seanslar"
+  },
+  "permits": {
+    "title": "To‘lovga ruxsatlar",
+    "subtitle": "Sanksiya ostidagi sug‘urtalanuvchilarga to‘lovlar: pul faqat ikkala direktor ruxsat berganda o‘tkaziladi",
+    "views": {
+      "open": "Ochiq",
+      "closed": "Yakunlangan"
+    },
+    "empty": {
+      "open": "Ruxsat kutayotgan to‘lov yo‘q",
+      "closed": "Yakunlangan ruxsatlar hali yo‘q",
+      "hint": "Sanksiya ostidagi sug‘urtalanuvchiga to‘lash kerak bo‘lganda so‘rov shu yerda paydo bo‘ladi."
+    },
+    "kind": {
+      "claim": "Da’vo bo‘yicha to‘lov",
+      "premium_refund": "Mukofotni qaytarish"
+    },
+    "status": {
+      "requested": "Ruxsat kutilmoqda",
+      "approved": "Ikkalasi ruxsat berdi",
+      "refused": "Ruxsat berilmadi",
+      "cancelled": "So‘rov bekor qilingan",
+      "used": "To‘langan"
+    },
+    "whyAsked": "Nega to‘lash kerak",
+    "block": {
+      "entity": "Tashkilot sanksiya ostida: {{source}}, {{date}} dan",
+      "country": "Mamlakat sanksiya ostida: {{source}}, {{date}} dan"
+    },
+    "waits": "Javob kutilmoqda",
+    "notAsked": "Javob berilmagan",
+    "allowed": "Ruxsat berildi",
+    "refused": "Ruxsat berilmadi",
+    "blocked": {
+      "ownRequest": "Bu to‘lovni o‘zingiz so‘ragansiz, shuning uchun boshqa odam javob berishi kerak.",
+      "otherRole": "Siz boshqa rolda javob bergansiz: ikkinchi javobni boshqa odam beradi."
+    },
+    "law": "Direktorlar ruxsati — kompaniyaning qarori. U davlat ruxsatini almashtirmaydi: to‘lashdan oldin qonun bunga yo‘l qo‘yishini yurist bilan tekshiring.",
+    "ask": {
+      "open": "Direktorlardan ruxsat so‘rash",
+      "title": "To‘lovga ruxsat",
+      "submit": "Ikkala direktorga yuborish",
+      "hint": "Sug‘urtalanuvchi sanksiya ostida. Bosh va moliyaviy direktor alohida javob beradi; so‘ng aynan shu summani bir marta to‘lash mumkin bo‘ladi.",
+      "amount": "Summa",
+      "most": "To‘lash uchun {{amount}} qoldi",
+      "reason": "Nega to‘lash kerak",
+      "reasonHint": "Asos, hujjatlar, yurist fikri — buni ikkala direktor o‘qiydi"
+    },
+    "answer": {
+      "open": "Javob berish",
+      "title": "{{amount}} to‘lovga ruxsat berasizmi?",
+      "label": "Javobingiz",
+      "allow": "To‘lovga ruxsat berish",
+      "allowHint": "Ikkinchi direktor ham ruxsat bersa, pul o‘tkaziladi",
+      "refuse": "Ruxsat bermaslik",
+      "refuseHint": "Bitta rad javobi yetarli: so‘rov yopiladi",
+      "reason": "Asos"
+    },
+    "cancel": {
+      "open": "So‘rovni bekor qilish",
+      "title": "Ruxsat so‘rovi bekor qilinsinmi?",
+      "text": "Direktorlar endi javob berishi shart emas, olingan javoblar kuchini yo‘qotadi. Yozuv tarixda qoladi."
+    },
+    "gate": {
+      "pending": "To‘lov to‘xtatildi: tekshirilmagan ehtimoliy sanksiya mosligi bor",
+      "pendingHint": "Kredit tahlilchi sug‘urtalanuvchi bo‘yicha moslikni tasdiqlashi yoki rad etishi kerak.",
+      "needed": "Sug‘urtalanuvchi sanksiya ostida: to‘lov taqiqlangan",
+      "neededHint": "Faqat bosh va moliyaviy direktorlarning ikkalasi ruxsat bersa, to‘lash mumkin.",
+      "asked": "{{amount}} uchun direktorlar ruxsati kutilmoqda",
+      "askedHint": "Sug‘urtalanuvchi sanksiya ostida; ikkala javob kerak.",
+      "allowed": "Ikkala direktor {{amount}} to‘lovga ruxsat berdi",
+      "allowedHint": "Bir marta va aynan shu summa. To‘lashdan oldin qonun bunga yo‘l qo‘yishini yurist bilan tekshiring.",
+      "openMatches": "Moslikni ochish",
+      "openPermit": "Ruxsatni ochish"
+    },
+    "errors": {
+      "pending": "To‘lov to‘xtatildi: sug‘urtalanuvchi bo‘yicha sanksiya mosligi hali tekshirilmagan.",
+      "required": "Sug‘urtalanuvchi sanksiya ostida: aynan shu summaga ikkala direktor ruxsat berishi kerak.",
+      "notNeeded": "Sug‘urtalanuvchi sanksiya ostida emas: ruxsat kerak emas.",
+      "reason": "Asosni yozing.",
+      "amount": "Summa to‘lash uchun qolganidan ko‘p.",
+      "open": "Bu to‘lov bo‘yicha so‘rov allaqachon ochiq.",
+      "closed": "So‘rov allaqachon yopilgan.",
+      "ownRequest": "To‘lovni so‘ragan odam unga ruxsat bermaydi.",
+      "answered": "Bu rolda allaqachon javob berilgan.",
+      "twoPeople": "Ikki javobni ikki xil odam beradi."
+    }
   }
 }

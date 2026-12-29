@@ -24,4 +24,4 @@ Hamma o‘z rolida ishlaydi; sababsiz bloklangan hisob yo‘q.
 ## Ko‘p uchraydigan xatolar
 
 - **Limit bo‘yicha qaror bilan «yordam berishga» urinish.** Administrator qaror qabul qilmaydi — ma’lumotlar bazasi rad etadi.
-- **Ko‘rishlar jurnalini to‘liq dalil deb hisoblash.** U odam ilovada nimani ochganini ko‘rsatadi. Bazaga ilovani chetlab qilingan murojaatlar faqat Supabase jurnallarida ko‘rinadi.
+- **Ko‘rishlar jurnalini to‘liq dalil deb hisoblash.** U odam ilovada nimani ochganini ko‘rsatadi. Bazaga ilovani chetlab qilingan murojaatlar faqat Supabase jurnallarida ko‘rinadi. Uch yildan eski yozuvlar o‘zi o‘chiriladi.

@@ -105,6 +105,11 @@ export const TASK_TYPES = [
   'collection_to_open',
   'collection_step_due',
   'collection_limitation',
+  // A payment to a policyholder under sanctions (0147–0148): each director
+  // answers, whoever asked reads the outcome
+  'payment_permit_general',
+  'payment_permit_finance',
+  'payment_permit_answered',
 ] as const
 
 export type TaskType = (typeof TASK_TYPES)[number]
@@ -131,6 +136,8 @@ export type TaskObjectType =
   | 'entity_request'
   // a bank statement (or accounting feed) with payments to resolve (0056)
   | 'bank_statement_import'
+  // a payment waiting for the two directors (0148)
+  | 'payment_permit'
   // a contract draft under review (0057)
   | 'contract_draft'
   // a commercial offer out with the client (0058)

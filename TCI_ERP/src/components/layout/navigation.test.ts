@@ -12,7 +12,7 @@ const screens = (roles: UserRole[]) => keys(roles).filter((k) => k !== 'help')
 
 describe('role → screen map', () => {
   it('every staff role opens the user guide; a client reads it in the portal instead', () => {
-    for (const role of ['admin', 'sales', 'commercial_underwriter', 'credit_underwriter', 'credit_analyst', 'claims', 'information_manager'] as const) {
+    for (const role of ['admin', 'sales', 'commercial_underwriter', 'credit_underwriter', 'credit_analyst', 'claims', 'information_manager', 'general_director', 'finance_director'] as const) {
       expect(keys([role])).toContain('help')
       expect(canAccessPath([role], '/help/credit-decide')).toBe(true)
     }
@@ -50,6 +50,7 @@ describe('role → screen map', () => {
       'declarations',
       'overdues',
       'claims',
+      'permits',
       'reinsurance',
       'reserves',
     ])
@@ -76,9 +77,12 @@ describe('role → screen map', () => {
       'sanctions',
       'overdues',
       'claims',
+      'permits',
       'reinsurance',
       'reserves',
     ])
+    for (const role of ['general_director', 'finance_director'] as const)
+      expect(screens([role])).toEqual(['dashboard', 'agenda', 'entities', 'sanctions', 'policies', 'overdues', 'claims', 'permits'])
   })
 
   it('only admin sees the admin section', () => {
@@ -107,6 +111,7 @@ describe('role → screen map', () => {
       'declarations',
       'overdues',
       'claims',
+      'permits',
       'reinsurance',
       'reserves',
     ])

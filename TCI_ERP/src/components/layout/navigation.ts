@@ -16,6 +16,8 @@ const STAFF: readonly UserRole[] = [
   'credit_analyst',
   'claims',
   'information_manager',
+  'general_director',
+  'finance_director',
 ]
 
 /**
@@ -36,6 +38,8 @@ const STAFF: readonly UserRole[] = [
  *                           monitoring, register, groups — never the decision queue), sectors
  *   information_manager     dashboard, agenda, companies, data management
  *   claims                  dashboard, agenda, companies, overdues, claims
+ *   general_director,       dashboard, agenda, companies, payment permits, claims, overdues,
+ *   finance_director        policies — all read-only but their answer to a permit
  *   client                  the portal only
  *
  * Policies is a section with three views (?view=): the registry, contracts
@@ -72,7 +76,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     key: 'policies',
     path: '/policies',
-    roles: ['admin', 'sales', 'commercial_underwriter', 'client'],
+    roles: ['admin', 'sales', 'commercial_underwriter', 'general_director', 'finance_director', 'client'],
   },
   // «Расчёты по премии» (0124): commercial underwriting bills and settles;
   // sales talks to the policyholder; admin reads.
@@ -86,12 +90,19 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     key: 'overdues',
     path: '/overdues',
-    roles: ['admin', 'sales', 'commercial_underwriter', 'credit_underwriter', 'claims'],
+    roles: ['admin', 'sales', 'commercial_underwriter', 'credit_underwriter', 'claims', 'general_director', 'finance_director'],
   },
   {
     key: 'claims',
     path: '/claims',
-    roles: ['admin', 'claims', 'commercial_underwriter', 'credit_underwriter'],
+    roles: ['admin', 'claims', 'commercial_underwriter', 'credit_underwriter', 'general_director', 'finance_director'],
+  },
+  // «Разрешения на выплату» (0148): the two directors answer; claims and
+  // commercial underwriting ask; admin reads.
+  {
+    key: 'permits',
+    path: '/permits',
+    roles: ['admin', 'claims', 'commercial_underwriter', 'general_director', 'finance_director'],
   },
   // «Перестрахование» (0109): commercial underwriting keeps the treaties; the
   // desks whose risk and losses they carry read them.

@@ -10,6 +10,8 @@ import { CLAIMS_TOUR } from './steps/claims'
 import { COMMERCIAL_UNDERWRITER_TOUR } from './steps/commercialUnderwriter'
 import { CREDIT_ANALYST_TOUR } from './steps/creditAnalyst'
 import { CREDIT_UNDERWRITER_TOUR } from './steps/creditUnderwriter'
+import { FINANCE_DIRECTOR_TOUR } from './steps/financeDirector'
+import { GENERAL_DIRECTOR_TOUR } from './steps/generalDirector'
 import { INFORMATION_MANAGER_TOUR } from './steps/informationManager'
 import { PORTAL_TOUR } from './steps/portal'
 import { RELEASE_TOURS } from './steps/releases'
@@ -24,6 +26,8 @@ export const ROLE_TOURS: Readonly<Record<UserRole, Tour>> = {
   credit_analyst: CREDIT_ANALYST_TOUR,
   claims: CLAIMS_TOUR,
   information_manager: INFORMATION_MANAGER_TOUR,
+  general_director: GENERAL_DIRECTOR_TOUR,
+  finance_director: FINANCE_DIRECTOR_TOUR,
   client: PORTAL_TOUR,
 }
 

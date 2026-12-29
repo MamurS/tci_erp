@@ -23,6 +23,7 @@ export type OriginAuthor =
   | 'informationManager'
   | 'validationAuthor'
   | 'validator'
+  | 'director'
 
 export type OriginSource =
   /** Carried in the task's own params (copied there by the event mapping). */
@@ -58,6 +59,9 @@ export const ORIGIN_SOURCES: Readonly<Partial<Record<TaskType, readonly OriginSo
   limit_validation_fyi: [{ kind: 'validationComment' }],
   // 0073: the proposal's reason and the answer ride on the task
   rating_proposal: [{ kind: 'param', param: 'reason', author: 'validationAuthor' }],
+  payment_permit_general: [{ kind: 'param', param: 'note', author: 'claims' }],
+  payment_permit_finance: [{ kind: 'param', param: 'note', author: 'claims' }],
+  payment_permit_answered: [{ kind: 'param', param: 'note', author: 'director' }],
   endorsement_answered: [{ kind: 'param', param: 'note', author: 'policyholder' }],
   rating_proposal_result: [{ kind: 'param', param: 'comment', author: 'validator' }],
   // 0057: the policyholder's latest portal comment and the note the draft
@@ -136,6 +140,9 @@ export function systemNote(task: Pick<Task, 'task_type' | 'params' | 'source_eve
       return { key: 'agenda.note.sanctions_match_review', values: { count: num(p.matches) ?? 1 } }
     case 'collection_step_due':
       return { key: `agenda.note.collection_step_due_${String(p.why ?? 'next')}`, values: {} }
+    case 'payment_permit_general':
+    case 'payment_permit_finance':
+    case 'payment_permit_answered':
     case 'collection_to_open':
     case 'collection_limitation':
     case 'buyer_early_warning':

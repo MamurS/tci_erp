@@ -99,6 +99,7 @@ export const DEMO_AREAS = {
     'collection_plans',
     'collection_plan_payments',
   ],
+  permits: ['payment_permits', 'payment_permit_answers'],
   debt: ['debt_reports', 'debt_report_lines'],
   receivables: ['premium_followups', 'premium_statements'],
   agenda: ['tasks', 'task_comments', 'task_transfers', 'workflow_events'],

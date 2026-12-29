@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useAuth } from '../auth/AuthContext'
+import { canAccessPath } from '../components/layout/navigation'
 import { ErrorBoundary, GradeBadge, PanelGrid } from '../components/ui'
 import type { BadgeTone } from '../components/ui/badgeStyles'
 import { todayIso } from '../components/ui/dateEntry'
@@ -24,6 +25,8 @@ import { groupsAtRisk, groupState, sortRatingWork } from '../features/limits/wor
 import type { QueueRow } from '../features/limits/workbench/types'
 import { useOpenOffers } from '../features/offers/api'
 import { useOverdueNotifications } from '../features/overdue/api'
+import { usePermits } from '../features/permits/api'
+import { answerAs, openFirst } from '../features/permits/model'
 import { useCreditPortfolio, usePolicyPortfolio } from '../features/portfolio/api'
 import { num, worstLossRatios } from '../features/portfolio/aggregate'
 import type { PolicyPortfolioRow } from '../features/portfolio/aggregate'
@@ -124,6 +127,16 @@ export function RoleBoard({ roles }: { roles: readonly UserRole[] }) {
           <LimitsWaitingForData />
           <AgendaPanel />
           <CompaniesToComplete />
+        </Board>
+      )
+    case 'general_director':
+    case 'finance_director':
+      return (
+        <Board>
+          <PermitsWaiting />
+          <ClaimsToWork />
+          <AgendaPanel />
+          <BookInShort />
         </Board>
       )
     case 'admin':
@@ -577,6 +590,36 @@ function DeclarationsToWork() {
   )
 }
 
+// Directors -----------------------------------------------------------------
+
+function PermitsWaiting() {
+  const { b, t, amount, join } = useWords()
+  const { roles, session } = useAuth()
+  return (
+    <ListPanel
+      title={b('permits')}
+      to="/permits"
+      query={usePermits()}
+      empty={b('permitsEmpty')}
+      lines={(rows) =>
+        openFirst(rows, roles, session?.user.id ?? null).map((p) => {
+          const mine = answerAs(p, roles, session?.user.id ?? null)
+          return {
+            id: p.id,
+            to: `/permits?item=${p.id}`,
+            title: p.entity_name,
+            meta: join(amount(p.amount, p.currency_code), p.claim_number ?? p.policy_number),
+            badge:
+              mine && 'role' in mine
+                ? { label: b('permitsYours'), tone: 'warn' }
+                : { label: t(`permits.status.${p.status}`), tone: p.status === 'approved' ? 'pos' : 'neutral' },
+          }
+        })
+      }
+    />
+  )
+}
+
 // Claims --------------------------------------------------------------------
 
 function ClaimsToWork() {
@@ -757,6 +800,7 @@ function BookInShort() {
   const claims = useClaims()
   const overdues = useOverdueNotifications()
   const all = [policies, limits, claims, overdues]
+  const seesLimits = canAccessPath(useAuth().roles, '/limits')
   const loaded = all.every((q) => q.data !== undefined)
   // A list, not bars: policies and limits share no axis.
   const line = (id: string, to: string, title: string, count: number): Line => ({
@@ -773,7 +817,7 @@ function BookInShort() {
       empty={t('dashboard.board.bookEmpty')}
       lines={() => [
         line('policies', '/policies?view=overview', t('dashboard.role.activePolicies'), policies.data!.filter((p) => p.status === 'active').length),
-        line('limits', '/limits?view=overview', b('limitsInForceTitle'), limits.data!.length),
+        ...(seesLimits ? [line('limits', '/limits?view=overview', b('limitsInForceTitle'), limits.data!.length)] : []),
         line('claims', '/claims', t('dashboard.role.claims'), claimStages(claims.data!).reduce((n, s) => n + s.count, 0)),
         line('overdues', '/overdues', t('dashboard.role.overdues'), overduesLongest(overdues.data!).length),
       ]}

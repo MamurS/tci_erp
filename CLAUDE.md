@@ -38,6 +38,7 @@ Department roles (stored in `tci.user_roles`, enforced via RLS). **A user may ho
 - `credit_analyst` — rates buyers and confirms ratings, enters statements, proposes manual grades and sends grades for validation, sets buyers' ADT within their own authority grants (0073); a credit analyst marked SENIOR by admin sets group ratings (0074); never decides a limit (0068–0069, workspace «Кредитный анализ»). See **Credit analysis rules** and **Rating proposal rules** below
 - `claims` — claims and recoveries
 - `information_manager` — fills in company data and financial statements
+- `general_director`, `finance_director` (0147; the second also for a chief accountant) — together allow a payment to a policyholder under sanctions; read claims, overdues and policies, decide nothing else
 - `client` — external portal user: sees ONLY own policies, own limit requests, own declarations. Design every policy with this role in mind even before the portal exists. **`client` is held alone** — a trigger on `tci.user_roles` refuses it next to any other role (`client_role_exclusive`, 0062), and the admin role editor greys the combination out.
 
 SQL helpers: `tci.current_user_roles()` (setof — the ACTING role only since 0063), `tci.has_role(variadic)` and `tci.is_staff()` (= acting role is not `client`) answer for the acting role; `tci.held_roles()` lists every role held (the workspace switcher); `tci.acting_role()` / `tci.set_acting_role(role)`. There is **no `senior_underwriter`** any more — seniority is expressed by the authority matrix.
@@ -257,6 +258,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | beneficiary, broker (0138) | **Выгодоприобретатель**, **Брокер**; Участники, Комиссия, Документ об уступке, К выплате — owner-approved 2026-12-29 | Naf oluvchi, Broker; Ishtirokchilar, Komissiya, Huquqni berish hujjati — owner-approved 2026-12-29 |
 | debt collection (0142) | **Взыскание**; Досудебное / Суд / Исполнение / Банкротство; Мы сами / Внешняя фирма / Страхователь; План погашения, Срок давности, Осталось взыскать, Мировое соглашение, Безнадёжный долг — owner-approved 2026-12-29 | Undirish; To‘lov rejasi, Da’vo muddati, Kelishuv bitimi, Undirib bo‘lmaydi — owner-approved 2026-12-29 |
 | access log (0145) | **Журнал просмотров**; «Кто открывал» — owner-approved 2026-12-29 | Ko‘rishlar jurnali; Kim ochgan — owner-approved 2026-12-29 |
+| payment permit, directors (0147) | **Разрешение на выплату**; Генеральный директор, Финансовый директор; Ждёт разрешения, Разрешено обоими — awaiting the owner's approval | To‘lovga ruxsat; Bosh direktor, Moliyaviy direktor — awaiting the owner's approval |
 | limit without a request (0134) | **Задать лимит**; **По инициативе андеррайтера** — owner-approved 2026-12-29 | Limit belgilash; Anderrayter tashabbusi bilan — owner-approved 2026-12-29 |
 | what buyers owe (0135) | **Задолженность байеров**; Выше лимита, Почти исчерпан, Почти не используется, Нет свежих сведений; «Внести / Сообщить задолженность» — owner-approved 2026-12-29 | Bayerlar qarzi; Limitdan ortiq, Deyarli to‘lgan, Deyarli ishlatilmaydi, Yangi ma’lumot yo‘q — owner-approved 2026-12-29 |
 | early signals (0132) | **Ранние сигналы**; Срочно / Наблюдать / К сведению; Лимиты оставить, Наблюдать, Уменьшить или отозвать — owner-approved 2026-12-29 | Dastlabki belgilar; Shoshilinch / Kuzatish / Ma’lumot uchun — owner-approved 2026-12-29 |
@@ -1203,7 +1205,7 @@ itself.
   the alias file — 0 delisted, no match; UN, EU, UK unchanged)
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
-  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120, 80 since 0124, 82 since 0135, 86 since 0138, 91 since 0142),
+  world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120, 80 since 0124, 82 since 0135, 86 since 0138, 91 since 0142, 93 since 0148),
   a restrictive policy per table, the guard trigger that keeps the worlds
   apart and names demo rows «DEMO …» / «DEMO-…», 13 demo accounts (one per
   role), a date-relative demo book built through the real workflow
@@ -1618,6 +1620,13 @@ itself.
   merge (ledger text md5-identical to the file; functions with their grants and
   policies identical to a local replay before and after; smoke with role
   impersonation and a forced rollback)
+- [x] Payment to a policyholder under sanctions (migrations 0147–0149, owner
+  2026-12-29): refused, unless the general director AND the finance director each
+  allow that one payment — «Разрешения на выплату» (`/permits`), two roles with
+  their workspaces and dashboards, the claim payment and the premium refund. Same
+  batch: the access log is kept for three years; the amount field no longer loses a
+  selection made right after typing. See **Payment permit rules** below.
+  `tests/db/payment_permits.sql`, `e2e/shell/permits.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3783,9 +3792,7 @@ A draft's instalment schedule now follows the draft.
 **Paper.** `/policies/:id/endorsements/:id/print` states the change on one A4
 page in ru / uz / en with two signature lines; it is not contract wording.
 
-**0104 alone names a deletion** (the demo unload), so on canonical it is the
-owner's to run in the SQL Editor; until then the unload refuses, as a whole,
-while a demo policy has an endorsement.
+**0104 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
 ### Client notice rules (migration 0100)
 
@@ -4092,8 +4099,8 @@ reason (`pay_claim`). Two beneficiaries never hold for the same buyer on one day
 (`payee_overlap`). Who is entitled changes nothing in how much is payable.
 
 **A party is checked against sanctions** when it is named and when it is paid: a
-live flag or a match not yet reviewed refuses. Paying a sanctioned POLICYHOLDER
-is not refused — a question for the owner.
+live flag or a match not yet reviewed refuses. A sanctioned POLICYHOLDER is
+paid only with both directors' permission (0148).
 
 **Commission is derived, never stored**: a percentage of each premium payment of
 the broker's own days (`v_broker_commissions`); a refund or a reversal takes it
@@ -4133,6 +4140,27 @@ costs, the next step or the agent's terms. Claims writes; staff read.
 
 **0144 alone names a deletion** (the demo unload; on canonical since 2026-12-29).
 
+### Payment permit rules (migrations 0147–0149)
+
+**The POLICYHOLDER's flag decides, whoever receives the money**: paying its bank
+pays its debt. The check is `tci.clear_payment` in BEFORE INSERT triggers on
+`claim_payments` and on refunds in `premium_payments`, so it holds on every path; a
+new table that pays a policyholder needs the same trigger. A sanctioned bank stays
+refused (0138), and no permit lifts that.
+
+**A possible match nobody reviewed stops the payment too**, and only the analyst's
+review clears it: a permit is for what is known, not for a doubt.
+
+**A permit is one payment of one exact amount**, used up by it. Both directors
+answer, each once, with a reason; never the same person, never whoever asked; one
+refusal ends it. Nothing in it is edited afterwards.
+
+**It is the company's decision, not a licence of the state** — the screens say so,
+and must go on saying so.
+
+**Not covered**: the policyholder's share of a recovery is only a booked split, no
+payment leaves here for it.
+
 ### Ended access rules (migration 0146)
 
 **The check is `tci.access_ended()` inside `acting_role()`**: a banned or deleted
@@ -4171,7 +4199,8 @@ quick view over a list is not an opening.
 
 **Admin alone reads it, nobody edits it.** No API role has any right on the table;
 rows carry no foreign key and outlive the object. Each data world has its own.
-Nothing removes old rows yet: a retention period is the owner's to set.
+Rows older than three years go by themselves (0149, owner 2026-12-29): a
+statement trigger trims them as new ones arrive.
 
 **«Far more than usual»** (`unusual_access`): 15 files a day, or 40 objects and
 over three times the person's average of thirty days — starting values without

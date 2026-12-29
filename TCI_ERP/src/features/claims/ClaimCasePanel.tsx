@@ -11,6 +11,7 @@ import { todayIso } from '../../components/ui/dateEntry'
 import { formatAmount, formatDate } from '../../lib/format'
 import type { UserRole } from '../../lib/roles'
 import { useClaimPayee } from '../parties/api'
+import { PaymentGate } from '../permits/PaymentGate'
 import { ClaimActionModal } from './ClaimActionModal'
 import { PaymentModal } from './ClaimMoneyModals'
 import { useClaimPosition } from './api'
@@ -39,7 +40,7 @@ export function ClaimCasePanel({
   const locale = i18n.language
   const { data: position } = useClaimPosition(claim.id)
   const [step, setStep] = useState<ClaimStep | null>(null)
-  const [paying, setPaying] = useState(false)
+  const [paying, setPaying] = useState<{ fixed: number | null } | null>(null)
 
   const frozen = claim.indemnity_trace
   // Lines nobody verified yet have no covered amount: no figure, not a zero.
@@ -134,7 +135,11 @@ export function ClaimCasePanel({
           {primary === 'approve' && trace && payable <= 0 && (
             <Callout tone="neg" title={t('claims.decide.nothing')} />
           )}
-          {canPay && <Button onClick={() => setPaying(true)}>{t('claims.actions.recordPayment')}</Button>}
+          {canPay && (
+            <PaymentGate target={{ claimId: claim.id }} name={claim.policyholder_name} owed={owed} currency={claim.currency_code}>
+              {(fixed) => <Button onClick={() => setPaying({ fixed })}>{t('claims.actions.recordPayment')}</Button>}
+            </PaymentGate>
+          )}
           {primary && (
             <Button
               variant={canPay ? 'secondary' : 'primary'}
@@ -171,7 +176,7 @@ export function ClaimCasePanel({
           onClose={() => setStep(null)}
         />
       )}
-      {paying && <PaymentModal claim={claim} owed={owed} onClose={() => setPaying(false)} />}
+      {paying && <PaymentModal claim={claim} owed={owed} fixed={paying.fixed} onClose={() => setPaying(null)} />}
     </Card>
   )
 }

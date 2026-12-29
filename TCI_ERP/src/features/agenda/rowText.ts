@@ -136,6 +136,9 @@ export function rowTitle(
         : lead.task_type === 'limit_validation_result' && str(p.status)
           ? // how it ended (0060): approved / approved_modified / returned / rejected
             `agenda.row.limit_validation_result_${p.status as string}`
+          : lead.task_type === 'payment_permit_answered' && str(p.outcome)
+          ? // what the two directors said (0148): approved / refused
+            `agenda.row.payment_permit_answered_${p.outcome as string}`
           : lead.task_type === 'endorsement_answered' && str(p.outcome)
           ? // what the policyholder said (0102): agreed / declined
             `agenda.row.endorsement_answered_${p.outcome as string}`
@@ -287,6 +290,11 @@ export function rowFacts(
       facts.push(...keys.slice(0, 2).map((k) => t(`limits.signals.names.${k}`)), keys.length > 2 ? t('limits.signals.more', { count: keys.length - 2 }) : null)
       break
     }
+    case 'payment_permit_general':
+    case 'payment_permit_finance':
+    case 'payment_permit_answered':
+      facts.push(money(p.amount, p.currency, locale), str(p.number))
+      break
     case 'collection_step_due':
     case 'collection_limitation':
       facts.push(str(p.case_number), str(p.next_action))

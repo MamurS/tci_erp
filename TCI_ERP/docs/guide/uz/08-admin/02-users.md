@@ -21,7 +21,7 @@ Yangi xodim, vazifalar o‘zgarishi, unutilgan parol, bloklanish.
    **{{ui:admin.roleGrouping.title}}** (ro‘yxat ustidagi karta): {{ui:admin.roleGrouping.options.separate.title}}, {{ui:admin.roleGrouping.options.credit.title}} yoki {{ui:admin.roleGrouping.options.underwriting.title}}. Kichik jamoada ishlarni birlashtiring: xodim birlashtirilgan blokdagi barcha rollarida birdaniga, bitta ish maydonida ishlaydi. Rollar yetishmasa, oynada kimga berishni belgilang.
 3. Kredit tahlilchiga «katta» belgisini qo‘yish mumkin — u guruh reytinglarini belgilaydi va ichki mamlakat toifalarini tasdiqlaydi.
 4. Xodimning rahbari, bloklash va blokdan chiqarish, parolni tiklash (foydalanuvchi kirishda vaqtinchalik parolni almashtiradi).
-5. Foydalanuvchilar foydalanuvchilarni tayyorlash xizmati orqali yaratiladi. U joylashtirilmaguncha ekran «xizmat mavjud emas» deb ko‘rsatadi va hisoblar tizim egasining ko‘rsatmasi bo‘yicha qo‘lda yaratiladi.
+5. Yangi foydalanuvchini {{ui:provisioning.createUser}} tugmasi yaratadi. Vaqtinchalik parol bir marta ko‘rsatiladi — uni ishonchli yo‘l bilan bering. Mijozni sug‘urtalanuvchi kartochkasidagi {{ui:entities.tabs.access}} yorlig‘idan taklif qilish qulayroq.
 6. **Xodim ketmoqda.** Avval vazifalarini o‘zi topshirsin: {{ui:nav.agenda}}. Keyin uning menyusida {{ui:provisioning.disable}} bandini tanlang: kirish darhol yopiladi. Vazifalar qolgan bo‘lsa, har bir bo‘lim uchun hamkasb tanlanadigan oyna ochiladi; shu oyna menyuda ham bor — {{ui:admin.handOver.action}}. Tasdiqlash bosqichlari topshirilmaydi: ularga vakolati bor boshqa xodim javob beradi.
 
 ## Natija

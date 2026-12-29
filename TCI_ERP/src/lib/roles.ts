@@ -10,6 +10,9 @@ export const USER_ROLES = [
   'credit_analyst',
   'claims',
   'information_manager',
+  // 0147: together they allow a payment to a policyholder under sanctions
+  'general_director',
+  'finance_director',
   'client',
 ] as const
 

@@ -21,5 +21,5 @@ The client's user sees only their own policies, limits, declarations, premium, o
 
 ## Common mistakes
 
-- **The button is unavailable, "the provisioning service is unavailable".** The user-provisioning service is not hosted yet; until it is, the administrator creates client users by hand.
+- **The button is unavailable, "the provisioning service is unavailable".** If the message is still there after a minute, tell the administrator: they will create the user by hand.
 - **Giving a client a staff login.** The client role is never combined with any other role.

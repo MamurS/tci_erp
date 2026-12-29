@@ -38,6 +38,9 @@ const EXTRA: Record<string, unknown> = {
   v_collection_cases: [
     { id: ID(51), case_number: 'COL-2026-0001', debtor_name: 'DEMO Example Trading', policyholder_name: 'DEMO Orient Textile', stage: 'amicable', currency_code: 'USD', remaining: 48000, next_action: 'Позвонить о втором платеже', next_on: day(-1), limitation_on: day(900), last_step_on: day(-9), plan_missed: null, closed_at: null, rate_uzs: 12000 },
   ],
+  payment_permit_list: [
+    { id: ID(61), kind: 'claim', claim_id: ID(62), claim_number: 'CL-2026-0001', policy_id: ID(63), policy_number: 'TCI-2026-0001', entity_id: ID(64), entity_name: 'DEMO Orient Textile', block: 'company', amount: 42000, currency_code: 'USD', reason: 'x', requested_by: ID(65), requester: null, requested_at: '2026-12-01T00:00:00Z', status: 'requested', closed_at: null, flags: [], answers: [] },
+  ],
   fx_feed_days: [],
   fx_rates: [{ currency_code: 'USD', rate_to_uzs: 12650, rate_date: day(-200), source: 'manual' }],
 }
@@ -49,8 +52,12 @@ const CASES = [
   { role: 'sales', fixture: 'commercial', panels: ['Ваш ход по заявкам', 'Заявки по этапам', 'Предложения у клиентов'] },
   { role: 'claims', fixture: 'claims', panels: ['Претензии: рассмотреть или выплатить', 'Взыскание долгов', 'Самые давние просрочки'] },
   { role: 'information_manager', fixture: 'info', panels: ['Запросы данных', 'Лимиты ждут ваших данных', 'Организации, которым не хватает данных'] },
+  { role: 'general_director', fixture: 'claims', panels: ['Разрешения на выплату'] },
+  { role: 'finance_director', fixture: 'claims', panels: ['Разрешения на выплату'] },
   { role: 'admin', fixture: 'commercial', panels: ['Внешние данные, на которых держатся решения', 'Пользователи по ролям', 'Портфель коротко'] },
 ] as const
+/** The directors read these beside the desks they belong to. */
+const SHARED = ['Претензии: рассмотреть или выплатить', 'Портфель коротко']
 const ALL = [...new Set(CASES.flatMap((c) => c.panels))]
 
 for (const c of CASES) {
@@ -80,7 +87,7 @@ for (const c of CASES) {
       await page.goto('/')
       for (const title of c.panels) await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Требует вашего внимания' })).toBeVisible()
-      for (const title of ALL.filter((x) => !(c.panels as readonly string[]).includes(x) && x !== 'Полисы к продлению' && x !== 'Самые давние просрочки'))
+      for (const title of ALL.filter((x) => !(c.role.endsWith('director') && SHARED.includes(x)) && !(c.panels as readonly string[]).includes(x) && x !== 'Полисы к продлению' && x !== 'Самые давние просрочки'))
         await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(0)
       await page.waitForLoadState('networkidle')
       if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/dash-${c.role}-${viewport.width}.png`, fullPage: true })

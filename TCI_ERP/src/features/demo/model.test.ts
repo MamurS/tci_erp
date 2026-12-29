@@ -5,6 +5,7 @@ import ENDORSEMENTS from '../../../supabase/migrations/0102_policy_endorsements.
 import ACCOUNTS from '../../../supabase/migrations/0113_reinsurance_accounts.sql?raw'
 import REINSURANCE from '../../../supabase/migrations/0109_reinsurance.sql?raw'
 import DEBT from '../../../supabase/migrations/0135_buyer_debt.sql?raw'
+import PERMITS from '../../../supabase/migrations/0148_payment_permits.sql?raw'
 import COLLECTIONS from '../../../supabase/migrations/0142_collections.sql?raw'
 import PARTIES from '../../../supabase/migrations/0138_payees_and_brokers.sql?raw'
 import RECEIVABLES from '../../../supabase/migrations/0124_receivables.sql?raw'
@@ -45,11 +46,12 @@ describe('demo areas mirror the migration', () => {
     expect(TARIFF).toContain('create table tci.tariff_calculations (')
     expect([...DEMO_AREAS.receivables]).toEqual(['premium_followups', 'premium_statements'])
     for (const table of DEMO_AREAS.receivables) expect(RECEIVABLES).toContain(`create table tci.${table} (`)
-    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance, ...reserves, ...DEMO_AREAS.tariff, ...DEMO_AREAS.receivables, ...DEMO_AREAS.debt, ...DEMO_AREAS.parties, ...DEMO_AREAS.collection].sort())
+    expect([...grouped].sort()).toEqual([...migrationTables(), 'policy_endorsements', ...reinsurance, ...reserves, ...DEMO_AREAS.tariff, ...DEMO_AREAS.receivables, ...DEMO_AREAS.debt, ...DEMO_AREAS.parties, ...DEMO_AREAS.collection, ...DEMO_AREAS.permits].sort())
     for (const table of DEMO_AREAS.parties) expect(PARTIES).toContain(`create table tci.${table} (`)
+    for (const table of DEMO_AREAS.permits) expect(PERMITS).toContain(`create table tci.${table} (`)
     for (const table of DEMO_AREAS.collection) expect(COLLECTIONS).toContain(`create table tci.${table} (`)
     for (const table of DEMO_AREAS.debt) expect(DEBT).toContain(`create table tci.${table} (`)
-    expect(grouped).toHaveLength(91)
+    expect(grouped).toHaveLength(93)
   })
 
   it('name the rules the database enforces', () => {
@@ -77,6 +79,7 @@ describe('counts', () => {
       { area: 'tariff', rows: 0 },
       { area: 'parties', rows: 0 },
       { area: 'collection', rows: 0 },
+      { area: 'permits', rows: 0 },
       { area: 'debt', rows: 0 },
       { area: 'receivables', rows: 0 },
       { area: 'agenda', rows: 75 },

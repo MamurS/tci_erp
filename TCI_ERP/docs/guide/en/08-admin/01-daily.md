@@ -24,4 +24,4 @@ Everyone works in their roles; no account is locked without a reason.
 ## Common mistakes
 
 - **Trying to "help" with a limit decision.** The administrator makes no decisions — the database refuses.
-- **Taking the access log for complete proof.** It shows what a person opened in the application. Requests made to the database past the application are only in the Supabase logs.
+- **Taking the access log for complete proof.** It shows what a person opened in the application. Requests made to the database past the application are only in the Supabase logs. Entries older than three years are removed by themselves.

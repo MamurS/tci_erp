@@ -422,6 +422,17 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'signals_date_range', key: 'limits.signals.errors.dateRange' },
   { fragment: 'signals_changed', key: 'limits.signals.errors.changed' },
   { fragment: 'signals_none', key: 'limits.signals.errors.none' },
+  // payments on the account of a policyholder under sanctions (0148)
+  { fragment: 'holder_screening_pending:', key: 'permits.errors.pending' },
+  { fragment: 'payment_permit_required:', key: 'permits.errors.required' },
+  { fragment: 'permit_not_needed:', key: 'permits.errors.notNeeded' },
+  { fragment: 'permit_reason:', key: 'permits.errors.reason' },
+  { fragment: 'permit_amount:', key: 'permits.errors.amount' },
+  { fragment: 'permit_open:', key: 'permits.errors.open' },
+  { fragment: 'permit_closed:', key: 'permits.errors.closed' },
+  { fragment: 'permit_four_eyes:', key: 'permits.errors.ownRequest' },
+  { fragment: 'permit_answered:', key: 'permits.errors.answered' },
+  { fragment: 'permit_two_people:', key: 'permits.errors.twoPeople' },
   // debt collection (0142)
   { fragment: 'collection_target:', key: 'collection.errors.target' },
   { fragment: 'collection_claim:', key: 'collection.errors.claim' },

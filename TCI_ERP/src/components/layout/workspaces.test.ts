@@ -23,6 +23,8 @@ const STAFF_ROLES: UserRole[] = [
   'claims',
   'information_manager',
   'credit_analyst',
+  'general_director',
+  'finance_director',
 ]
 
 describe('workspaces', () => {
