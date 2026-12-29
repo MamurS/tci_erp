@@ -41,7 +41,7 @@ import {
 } from '../../lib/format'
 import { refusalKey } from '../../lib/refusals'
 import { useStaffDirectory } from '../data/api'
-import { useLatestGrades } from '../entities/api'
+import { useLatestRatings } from '../entities/api'
 import { useUzsRates } from '../declarations/api'
 import { latestUzsRate } from '../limits/authority'
 import { AgendaList } from './AgendaList'
@@ -140,7 +140,7 @@ export function AgendaPage() {
 
   const { data: subjects } = useTaskSubjects(all)
   // A buyer's row carries the buyer's grade in its colour (Prompt 30).
-  const { data: grades } = useLatestGrades()
+  const { data: grades } = useLatestRatings()
   const { data: staff } = useStaffDirectory()
   const { data: cleared } = useClearedToday()
   const complete = useCompleteTask()

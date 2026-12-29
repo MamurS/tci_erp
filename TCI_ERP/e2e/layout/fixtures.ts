@@ -115,9 +115,26 @@ function closest(
   return best?.reply
 }
 
+/** The ratings in force come from v_current_ratings since 0154, and a rating
+ * carries the engine's own grade (0069): both made of the recorded ratings. */
+function withRatings(byKey: Map<string, RecordedReply>): void {
+  type Rating = { entity_id?: string; rating_grade?: string; engine_grade?: string }
+  const latest = new Map<string, object>()
+  for (const [key, reply] of byKey) {
+    if (!key.startsWith('GET credit_assessments?')) continue
+    for (const row of (Array.isArray(reply.json) ? reply.json : []) as Rating[]) {
+      row.engine_grade ??= row.rating_grade
+      if (row.entity_id && !latest.has(row.entity_id))
+        latest.set(row.entity_id, { entity_id: row.entity_id, grade: row.rating_grade, grade_score: 43.4 })
+    }
+  }
+  if (latest.size) byKey.set('GET v_current_ratings?', { status: 200, json: [...latest.values()] })
+}
+
 /** A `respond` for stubBackend that replays a role's recorded responses. */
 export function replay(fixture: RoleFixture): (request: StubRequest) => StubReply | undefined {
   const byKey = new Map(Object.entries(fixture.responses))
+  withRatings(byKey)
   for (const [key, json] of Object.entries(SINCE_RECORDED)) if (!byKey.has(key)) byKey.set(key, { status: 200, json })
   // Fallbacks: the first recording per (method, resource, select); else, per
   // (method, resource), the one that recorded the most of the asked columns —

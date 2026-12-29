@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Badge, Card, COL, EmptyState, GradeBadge, labelCol, LinkRow, Spinner, Table, Truncate, ViewBar } from '../../components/ui'
+import { Badge, Card, COL, EmptyState, labelCol, LinkRow, Spinner, Table, Truncate, ViewBar } from '../../components/ui'
 import { usePageSearch } from '../../components/layout/usePageSearch'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import { searchRows } from '../../lib/pageSearch'
@@ -13,6 +13,7 @@ import { EntityLink } from '../limits/workbench/parts'
 import { useCountryName } from '../portfolio/useCountryName'
 import { useLiveAdts } from './api'
 import { sortAdts } from './views'
+import { BuyerGrade } from '../entities/rating/BuyerGrade'
 
 export function AdtView() {
   const { t, i18n } = useTranslation()
@@ -63,7 +64,7 @@ export function AdtView() {
                     className="max-w-none text-caption text-slate-500"
                   />
                 </td>
-                <td>{r.grade ? <GradeBadge grade={r.grade} size="sm" /> : EM_DASH}</td>
+                <td>{r.grade ? <BuyerGrade entityId={r.entity_id} grade={r.grade} size="sm" /> : EM_DASH}</td>
                 <td className="num">
                   {formatAmount(adtNumber(r.max_amount), locale)} {r.currency_code}
                 </td>

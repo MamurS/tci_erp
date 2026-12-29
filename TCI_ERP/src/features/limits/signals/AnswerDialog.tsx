@@ -14,8 +14,7 @@ import {
   ChoiceCards,
   DateInput,
   Field,
-  GradeBadge,
-  LinkButton,
+    LinkButton,
   Modal,
   Textarea,
 } from '../../../components/ui'
@@ -26,6 +25,7 @@ import { useAnswerSignals } from './api'
 import { LEVEL_TONE, NEXT_LOOK_DAYS, OUTCOMES, answerReady, mayAnswer, seenMarks, signalPath } from './model'
 import type { Outcome, WatchedBuyer } from './model'
 import { useSignalText } from './words'
+import { BuyerGrade } from '../../entities/rating/BuyerGrade'
 
 const inDays = (days: number) => {
   const d = new Date(`${todayIso()}T00:00:00Z`)
@@ -113,7 +113,7 @@ export function AnswerDialog({ buyer, onClose }: { buyer: WatchedBuyer; onClose:
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <h3 className="font-semibold text-slate-800">{t('limits.signals.columns.happened')}</h3>
             <Badge tone={LEVEL_TONE[buyer.level]}>{t(`limits.signals.levels.${buyer.level}`)}</Badge>
-            {buyer.grade && <GradeBadge grade={buyer.grade} size="sm" />}
+            {buyer.grade && <BuyerGrade entityId={buyer.entity_id} grade={buyer.grade} size="sm" />}
           </div>
           <ul className="divide-y divide-slate-100">
             {buyer.signals.map((s) => {

@@ -40,7 +40,7 @@ import {
   refName,
   useEntities,
   useEntityRoles,
-  useLatestGrades,
+  useLatestRatings,
 } from './api'
 import { useAuth } from '../../auth/AuthContext'
 import { RequestEntityModal } from '../data/RequestEntityModal'
@@ -53,6 +53,7 @@ import { IndustrySectorBadge } from '../risk/badges'
 import { CountryRiskCompact, CountryWithRisk, IndustryWithSector, RiskSubline } from '../risk/integrationBadges'
 import { SANCTIONS_CELL, SANCTIONS_COLUMN, SanctionsCell, SanctionsColumnHeader } from '../sanctions/components'
 import { TierMark } from '../tiers'
+import { BuyerGrade } from './rating/BuyerGrade'
 
 type RoleChip = 'all' | 'policyholders' | 'buyers'
 
@@ -62,7 +63,7 @@ export function EntitiesPage() {
 
   const { data: entities, isLoading } = useEntities()
   const roles = useEntityRoles()
-  const grades = useLatestGrades()
+  const grades = useLatestRatings()
 
   // The one search (top bar, lib/pageSearch.ts): what was typed lives in the
   // URL (?q=); terms separated by commas narrow the list in order, a country
@@ -98,7 +99,7 @@ export function EntitiesPage() {
           r?.is_buyer ? t('entities.roles.buyer') : null,
           r?.is_broker ? t('entities.roles.broker') : null,
           r?.is_beneficiary ? t('entities.roles.beneficiary') : null,
-          grades.data?.get(e.id),
+          grades.data?.get(e.id)?.grade,
         ]
       }),
     [entities, search, roles.data, grades.data, t],
@@ -196,7 +197,7 @@ export function EntitiesPage() {
             .filter(Boolean)
             .join(', '),
           latestPeriod(e.financial_statements) ?? '',
-          grades.data?.get(e.id) ?? '',
+          grades.data?.get(e.id)?.grade ?? '',
         ]
       })
     downloadCsv('companies.csv', toCsv(columnLabels.slice(0, 6), rows))
@@ -358,7 +359,7 @@ export function EntitiesPage() {
                     </td>
                     <td>
                       {grade ? (
-                        <GradeBadge grade={grade} />
+                        <GradeBadge grade={grade.grade} score={grade.score} />
                       ) : (
                         <span className="text-slate-500">{EM_DASH}</span>
                       )}
@@ -434,7 +435,7 @@ export function EntitiesPage() {
               {
                 label: t('limits.fields.grade'),
                 value: grades.data?.get(peek.id) ? (
-                  <GradeBadge grade={grades.data.get(peek.id)} />
+                  <BuyerGrade entityId={peek.id} />
                 ) : (
                   EM_DASH
                 ),

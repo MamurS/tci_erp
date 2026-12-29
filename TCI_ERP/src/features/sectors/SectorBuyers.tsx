@@ -26,6 +26,7 @@ import { formatAmount } from '../../lib/format'
 import type { SectorBuyer } from '../risk/api'
 import { CountryRiskBadges } from '../risk/badges'
 import { buyersWithLimits, gradeDistribution } from './model'
+import { BuyerGrade } from '../entities/rating/BuyerGrade'
 
 type Scope = 'limits' | 'all'
 
@@ -147,7 +148,7 @@ export function SectorBuyersTable({
                     )}
                   </span>
                 </td>
-                <td>{b.rating_grade ? <GradeBadge grade={b.rating_grade} /> : '—'}</td>
+                <td>{b.rating_grade ? <BuyerGrade entityId={b.entity_id} grade={b.rating_grade} /> : '—'}</td>
                 <td className="num">{b.limits > 0 ? formatAmount(b.limits, locale) : '—'}</td>
                 <td className="num">
                   {b.limits === 0 ? (

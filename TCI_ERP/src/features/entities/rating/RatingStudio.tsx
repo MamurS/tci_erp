@@ -42,6 +42,7 @@ import {
   formatSignedPercent,
 } from '../../../lib/format'
 import { gradeCodes, isGradeCode } from '../../../lib/gradeCatalogue'
+import { gradeIntervals } from '../../../lib/gradeScale'
 import type { GradeBand } from '../../../lib/gradeScale'
 import { refusalOr } from '../../../lib/optimistic'
 import { levelName } from '../../limits/levelName'
@@ -326,6 +327,7 @@ export function RatingStudio({
                   marked={weighted.grade}
                   markedLabel={t('rating.scorecard.weighted')}
                   nameOf={nameOf}
+                  intervals={bands?.length ? gradeIntervals(bands) : undefined}
                 />
               </div>
             </FieldGroup>

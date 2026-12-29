@@ -1185,24 +1185,9 @@ itself.
   peg) — cbu.uz refuses connections from abroad, so not the CBU's own
   quotes; the demo seed's 31.12.2025 guesses replaced, the owner's USD
   rows untouched
-- [x] Sanctions lists update themselves (migration 0095, owner request
-  2026-10-28): `.github/workflows/sanctions-lists.yml` runs daily at 07:43
-  Tashkent (and on demand), downloads OFAC SDN (+ aliases), UN, EU and UK
-  from their publishers, parses them with the import screen's own parsers
-  (`tools/sanctions-feed/run.mjs`, Node strips the types — no npm install)
-  and imports each changed list, signed in as a FEED ACCOUNT
-  (`tci.feed_accounts`: a sign-in with NO role that may only import lists;
-  it cannot confirm a shrunken list). Skipped with a notice until the three
-  repository secrets exist. See **Sanctions feed rules** below.
-  **Canonical: 0095 applied 2026-10-28** before merge (backward-compatible:
-  staff gates unchanged): the four functions it rebuilds verified identical
-  to a local replay of 0094 first, the file through `apply_migration`, all
-  five functions fingerprint-identical to a local replay afterwards;
-  `tests/db/sanctions_feed.sql` run on canonical with role impersonation
-  (forced rollback, nothing left behind); no new advisor finding. The feed
-  account `sanctions.feed@tci-erp.invalid` created and run once end to end
-  from a container (OFAC re-imported unchanged — the fingerprint now covers
-  the alias file — 0 delisted, no match; UN, EU, UK unchanged)
+- [x] Sanctions lists update themselves (migration 0095, 2026-10-28): a daily
+  GitHub job with a sign-in of its own; its secrets were never set, and 0153 moved
+  the work into the analytics service
 - [x] Demo data, user guide and guided tour (Prompt 32, migrations
   0096–0098, owner 2026-11-02, as in mig-inward-re): **demo data** is a
   world of its own, chosen per person — `is_demo` on 66 business tables (71 since 0109, 74 since 0113, 77 since 0117, 78 since 0120, 80 since 0124, 82 since 0135, 86 since 0138, 91 since 0142, 93 since 0148),
@@ -1647,6 +1632,14 @@ itself.
   MERGE** (ledger text md5-identical to the file; functions, policies, triggers and
   grants identical to a local replay before and after; smoke with role impersonation
   and a forced rollback, counts unchanged)
+- [x] The sanctions lists brought by the service (migration 0153, owner
+  2026-12-29): daily, with the service key, the last check on the screen and
+  «Обновить сейчас»; the feed account and its GitHub job are gone, so a CAPTCHA can
+  guard the sign-in page. See **Sanctions feed rules** below.
+  `tests/db/sanctions_feed.sql`, `services/analytics/tests/test_sanctions.py`
+- [x] The score beside every buyer's grade, and each grade's interval in the rating
+  form (migration 0154, owner 2026-12-29). See **Score beside a grade** below.
+  `src/lib/gradeScore.test.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3356,41 +3349,33 @@ per company goes to the least-loaded active credit analyst
 `set_sanction_flag`, with its limit reviews — or clears, with a note.
 `may_manage_sanctions` is credit analysts only (admin reads).
 
-### Sanctions feed rules (migration 0095)
+### Sanctions feed rules (migration 0153)
 
-**A feed account holds no role.** `tci.is_feed_account(scope)` is true only
-for a row of `tci.feed_accounts` whose user is not banned or deleted, need not
-change its password and holds NO role in `tci.user_roles` — give it a role and
-it stops being a feed. With no role, `has_role`, `is_staff` and
-`acting_role` answer false / NULL for it, so every policy, gate and picker
-(the least-loaded analyst, colleagues, hand-over) already leaves it out; it
-reads nothing. The four import functions (begin, add, finish, rescreen) accept
-it in place of their staff gate — rebuilt from their own text by one
-replacement each, asserted to apply once — and nothing else does. A feed may
-NOT pass `p_confirm_shrink` (`sanctions_shrink_needs_person`, 42501): a list
-that shrank by more than a tenth waits for a credit analyst. Feed accounts are
-written only in SQL by the owner (no API write grant); admin reads them; the
-check is closed to every API role.
+**The service brings the lists** (`app/sanctions.py`), started by the Worker at
+07:43 Tashkent or by «Обновить сейчас» (credit analyst, admin). A run takes
+minutes, so `POST /sanctions/run` only starts it and `GET` tells how it goes;
+the Worker's asking keeps the container awake. It imports with the service key
+(`tci.is_service_call()`), under nobody's name (`imported_by` null).
 
-**The job is the import screen without a person.** `tools/sanctions-feed/run.mjs`
-imports `src/features/sanctions/lists/parse.ts` and `feed.ts` directly (pure,
-no imports but types, so `node --experimental-strip-types` runs them), signs
-in through the gate like the sign-in page (`login_begin` → password →
-`record_sign_in`) and signs out at the end. The publication date is the one
-the file states, else the HTTP `Last-Modified` (OFAC's CSV states none),
-never later than today. The fingerprint is the file's SHA-256 (OFAC: SDN then
-ALT), so an unchanged file is answered `sanctions_list_same` and skipped; an
-older one likewise. Any failure marks the run red (GitHub mails the owner)
-and the list in use stays.
+**It never confirms a shrunken list** (`sanctions_shrink_needs_person`): a person
+imports it by hand.
 
-**Secrets, and what will break it.** `SANCTIONS_FEED_EMAIL`,
-`SANCTIONS_FEED_PASSWORD`, `SUPABASE_PUBLISHABLE_KEY` are repository secrets;
-without them the job is skipped with a notice. A password grant cannot solve
-a CAPTCHA: once Turnstile is enforced on sign-in (dashboard), the feed's
-sign-in is refused and the run goes red — move the feed into the analytics
-service (service role, no CAPTCHA) when it is hosted, or keep CAPTCHA off.
-Rotating the password = the reset snippet of `docs/create-user.sql` + the
-secret.
+**«Fresh» is what the publisher confirmed**, not only what was published lately:
+`sanctions_list_checks` keeps the last check, `sanctions_list_stale` is the one
+rule, and a list that shrank or did not load for three days opens
+`sanctions_list_due`.
+
+**Two readers of one format.** `lists/parse.ts` (the import screen) and
+`app/sanctions_lists.py` are held to `tests/golden/sanctions_lists.json`; change
+both and run `UPDATE_GOLDEN=1 npx vitest run src/features/sanctions/lists`.
+
+### Score beside a grade (migration 0154)
+
+**The score shown belongs to the grade in force** (`lib/gradeScore.ts scoreOf`,
+`v_current_ratings.grade_score`): the one placed in its interval after country
+and sector, else the financials'. A grade a person set or a group cap has none —
+never the engine's beside it. A row that carries only a grade uses `BuyerGrade`.
+Intervals come from the served scale, never written in the screens.
 
 ### Task hand-over rules (migration 0092)
 

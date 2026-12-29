@@ -4763,7 +4763,7 @@
       "oecd_review_due": "The OECD revises its country risk list about three times a year (after each Participants' meeting), and the list in use is more than {{months}} months old. Download the current PDF from oecd.org and import it in Admin › Risk.",
       "oecd_review_due_none": "No OECD country risk list has been imported, so country risk does not apply to decisions yet. Download the current PDF from oecd.org and import it in Admin › Risk.",
       "sanctions_match_review": "Screening found {{count}} possible match(es) with a party on an official sanctions list — the company itself, a company above it or a person behind it. Compare the details (registration, address, date of birth) and confirm or clear each one with a note. Until then no limit on this buyer is approved and no auto decision is made.",
-      "sanctions_list_due": "A required sanctions list is missing or was published more than {{days}} days ago. Download the current file from the publisher and import it in Sanctions › Lists; every company kept screened is then screened against it.",
+      "sanctions_list_due": "A required sanctions list needs attention: it is missing, was published more than {{days}} days ago, has not loaded by itself for three days, or shrank sharply. Open Sanctions › Lists to see why. Download the file from the publisher and import it; every company is then screened against it.",
       "policy_renewal_due": "The policy ends soon and has no renewal. Prepare one, or record that it is not renewed.",
       "reinsurance_account_due": "A quarter of the treaty is over and the reinsurers have no account for it.",
       "reinsurance_payment_due": "The account is due or late. Record the payment once the money is sent or received.",
@@ -8754,7 +8754,7 @@
     },
     "lists": {
       "title": "Sanctions lists in use",
-      "hint": "Each list as its publisher published it. A newer file replaces the older one; a party missing from it is marked delisted, never deleted.",
+      "hint": "Each list as its publisher published it. A newer file replaces the older one; a party missing from it is marked delisted, never deleted. Every morning the system fetches the new files by itself.",
       "import": "Import a list",
       "empty": "No list is required or imported",
       "list": "List",
@@ -8768,7 +8768,7 @@
       "optional": "Not required",
       "delisted": "Delisted by it: {{count}}",
       "whereTitle": "Where to download the files",
-      "whereHint": "The publishers' own files, free to download. Download, then import here.",
+      "whereHint": "Rarely needed: the lists load by themselves. If loading failed, download the file and import it here.",
       "name": {
         "ofac_sdn": "OFAC SDN list (USA)",
         "un": "UN Security Council consolidated list",
@@ -8782,6 +8782,17 @@
         "eu": "EU",
         "uk": "UK",
         "other": "Other"
+      },
+      "update": "Update now",
+      "updating": "Bringing the lists from their publishers. This takes a few minutes; you may leave the page, the work goes on.",
+      "updateFailed": "The update failed: the service does not answer. Try later or import a file by hand.",
+      "checked": "Last check",
+      "attention": "Needs attention",
+      "outcome": {
+        "imported": "a new list was loaded",
+        "unchanged": "no changes",
+        "shrunk": "the list shrank by more than a tenth — import it by hand",
+        "failed": "could not be loaded"
       }
     },
     "import": {

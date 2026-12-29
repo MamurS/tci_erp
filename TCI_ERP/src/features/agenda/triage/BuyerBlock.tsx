@@ -82,10 +82,7 @@ export function BuyerBlock({ entityId, excludeScope }: { entityId: string; exclu
       <div className="min-w-0">
         <SubTitle>{t('agenda.triage.buyer.title')}</SubTitle>
         <p className="flex flex-wrap items-center gap-2 text-body">
-          {latest && <BandBadge band={bandForGrade(latest.rating_grade)} grade={latest.rating_grade} />}
-          {latest && (
-            <span className="font-semibold text-slate-800 tabular-nums">{formatAmount(num(latest.rating_score), locale, 1)}</span>
-          )}
+          {latest && <BandBadge band={bandForGrade(latest.rating_grade)} grade={latest.rating_grade} entityId={entityId} />}
           <Link to={`/entities/${entityId}`} className="min-w-0 truncate font-semibold text-accent-600 hover:underline">
             {entity?.name ?? EM_DASH}
           </Link>

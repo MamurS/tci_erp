@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { bandForScore, gradeChange, scorePosition, zoneSegments } from './gradeScale'
+import { bandForScore, gradeChange, gradeIntervals, scorePosition, zoneSegments } from './gradeScale'
 import type { GradeBand } from './gradeScale'
 
 const BANDS: GradeBand[] = [
@@ -24,6 +24,13 @@ describe('zoneSegments', () => {
         segments[i - 1].leftPct + segments[i - 1].widthPct,
       )
     }
+  })
+})
+
+describe('gradeIntervals', () => {
+  it('names the scores of every grade, from the served scale only', () => {
+    expect(gradeIntervals(BANDS)).toMatchObject({ A1: '0–10', B1: '25–40', D: '75–100' })
+    expect(gradeIntervals(undefined)).toEqual({})
   })
 })
 

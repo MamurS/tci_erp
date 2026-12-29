@@ -9,6 +9,7 @@ import { formatAmount } from '../../lib/format'
 import type { Claim } from '../claims/types'
 import { exposureByMember } from './group'
 import type { GroupExposureLine, GroupMembership } from './types'
+import type { LatestRating } from '../entities/api'
 
 /** Statuses that still owe an answer or a payment. A settled or declined claim
  * is history and does not belong in a "what is open on this group" figure. */
@@ -25,7 +26,7 @@ interface GroupMembersTableProps {
   members: GroupMembership[]
   focusId: string
   names: Map<string, string>
-  grades: Map<string, string> | undefined
+  grades: Map<string, LatestRating> | undefined
   lines: GroupExposureLine[]
   claims: Claim[]
 }
@@ -84,7 +85,7 @@ export function GroupMembersTable({
               </td>
               <td className="num">{m.depth}</td>
               <td>
-                {grade ? <GradeBadge grade={grade} /> : <span>—</span>}
+                {grade ? <GradeBadge grade={grade.grade} score={grade.score} /> : <span>—</span>}
               </td>
               <td className="num">{exp?.limits ?? 0}</td>
               <td className="num">

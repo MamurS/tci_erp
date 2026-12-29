@@ -64,6 +64,7 @@ import { useSuggestedInCurrency } from './useSuggestedInCurrency'
 import { validationKind } from './validation'
 import type { NeedsValidation } from './validation'
 import { SendForValidationModal } from './ValidationDialogs'
+import { scoreOf } from '../../lib/gradeScore'
 
 type Standing = PolicyStanding<PolicyWithRefs, LimitRequestWithRefs>
 
@@ -478,7 +479,7 @@ function LimitForm({
             <span className="font-semibold text-slate-800">{t('limits.fields.grade')}</span>
             {latest ? (
               <>
-                <GradeBadge grade={latest.rating_grade} />
+                <GradeBadge grade={latest.rating_grade} score={scoreOf(latest)} />
                 <span className="num">{formatDate(latest.created_at, locale)}</span>
               </>
             ) : (

@@ -71,21 +71,25 @@ export function useEntityRoles() {
   })
 }
 
-/** Latest assessment grade per entity (single query, newest wins). */
-export function useLatestGrades() {
+export interface LatestRating {
+  grade: string
+  /** Null for a grade that has no score of its own (0154). */
+  score: number | null
+}
+
+/** The rating in force of every rated company (v_current_ratings). */
+export function useLatestRatings() {
   return useQuery({
     queryKey: ['entities', 'latest-grades'],
-    queryFn: async (): Promise<Map<string, string>> => {
-      const { data, error } = await tci()
-        .from('credit_assessments')
-        .select('entity_id, rating_grade, created_at')
-        .order('created_at', { ascending: false })
+    queryFn: async (): Promise<Map<string, LatestRating>> => {
+      const { data, error } = await tci().from('v_current_ratings').select('entity_id, grade, grade_score')
       if (error) throw error
-      const map = new Map<string, string>()
-      for (const row of (data ?? []) as { entity_id: string; rating_grade: string }[]) {
-        if (!map.has(row.entity_id)) map.set(row.entity_id, row.rating_grade)
-      }
-      return map
+      return new Map(
+        ((data ?? []) as { entity_id: string; grade: string; grade_score: number | string | null }[]).map((r) => [
+          r.entity_id,
+          { grade: r.grade, score: r.grade_score === null ? null : Number(r.grade_score) },
+        ]),
+      )
     },
   })
 }

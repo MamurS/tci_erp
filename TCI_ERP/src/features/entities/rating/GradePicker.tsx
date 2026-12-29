@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 
 import { FieldGroup, GradeRail } from '../../../components/ui'
 import { gradeCodes, isGradeCode } from '../../../lib/gradeCatalogue'
+import { gradeIntervals } from '../../../lib/gradeScale'
 import type { GradeBand } from '../../../lib/gradeScale'
 
 interface GradePickerProps {
@@ -52,6 +53,7 @@ export function GradePicker({
           markedLabel={t('rating.studio.recommended')}
           allowed={allowed}
           nameOf={named}
+          intervals={bands?.length ? gradeIntervals(bands) : undefined}
         />
       </FieldGroup>
       {/* The space is kept whether or not a grade is chosen, so choosing one

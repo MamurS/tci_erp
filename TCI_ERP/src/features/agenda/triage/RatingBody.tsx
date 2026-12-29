@@ -9,7 +9,7 @@
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 
-import { EM_DASH, formatAmount, formatDate } from '../../../lib/format'
+import { EM_DASH, formatDate } from '../../../lib/format'
 import { bandForGrade } from '../../../lib/roles'
 import { useStatements } from '../../entities/api'
 import { useAssessments } from '../../entities/rating/assessmentsApi'
@@ -20,7 +20,7 @@ import type { TaskSubjects } from '../api'
 import type { AgendaRow } from '../board'
 import { periodLabel } from '../rowText'
 import { GenericBody } from './GenericBody'
-import { movedChipText, negativeCfoStreak, num, whatMoved } from './figures'
+import { movedChipText, negativeCfoStreak, whatMoved } from './figures'
 import { useExposureFigure } from './hooks'
 import { BodySkeleton, ChipList, FigureStrip, Muted, Section } from './parts'
 import type { Figure } from './parts'
@@ -59,8 +59,7 @@ export function RatingBody(props: { row: AgendaRow; now: Date; subjects: TaskSub
         label: t('agenda.triage.rating.current'),
         value: (
           <>
-            <BandBadge band={bandForGrade(latest.rating_grade)} grade={latest.rating_grade} />
-            <span>{formatAmount(num(latest.rating_score), locale, 1)}</span>
+            <BandBadge band={bandForGrade(latest.rating_grade)} grade={latest.rating_grade} entityId={entityId} />
           </>
         ),
         sub: [

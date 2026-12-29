@@ -31,7 +31,7 @@ import {
 import { useAuth } from '../../auth/AuthContext'
 import { hasRole } from '../../lib/roles'
 import { EM_DASH, formatAmount, formatMoment } from '../../lib/format'
-import { useLatestGrades } from '../entities/api'
+import { useLatestRatings } from '../entities/api'
 import { useLimitRequests } from './api'
 import { byDeadline } from './deadline'
 import { DeadlineCell } from './DeadlineCell'
@@ -45,6 +45,7 @@ import { useValidationLevels, useValidationState } from './validationApi'
 import { levelName } from './levelName'
 import type { QueueRow } from './workbench/types'
 import { SANCTIONS_CELL, SANCTIONS_COLUMN, SanctionsCell, SanctionsColumnHeader } from '../sanctions/components'
+import type { LatestRating } from '../entities/api'
 
 type QueueTab = 'drafts' | 'information' | 'review' | 'escalated' | 'decided' | 'proposals'
 const QUEUE_TABS: readonly QueueTab[] = ['drafts', 'information', 'review', 'escalated', 'decided', 'proposals']
@@ -73,7 +74,7 @@ export function LimitsPage() {
   const canDecide = hasRole(roles, 'credit_underwriter')
 
   const { data: requests, isLoading } = useLimitRequests()
-  const grades = useLatestGrades()
+  const grades = useLatestRatings()
   const queue = useLimitQueue(canDecide)
   const annotated = useMemo(() => queueIndex(queue.data ?? []), [queue.data])
   const [mineOnly, setMineOnly] = useState(false)
@@ -302,7 +303,7 @@ export function LimitsPage() {
                   <DeadlineCell due={r.decision_due_on} decidedOn={r.decided_at ?? r.withdrawn_at} />
                 </td>
                 <td>
-                  <GradeCell grade={grades.data?.get(r.entity_id)} />
+                  <GradeCell rating={grades.data?.get(r.entity_id)} />
                 </td>
                 <td className={SANCTIONS_CELL}>
                   <SanctionsCell entityId={r.entity_id} />
@@ -333,7 +334,7 @@ export function LimitsPage() {
               items={[
                 {
                   label: t('limits.fields.grade'),
-                  value: <GradeCell grade={grades.data?.get(peek.entity_id)} />,
+                  value: <GradeCell rating={grades.data?.get(peek.entity_id)} />,
                 },
                 {
                   label: t('limits.fields.requestedAmount'),
@@ -496,7 +497,7 @@ function AuthorityCell({ row }: { row: QueueRow | undefined }) {
   )
 }
 
-function GradeCell({ grade }: { grade: string | undefined }) {
-  if (!grade) return <span className="text-slate-500">{EM_DASH}</span>
-  return <GradeBadge grade={grade} />
+function GradeCell({ rating }: { rating: LatestRating | undefined }) {
+  if (!rating) return <span className="text-slate-500">{EM_DASH}</span>
+  return <GradeBadge grade={rating.grade} score={rating.score} />
 }

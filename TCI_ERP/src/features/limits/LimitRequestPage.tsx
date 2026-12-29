@@ -32,7 +32,7 @@ import {
   Spinner,
   SectionTitle,
 } from '../../components/ui'
-import { useLatestGrades } from '../entities/api'
+import { useLatestRatings } from '../entities/api'
 import { useAuth } from '../../auth/AuthContext'
 import { bandForGrade, hasRole } from '../../lib/roles'
 import { EM_DASH, formatAmount, formatDate, formatMoment } from '../../lib/format'
@@ -112,8 +112,9 @@ function RequestHeroFigures({
   locale: string
 }) {
   const { t } = useTranslation()
-  const grades = useLatestGrades()
-  const grade = grades.data?.get(request.entity_id)
+  const grades = useLatestRatings()
+  const rating = grades.data?.get(request.entity_id)
+  const grade = rating?.grade
   const age = requestAgeDays(request.submitted_at, new Date().toISOString())
   // Once decided or withdrawn there is no deadline left to keep (0105).
   const due = isOpen(request.status) ? deadlineOn(request.decision_due_on, todayIso()) : null
@@ -136,6 +137,7 @@ function RequestHeroFigures({
         ribbon={grade ? gradeSolid(grade) : undefined}
         label={t('limits.hero.grade')}
         value={grade ?? EM_DASH}
+        unit={rating && rating.score !== null ? t('entities.hero.score', { score: Math.round(rating.score) }) : undefined}
         meta={t('limits.hero.band', { band: t(`limits.bands.${bandForGrade(grade)}`) })}
       />
       <KpiCard

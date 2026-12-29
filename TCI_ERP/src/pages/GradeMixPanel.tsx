@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { gradeSoft, Segmented, Skeleton } from '../components/ui'
-import { useLatestGrades } from '../features/entities/api'
+import { useLatestRatings } from '../features/entities/api'
 import { formatAmount, formatCompact } from '../lib/format'
 import { tci } from '../lib/supabase'
 import { BoardPanel } from './boardPanels'
@@ -16,7 +16,7 @@ import { gradeExposure, gradeMix } from './dashboard'
 export function GradeMixPanel() {
   const { t, i18n } = useTranslation()
   const locale = i18n.language
-  const grades = useLatestGrades()
+  const grades = useLatestRatings()
   const [measure, setMeasure] = useState<'count' | 'exposure'>('count')
   const exposures = useQuery({
     queryKey: ['dashboard', 'exposure-by-buyer'],
@@ -26,9 +26,10 @@ export function GradeMixPanel() {
       return (data ?? []) as { entity_id: string; exposure_uzs: number | string | null }[]
     },
   })
-  const mix = gradeMix(grades.data?.values() ?? [])
+  const inForce = new Map([...(grades.data ?? [])].map(([id, r]) => [id, r.grade]))
+  const mix = gradeMix(inForce.values())
   const total = mix.reduce((sum, row) => sum + row.count, 0)
-  const exposure = gradeExposure(grades.data ?? new Map<string, string>(), exposures.data ?? [])
+  const exposure = gradeExposure(inForce, exposures.data ?? [])
   const rows = mix.map((row, i) => ({ ...row, amount: exposure.rows[i]?.amount ?? 0 }))
   const valueOf = (row: (typeof rows)[number]) => (measure === 'count' ? row.count : row.amount)
   const max = Math.max(1, ...rows.map(valueOf))

@@ -58,7 +58,7 @@ export function RegisterView() {
                   <Truncate text={countryName(r.buyer_country)} className="max-w-none text-caption text-slate-500" />
                 </td>
                 <td>
-                  <GradeBadge grade={r.grade} size="sm" />
+                  <GradeBadge grade={r.grade} score={r.grade_score === null ? null : Number(r.grade_score)} size="sm" />
                 </td>
                 <td className="text-slate-600">{r.engine_grade ?? EM_DASH}</td>
                 <td>{t(`ratings.sources.${r.group_capped ? 'group' : r.source}`)}</td>
