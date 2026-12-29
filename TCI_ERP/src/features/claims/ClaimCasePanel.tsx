@@ -7,8 +7,10 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Badge, Button, Callout, Card, Meter, SectionTitle } from '../../components/ui'
+import { todayIso } from '../../components/ui/dateEntry'
 import { formatAmount, formatDate } from '../../lib/format'
 import type { UserRole } from '../../lib/roles'
+import { useClaimPayee } from '../parties/api'
 import { ClaimActionModal } from './ClaimActionModal'
 import { PaymentModal } from './ClaimMoneyModals'
 import { useClaimPosition } from './api'
@@ -53,6 +55,7 @@ export function ClaimCasePanel({
   const others = moves.filter((m) => m !== primary).sort((a, b) => Number(isDestructive(a)) - Number(isDestructive(b)))
 
   const approved = Number(position?.approved_indemnity ?? 0)
+  const { data: due } = useClaimPayee(claim.id, todayIso())
   const paid = Number(position?.paid_total ?? 0)
   const owed = Number(position?.outstanding_indemnity ?? 0)
   const settling = frozen !== null && approved > 0
@@ -109,6 +112,9 @@ export function ClaimCasePanel({
             figure={t('claims.money.paidOf', { paid: formatAmount(paid, locale), approved: money(approved) })}
             note={owed > 0 ? t('claims.money.rest', { amount: money(owed) }) : t('claims.money.allPaid')}
           />
+          {due?.payee_name && owed > 0 && (
+            <p className="mt-2 text-small text-slate-700">{t('claims.payee.to', { name: due.payee_name })}</p>
+          )}
         </div>
       )}
 

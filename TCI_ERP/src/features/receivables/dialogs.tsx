@@ -3,25 +3,21 @@
 
 import { CalendarClock, FilePlus2, Handshake, Undo2, WalletCards } from 'lucide-react'
 import { useState } from 'react'
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
   AmountInput,
-  Button,
-  Callout,
   ChoiceCards,
   Chips,
   DateInput,
   Field,
   FieldGroup,
   Input,
-  Modal,
   Textarea,
+  WriteDialog,
 } from '../../components/ui'
 import { todayIso } from '../../components/ui/dateEntry'
 import { formatAmount, formatDate } from '../../lib/format'
-import { refusalOr } from '../../lib/optimistic'
 import {
   useAnswerStatement,
   useBillAdditional,
@@ -37,76 +33,6 @@ const inDays = (days: number) => {
   const d = new Date(`${todayIso()}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + days)
   return d.toISOString().slice(0, 10)
-}
-
-/** The frame they share: what is asked, one outcome, one refusal. */
-function WriteDialog({
-  icon,
-  title,
-  description,
-  submit,
-  danger = false,
-  ready,
-  unsaved,
-  write,
-  onClose,
-  children,
-}: {
-  icon: ReactNode
-  title: string
-  description?: string
-  submit: string
-  danger?: boolean
-  ready: boolean
-  unsaved: boolean
-  write: () => Promise<unknown>
-  onClose: () => void
-  children: ReactNode
-}) {
-  const { t } = useTranslation()
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const send = async () => {
-    setError(null)
-    setBusy(true)
-    try {
-      await write()
-      onClose()
-    } catch (failure) {
-      setError(refusalOr(failure, 'common.saveFailed'))
-      setBusy(false)
-    }
-  }
-  return (
-    <Modal
-      open
-      size="form"
-      tone={danger ? 'danger' : undefined}
-      icon={icon}
-      title={title}
-      description={description}
-      unsaved={unsaved}
-      onClose={onClose}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button
-            variant={danger ? 'danger' : 'primary'}
-            onClick={() => void send()}
-            loading={busy}
-            disabled={!ready}
-          >
-            {submit}
-          </Button>
-        </>
-      }
-    >
-      {error && <Callout tone="neg" title={t(error)} />}
-      {children}
-    </Modal>
-  )
 }
 
 export function BillAdditionalDialog({

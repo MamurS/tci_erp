@@ -15,6 +15,8 @@ Da’vo tan olindi — to‘lash vaqti keldi; yoki bayerdan summa undirildi.
 2. Undirish: olingan summani va undirish xarajatlarini kiriting.
 3. Tizim taqsimlaydi: avval xarajatlar, qolgani — har bir tomon ko‘targan zararga mutanosib: sug‘urtalovchi — to‘langan tovon, sug‘urtalanuvchi — qarzning qolgan qismi (qoplanmagan hisob-fakturalar, o‘z ulushi, NQL, franshizalar).
 
+Oluvchini tizim ko‘rsatadi: polisda naf oluvchi bank belgilangan bo‘lsa, pul unga boradi. O‘rniga sug‘urtalanuvchiga to‘lash mumkin, lekin sababini yozish kerak.
+
 ## Natija
 
 Har bir summaning taqsimoti qanday bo‘lsa, shunday saqlanadi va orqaga qarab qayta hisoblanmaydi.

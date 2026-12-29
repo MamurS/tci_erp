@@ -15,6 +15,8 @@ export const MOVEMENT_KINDS = [
   'recovery_costs',
   'recovery_share',
   'reinsurance',
+  'broker_commission',
+  'broker_payment',
 ] as const
 export type MovementKind = (typeof MOVEMENT_KINDS)[number]
 

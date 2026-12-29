@@ -10,7 +10,7 @@ import { actsAs } from '../../lib/roleGrouping'
 import type { UserRole } from '../../lib/roles'
 import type { DerivedStatus } from '../policies/premium'
 
-export const RECEIVABLE_VIEWS = ['debtors', 'bills', 'additional', 'statements', 'payments', 'accounting'] as const
+export const RECEIVABLE_VIEWS = ['debtors', 'bills', 'additional', 'statements', 'brokers', 'payments', 'accounting'] as const
 export type ReceivableView = (typeof RECEIVABLE_VIEWS)[number]
 
 /** Bank statements and the accounting movements are commercial underwriting's

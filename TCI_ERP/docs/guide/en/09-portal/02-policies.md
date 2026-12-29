@@ -12,6 +12,8 @@ order: 2
 
 {{ui:portal.nav.policies}}: your policies, their status, period and terms — the insured percentage, the non-qualifying loss threshold, deductibles, the maximum payment terms, the discretionary limit.
 
+If the policy names a beneficiary bank or a broker, they stand under the terms. Claims are then paid to the bank.
+
 {{ui:portal.nav.limits}}: the limits on your buyers — amount, payment terms, conditions, validity, and the history of earlier limits. A new decision appears here once the insurer has finished with it; a reduction or revocation at once.
 
 Until a buyer has a limit, sales to them are covered only up to the policy's discretionary limit.

@@ -11,6 +11,28 @@
  */
 
 export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] = [
+  // beneficiaries and brokers (0138)
+  { fragment: 'payee_policy:', key: 'parties.errors.payeePolicy' },
+  { fragment: 'payee_reference:', key: 'parties.errors.payeeReference' },
+  { fragment: 'payee_self:', key: 'parties.errors.payeeSelf' },
+  { fragment: 'party_not_found:', key: 'parties.errors.notFound' },
+  { fragment: 'party_sanctioned:', key: 'parties.errors.sanctioned' },
+  { fragment: 'party_screening_pending:', key: 'parties.errors.screening' },
+  { fragment: 'payee_overlap:', key: 'parties.errors.payeeOverlap' },
+  { fragment: 'payee_ended:', key: 'parties.errors.payeeEnded' },
+  { fragment: 'payee_end_reason:', key: 'parties.errors.payeeEndReason' },
+  { fragment: 'payee_end_day:', key: 'parties.errors.payeeEndDay' },
+  { fragment: 'broker_closed:', key: 'parties.errors.brokerClosed' },
+  { fragment: 'broker_none:', key: 'parties.errors.brokerNone' },
+  { fragment: 'broker_self:', key: 'parties.errors.brokerSelf' },
+  { fragment: 'broker_commission:', key: 'parties.errors.brokerCommission' },
+  { fragment: 'broker_from_required:', key: 'parties.errors.brokerFromRequired' },
+  { fragment: 'broker_from:', key: 'parties.errors.brokerFrom' },
+  { fragment: 'broker_payment:', key: 'parties.errors.brokerPayment' },
+  { fragment: 'broker_over_balance:', key: 'parties.errors.brokerOverBalance' },
+  { fragment: 'broker_reversed:', key: 'parties.errors.brokerReversed' },
+  { fragment: 'broker_reverse_reason:', key: 'parties.errors.brokerReverseReason' },
+  { fragment: 'party_rows_final:', key: 'parties.errors.final' },
   // reinsurance (0109)
   { fragment: 'treaty_lines_malformed', key: 'reinsurance.errors.linesMalformed' },
   { fragment: 'treaty_terms_missing', key: 'reinsurance.errors.termsMissing' },

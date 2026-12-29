@@ -14,6 +14,7 @@ import {
   Panel,
   Spinner,
   Table,
+  Truncate,
 } from '../../components/ui'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import {
@@ -93,10 +94,11 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
             {(payments ?? []).length === 0 ? (
               <p className="py-2 text-small text-slate-500">{t('claims.money.noPayments')}</p>
             ) : (
-              <Table dense columns={[COL.date, COL.fill, COL.money]}>
+              <Table dense columns={[COL.date, COL.fill, COL.fill, COL.money]}>
                 <thead>
                   <tr>
                     <th>{t('claims.fields.paidAt')}</th>
+                    <th>{t('claims.payee.column')}</th>
                     <th>{t('claims.fields.reference')}</th>
                     <th className="num">{t('claims.fields.amount')}</th>
                   </tr>
@@ -105,6 +107,12 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
                   {(payments ?? []).map((p) => (
                     <tr key={p.id}>
                       <td className="whitespace-nowrap">{formatDate(p.paid_at, locale)}</td>
+                      <td>
+                        <Truncate text={p.payee?.name ?? t('claims.payee.holder')} className="max-w-none text-slate-800" />
+                        {p.payee_reason && (
+                          <span className="block text-caption whitespace-normal text-slate-500">{p.payee_reason}</span>
+                        )}
+                      </td>
                       <td className="text-slate-600">{p.reference ?? EM_DASH}</td>
                       <td className="num">
                         {formatAmount(Number(p.amount), locale)} {p.currency_code}

@@ -6,9 +6,10 @@ import M34 from '../../../supabase/migrations/0034_indemnity_recoveries.sql?raw'
 import M35 from '../../../supabase/migrations/0035_claim_documents.sql?raw'
 import M36 from '../../../supabase/migrations/0036_claims_agenda_portal.sql?raw'
 import M37 from '../../../supabase/migrations/0037_nql_threshold.sql?raw'
+import M138 from '../../../supabase/migrations/0138_payees_and_brokers.sql?raw'
 import { CLAIM_REFUSALS, claimErrorKey } from './errors'
 
-const ALL = [M32, M33, M34, M35, M36, M37].join('\n')
+const ALL = [M32, M33, M34, M35, M36, M37, M138].join('\n')
 
 describe('claim refusal mapping — contract with 0032-0036', () => {
   it('maps only refusals the database actually raises', () => {

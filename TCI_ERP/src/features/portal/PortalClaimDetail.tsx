@@ -184,6 +184,7 @@ export function PortalClaimDetail({ claim }: { claim: ClientClaim }) {
               <span className="num font-semibold">
                 {formatAmount(Number(p.amount), locale)} {p.currency_code}
               </span>
+              {p.payee_name && <span className="text-slate-600"> · {t('portal.claims.paidTo', { name: p.payee_name })}</span>}
             </p>
           ))}
           {(recoveries ?? []).length > 0 && (

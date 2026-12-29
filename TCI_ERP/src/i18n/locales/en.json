@@ -1838,7 +1838,8 @@
       "terms": "Terms",
       "claims": "Claims",
       "contract": "Contract",
-      "endorsements": "Endorsements"
+      "endorsements": "Endorsements",
+      "parties": "Parties"
     },
     "views": {
       "registry": "Policy register",
@@ -3098,7 +3099,9 @@
       "policyholder": "Policyholder",
       "buyer": "Buyer",
       "prospect": "Prospect",
-      "none": "prospect"
+      "none": "prospect",
+      "broker": "Broker",
+      "beneficiary": "Beneficiary"
     },
     "regExists": "This company is already in the registry: {{name}}.",
     "openEntity": "Open it",
@@ -5329,7 +5332,8 @@
         "title": "How a claim starts",
         "body": "First report the buyer's unpaid invoice under Overdue accounts. When the policy's waiting period has run, the overdue account appears on this page and you can file the claim.",
         "action": "Go to Overdue accounts"
-      }
+      },
+      "paidTo": "paid to {{name}}"
     },
     "hero": {
       "inForce": "Active policies",
@@ -6384,7 +6388,7 @@
       "emptyTitle": "Nothing has moved yet",
       "emptyHint": "Payments appear here once the claim is approved.",
       "insurerNetHint": "Indemnity paid less the insurer’s share of recoveries.",
-      "paymentsHint": "Indemnity paid to the policyholder, capped by the approved amount.",
+      "paymentsHint": "Claim payments made, capped by the approved amount.",
       "grossLessCosts": "{{gross}} received less {{costs}} costs",
       "paymentRequiredHint": "Enter the amount paid and the payment date.",
       "recoveryRequiredHint": "Enter the gross amount recovered and the date it arrived.",
@@ -6613,7 +6617,16 @@
       "paid": "Recover from the buyer",
       "declined": "Close"
     },
-    "stepper": "Claims in progress"
+    "stepper": "Claims in progress",
+    "payee": {
+      "column": "Paid to",
+      "holder": "Policyholder",
+      "bankHint": "Beneficiary: {{reference}}",
+      "holderHint": "Only with a reason",
+      "to": "Paid to {{name}}",
+      "blocked": "This bank cannot be paid: it is under sanctions, or a match is not reviewed yet.",
+      "reason": "Why the policyholder is paid and not the bank"
+    }
   },
   "groups": {
     "ultimateParent": "Ultimate parent",
@@ -9014,7 +9027,8 @@
       "reserves": "Reserves",
       "tariff": "Pricing",
       "receivables": "Premium accounts",
-      "debt": "Buyers’ debt"
+      "debt": "Buyers’ debt",
+      "parties": "Banks and brokers"
     },
     "admin": {
       "title": "Demo data",
@@ -10071,7 +10085,8 @@
       "additional": "Additional premium",
       "statements": "Statements",
       "payments": "Bank statements",
-      "accounting": "For accounting"
+      "accounting": "For accounting",
+      "brokers": "Brokers"
     },
     "figures": {
       "owed": "Premium owed",
@@ -10308,7 +10323,9 @@
         "recovery": "Recovery received",
         "recovery_costs": "Recovery costs",
         "recovery_share": "Policyholder’s share",
-        "reinsurance": "Reinsurance"
+        "reinsurance": "Reinsurance",
+        "broker_commission": "Commission earned",
+        "broker_payment": "Commission paid"
       },
       "columns": {
         "date": "Date",
@@ -10539,5 +10556,133 @@
     },
     "grew": "Up since last time by",
     "fell": "Down since last time by"
+  },
+  "parties": {
+    "note": "Note",
+    "reason": "Reason",
+    "validFrom": "Holds from",
+    "lastDay": "Last day",
+    "holds": "Period",
+    "since": "from {{date}}",
+    "until": "until {{date}}",
+    "fromStart": "From the start of the policy",
+    "former": "Earlier",
+    "states": {
+      "live": "In place",
+      "coming": "Not started yet",
+      "ended": "Ended"
+    },
+    "portal": {
+      "payee": "Beneficiary"
+    },
+    "payee": {
+      "title": "Beneficiary",
+      "explain": "A bank or another company that receives claim payments instead of the policyholder.",
+      "none": "None named: claims are paid to the policyholder.",
+      "add": "Name a beneficiary",
+      "addMore": "Add",
+      "submit": "Name beneficiary",
+      "who": "Bank or company",
+      "whoHint": "The company is checked against the sanctions lists first",
+      "scope": "Which sales",
+      "all": "Whole policy",
+      "allHint": "Every buyer, new ones included",
+      "some": "Certain buyers",
+      "someHint": "Only sales to the buyers you name",
+      "buyers": "Buyers",
+      "addBuyer": "Add a buyer",
+      "removeBuyer": "Remove {{name}}",
+      "reference": "Assignment document",
+      "signedOn": "Document date",
+      "end": "End",
+      "endSubmit": "End beneficiary",
+      "endHint": "After the last day claims are paid to the policyholder again. The record stays in the history.",
+      "onCard": "Policies whose claims are paid to this company"
+    },
+    "broker": {
+      "title": "Broker",
+      "explain": "The intermediary who brought the policyholder. Commission is earned on premium received.",
+      "none": "No broker named.",
+      "add": "Name a broker",
+      "change": "Change",
+      "remove": "Remove broker",
+      "removeSubmit": "Remove broker",
+      "submit": "Save broker",
+      "hint": "Commission is earned on every premium payment received",
+      "who": "Broker",
+      "commission": "Commission",
+      "commissionHint": "Per cent of the premium received, at most {{max}}%",
+      "agreement": "Brokerage agreement",
+      "premium": "Premium received",
+      "earned": "Commission earned",
+      "from": "The change holds from",
+      "fromHint": "Required once premium was received: the earlier commission stays with the earlier period",
+      "onCard": "Policies this broker brought",
+      "changeTitle": "Change broker"
+    },
+    "pay": {
+      "open": "Record payment",
+      "title": "Commission paid to the broker",
+      "submit": "Record payment",
+      "amount": "Amount",
+      "most": "{{amount}} is due",
+      "paidOn": "Paid on",
+      "reference": "Payment document"
+    },
+    "reverse": {
+      "open": "Reverse",
+      "title": "Reverse the payment to the broker",
+      "submit": "Reverse payment",
+      "hint": "The payment stays in the history and the amount is due again.",
+      "mark": "Reversal",
+      "reversed": "Reversed"
+    },
+    "accounts": {
+      "hint": "Commission is earned when the premium is received. Open a row to see how it adds up.",
+      "empty": "No commission yet",
+      "emptyHint": "Name the broker on a submission or on the policy’s Parties tab.",
+      "due": "Due to brokers",
+      "brokers": "Brokers",
+      "name": "Broker",
+      "taxId": "Registration number",
+      "currency": "Currency",
+      "policies": "Policies",
+      "policy": "Policy",
+      "premium": "Premium",
+      "commission": "Earned",
+      "paid": "Paid",
+      "balance": "Due",
+      "owesUs": "The broker owes us",
+      "lines": "Payments it was earned on",
+      "noLines": "No premium received yet.",
+      "payments": "Payments to the broker",
+      "noPayments": "No payments yet.",
+      "openCard": "Company card"
+    },
+    "errors": {
+      "payeePolicy": "The policy is annulled and pays no claims.",
+      "payeeReference": "Name the assignment document and the day it holds from.",
+      "payeeSelf": "The beneficiary cannot be the policyholder or a buyer.",
+      "notFound": "Choose a company from the registry.",
+      "sanctioned": "This company is under sanctions.",
+      "screening": "A possible sanctions match on this company is waiting for a credit analyst’s review.",
+      "payeeOverlap": "Another beneficiary already holds for these sales. End it first.",
+      "payeeEnded": "This record has already ended.",
+      "payeeEndReason": "Say on what ground the bank gives up its right to the claim payment.",
+      "payeeEndDay": "The last day cannot be before the first.",
+      "claimPayeeUnknown": "Only the policyholder or its beneficiary can be paid.",
+      "claimPayeeReason": "A beneficiary is named. Say why the policyholder is paid.",
+      "brokerClosed": "This submission or policy is closed.",
+      "brokerNone": "No broker is named.",
+      "brokerSelf": "The policyholder cannot be its own broker.",
+      "brokerCommission": "Commission is between 0 and 50%.",
+      "brokerFrom": "The change must start after the previous broker began.",
+      "brokerFromRequired": "Premium was already received. Name the day the change starts.",
+      "brokerPayment": "Enter the amount, a day no later than today and the payment document.",
+      "brokerOverBalance": "This is more than the broker is due.",
+      "brokerReversed": "This payment was already reversed.",
+      "brokerReverseReason": "Say why.",
+      "final": "This record is closed and does not change."
+    }
   }
 }

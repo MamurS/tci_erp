@@ -43,6 +43,7 @@ import { RenewalPanel } from './renewal/RenewalPanel'
 import { PolicyNow } from './PolicyNow'
 import { TermsSummary } from './terms/TermsSummary'
 import { PolicyPremiumTab } from './PolicyPremiumTab'
+import { PartiesTab } from '../parties/PartiesTab'
 import { TariffCard } from '../tariff/TariffCard'
 import { ConcentrationPanel } from '../risk/integrationConcentration'
 import { useAuth } from '../../auth/AuthContext'
@@ -131,7 +132,7 @@ export function PolicyDetailPage() {
 // straight to it (?tab=premium) because an instalment has no page of its own.
 // ---------------------------------------------------------------------------
 
-const TAB_KEYS = ['endorsements', 'premium', 'claims', 'contract'] as const
+const TAB_KEYS = ['endorsements', 'premium', 'claims', 'parties', 'contract'] as const
 
 function PolicyBody({
   policy,
@@ -154,6 +155,7 @@ function PolicyBody({
     { key: 'endorsements', label: t('policies.tabs.endorsements') },
     { key: 'premium', label: t('policies.tabs.premium') },
     { key: 'claims', label: t('policies.tabs.claims') },
+    { key: 'parties', label: t('policies.tabs.parties') },
     { key: 'contract', label: t('policies.tabs.contract') },
   ]
 
@@ -181,6 +183,8 @@ function PolicyBody({
           countryCode={policy.legal_entities?.country_code ?? null}
           product={policy.product_structure}
         />
+      ) : active === 'parties' ? (
+        <PartiesTab policy={policy} />
       ) : active === 'claims' ? (
         <ClaimsSection policyId={policyId} />
       ) : active === 'premium' ? (

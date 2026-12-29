@@ -156,7 +156,7 @@ export function useClaimPayments(claimId: string | undefined) {
     queryFn: async (): Promise<ClaimPayment[]> => {
       const { data, error } = await tci()
         .from('claim_payments')
-        .select('*')
+        .select('*, payee:legal_entities!claim_payments_payee_entity_id_fkey(name)')
         .eq('claim_id', claimId!)
         .order('paid_at', { ascending: true })
       if (error) throw error
@@ -443,12 +443,16 @@ export function useRecordPayment() {
       amount: number
       paid_at: string
       reference?: string | null
+      payee_id: string | null
+      payee_reason: string | null
     }) => {
-      const { error } = await tci().rpc('record_claim_payment', {
+      const { error } = await tci().rpc('pay_claim', {
         p_claim_id: input.claim_id,
         p_amount: input.amount,
         p_paid_at: input.paid_at,
         p_reference: input.reference ?? null,
+        p_payee_id: input.payee_id,
+        p_payee_reason: input.payee_reason,
       })
       if (error) throw error
     },
