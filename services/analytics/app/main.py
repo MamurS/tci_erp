@@ -1,10 +1,10 @@
 """TCI ERP analytics service: credit rating, credit limit, user provisioning.
 
-Publicly deployed from Phase 3d (see README "Deployment"). The rating and
-limit endpoints have no database access - the frontend supplies statement
-data in the request and persists results to Supabase. The /users endpoints DO
-reach Supabase, with the service_role key, because creating auth users cannot
-be done from the browser; that key never leaves this process.
+Publicly deployed from Phase 3d (see README "Deployment"). A company's rating is
+calculated and STORED here (/rate): the database composes the figures, the
+browser only names the statement. The /users endpoints reach Supabase with the
+service_role key too, because creating auth users cannot be done from the
+browser; that key never leaves this process.
 
 Everything about being reachable from the internet lives in app/hardening.py
 and app/settings.py: the CORS allowlist, the body cap, the request deadline,
@@ -20,22 +20,13 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from credit_engine import CompanyFinancials
 from credit_engine import __version__ as engine_version
-from credit_engine.limits import calculate_limit, limit_score
-from credit_engine.ratios import build_ratio_reports, comparable_history
-from credit_engine.risk_context import (
-    GradeAdjustment,
-    adjust_grade,
-    apply_risk_context,
-    effective_score,
-)
-from credit_engine.scoring.calculator import FactorInputs, calculate_rating
-from credit_engine.scoring.tables import GRADE_BANDS, grade_for
+from credit_engine.scoring.tables import GRADE_BANDS
 
-from app.adapter import build_company
+from app.compute import compute_limit, compute_rating
 from app.fx import router as fx_router
 from app.mail import router as mail_router
+from app.rate import router as rate_router
 from app.registry import router as registry_router
 from app.hardening import (
     AccessLogMiddleware,
@@ -51,9 +42,6 @@ from app.schemas import (
     CreditLimitRequest,
     CreditLimitResponse,
     HealthResponse,
-    LimitModelTrace,
-    RatingAdjustment,
-    RatingComponent,
     RatingResponse,
     StatementPayload,
 )
@@ -111,24 +99,11 @@ async def unhandled_exception(request: Request, exc: Exception) -> JSONResponse:
 app.include_router(fx_router)
 # Official company registries (GLEIF, Companies House) — app/registry.py.
 app.include_router(mail_router)
+# The rating of a company we hold: read and stored by the database — app/rate.py.
+app.include_router(rate_router)
 app.include_router(registry_router)
 # User provisioning. Holds the service_role key - see app/users.py.
 app.include_router(users_router)
-
-
-def _factor_inputs(
-    payload: StatementPayload,
-) -> tuple[FactorInputs, list[str], CompanyFinancials]:
-    company, warnings = build_company(payload)
-    reports = build_ratio_reports(company)
-    latest = reports[-1]
-    inputs = FactorInputs(
-        ratios=latest.ratios,
-        dynamics=latest.dynamics,
-        age_years=company.age_years,
-        exchange_rate_usd=company.exchange_rate_usd,
-    )
-    return inputs, warnings, company
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -138,91 +113,14 @@ def health() -> HealthResponse:
 
 @app.post("/rating", response_model=RatingResponse, dependencies=[Depends(throttle_compute)])
 def rating(payload: StatementPayload) -> RatingResponse:
-    inputs, adapter_warnings, company = _factor_inputs(payload)
-    result = calculate_rating(company, inputs)
-    if payload.risk_context is not None:
-        result = apply_risk_context(result, payload.risk_context)
-
-    return RatingResponse(
-        score=result.score,
-        grade=result.grade,
-        grade_label_key=result.grade_label_key,
-        data_coverage=result.data_coverage,
-        components=[
-            RatingComponent(
-                factor=f.factor,
-                value=f.value,
-                score=f.score,
-                weight=f.weight,
-                status=str(f.status),
-                band=f.band_label,
-            )
-            for f in result.factors
-        ],
-        adjustments=[
-            RatingAdjustment(
-                code=a.code,
-                detail=a.detail,
-                rating_before=round(a.rating_before, 1),
-                rating_after=round(a.rating_after, 1),
-            )
-            for a in result.adjustments
-        ],
-        warnings=[*adapter_warnings, *result.warnings],
-        engine_version=engine_version,
-        base_grade=result.base_grade,
-        effective_score=result.effective_score,
-        risk_context=result.risk_context,
-        risk_adjustments=result.risk_adjustments,
-    )
+    """A calculation on figures the caller sends. Stores nothing: a rating of a
+    company in the database is /rate's (app/rate.py)."""
+    return compute_rating(payload)
 
 
 @app.post("/credit-limit", response_model=CreditLimitResponse, dependencies=[Depends(throttle_compute)])
 def credit_limit(payload: CreditLimitRequest) -> CreditLimitResponse:
-    inputs, _, company = _factor_inputs(payload)
-
-    # The limit follows the grade IN FORCE: with a risk context the score is
-    # placed in the adjusted grade's band first (credit_engine.risk_context).
-    score = effective = payload.rating_score
-    base_grade: str | None = None
-    adjustment: GradeAdjustment | None = None
-    if payload.risk_context is not None:
-        base_grade = grade_for(payload.rating_score).code
-        adjustment = adjust_grade(base_grade, payload.risk_context)
-        effective = effective_score(payload.rating_score, base_grade, adjustment.grade)
-        score = limit_score(payload.rating_score, effective)
-
-    result = calculate_limit(
-        score,
-        inputs.ratios,
-        payload.currency,
-        company.exchange_rate_usd,
-        history=comparable_history(company, build_ratio_reports(company)),
-        facts=payload.limit_facts,
-    )
-    return CreditLimitResponse(
-        suggested_limit=result.recommended_limit,
-        currency=result.currency,
-        model_used=result.model_used,
-        trace=[
-            LimitModelTrace(
-                model=m.model,
-                limit=m.limit,
-                components=m.components,
-                reasons=m.reasons,
-            )
-            for m in result.models
-        ],
-        reasons=result.reasons,
-        reductions=result.reductions,
-        reduction_factor=result.reduction_factor,
-        engine_version=engine_version,
-        base_grade=base_grade,
-        grade=adjustment.grade if adjustment else None,
-        effective_score=effective if adjustment else None,
-        risk_context=payload.risk_context,
-        risk_adjustments=adjustment.lines if adjustment else None,
-    )
+    return compute_limit(payload)
 
 
 @app.get("/grade-scale", response_model=list[GradeBandOut])

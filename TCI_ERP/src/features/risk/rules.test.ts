@@ -13,7 +13,6 @@ import {
   concentrationWarns,
   countryKey,
   decisionWarnings,
-  engineRiskContext,
   factorsComplete,
   importStale,
   isStale,
@@ -158,30 +157,5 @@ describe('staleness', () => {
     const all = Object.fromEntries(SECTOR_FACTORS.map((k) => [k, { score: 'neutral' }]))
     expect(factorsComplete(all)).toBe(true)
     expect(factorsComplete({ ...all, demand: { score: null } })).toBe(false)
-  })
-})
-
-describe('the engine risk context', () => {
-  const ctx = { sector_grade: 'D' as const, country_category: 6, country_source: 'oecd' as const, internal_category: null }
-
-  it('sends the sector and, once a list exists, the country with the admin table', () => {
-    const out = engineRiskContext(ctx, DEFAULT_ADJUSTMENTS, true)
-    expect(out.sector_grade).toBe('D')
-    expect(out.adjustments.sector.D).toEqual({ notch: -2, cap_grade: null })
-    expect(out.country_classified).toBe(true)
-    expect(out.adjustments.country['6']).toEqual({ notch: 0, cap_grade: 'C1' })
-  })
-
-  it('keeps the country silent before any list, as the cover matrix does', () => {
-    const out = engineRiskContext({ ...ctx, country_category: null, country_source: null }, DEFAULT_ADJUSTMENTS, false)
-    expect(out.country_classified).toBe(false)
-    expect(out.country_category).toBeNull()
-    expect(out.adjustments.country).toEqual({})
-  })
-
-  it('a not classified country is not category 0', () => {
-    const out = engineRiskContext({ ...ctx, country_category: null, country_source: null }, DEFAULT_ADJUSTMENTS, true)
-    expect(out.country_classified).toBe(false)
-    expect(out.adjustments.country.unclassified).toBeDefined()
   })
 })

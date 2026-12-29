@@ -1639,6 +1639,11 @@ itself.
   applied 2026-12-29 AT MERGE** (ledger texts md5-identical to the files;
   functions, policies, triggers and grants identical to a local replay before and
   after; smoke with role impersonation and a forced rollback, counts unchanged)
+- [x] The rating written by the service (migration 0152, owner 2026-12-29): the
+  browser names a statement; the database composes the figures, the service
+  calculates and stores. See **Stored rating rules** below.
+  `tests/db/rating_by_the_service.sql`, `services/analytics/tests/test_rate.py`,
+  `e2e/shell/recommended-limit.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4210,6 +4215,25 @@ of one browser. During the warning only its button counts.
 **The lower of the two holds** (`idle_limit_minutes`): lowering the maximum binds
 everybody at once, their own choice is kept. The times are `idle_logout_choices()`,
 mirrored by `IDLE_CHOICES`. Clients are under the same rule.
+
+### Stored rating rules (migration 0152)
+
+**A «calculated» rating is the engine's answer to what the database holds.**
+`POST /rate {statement_id}` asks `rating_inputs` with the PERSON's token (they must
+rate, in their data world), calculates, and calls `record_engine_rating` with the
+service key: the inputs are composed again, refused if anything changed
+(`rating_inputs_changed`), and those are the snapshot. Nobody, the service key
+included, inserts into `credit_assessments`; functions do. A new input of the engine
+goes into `rating_inputs_internal`, never into the browser.
+
+**No rate, no rating**: a missing rate of the statement's day is taken from the
+Central Bank once, else refused. The engine's written-in rates are never reached.
+
+**The free zone is read twice**: `tci.is_free_zone` for the calculation, `isFreeZone`
+for the dossier, held together by `limitFacts.test.ts`.
+
+**A site on another Supabase project needs its own service**: the canonical one does
+not know its tokens, so the demo site cannot calculate.
 
 ### Direct write rules (migration 0151)
 

@@ -101,19 +101,3 @@ export function useFxRates(needs: RateNeed[]) {
     },
   })
 }
-
-/** USD rate for a statement currency at a date, from resolved rates.
- * Returns units of statement currency per 1 USD (engine convention). */
-export function usdRateFor(
-  currencyCode: string,
-  date: string,
-  rates: Record<string, number> | undefined,
-): number | null {
-  if (currencyCode === 'USD') return 1
-  const usdToUzs = rates?.[rateKey('USD', date)]
-  if (!usdToUzs) return null
-  if (currencyCode === 'UZS') return usdToUzs
-  const ccyToUzs = rates?.[rateKey(currencyCode, date)]
-  if (!ccyToUzs) return null
-  return usdToUzs / ccyToUzs
-}

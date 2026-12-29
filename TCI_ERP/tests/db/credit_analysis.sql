@@ -82,9 +82,9 @@ begin
 end $$;
 grant execute on function pg_temp.owner() to authenticated;
 
--- The rating the caller calculates (as the API would insert it). Each its own
+-- The rating the caller calculates (written by a function: 0152). Each its own
 -- moment: in one transaction now() would tie them all.
-create function pg_temp.rate(p_grade text) returns uuid language plpgsql as $$
+create function pg_temp.rate(p_grade text) returns uuid language plpgsql security definer as $$
 declare v_id uuid;
 begin
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
@@ -137,7 +137,7 @@ begin
   if tci.has_capability('rate') or tci.has_capability('confirm_rating') or not tci.has_capability('decide') then
     raise exception 'credit_analysis: a credit underwriter''s capabilities are wrong';
   end if;
-  perform pg_temp.refused('select pg_temp.rate(''B1'')', '42501', 'a rating by credit underwriting');
+  perform pg_temp.refused('select tci.rating_inputs(''99999999-0000-4000-8000-0000000069d1'')', '42501', 'a rating by credit underwriting', 'rating_not_allowed');
   perform pg_temp.act(c_analyst);
   if not tci.has_capability('rate') or tci.has_capability('decide') then
     raise exception 'credit_analysis: an analyst''s capabilities are wrong';
@@ -245,7 +245,7 @@ begin
   if tci.has_capability('rate') or tci.has_capability('confirm_rating') or not tci.has_capability('decide') then
     raise exception 'credit_analysis: a credit underwriter''s capabilities are wrong in separate mode';
   end if;
-  perform pg_temp.refused('select pg_temp.rate(''B1'')', '42501', 'a separate-mode rating by credit underwriting');
+  perform pg_temp.refused('select tci.rating_inputs(''99999999-0000-4000-8000-0000000069d1'')', '42501', 'a separate-mode rating by credit underwriting', 'rating_not_allowed');
   perform pg_temp.refused(format('select tci.confirm_rating(%L)', v_a2), '42501', 'a separate-mode confirmation by credit',
                           'rating_confirm_not_allowed');
   perform pg_temp.act(c_analyst);

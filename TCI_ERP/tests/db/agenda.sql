@@ -265,6 +265,7 @@ begin
   insert into tci.user_roles (user_id, role) values ('99999999-0000-4000-8000-0000000003b1', 'credit_analyst');
   update tci.workflow_settings set role_grouping = 'credit' where id;
   perform pg_temp.act('99999999-0000-4000-8000-0000000003b1');
+  perform set_config('role', 'postgres', true);  -- a function writes it (0152)
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version)
   values ('99999999-0000-4000-8000-0000000003e2', '99999999-0000-4000-8000-000000000322', 28, 'A2', 1, 'UZS', '{}', '{}', 't');

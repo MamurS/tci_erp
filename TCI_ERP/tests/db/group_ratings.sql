@@ -79,7 +79,7 @@ end $$;
 grant execute on function pg_temp.owner() to authenticated;
 
 -- An engine rating of a buyer, calculated by the signed-in user.
-create function pg_temp.rate(p_entity uuid, p_statement uuid, p_grade text) returns uuid language plpgsql as $$
+create function pg_temp.rate(p_entity uuid, p_statement uuid, p_grade text) returns uuid language plpgsql security definer as $$
 declare v_id uuid;
 begin
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
@@ -270,7 +270,7 @@ begin
   perform pg_temp.refused(format(
     'insert into tci.group_ratings (parent_entity_id, grade, reason, set_by) values (%L, ''A1'', ''x'', %L)', c_parent, c_senior),
     '42501', 'a group rating inserted directly');
-  perform pg_temp.act(c_credit);
+  perform pg_temp.owner();  -- the guard holds even past the grants (0152)
   perform pg_temp.refused(format(
     'insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
        inputs_snapshot, calculation_trace, engine_version, group_rating_id)

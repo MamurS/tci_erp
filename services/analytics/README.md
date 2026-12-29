@@ -419,6 +419,7 @@ Supabase is mocked throughout — the suite never touches a real project.
 ### Credit engine
 
 - `GET /health` — liveness + engine version
+- `POST /rate` — `{statement_id}` with the person's token → rating and limit, calculated on figures the database composes (`tci.rating_inputs`) and stored there (`tci.record_engine_rating`)
 - `POST /rating` — IFRS statement data + buyer meta → score, grade, component breakdown
 - `POST /credit-limit` — rating result + financials → suggested limit with calculation trace
 - `GET /grade-scale` — grade zone boundaries (single source of truth for the UI)

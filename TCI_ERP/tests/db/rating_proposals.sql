@@ -79,7 +79,7 @@ $$;
 grant execute on function pg_temp.level(int) to authenticated;
 
 -- An engine rating of the engine buyer, calculated by the signed-in user.
-create function pg_temp.rate(p_grade text) returns uuid language plpgsql as $$
+create function pg_temp.rate(p_grade text) returns uuid language plpgsql security definer as $$
 declare v_id uuid;
 begin
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
@@ -158,12 +158,14 @@ begin
   perform pg_temp.refused(format('select tci.propose_rating(%L, ''B1'', ''x'')', c_man), '42501',
     'admin proposing a rating', 'rating_propose_not_allowed');
 
-  -- A manual rating never goes in directly, not even with the right shape.
-  perform pg_temp.act(c_a1);
+  -- A manual rating never goes in directly, not even with the right shape
+  -- and past the grants (0152).
+  perform pg_temp.owner();
   perform pg_temp.refused(format(
     'insert into tci.credit_assessments (entity_id, rating_grade, inputs_snapshot, calculation_trace, engine_version,
        source, manual_reason, confirmed_by, confirmed_at) values (%L, ''A1'', ''{}'', ''{}'', ''m'', ''manual'', ''x'', %L, now())',
     c_man, c_a2), '42501', 'a manual rating inserted directly', 'rating_manual_direct');
+  perform pg_temp.act(c_a1);
   perform pg_temp.refused(format(
     'insert into tci.rating_proposals (entity_id, proposed_grade, reason, proposed_by) values (%L, ''A1'', ''x'', %L)',
     c_man, c_a1), '42501', 'a proposal inserted directly');

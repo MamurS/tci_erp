@@ -138,10 +138,12 @@ begin
 
   -- 3. One's own engine rating, approved alone (the plain confirmation of
   --    0069 still refuses its calculator).
+  perform set_config('role', 'postgres', true);  -- a function writes it (0152)
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_at)
   values (c_eng, '99999999-0000-4000-8000-0000000078d1', 30, 'B2', 1000000, 'UZS', '{}', '{}', 't', clock_timestamp())
   returning id into v_eng;
+  perform set_config('role', 'authenticated', true);
   perform pg_temp.refused(format('select tci.confirm_rating(%L)', v_eng), '42501', 'confirming one''s own rating',
     'four_eyes_own_rating');
   perform pg_temp.sc('B2');

@@ -1,15 +1,15 @@
 /**
- * What we know of a buyer beyond its figures, sent with a limit calculation
- * (credit_engine limits.py, LimitFacts) and read by the buyer dossier. Pure.
+ * What we know of a buyer beyond its figures, as the buyer dossier reads it.
+ * The calculation itself takes these facts from the database (0152,
+ * tci.is_free_zone); limitFacts.test.ts keeps the two in step. Pure.
  */
 
-import type { LimitFacts } from '../../../lib/analytics'
 import type { BeneficialOwner } from '../../sanctions/api'
 
 /** Legal forms that exist only in free zones. */
 const FREE_ZONE_FORMS = /^(FZE|FZCO|FZC|FZ-?LLC|DMCC)$/
 const FREE_ZONE_NAME = /\b(FZE|FZCO|FZC|FZ-?LLC|DMCC)\b/i
-const FREE_ZONE_ADDRESS = /free\s*(trade\s*|economic\s*)?zone|freezone|свободн\S*\s+(экономическ\S*\s+)?зон|\bСЭЗ\b|erkin\s+iqtisodiy/i
+const FREE_ZONE_ADDRESS = /free\s*(trade\s*|economic\s*)?zone|freezone|свободн\S*\s+(экономическ\S*\s+)?зон|(?<![\p{L}\p{N}])СЭЗ(?![\p{L}\p{N}])|erkin\s+iqtisodiy/iu
 
 export interface ZoneFields {
   name: string
@@ -26,14 +26,6 @@ export function isFreeZone(e: ZoneFields): boolean {
 /** A director is not an owner. */
 export function ownersKnown(owners: readonly Pick<BeneficialOwner, 'role' | 'ended_at'>[] | undefined): boolean {
   return (owners ?? []).some((o) => !o.ended_at && o.role !== 'director')
-}
-
-export function limitFacts(
-  entity: ZoneFields,
-  audited: boolean,
-  owners: readonly Pick<BeneficialOwner, 'role' | 'ended_at'>[] | undefined,
-): LimitFacts {
-  return { audited, free_zone: isFreeZone(entity), owners_known: ownersKnown(owners) }
 }
 
 /** The first engine whose limit rests on what the buyer owes and can lose;

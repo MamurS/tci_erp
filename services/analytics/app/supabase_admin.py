@@ -95,13 +95,12 @@ class SupabaseAdmin:
             raise SupabaseAdminError(401, "invalid or expired access token")
         return response.json()
 
-    async def auth_status_as_caller(self, access_token: str) -> dict[str, Any]:
-        """tci.my_auth_status() evaluated AS THE CALLER (their token, not the
-        service key): rotation, MFA and lockout are decided by the database,
-        exactly as has_role/is_staff decide them for every policy."""
+    async def rpc_as_caller(self, access_token: str, function: str, args: dict[str, Any]) -> Any:
+        """Call a tci function AS THE CALLER (their token, not the service
+        key): the database checks the token, their role and every gate."""
         async with httpx.AsyncClient(timeout=TIMEOUT) as client:
             response = await client.post(
-                f"{self.url}/rest/v1/rpc/my_auth_status",
+                f"{self.url}/rest/v1/rpc/{function}",
                 headers={
                     "apikey": self._key,
                     "Authorization": f"Bearer {access_token}",
@@ -109,28 +108,23 @@ class SupabaseAdmin:
                     "Content-Profile": "tci",
                     "Accept-Profile": "tci",
                 },
-                json={},
+                json=args,
             )
         self._raise_for_status(response)
-        body = response.json()
+        return response.json() if response.content else None
+
+    async def auth_status_as_caller(self, access_token: str) -> dict[str, Any]:
+        """tci.my_auth_status(): rotation, MFA and lockout are decided by the
+        database, exactly as has_role/is_staff decide them for every policy."""
+        body = await self.rpc_as_caller(access_token, "my_auth_status", {})
         return body if isinstance(body, dict) else {}
 
     async def end_sessions_as_caller(self, access_token: str, user_id: str) -> None:
-        """tci.revoke_user_sessions() AS THE CALLER, so the database checks that
-        they are an administrator and its log names them."""
-        async with httpx.AsyncClient(timeout=TIMEOUT) as client:
-            response = await client.post(
-                f"{self.url}/rest/v1/rpc/revoke_user_sessions",
-                headers={
-                    "apikey": self._key,
-                    "Authorization": f"Bearer {access_token}",
-                    "Content-Type": "application/json",
-                    "Content-Profile": "tci",
-                    "Accept-Profile": "tci",
-                },
-                json={"p_user_id": user_id, "p_keep_current": False},
-            )
-        self._raise_for_status(response)
+        """tci.revoke_user_sessions(): the database checks that the caller is an
+        administrator and its log names them."""
+        await self.rpc_as_caller(
+            access_token, "revoke_user_sessions", {"p_user_id": user_id, "p_keep_current": False}
+        )
 
     # -- REST (service role: bypasses RLS) ----------------------------------
 
