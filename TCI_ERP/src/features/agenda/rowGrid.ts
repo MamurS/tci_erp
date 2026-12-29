@@ -15,11 +15,11 @@
  *
  * Widths, measured in the browser on the app's Inter (October 2026):
  *
- * - TAG: the widest label of `agenda.tags.*` in en / ru / uz is ru
- *   «Групповой лимит» — 119 px as an `sm` badge (12 px medium, px-2;
- *   DESIGN.md «Badges»), 135 px with the ⚡ of an automatic task (12 px
+ * - TAG: the widest label of `agenda.tags.*` in en / ru / uz is uz
+ *   «Qayta sug‘urtalash» — 124 px as an `sm` badge (12 px medium, px-2;
+ *   DESIGN.md «Badges»), 140 px with the ⚡ of an automatic task (12 px
  *   icon + 4 px gap). Every tag is reserved WITH the icon, so no combination
- *   can overflow; 8.75rem = 140 px leaves 5 px for font rendering. A
+ *   can overflow; 9.25rem = 148 px leaves 8 px for font rendering. A
  *   label that would still not fit is cut with an ellipsis and names itself
  *   in its tooltip (TypeTag) — the column is never widened by a row. `rowGrid.test.ts` keeps TAG_LABEL_CHARS
  *   honest against the three locale files.
@@ -33,11 +33,11 @@
  */
 
 /** The longest `agenda.tags.*` label in en / ru / uz, in characters
- * (ru «Групповой лимит»). The tag track below is measured for it. */
-export const TAG_LABEL_CHARS = 15
+ * (uz «Qayta sug‘urtalash»). The tag track below is measured for it. */
+export const TAG_LABEL_CHARS = 18
 
 /** The tag track: the widest label (TAG_LABEL_CHARS) with the ⚡ icon. */
-export const TAG_TRACK = '8.75rem'
+export const TAG_TRACK = '9.25rem'
 
 /** The due track: «365 kundan keyin», the widest due label. */
 export const DUE_TRACK = '7.25rem'
@@ -49,7 +49,7 @@ export const DUE_TRACK = '7.25rem'
  * (`--ui-text`, uiScale.ts). Gaps are gap-x-3; the right edge is pr-4, as before.
  */
 export const ROW_GRID =
-  'grid grid-cols-[3px_1.5rem_calc(8.75rem*var(--ui-text,1))_minmax(0,1fr)_calc(7.25rem*var(--ui-text,1))_1.75rem] gap-x-3 pr-4 phone:grid-cols-[3px_minmax(0,1fr)_auto_auto]'
+  'grid grid-cols-[3px_1.5rem_calc(9.25rem*var(--ui-text,1))_minmax(0,1fr)_calc(7.25rem*var(--ui-text,1))_1.75rem] gap-x-3 pr-4 phone:grid-cols-[3px_minmax(0,1fr)_auto_auto]'
 
 /** The tracks by name, for placing a cell that spans more than one. */
 export const TRACK = {

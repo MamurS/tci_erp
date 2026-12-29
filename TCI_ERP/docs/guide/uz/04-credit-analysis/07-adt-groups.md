@@ -5,7 +5,7 @@ roles: [credit_analyst, credit_underwriter]
 order: 7
 ---
 
-## ADT (avtomatik qaror chegarasi)
+## ADT (avtoqarorlar chegarasi)
 
 {{term:adt|ADT}} — bayer bo‘yicha limit so‘rovlari avtomatik hal qilinadigan summa va bunday qarorlar soni (1 dan 5 gacha). U {{ui:entities.tabs.rating}} varag‘ida bayer reyting diapazoni uchun vakolatingiz doirasida belgilanadi. Hisoblagich bayerga tegishli va barcha sug‘urtalanuvchilar uchun umumiy.
 

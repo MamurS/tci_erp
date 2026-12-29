@@ -121,3 +121,15 @@ describe('uz: department role names (confirmed)', () => {
     expect(uz.roles.client).toBe('Mijoz')
   })
 })
+
+describe('uz: terms approved on 2026-12-29', () => {
+  it('uses the approved form everywhere, never the retired one', () => {
+    const flat = JSON.stringify(uz)
+    expect(flat).not.toMatch(/avtomatik qaror/i)
+    expect(flat).not.toMatch(/qayta sug‘urta(?!l)/i)
+    // «foydasiz» also means "useless".
+    expect(flat).not.toMatch(/foydasiz/i)
+    expect(uz.tariff.scale.even).toBe('Foyda qo‘shilmagan stavka')
+    expect(uz.collection.outcomes.settled).toBe('Kelishuv bitimi')
+  })
+})

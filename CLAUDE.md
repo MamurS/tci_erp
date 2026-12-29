@@ -246,22 +246,24 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | rating scorecard (0079) | — | **Reyting baholash kartasi** — owner-approved 2026-11-02 |
 | credit analysis mode combined / separate (0069) | — | **birgalikdagi** / **alohida** — owner-approved 2026-11-02 |
 | authority routing direct / sequential (0071) | — | **to‘g‘ridan-to‘g‘ri** / **ketma-ket** — owner-approved 2026-11-02 |
-| policy endorsement (0102) | **Аддендум** — proposed by Claude, awaiting the owner | Qo‘shimcha kelishuv — proposed, awaiting the owner |
-| policy renewal (0103) | **Продление полиса** — proposed, awaiting the owner | Polisni uzaytirish — proposed, awaiting the owner |
-| reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — proposed, awaiting the owner | Qayta sug‘urtalash; Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — proposed, awaiting the owner |
-| technical account with a reinsurer (0113) | **Технический счёт**; Сальдо, Бордеро рисков / убытков, Доля в выплатах / возвратах, Сторнировать — proposed, awaiting the owner | Texnik hisob; Qoldiq, Qaltisliklar / Zararlar bordereosi, Storno qilish — proposed, awaiting the owner |
-| reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — proposed, awaiting the owner | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — proposed, awaiting the owner |
-| tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — proposed, awaiting the owner | Tarif hisobi; Tavsiya etilgan stavka, Foydasiz stavka, Tebranishlar uchun zaxira, O‘z tajribasi — proposed, awaiting the owner |
-| credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — proposed, awaiting the owner | Kredit reytinglari; Rollarni taqsimlash — proposed, awaiting the owner |
-| hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — proposed, awaiting the owner | Buxgalteriya uchun; To‘lovchi STIRi — proposed, awaiting the owner |
-| beneficiary, broker (0138) | **Выгодоприобретатель**, **Брокер**; Участники, Комиссия, Документ об уступке, К выплате — proposed, awaiting the owner | Naf oluvchi, Broker; Ishtirokchilar, Komissiya, Huquqni berish hujjati — proposed, awaiting the owner |
-| debt collection (0142) | **Взыскание**; Досудебное / Суд / Исполнение / Банкротство; Мы сами / Внешняя фирма / Страхователь; План погашения, Срок давности, Осталось взыскать, Мировое соглашение, Безнадёжный долг — proposed, awaiting the owner | Undirish; To‘lov rejasi, Da’vo muddati, Undirib bo‘lmaydi — proposed, awaiting the owner |
-| access log (0145) | **Журнал просмотров**; «Кто открывал» — proposed, awaiting the owner | Ko‘rishlar jurnali; Kim ochgan — proposed, awaiting the owner |
-| limit without a request (0134) | **Задать лимит**; **По инициативе андеррайтера** — proposed, awaiting the owner | Limit belgilash; Anderrayter tashabbusi bilan — proposed, awaiting the owner |
-| what buyers owe (0135) | **Задолженность байеров**; Выше лимита, Почти исчерпан, Почти не используется, Нет свежих сведений; «Внести / Сообщить задолженность» — proposed, awaiting the owner | Bayerlar qarzi; Limitdan ortiq, Deyarli to‘lgan, Deyarli ishlatilmaydi, Yangi ma’lumot yo‘q — proposed, awaiting the owner |
-| early signals (0132) | **Ранние сигналы**; Срочно / Наблюдать / К сведению; Лимиты оставить, Наблюдать, Уменьшить или отозвать — proposed, awaiting the owner | Dastlabki belgilar; Shoshilinch / Kuzatish / Ma’lumot uchun — proposed, awaiting the owner |
-| letters to clients (0130) | **Письма клиентам**; Письма на почту, Обо всех уведомлениях / О важном / Только о срочном — proposed, awaiting the owner | Mijozlarga xatlar; Pochtaga xatlar — proposed, awaiting the owner |
-| premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — proposed, awaiting the owner | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — proposed, awaiting the owner |
+| policy endorsement (0102) | **Аддендум** — owner-approved 2026-12-29 | Qo‘shimcha kelishuv — owner-approved 2026-12-29 |
+| policy renewal (0103) | **Продление полиса** — owner-approved 2026-12-29 | Polisni uzaytirish — owner-approved 2026-12-29 |
+| reinsurance (0109) | **Перестрахование**; Квотный договор, Эксцедент убытка, Стоп-лосс; Собственное удержание, Ёмкость, Приоритет, Слой, Особый акцепт, Перестраховочная комиссия — owner-approved 2026-12-29 | Qayta sug‘urtalash (NOT «Qayta sug‘urta»); Kvota shartnomasi, Zarar ekssedenti; O‘zida ushlab qolish, Sig‘im, Prioritet, Qatlam, Maxsus aksept — owner-approved 2026-12-29 |
+| technical account with a reinsurer (0113) | **Технический счёт**; Сальдо, Бордеро рисков / убытков, Доля в выплатах / возвратах, Сторнировать — owner-approved 2026-12-29 | Texnik hisob; Qoldiq, Qaltisliklar / Zararlar bordereosi, Storno qilish — owner-approved 2026-12-29 |
+| reserves (0117) | **Резервы**; По положению, Наша оценка, Незаработанная премия (РНП), Заявленные убытки (РЗУ), Незаявленные убытки (РПНУ), Хватило ли резерва — owner-approved 2026-12-29 | Zaxiralar; Nizom bo‘yicha, Bizning bahomiz, Ishlab topilmagan mukofot, Bildirilgan / Bildirilmagan zararlar — owner-approved 2026-12-29 |
+| tariff (0120) | **Расчёт тарифа**; Рекомендуемая ставка, Ставка без прибыли, Запас на колебания, Собственный опыт; Достаточно / Без нужной прибыли / Ниже затрат — owner-approved 2026-12-29 | Tarif hisobi; Tavsiya etilgan stavka, **Foyda qo‘shilmagan stavka** (NOT «Foydasiz»: it also means "useless"), Tebranishlar uchun zaxira, O‘z tajribasi — owner-approved 2026-12-29 |
+| credit ratings section / division of roles (0122) | **Кредитные рейтинги**; **Разделение ролей** — Роли разделены / Кредитный блок объединён / Весь андеррайтинг объединён — owner-approved 2026-12-29 | Kredit reytinglari; Rollarni taqsimlash — owner-approved 2026-12-29 |
+| hand-over to accounting (0129) | **Для бухгалтерии**; Счёт на премию, Счёт отменён, Возмещение от должника, Расходы на взыскание, Доля страхователя; ИНН плательщика — owner-approved 2026-12-29 | Buxgalteriya uchun; To‘lovchi STIRi — owner-approved 2026-12-29 |
+| beneficiary, broker (0138) | **Выгодоприобретатель**, **Брокер**; Участники, Комиссия, Документ об уступке, К выплате — owner-approved 2026-12-29 | Naf oluvchi, Broker; Ishtirokchilar, Komissiya, Huquqni berish hujjati — owner-approved 2026-12-29 |
+| debt collection (0142) | **Взыскание**; Досудебное / Суд / Исполнение / Банкротство; Мы сами / Внешняя фирма / Страхователь; План погашения, Срок давности, Осталось взыскать, Мировое соглашение, Безнадёжный долг — owner-approved 2026-12-29 | Undirish; To‘lov rejasi, Da’vo muddati, Kelishuv bitimi, Undirib bo‘lmaydi — owner-approved 2026-12-29 |
+| access log (0145) | **Журнал просмотров**; «Кто открывал» — owner-approved 2026-12-29 | Ko‘rishlar jurnali; Kim ochgan — owner-approved 2026-12-29 |
+| limit without a request (0134) | **Задать лимит**; **По инициативе андеррайтера** — owner-approved 2026-12-29 | Limit belgilash; Anderrayter tashabbusi bilan — owner-approved 2026-12-29 |
+| what buyers owe (0135) | **Задолженность байеров**; Выше лимита, Почти исчерпан, Почти не используется, Нет свежих сведений; «Внести / Сообщить задолженность» — owner-approved 2026-12-29 | Bayerlar qarzi; Limitdan ortiq, Deyarli to‘lgan, Deyarli ishlatilmaydi, Yangi ma’lumot yo‘q — owner-approved 2026-12-29 |
+| early signals (0132) | **Ранние сигналы**; Срочно / Наблюдать / К сведению; Лимиты оставить, Наблюдать, Уменьшить или отозвать — owner-approved 2026-12-29 | Dastlabki belgilar; Shoshilinch / Kuzatish / Ma’lumot uchun — owner-approved 2026-12-29 |
+| letters to clients (0130) | **Письма клиентам**; Письма на почту, Обо всех уведомлениях / О важном / Только о срочном — owner-approved 2026-12-29 | Mijozlarga xatlar; Pochtaga xatlar — owner-approved 2026-12-29 |
+| premium accounts (0124) | **Расчёты по премии**; Должники, Доначисление, **Акт сверки**, Сальдо, К возврату, Обещание оплаты — owner-approved 2026-12-29 | Mukofot hisob-kitoblari; Qarzdorlar, Qo‘shimcha mukofot, Solishtirma dalolatnoma, Qoldiq, To‘lov va’dasi — owner-approved 2026-12-29 |
+| auto decision (0061) | **Авторешение** | **Avtoqaror** (NOT «Avtomatik qaror») — owner-approved 2026-12-29 |
+| the other labels of 2026-12 (dossier, stages of claims and submissions, data desk, portal home, saved views, eye care) | as in the locales — owner-approved 2026-12-29 | as in the locales — owner-approved 2026-12-29 |
 | overdue notification (NOA) | Уведомление о просрочке | **xabarnoma** in every form and suffix (NOT «bildirishnoma») — owner-decided 2026-10-22 |
 | discretionary limit | Дискреционный лимит | **Diskretsion limit** |
 | deductible | Франшиза | **Franshiza** |
@@ -1618,7 +1620,10 @@ itself.
   «Отключить» and «Завершить сеансы» close the data immediately, in open windows
   too; admin hands the tasks of a person who no longer works to colleagues. See
   **Ended access rules** below. `tests/db/access_ends.sql`,
-  `e2e/shell/access-ends.spec.ts`. Canonical: waits for the owner's yes
+  `e2e/shell/access-ends.spec.ts`. **Canonical: 0146 applied 2026-12-29** before
+  merge (ledger text md5-identical to the file; functions with their grants and
+  policies identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
