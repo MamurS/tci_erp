@@ -414,6 +414,7 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   // a currency with no rate cannot be weighed against an authority (0013)
   { fragment: 'no UZS rate for', key: 'limits.errors.noRate' },
   // the working calendar and the decision term (0105)
+  { fragment: 'idle_logout_choice', key: 'idle.admin.choice' },
   { fragment: 'limit_decision_days_invalid', key: 'limits.deadline.errors.daysServer' },
   { fragment: 'calendar_day_required', key: 'limits.deadline.errors.dayRequired' },
   // early warning (0132)

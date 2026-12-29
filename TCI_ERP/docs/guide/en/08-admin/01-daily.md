@@ -16,6 +16,7 @@ Daily and when colleagues ask.
 3. Colleagues' requests: new users, roles, password resets, unlocking.
 4. Exchange rates and reference data as needed.
 5. {{ui:nav.admin}} › {{ui:admin.tabs.security}} › {{ui:accessLog.title}}: after a «far more than usual» warning or a complaint, look at which records and documents the person opened, printed and exported. The company card leads there with {{ui:accessLog.whoOpened}}.
+6. {{ui:nav.admin}} › {{ui:admin.tabs.security}} › {{ui:idle.section}}: the longest time without activity for everybody, clients included. Usually 30 minutes at most.
 
 ## Result
 

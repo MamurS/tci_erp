@@ -11,6 +11,7 @@ import type { AuthStatus } from './mfaGate'
 const base: AuthStatus = {
   aal: 'aal1',
   accessEnded: false,
+  idleEnded: false,
   rotationPending: false,
   mfaEnrolled: false,
   mfaRequired: false,
@@ -51,7 +52,7 @@ describe('parseAuthStatus', () => {
     expect(parseAuthStatus({ aal: 'aal2', mfa_enrolled: true, mfa_required: true, mfa_satisfied: true,
       rotation_pending: false, mfa_staff_enforced_from: '2026-10-01', locked_until: null }))
       .toEqual({ aal: 'aal2', rotationPending: false, mfaEnrolled: true, mfaRequired: true,
-        mfaSatisfied: true, mfaStaffEnforcedFrom: '2026-10-01', lockedUntil: null, accessEnded: false })
+        mfaSatisfied: true, mfaStaffEnforcedFrom: '2026-10-01', lockedUntil: null, accessEnded: false, idleEnded: false })
     // Only a plain yes signs a person out.
     expect(parseAuthStatus({ access_ended: true }).accessEnded).toBe(true)
     expect(parseAuthStatus({ access_ended: 'true' }).accessEnded).toBe(false)

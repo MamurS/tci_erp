@@ -14,20 +14,32 @@ export function noteRefusal(error: unknown): void {
     window.dispatchEvent(new Event(REFUSED))
 }
 
-/** Calls `check` on each occasion above; one at a time. Returns the stop. */
+/** Calls `check` on each occasion above; one at a time, none lost. Returns the stop. */
 export function watchAccess(check: () => Promise<void>): () => void {
   let busy = false
+  let again = false
+  let stopped = false
   const ask = () => {
-    if (busy || document.visibilityState === 'hidden') return
+    if (stopped || document.visibilityState === 'hidden') return
+    // The answer on its way may be older than this occasion: ask once more.
+    if (busy) {
+      again = true
+      return
+    }
     busy = true
     void check().finally(() => {
       busy = false
+      if (again) {
+        again = false
+        ask()
+      }
     })
   }
   const timer = window.setInterval(ask, WATCH_MS)
   window.addEventListener(REFUSED, ask)
   document.addEventListener('visibilitychange', ask)
   return () => {
+    stopped = true
     window.clearInterval(timer)
     window.removeEventListener(REFUSED, ask)
     document.removeEventListener('visibilitychange', ask)

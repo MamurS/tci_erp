@@ -33,6 +33,7 @@ import {
   useUnlockAccount,
   useUserSecurity,
 } from './securityApi'
+import { IdleLogoutCard } from './IdleLogoutCard'
 import type { AuthEventRow } from './securityApi'
 
 export function SecurityTab() {
@@ -127,6 +128,8 @@ export function SecurityTab() {
           </p>
         )}
       </Card>
+
+      <IdleLogoutCard />
 
       {/* --- alerts ----------------------------------------------------- */}
       {(alerts.data?.length ?? 0) > 0 && (

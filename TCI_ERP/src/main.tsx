@@ -9,6 +9,7 @@ import { i18nReady } from './i18n'
 import './index.css'
 import App from './App'
 import { AuthProvider } from './auth/AuthContext'
+import { IdleLogout } from './auth/IdleLogout'
 import { noteRefusal } from './auth/accessWatch'
 import { trackFocusSource } from './lib/focusSource'
 import { initUiScale } from './lib/uiScale'
@@ -46,6 +47,7 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter>
         <AuthProvider>
           <App />
+          <IdleLogout />
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>

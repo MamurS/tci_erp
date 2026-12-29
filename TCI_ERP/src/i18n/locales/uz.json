@@ -11173,5 +11173,28 @@
       "answered": "Bu rolda allaqachon javob berilgan.",
       "twoPeople": "Ikki javobni ikki xil odam beradi."
     }
+  },
+  "idle": {
+    "section": "Avtomatik chiqish",
+    "title": "Hali shu yerdamisiz?",
+    "body": "Anchadan beri hech qanday amal bo‘lmadi. Ochiq formalardagi saqlanmagan ma’lumot yo‘qoladi.",
+    "stay": "Qolish",
+    "leave": "Hozir chiqish",
+    "left_one": "{{count}} soniyadan keyin chiqiladi",
+    "left_other": "{{count}} soniyadan keyin chiqiladi",
+    "minutes_one": "{{count}} daqiqa",
+    "minutes_other": "{{count}} daqiqa",
+    "after": "Amal bo‘lmasa, chiqish vaqti",
+    "asEverybody": "Hamma uchun belgilangandek: {{time}}",
+    "hint": "Hozir: amalsiz {{time}}. Chiqishdan bir daqiqa oldin ogohlantirish chiqadi.",
+    "loadFailed": "Sozlamani yuklab bo‘lmadi. Sahifani yangilang.",
+    "ended": "Tizimdan avtomatik chiqildi: anchadan beri amal bo‘lmadi. Qayta kiring.",
+    "admin": {
+      "hint": "Hamma uchun, jumladan portaldagi mijozlar uchun ham amal qiladi. Har kim o‘ziga kamroq vaqt tanlashi mumkin, ko‘prog‘ini emas.",
+      "max": "Amalsiz eng uzoq vaqt",
+      "saved": "Saqlandi, hamma uchun amal qiladi",
+      "long": "Moliyaviy ma’lumotlar bor tizim uchun odatda 30 daqiqadan oshmaslik tavsiya etiladi.",
+      "choice": "Vaqtni ro‘yxatdan tanlang."
+    }
   }
 }

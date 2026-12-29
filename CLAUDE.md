@@ -1627,6 +1627,11 @@ itself.
   batch: the access log is kept for three years; the amount field no longer loses a
   selection made right after typing. See **Payment permit rules** below.
   `tests/db/payment_permits.sql`, `e2e/shell/permits.spec.ts`
+- [x] Automatic sign-out (migration 0150, owner 2026-12-29): a session nobody
+  works in ends after the person's own time, never above the maximum admin sets for
+  everybody (30 minutes by default), with a warning a minute before. See
+  **Automatic sign-out rules** below. `tests/db/idle_logout.sql`,
+  `e2e/shell/idle.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4183,6 +4188,21 @@ or no longer holds the task's role): `hand_over_tasks`, same colleague rule and
 record as 0092. Validation and rating steps stay with the rules. The service ends
 the sessions after the ban, as the administrator, so enabling an account does not
 revive an old window.
+
+### Automatic sign-out rules (migration 0150)
+
+**The window signs out, the database closes.** `src/auth/idle.ts` is the rule,
+`IdleLogout` the warning; `note_activity` stamps the session at most once a minute,
+and `access_ended()` (0146) refuses one silent for its limit plus two minutes. An
+ended session is never revived: that takes a sign-in. A session that never reported
+(an old window, the sanctions feed) is not judged.
+
+**Only what a person does is work**, never a refetch; the time is shared by the tabs
+of one browser. During the warning only its button counts.
+
+**The lower of the two holds** (`idle_limit_minutes`): lowering the maximum binds
+everybody at once, their own choice is kept. The times are `idle_logout_choices()`,
+mirrored by `IDLE_CHOICES`. Clients are under the same rule.
 
 ### Access log rules (migration 0145)
 

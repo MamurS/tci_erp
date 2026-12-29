@@ -11173,5 +11173,28 @@
       "answered": "This role has already answered.",
       "twoPeople": "The two answers come from two people."
     }
+  },
+  "idle": {
+    "section": "Automatic sign-out",
+    "title": "Are you still here?",
+    "body": "Nothing has happened for a while. Anything unsaved in open forms will be lost.",
+    "stay": "Stay signed in",
+    "leave": "Sign out now",
+    "left_one": "Signing out in {{count}} second",
+    "left_other": "Signing out in {{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "after": "Sign out when nothing happens for",
+    "asEverybody": "As for everybody: {{time}}",
+    "hint": "Now: {{time}} without activity. A warning appears a minute before.",
+    "loadFailed": "The setting could not be loaded. Refresh the page.",
+    "ended": "You were signed out automatically: nothing happened for a while. Sign in again.",
+    "admin": {
+      "hint": "Applies to everybody, clients in the portal included. People may choose less for themselves, never more.",
+      "max": "Longest time without activity",
+      "saved": "Saved, applies to everybody",
+      "long": "For a system with financial data 30 minutes or less is usually advised.",
+      "choice": "Choose a time from the list."
+    }
   }
 }
