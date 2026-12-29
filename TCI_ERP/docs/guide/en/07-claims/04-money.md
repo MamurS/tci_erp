@@ -17,6 +17,8 @@ A claim is approved — time to pay; or an amount has been recovered from the bu
 
 The system suggests who is paid: if the policy names a bank as beneficiary, the money goes to the bank. The policyholder can be paid instead, with a reason.
 
+Where the policyholder is under sanctions, {{ui:permits.ask.open}} stands in place of the payment button: it can be paid only with both directors’ permission.
+
 ## Result
 
 The split of each amount is stored as it was and never recalculated afterwards.

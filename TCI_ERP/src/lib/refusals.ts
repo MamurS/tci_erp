@@ -212,6 +212,12 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'own_limit_amount', key: 'limits.set.errors.amount' },
   { fragment: 'own_limit_reason', key: 'limits.set.errors.reason' },
   { fragment: 'own_limit_terms', key: 'limits.set.errors.terms' },
+  // terms, packages and lines past their stage (0151)
+  { fragment: 'submission_terms_commercial_only', key: 'requests.termsReadOnly' },
+  { fragment: 'submission_terms_closed', key: 'requests.errors.termsClosed' },
+  { fragment: 'submission_terms_agreed', key: 'requests.termsAgreed' },
+  { fragment: 'submission_package_closed', key: 'requests.errors.packageClosed' },
+  { fragment: 'declaration_lines_closed', key: 'declarations.errors.linesClosed' },
   { fragment: 'limit_request_origin', key: 'limits.set.errors.origin' },
   { fragment: 'four_eyes_own_request', key: 'limits.errors.fourEyesOwnRequest' },
   { fragment: 'four_eyes_own_credit_decision', key: 'limits.errors.fourEyesOwnCredit' },
@@ -414,6 +420,7 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   // a currency with no rate cannot be weighed against an authority (0013)
   { fragment: 'no UZS rate for', key: 'limits.errors.noRate' },
   // the working calendar and the decision term (0105)
+  { fragment: 'idle_logout_choice', key: 'idle.admin.choice' },
   { fragment: 'limit_decision_days_invalid', key: 'limits.deadline.errors.daysServer' },
   { fragment: 'calendar_day_required', key: 'limits.deadline.errors.dayRequired' },
   // early warning (0132)
@@ -422,6 +429,17 @@ export const OPERATIONS_REFUSALS: readonly { fragment: string; key: string }[] =
   { fragment: 'signals_date_range', key: 'limits.signals.errors.dateRange' },
   { fragment: 'signals_changed', key: 'limits.signals.errors.changed' },
   { fragment: 'signals_none', key: 'limits.signals.errors.none' },
+  // payments on the account of a policyholder under sanctions (0148)
+  { fragment: 'holder_screening_pending:', key: 'permits.errors.pending' },
+  { fragment: 'payment_permit_required:', key: 'permits.errors.required' },
+  { fragment: 'permit_not_needed:', key: 'permits.errors.notNeeded' },
+  { fragment: 'permit_reason:', key: 'permits.errors.reason' },
+  { fragment: 'permit_amount:', key: 'permits.errors.amount' },
+  { fragment: 'permit_open:', key: 'permits.errors.open' },
+  { fragment: 'permit_closed:', key: 'permits.errors.closed' },
+  { fragment: 'permit_four_eyes:', key: 'permits.errors.ownRequest' },
+  { fragment: 'permit_answered:', key: 'permits.errors.answered' },
+  { fragment: 'permit_two_people:', key: 'permits.errors.twoPeople' },
   // debt collection (0142)
   { fragment: 'collection_target:', key: 'collection.errors.target' },
   { fragment: 'collection_claim:', key: 'collection.errors.claim' },

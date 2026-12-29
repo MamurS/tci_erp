@@ -57,6 +57,7 @@ const claims = () => import('./features/claims')
 const ClaimsHub = lazyPage(claims, 'ClaimsHub')
 const CollectionPage = lazyPage(() => import('./features/collection'), 'CollectionPage')
 const ClaimDetailPage = lazyPage(claims, 'ClaimDetailPage')
+const PermitsPage = lazyPage(() => import('./features/permits'), 'PermitsPage')
 const reinsurance = () => import('./features/reinsurance')
 const ReinsuranceSection = lazyPage(reinsurance, 'ReinsuranceSection')
 const TreatyPage = lazyPage(reinsurance, 'TreatyPage')
@@ -220,6 +221,7 @@ export default function App() {
                 {/* «Кредитный анализ › Сектора» (0085): sector grades and country risk. */}
                 <Route path="sectors" element={<SectorsSection />} />
                 <Route path="sectors/:sectorId" element={<SectorPage />} />
+                <Route path="permits" element={<PermitsPage />} />
                 <Route path="reinsurance" element={<ReinsuranceSection />} />
                 <Route path="reinsurance/:treatyId" element={<TreatyPage />} />
                 <Route path="reinsurance/accounts/:accountId" element={<ReinsuranceAccountPage />} />

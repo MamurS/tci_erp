@@ -8,6 +8,7 @@ import MIGRATION from '../../supabase/migrations/0016_department_roles.sql?raw'
 import MIGRATION_0017 from '../../supabase/migrations/0017_authority_matrix.sql?raw'
 import MIGRATION_0062 from '../../supabase/migrations/0062_sign_in_notice.sql?raw'
 import MIGRATION_0068 from '../../supabase/migrations/0068_credit_analyst_role.sql?raw'
+import MIGRATION_0147 from '../../supabase/migrations/0147_payment_permit_enums.sql?raw'
 import {
   GRADE_BANDS,
   clientRoleBlocked,
@@ -29,11 +30,15 @@ describe('role set (mirror of the tci.user_role enum)', () => {
       'credit_analyst',
       'claims',
       'information_manager',
+      'general_director',
+      'finance_director',
       'client',
     ])
     for (const role of USER_ROLES) {
-      expect(MIGRATION + MIGRATION_0068).toContain(`'${role}'`)
+      expect(MIGRATION + MIGRATION_0068 + MIGRATION_0147).toContain(`'${role}'`)
     }
+    expect(MIGRATION_0147).toContain("add value if not exists 'general_director' after 'information_manager'")
+    expect(MIGRATION_0147).toContain("add value if not exists 'finance_director' after 'general_director'")
     // 0068 places it next to credit underwriting, as the list does
     expect(MIGRATION_0068).toContain("add value if not exists 'credit_analyst' after 'credit_underwriter'")
   })

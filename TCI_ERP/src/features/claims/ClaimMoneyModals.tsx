@@ -16,10 +16,21 @@ import { claimErrorKey } from './errors'
 import { splitRecovery } from './indemnity'
 import type { Claim } from './types'
 
-export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: number; onClose: () => void }) {
+export function PaymentModal({
+  claim,
+  owed,
+  fixed = null,
+  onClose,
+}: {
+  claim: Claim
+  owed: number
+  /** The one amount both directors allowed (0148). */
+  fixed?: number | null
+  onClose: () => void
+}) {
   const { t, i18n } = useTranslation()
   const record = useRecordPayment()
-  const [amount, setAmount] = useState('')
+  const [amount, setAmount] = useState(fixed === null ? '' : amountToPlain(fixed))
   const [paidAt, setPaidAt] = useState(todayIso())
   const [reference, setReference] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -70,7 +81,7 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
     >
       {error && <Callout tone="neg" title={error} />}
       <FieldGroup label={t('claims.fields.amount')}>
-        <Chips
+        {fixed === null && <Chips
           label={t('claims.fields.amount')}
           value={preset}
           options={[
@@ -78,10 +89,11 @@ export function PaymentModal({ claim, owed, onClose }: { claim: Claim; owed: num
             { key: 'half', label: t('claims.money.half', { amount: money(half) }) },
           ]}
           onChange={(k) => setAmount(amountToPlain(k === 'whole' ? owed : half))}
-        />
+        />}
         <Field error={tooMuch ? t('claims.money.tooMuch', { amount: money(owed) }) : undefined}>
           <AmountInput
             large
+            disabled={fixed !== null}
             value={amount}
             onChange={setAmount}
             invalid={tooMuch}

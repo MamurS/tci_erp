@@ -4,6 +4,7 @@
 
 import { describe, expect, it } from 'vitest'
 
+import M151 from '../../../supabase/migrations/0151_workflow_tables_guarded.sql?raw'
 import MIGRATION from '../../../supabase/migrations/0019_insurance_requests.sql?raw'
 import M65 from '../../../supabase/migrations/0065_admin_technical_only.sql?raw'
 import {
@@ -11,6 +12,7 @@ import {
   TRANSITIONS,
   canCreateSubmission,
   canEditPackage,
+  TERMS_AGREED,
   canEditTerms,
   canResolveBuyers,
   canTransitionAs,
@@ -265,6 +267,13 @@ describe('capability helpers', () => {
     expect(canEditTerms('commercial_review', ['commercial_underwriter'])).toBe(true)
     expect(canEditTerms('draft', ['commercial_underwriter'])).toBe(true)
     expect(canEditTerms('bound', ['commercial_underwriter'])).toBe(false)
+    // 0151: what the policyholder has does not change; a missing term may be filled in
+    expect(M151).toContain("old.status in ('client_review', 'accepted')")
+    for (const status of TERMS_AGREED) {
+      expect(canEditTerms(status, ['commercial_underwriter'])).toBe(false)
+      expect(canEditTerms(status, ['commercial_underwriter'], true)).toBe(true)
+    }
+    expect(canEditTerms('bound', ['commercial_underwriter'], true)).toBe(false)
     expect(canEditTerms('withdrawn', ['commercial_underwriter'])).toBe(false)
     expect(canEditTerms('commercial_review', ['admin'])).toBe(false)
     expect(canEditTerms('commercial_review', ['sales'])).toBe(false)

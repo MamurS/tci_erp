@@ -30,6 +30,16 @@
    "date": "2026-12-24",
    "pages": 7
   },
+  "en/quick-start-finance_director.pdf": {
+   "version": "0.1.0",
+   "date": "2026-12-29",
+   "pages": 6
+  },
+  "en/quick-start-general_director.pdf": {
+   "version": "0.1.0",
+   "date": "2026-12-29",
+   "pages": 6
+  },
   "en/quick-start-information_manager.pdf": {
    "version": "0.1.0",
    "date": "2026-12-24",
@@ -70,6 +80,16 @@
    "date": "2026-12-24",
    "pages": 7
   },
+  "ru/quick-start-finance_director.pdf": {
+   "version": "0.1.0",
+   "date": "2026-12-29",
+   "pages": 6
+  },
+  "ru/quick-start-general_director.pdf": {
+   "version": "0.1.0",
+   "date": "2026-12-29",
+   "pages": 6
+  },
   "ru/quick-start-information_manager.pdf": {
    "version": "0.1.0",
    "date": "2026-12-24",
@@ -109,6 +129,16 @@
    "version": "0.1.0",
    "date": "2026-12-24",
    "pages": 7
+  },
+  "uz/quick-start-finance_director.pdf": {
+   "version": "0.1.0",
+   "date": "2026-12-29",
+   "pages": 6
+  },
+  "uz/quick-start-general_director.pdf": {
+   "version": "0.1.0",
+   "date": "2026-12-29",
+   "pages": 6
   },
   "uz/quick-start-information_manager.pdf": {
    "version": "0.1.0",

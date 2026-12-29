@@ -9,6 +9,7 @@ import { DemoModeSwitch } from '../demo'
 
 import { useAuth } from '../../auth/AuthContext'
 import { Card, LinkButton, PageHeader, SectionTitle } from '../../components/ui'
+import { IdleLogoutSetting } from './IdleLogoutSetting'
 import { MfaSection } from './MfaSection'
 import { SessionsSection } from './SessionsSection'
 
@@ -43,6 +44,11 @@ export function AccountPage() {
         <Card className="p-5">
           <SectionTitle className="mb-3">{t('demo.mode.title')}</SectionTitle>
           <DemoModeSwitch />
+        </Card>
+
+        <Card className="p-5">
+          <SectionTitle className="mb-3">{t('idle.section')}</SectionTitle>
+          <IdleLogoutSetting />
         </Card>
 
         <MfaSection />

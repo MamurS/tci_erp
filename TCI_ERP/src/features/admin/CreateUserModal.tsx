@@ -8,10 +8,12 @@
 
 import { useEffect, useState } from 'react'
 import {
+  Banknote,
   BriefcaseBusiness,
   Database,
   Gauge,
   Handshake,
+  Landmark,
   ShieldAlert,
   ShieldCheck,
   UserCog,
@@ -49,6 +51,8 @@ const ROLE_ICON: Record<UserRole, LucideIcon> = {
   credit_analyst: Gauge,
   claims: ShieldAlert,
   information_manager: Database,
+  general_director: Landmark,
+  finance_director: Banknote,
   client: UserRound,
 }
 

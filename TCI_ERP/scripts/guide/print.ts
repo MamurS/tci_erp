@@ -25,6 +25,8 @@ export const QUICK_START: Record<Role, string[]> = {
   credit_underwriter: [...STAFF_START, 'credit', 'credit-daily'],
   information_manager: [...STAFF_START, 'data', 'data-daily'],
   claims: [...STAFF_START, 'claims', 'claims-daily'],
+  general_director: [...STAFF_START, 'directors', 'directors-permits'],
+  finance_director: [...STAFF_START, 'directors', 'directors-permits'],
   admin: [...STAFF_START, 'admin', 'admin-daily'],
   client: ['portal', 'portal-sign-in', 'portal-policies'],
 }

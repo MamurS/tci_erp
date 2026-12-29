@@ -106,6 +106,7 @@ describe.each([
       entity_request_resolved_: ['created', 'linked', 'updated', 'rejected'],
       limit_validation_result_: VALIDATION_RESULT_STATUSES,
       adt_review_: ADT_REVIEW_REASONS,
+      payment_permit_answered_: ['approved', 'refused'],
       rating_proposal_result_: PROPOSAL_RESULT_STATUSES,
     }
     const prefixes = [...titleKeys].filter((key) => key.endsWith('_'))

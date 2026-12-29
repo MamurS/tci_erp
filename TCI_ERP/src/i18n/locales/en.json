@@ -69,6 +69,14 @@
       "underwriting": {
         "name": "Underwriting",
         "hint": "Ratings, limits and policy terms in one place"
+      },
+      "general": {
+        "name": "General director",
+        "hint": "Payments that need your permission"
+      },
+      "finance": {
+        "name": "Finance director",
+        "hint": "Payments that need your permission"
       }
     },
     "data": "Data management",
@@ -76,7 +84,8 @@
     "sanctions": "Sanctions",
     "help": "Help",
     "ratings": "Credit ratings",
-    "premium": "Premium accounts"
+    "premium": "Premium accounts",
+    "permits": "Permits"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -128,7 +137,9 @@
       "claims": "Claims and recoveries",
       "information_manager": "Fills in company data and financial statements",
       "client": "Portal user: own policies and limits only",
-      "credit_analyst": "Rates buyers and confirms ratings; enters financial statements"
+      "credit_analyst": "Rates buyers and confirms ratings; enters financial statements",
+      "general_director": "Allows a payment to a policyholder under sanctions together with the finance director; reads the rest",
+      "finance_director": "Or the chief accountant: allows a payment to a policyholder under sanctions together with the general director; reads the rest"
     },
     "actingAs": "Acting as: {{role}}",
     "held": "Your roles: {{roles}}",
@@ -136,7 +147,9 @@
       "notHeld": "You do not hold this role.",
       "noSession": "Your sign-in session was not found. Sign in again."
     },
-    "credit_analyst": "Credit analyst"
+    "credit_analyst": "Credit analyst",
+    "general_director": "General director",
+    "finance_director": "Finance director"
   },
   "common": {
     "loading": "Loading…",
@@ -235,7 +248,9 @@
       "alerts": "Security alerts",
       "sourcesOutdated": "Outdated outside data",
       "signals": "Early signals to answer",
-      "collection": "Collection steps due"
+      "collection": "Collection steps due",
+      "permitsMine": "Waiting for your answer",
+      "permitsOpen": "Open permits"
     },
     "board": {
       "all_one": "All ({{n}})",
@@ -334,7 +349,10 @@
         "current": "Current"
       },
       "collection": "Debt collection",
-      "collectionEmpty": "Nothing is being collected."
+      "collectionEmpty": "Nothing is being collected.",
+      "permits": "Payment permits",
+      "permitsEmpty": "No payment is waiting for permission",
+      "permitsYours": "Your answer"
     },
     "next": {
       "title": "Next up",
@@ -3947,7 +3965,9 @@
     },
     "errors": {
       "buyerTwice": "This company is already in the package.",
-      "closed": "The submission is already closed."
+      "closed": "The submission is already closed.",
+      "termsClosed": "The submission is closed: its terms no longer change.",
+      "packageClosed": "The buyers change only before underwriting starts."
     },
     "edit": {
       "open": "Change the package",
@@ -3982,7 +4002,8 @@
       "total": "Requested {{asked}} · approved {{approved}}",
       "confirmAll_one": "Confirm {{count}} decision",
       "confirmAll_other": "Confirm all {{count}} decisions"
-    }
+    },
+    "termsAgreed": "The policyholder already has these terms. To change them, take the submission back first."
   },
   "account": {
     "changePassword": "Change password",
@@ -4266,7 +4287,10 @@
       "buyer_early_warning": "Early signals",
       "collection_to_open": "Start collection",
       "collection_step_due": "Collection step",
-      "collection_limitation": "Limitation period"
+      "collection_limitation": "Limitation period",
+      "payment_permit_general": "General director’s permission",
+      "payment_permit_finance": "Finance director’s permission",
+      "payment_permit_answered": "Directors’ answer on a payment"
     },
     "tasks": {
       "buyer_needs_entity": "Identify the company behind “{{name}}” in submission {{subject}}",
@@ -4354,7 +4378,11 @@
       "buyer_early_warning": "Early signals: check buyer {{subject}}",
       "collection_to_open": "A claim was paid: start collecting the debt",
       "collection_step_due": "Collection: the next step is due",
-      "collection_limitation": "The limitation period is running out: file the suit"
+      "collection_limitation": "The limitation period is running out: file the suit",
+      "payment_permit_general": "Allow or refuse the payment of {{amount}} {{currency}}: {{entity_name}} is under sanctions",
+      "payment_permit_finance": "Allow or refuse the payment of {{amount}} {{currency}}: {{entity_name}} is under sanctions",
+      "payment_permit_answered_approved": "Both directors allowed the payment of {{amount}} {{currency}}: {{entity_name}}",
+      "payment_permit_answered_refused": "The payment of {{amount}} {{currency}} was not allowed: {{entity_name}}"
     },
     "empty": {
       "title": "Nothing is waiting on you",
@@ -4613,7 +4641,12 @@
       "buyer_early_warning": "Early signals",
       "collection_to_open": "Start collection",
       "collection_step_due": "Collection step",
-      "collection_limitation": "Limitation period"
+      "collection_limitation": "Limitation period",
+      "payment_permit_general": "Allow a payment under sanctions?",
+      "payment_permit_finance": "Allow a payment under sanctions?",
+      "payment_permit_answered": "Directors’ answer on a payment",
+      "payment_permit_answered_approved": "The directors allowed the payment",
+      "payment_permit_answered_refused": "The payment was not allowed"
     },
     "facts": {
       "policies_one": "{{count}} policy",
@@ -4683,7 +4716,8 @@
         "claims": "Claims",
         "informationManager": "Information manager",
         "validationAuthor": "Author of the decision",
-        "validator": "Validator"
+        "validator": "Validator",
+        "director": "Director"
       },
       "title_few": "Comments · {{count}}",
       "title_many": "Comments · {{count}}",
@@ -4734,7 +4768,10 @@
       "collection_step_due_next": "The day of the next step has come. Record what was done and set a new one.",
       "collection_step_due_plan": "The debtor missed a payment of the plan. Contact them and record the result.",
       "collection_step_due_silent": "Nothing has happened for over a month and no next step is set.",
-      "collection_limitation": "After this date a court may refuse the claim. File the suit, or say in the case why the date is different."
+      "collection_limitation": "After this date a court may refuse the claim. File the suit, or say in the case why the date is different.",
+      "payment_permit_general": "The policyholder is under sanctions. The money goes out only if you and the other director both allow it.",
+      "payment_permit_finance": "The policyholder is under sanctions. The money goes out only if you and the other director both allow it.",
+      "payment_permit_answered": "The directors have answered. If they allowed the payment, record it for the same amount."
     },
     "dest": {
       "opens": "Opens",
@@ -5732,7 +5769,8 @@
       "draftOnly": "A declaration can only be edited while it is a draft.",
       "policyNotActive": "Declarations are made only under an active policy.",
       "periodTaken": "A declaration for this period already exists.",
-      "negativeTurnover": "Turnover cannot be negative."
+      "negativeTurnover": "Turnover cannot be negative.",
+      "linesClosed": "Lines change only while the declaration is a draft or disputed."
     },
     "eyebrow": "Turnover declaration",
     "disputeHint": "The declaration goes back to the policyholder with this note; they correct it and submit it again. It earns no premium until it is accepted.",
@@ -9068,7 +9106,8 @@
       "receivables": "Premium accounts",
       "debt": "Buyers’ debt",
       "parties": "Banks and brokers",
-      "collection": "Debt collection"
+      "collection": "Debt collection",
+      "permits": "Payment permits"
     },
     "admin": {
       "title": "Demo data",
@@ -9353,6 +9392,32 @@
       "demo": {
         "title": "Demo mode",
         "text": "Demo mode shows the screens with example data, so you can learn a screen before real work reaches it. Switch it here, in the user menu or on the account page; the yellow bar takes you back."
+      }
+    },
+    "generalDirector": {
+      "welcome": {
+        "text": "A short tour of the general director’s workspace: the payments that need your permission and what to read before you answer. Use the buttons or the ← and → keys; Esc ends the tour."
+      },
+      "permits": {
+        "title": "Payment permits",
+        "text": "Payments to policyholders under sanctions. Each director answers separately and with a reason; one refusal is enough."
+      },
+      "claims": {
+        "title": "Claims",
+        "text": "What we pay for: the invoices, the cover and the indemnity of each claim. You only read here."
+      }
+    },
+    "financeDirector": {
+      "welcome": {
+        "text": "A short tour of the finance director’s workspace: the payments that need your permission and what to read before you answer. Use the buttons or the ← and → keys; Esc ends the tour."
+      },
+      "permits": {
+        "title": "Payment permits",
+        "text": "Payments to policyholders under sanctions. Each director answers separately and with a reason; one refusal is enough."
+      },
+      "claims": {
+        "title": "Claims",
+        "text": "What we pay for: the invoices, the cover and the indemnity of each claim. You only read here."
       }
     }
   },
@@ -10961,7 +11026,7 @@
   },
   "accessLog": {
     "title": "Access log",
-    "hint": "Who opened, printed and exported records and documents. An entry can be neither changed nor removed.",
+    "hint": "Who opened cards and documents, printed and exported them. Entries are kept for three years; nobody can change or remove them before.",
     "loadFailed": "The log could not be loaded. Refresh the page.",
     "period": "Period",
     "today": "Today",
@@ -11025,5 +11090,115 @@
     "whoOpened": "Who opened it",
     "note": "The system records which records and documents you open, print and export. The administrator sees this log.",
     "signIns": "Sign-ins and sessions"
+  },
+  "permits": {
+    "title": "Payment permits",
+    "subtitle": "Payments to policyholders under sanctions: the money goes out only if both directors allow it",
+    "views": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "empty": {
+      "open": "No payment is waiting for permission",
+      "closed": "No closed permits yet",
+      "hint": "A request appears here when a policyholder under sanctions has to be paid."
+    },
+    "kind": {
+      "claim": "Claim payment",
+      "premium_refund": "Premium refund"
+    },
+    "status": {
+      "requested": "Waiting for permission",
+      "approved": "Allowed by both",
+      "refused": "Not allowed",
+      "cancelled": "Request cancelled",
+      "used": "Paid"
+    },
+    "whyAsked": "Why it should be paid",
+    "block": {
+      "entity": "The company is under sanctions: {{source}}, since {{date}}",
+      "country": "The country is under sanctions: {{source}}, since {{date}}"
+    },
+    "waits": "Waiting for an answer",
+    "notAsked": "No answer given",
+    "allowed": "Allowed",
+    "refused": "Not allowed",
+    "blocked": {
+      "ownRequest": "You asked for this payment yourself, so someone else must answer.",
+      "otherRole": "You have already answered in the other role: the second answer comes from someone else."
+    },
+    "law": "The directors’ permission is the company’s own decision. It does not replace a licence of the state: check with a lawyer before paying that the law allows it.",
+    "ask": {
+      "open": "Ask the directors",
+      "title": "Payment permit",
+      "submit": "Send to both directors",
+      "hint": "The policyholder is under sanctions. The general and the finance director answer separately; exactly this amount may then be paid, once.",
+      "amount": "Amount",
+      "most": "{{amount}} is still to be paid",
+      "reason": "Why it should be paid",
+      "reasonHint": "The ground, the documents, the lawyer’s opinion — both directors read this"
+    },
+    "answer": {
+      "open": "Answer",
+      "title": "Allow the payment of {{amount}}?",
+      "label": "Your answer",
+      "allow": "Allow the payment",
+      "allowHint": "The money goes out if the other director allows it too",
+      "refuse": "Do not allow",
+      "refuseHint": "One refusal is enough: the request is closed",
+      "reason": "Reason"
+    },
+    "cancel": {
+      "open": "Cancel the request",
+      "title": "Cancel the request for a permit?",
+      "text": "The directors no longer need to answer, and the answers given lose their effect. The record stays in the history."
+    },
+    "gate": {
+      "pending": "Payment stopped: a possible sanctions match is not reviewed",
+      "pendingHint": "A credit analyst has to confirm or clear the policyholder’s match.",
+      "needed": "The policyholder is under sanctions: payment is not allowed",
+      "neededHint": "It can be paid only if both the general and the finance director allow it.",
+      "asked": "Waiting for the directors’ permission for {{amount}}",
+      "askedHint": "The policyholder is under sanctions; both answers are needed.",
+      "allowed": "Both directors allowed a payment of {{amount}}",
+      "allowedHint": "Once, and exactly this amount. Check with a lawyer before paying that the law allows it.",
+      "openMatches": "Open the match",
+      "openPermit": "Open the permit"
+    },
+    "errors": {
+      "pending": "Payment stopped: a possible sanctions match on the policyholder is not reviewed yet.",
+      "required": "The policyholder is under sanctions: both directors must allow this very amount.",
+      "notNeeded": "The policyholder is not under sanctions: no permit is needed.",
+      "reason": "Write a reason.",
+      "amount": "The amount is more than is still to be paid.",
+      "open": "A request for this payment is already open.",
+      "closed": "The request is already closed.",
+      "ownRequest": "Whoever asked for the payment does not allow it.",
+      "answered": "This role has already answered.",
+      "twoPeople": "The two answers come from two people."
+    }
+  },
+  "idle": {
+    "section": "Automatic sign-out",
+    "title": "Are you still here?",
+    "body": "Nothing has happened for a while. Anything unsaved in open forms will be lost.",
+    "stay": "Stay signed in",
+    "leave": "Sign out now",
+    "left_one": "Signing out in {{count}} second",
+    "left_other": "Signing out in {{count}} seconds",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "after": "Sign out when nothing happens for",
+    "asEverybody": "As for everybody: {{time}}",
+    "hint": "Now: {{time}} without activity. A warning appears a minute before.",
+    "loadFailed": "The setting could not be loaded. Refresh the page.",
+    "ended": "You were signed out automatically: nothing happened for a while. Sign in again.",
+    "admin": {
+      "hint": "Applies to everybody, clients in the portal included. People may choose less for themselves, never more.",
+      "max": "Longest time without activity",
+      "saved": "Saved, applies to everybody",
+      "long": "For a system with financial data 30 minutes or less is usually advised.",
+      "choice": "Choose a time from the list."
+    }
   }
 }

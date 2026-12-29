@@ -16,6 +16,7 @@ import {
   KeyRound,
   Lock,
   ShieldAlert,
+  Stamp,
   UserRoundSearch,
   Users,
   Scale,
@@ -40,6 +41,8 @@ import { useLimitQueue, useRatingWorklist } from '../features/limits/workbench/a
 import { countByReason } from '../features/limits/workbench/model'
 import { useOverdueNotifications } from '../features/overdue/api'
 import { useAllPolicyPremium } from '../features/policies/premiumApi'
+import { usePermits } from '../features/permits/api'
+import { answerAs, isOpenPermit } from '../features/permits/model'
 import { useBuyerWatchlist } from '../features/limits/signals/api'
 import { awaits } from '../features/limits/signals/model'
 import { useCreditPortfolio, usePolicyPortfolio } from '../features/portfolio/api'
@@ -81,6 +84,9 @@ export function RoleKpis({ roles }: { roles: readonly UserRole[] }) {
       return <ClaimsKpis />
     case 'information_manager':
       return <DataKpis />
+    case 'general_director':
+    case 'finance_director':
+      return <DirectorKpis />
     case 'admin':
       return <AdminKpis />
     default:
@@ -178,6 +184,32 @@ function SalesKpis() {
       <Tile to="/policies?view=registry" icon={FileText} k="activePolicies" value={f?.active} />
       <Tile to="/policies?view=registry" icon={CalendarClock} k="expiring" value={f?.expiring} />
       <PremiumKpi />
+    </>
+  )
+}
+
+function DirectorKpis() {
+  const { roles, session } = useAuth()
+  const { data } = usePermits()
+  const { data: policies } = usePolicyPortfolio()
+  const open = data?.filter(isOpenPermit)
+  return (
+    <>
+      <Tile
+        to="/permits"
+        icon={Stamp}
+        k="permitsMine"
+        value={open?.filter((p) => 'role' in (answerAs(p, roles, session?.user.id ?? null) ?? {})).length}
+      />
+      <Tile to="/permits" icon={Hourglass} k="permitsOpen" value={open?.length} />
+      <ClaimsTile />
+      <Tile
+        to="/policies"
+        icon={FileText}
+        k="activePolicies"
+        value={policies?.filter((p) => p.status === 'active').length}
+      />
+      <OverdueTile />
     </>
   )
 }

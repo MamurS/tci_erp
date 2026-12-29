@@ -19,6 +19,7 @@ On your first sign-in, after the administrator resets your password, and wheneve
 2. The first sign-in uses the temporary password the administrator gave you. The system opens the change-password page straight away: choose your own password — at least 12 characters — and save it. Until the password is changed, no other screen opens.
 3. If {{ui:account.mfa.title}} is on for your role, enter the 6-digit code from your authenticator app. You connect the app on {{ui:account.title}} (the user menu, top right).
 4. After you sign in, the system may tell you about failed sign-in attempts with your email. If it was you, press {{ui:security.notice.thisWasMe}}; if not, change your password and tell the administrator.
+5. After a while without activity the system signs you out; a minute before, a warning appears — press {{ui:idle.stay}}. Your own time is set on {{ui:account.title}} › {{ui:idle.section}}; it cannot exceed what the administrator allows.
 
 ## Result
 

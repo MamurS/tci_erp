@@ -91,7 +91,7 @@ create function pg_temp.status(p_id uuid) returns text language sql as $$
   select status::text from tci.credit_limit_requests where id = p_id
 $$;
 create function pg_temp.task(p_type text, p_id uuid) returns text language sql as $$
-  select string_agg(status::text, ',' order by created_at) from tci.tasks where task_type::text = p_type and object_id = p_id
+  select string_agg(status::text, ',' order by created_at, status::text) from tci.tasks where task_type::text = p_type and object_id = p_id
 $$;
 
 -- p_states: '|'-separated SQLSTATEs that count as the refusal.

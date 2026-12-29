@@ -17,6 +17,8 @@ ALL_ROLES = frozenset(
         "credit_analyst",
         "claims",
         "information_manager",
+        "general_director",
+        "finance_director",
         "client",
     }
 )

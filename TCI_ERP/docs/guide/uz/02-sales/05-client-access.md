@@ -21,5 +21,5 @@ Mijoz foydalanuvchisi faqat o‘z polislari, limitlari, deklaratsiyalari, sug‘
 
 ## Ko‘p uchraydigan xatolar
 
-- **Tugma mavjud emas, «foydalanuvchilarni tayyorlash xizmati mavjud emas».** Foydalanuvchilarni yaratish xizmati hali joylashtirilmagan; shu vaqtgacha mijoz foydalanuvchilarini administrator qo‘lda yaratadi.
+- **Tugma ishlamaydi, «foydalanuvchilar xizmati mavjud emas».** Xabar bir daqiqadan keyin ham qolsa, administratorga ayting: u foydalanuvchini qo‘lda yaratadi.
 - **Mijozga xodim kirishini berish.** Mijoz roli boshqa hech bir rol bilan birlashtirilmaydi.

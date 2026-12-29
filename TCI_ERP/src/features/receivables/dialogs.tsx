@@ -13,11 +13,15 @@ import {
   Field,
   FieldGroup,
   Input,
+  Modal,
   Textarea,
   WriteDialog,
 } from '../../components/ui'
 import { todayIso } from '../../components/ui/dateEntry'
 import { formatAmount, formatDate } from '../../lib/format'
+import { useClearance } from '../permits/api'
+import { clearanceState } from '../permits/model'
+import { PaymentGate } from '../permits/PaymentGate'
 import {
   useAnswerStatement,
   useBillAdditional,
@@ -91,11 +95,36 @@ export function BillAdditionalDialog({
   )
 }
 
+/** Money back to a policyholder under sanctions first needs both directors
+ * (0148); then exactly the amount they allowed. */
 export function RefundDialog({ row, onClose }: { row: ToReturn; onClose: () => void }) {
+  const { t } = useTranslation()
+  const target = { policyId: row.policy_id }
+  const { data } = useClearance(target)
+  const state = data ? clearanceState(data) : null
+  if (state === 'clear' || state === 'allowed')
+    return <RefundForm row={row} fixed={data?.open?.amount ?? null} onClose={onClose} />
+  return (
+    <Modal
+      open
+      size="form"
+      icon={<WalletCards />}
+      title={t('receivables.refund.title')}
+      description={`${row.entity_name} · ${row.policy_number}`}
+      onClose={onClose}
+    >
+      <PaymentGate target={target} name={row.entity_name} owed={row.credit} currency={row.currency_code}>
+        {() => null}
+      </PaymentGate>
+    </Modal>
+  )
+}
+
+function RefundForm({ row, fixed, onClose }: { row: ToReturn; fixed: number | null; onClose: () => void }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const refund = useRecordRefund()
-  const [amount, setAmount] = useState(String(row.credit))
+  const [amount, setAmount] = useState(String(fixed ?? row.credit))
   const [on, setOn] = useState(todayIso())
   const [reference, setReference] = useState('')
   const [note, setNote] = useState('')
@@ -132,6 +161,7 @@ export function RefundDialog({ row, onClose }: { row: ToReturn; onClose: () => v
           onChange={setAmount}
           suffix={row.currency_code}
           decimals={2}
+          disabled={fixed !== null}
           invalid={tooMuch}
         />
       </Field>

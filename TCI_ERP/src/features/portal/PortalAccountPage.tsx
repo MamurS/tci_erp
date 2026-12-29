@@ -14,6 +14,7 @@ import { Button, Field, Input, LinkButton, PageHeader, Panel, PanelGrid, Spinner
 import { tci } from '../../lib/supabase'
 import { useMyEntity } from './api'
 import { MfaSection, SessionsSection } from '../account'
+import { IdleLogoutSetting } from '../account/IdleLogoutSetting'
 import { MyEmailSettings } from '../clientEmails/MyEmailSettings'
 import { startTour } from '../tour/registry'
 import { Compass } from 'lucide-react'
@@ -136,6 +137,10 @@ export function PortalAccountPage() {
         </Panel>
 
         <MyEmailSettings />
+
+        <Panel title={t('idle.section')}>
+          <IdleLogoutSetting />
+        </Panel>
 
         <Panel title={t('account.display.title')}>
           <DisplaySettings />

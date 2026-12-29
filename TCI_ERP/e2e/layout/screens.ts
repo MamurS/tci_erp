@@ -88,6 +88,7 @@ export const ROUTES: Record<string, RouteEntry> = {
   '/premium/statements/:statementId/print': { skip: 'one printed A4 page: no table or list (e2e/shell/premium.spec.ts opens it)' },
   '/portal/premium/statements/:statementId': { skip: 'PENDING (0124): as /premium' },
   '/portal/premium/statements/:statementId/print': { skip: 'the printed statement (portal face): as /premium/statements/:statementId/print' },
+  '/permits': { skip: 'PENDING (0148): the recorded fixtures come from canonical, which holds no permit; e2e/shell/permits.spec.ts opens it at 1440 and 390 px' },
   '/reserves': { skip: 'PENDING (0117): the recorded fixtures come from canonical; e2e/shell/reserves.spec.ts opens every view at 1440 and 390 px' },
   '/reserves/:valuationId': { skip: 'PENDING (0117): as /reserves' },
   '/contracts': { skip: REDIRECT },

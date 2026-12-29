@@ -17,6 +17,8 @@ Da’vo tan olindi — to‘lash vaqti keldi; yoki bayerdan summa undirildi.
 
 Oluvchini tizim ko‘rsatadi: polisda naf oluvchi bank belgilangan bo‘lsa, pul unga boradi. O‘rniga sug‘urtalanuvchiga to‘lash mumkin, lekin sababini yozish kerak.
 
+Sug‘urtalanuvchi sanksiya ostida bo‘lsa, to‘lov tugmasi o‘rnida {{ui:permits.ask.open}} turadi: faqat ikkala direktor ruxsati bilan to‘lash mumkin.
+
 ## Natija
 
 Har bir summaning taqsimoti qanday bo‘lsa, shunday saqlanadi va orqaga qarab qayta hisoblanmaydi.

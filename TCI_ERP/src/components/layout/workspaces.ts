@@ -18,7 +18,7 @@ import type { UserRole } from '../../lib/roles'
 import { navItemsForRoles } from './navigation'
 import type { NavItem } from './navigation'
 
-export type WorkspaceKey = 'creditDesk' | 'underwriting' | 'commercial' | 'credit' | 'analysis' | 'sales' | 'claims' | 'data' | 'admin'
+export type WorkspaceKey = 'creditDesk' | 'underwriting' | 'commercial' | 'credit' | 'analysis' | 'sales' | 'claims' | 'data' | 'general' | 'finance' | 'admin'
 
 export interface Workspace {
   key: WorkspaceKey
@@ -36,7 +36,7 @@ const JOINED: Record<Exclude<RoleGrouping, 'separate'>, Omit<Workspace, 'role'>>
   },
   underwriting: {
     key: 'underwriting',
-    items: ['requests', 'ratings', 'limits', 'policies', 'premium', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
+    items: ['requests', 'ratings', 'limits', 'policies', 'premium', 'sectors', 'declarations', 'overdues', 'claims', 'permits', 'reinsurance', 'reserves'],
   },
 }
 
@@ -48,7 +48,7 @@ export const WORKSPACES: readonly Workspace[] = [
   {
     key: 'commercial',
     role: 'commercial_underwriter',
-    items: ['policies', 'requests', 'premium', 'limits', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves'],
+    items: ['policies', 'requests', 'premium', 'limits', 'declarations', 'overdues', 'claims', 'permits', 'reinsurance', 'reserves'],
   },
   {
     key: 'credit',
@@ -64,14 +64,18 @@ export const WORKSPACES: readonly Workspace[] = [
     role: 'sales',
     items: ['requests', 'policies', 'premium', 'limits', 'declarations', 'overdues'],
   },
-  { key: 'claims', role: 'claims', items: ['claims', 'overdues', 'reinsurance', 'reserves'] },
+  { key: 'claims', role: 'claims', items: ['claims', 'overdues', 'permits', 'reinsurance', 'reserves'] },
   { key: 'data', role: 'information_manager', items: ['data'] },
+  // The two directors (0147): payments waiting for their word, and what they
+  // need to read before giving it.
+  { key: 'general', role: 'general_director', items: ['permits', 'claims', 'overdues', 'policies'] },
+  { key: 'finance', role: 'finance_director', items: ['permits', 'claims', 'overdues', 'policies'] },
   // Admin is a technical role since 0063 — it decides nothing — but still
   // opens the business registers to look after the data, read-only there.
   {
     key: 'admin',
     role: 'admin',
-    items: ['admin', 'policies', 'premium', 'requests', 'ratings', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'reinsurance', 'reserves', 'data'],
+    items: ['admin', 'policies', 'premium', 'requests', 'ratings', 'limits', 'sectors', 'declarations', 'overdues', 'claims', 'permits', 'reinsurance', 'reserves', 'data'],
   },
 ]
 

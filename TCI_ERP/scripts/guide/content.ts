@@ -33,6 +33,8 @@ export const ROLES = [
   'credit_underwriter',
   'information_manager',
   'claims',
+  'general_director',
+  'finance_director',
   'admin',
   'client',
 ] as const
@@ -52,6 +54,7 @@ export const SECTIONS = [
   '09-portal',
   '10-glossary',
   '11-faq',
+  '12-directors',
 ]
 export const GLOSSARY_FOLDER = '10-glossary'
 /** The role sections (each role's own section), where the task pattern applies. */
@@ -62,6 +65,8 @@ export const ROLE_SECTIONS: Record<Role, string> = {
   credit_underwriter: '05-credit-underwriting',
   information_manager: '06-data',
   claims: '07-claims',
+  general_director: '12-directors',
+  finance_director: '12-directors',
   admin: '08-admin',
   client: '09-portal',
 }

@@ -563,5 +563,16 @@
     "client"
    ]
   }
+ ],
+ "/permits": [
+  {
+   "id": "directors-permits",
+   "roles": [
+    "general_director",
+    "finance_director",
+    "claims",
+    "commercial_underwriter"
+   ]
+  }
  ]
 }

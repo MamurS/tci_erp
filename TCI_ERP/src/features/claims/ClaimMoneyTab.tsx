@@ -18,6 +18,8 @@ import {
 } from '../../components/ui'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import { useCollections } from '../collection/api'
+import { useClearance } from '../permits/api'
+import { clearanceState } from '../permits/model'
 import {
   useClaimPayments,
   useClaimPosition,
@@ -34,6 +36,8 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
   const { data: payments } = useClaimPayments(claim.id)
   const { data: recoveries } = useRecoveries(claim.id)
   const { data: collections } = useCollections()
+  // Asked only on the payer's screen; the case panel says why it is stopped.
+  const { data: clearance } = useClearance({ claimId: claim.id }, roles.includes('claims'))
   const [paying, setPaying] = useState(false)
   const [recovering, setRecovering] = useState(false)
 
@@ -48,6 +52,8 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
     isClaims &&
     ['approved', 'partially_approved', 'paid'].includes(claim.status) &&
     Number(position?.outstanding_indemnity ?? 0) > 0
+  const state = clearance ? clearanceState(clearance) : null
+  const mayPayNow = canPay && (state === 'clear' || state === 'allowed')
   const cur = claim.currency_code
   const decided = position?.approved_indemnity !== null && position?.approved_indemnity !== undefined
   // Until the claim is decided nothing is owed, paid or recovered: every
@@ -86,7 +92,7 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
             title={t('claims.money.payments')}
             hint={t('claims.money.paymentsHint')}
             actions={
-              canPay && (
+              mayPayNow && (
                 <Button size="sm" variant="secondary" onClick={() => setPaying(true)}>
                   {t('claims.actions.recordPayment')}
                 </Button>
@@ -173,7 +179,7 @@ export function ClaimMoneyTab({ claim }: { claim: Claim }) {
         </div>
       )}
 
-      {paying && <PaymentModal claim={claim} owed={Number(position?.outstanding_indemnity ?? 0)} onClose={() => setPaying(false)} />}
+      {paying && <PaymentModal claim={claim} owed={Number(position?.outstanding_indemnity ?? 0)} fixed={clearance?.open?.amount ?? null} onClose={() => setPaying(false)} />}
       {recovering && <RecoveryModal
           claim={claim}
           paid={Number(position?.paid_total ?? 0)}

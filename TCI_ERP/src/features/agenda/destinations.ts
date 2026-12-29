@@ -288,6 +288,13 @@ const collectionCase: Builder = (_row, lead) => ({
   ],
 })
 
+/** A payment permit (0148): its card in the list of permits. */
+const permit = (action: ActionKey): Builder => (_row, lead) => ({
+  path: `/permits?item=${lead.object_id}`,
+  action,
+  crumbs: [{ key: 'nav.permits' }, { text: String(lead.params?.number ?? '') }],
+})
+
 /** A policy's endorsement (0102) or its renewal (0103): both on its page. */
 const policyWork =
   (action: ActionKey, tab: 'endorsements' | null): Builder =>
@@ -405,6 +412,9 @@ export const DESTINATIONS: Readonly<Record<TaskType, Builder>> = {
   }),
   collection_step_due: collectionCase,
   collection_limitation: collectionCase,
+  payment_permit_general: permit('review'),
+  payment_permit_finance: permit('review'),
+  payment_permit_answered: permit('open'),
   sanctions_list_due: () => ({
     path: '/sanctions?view=lists',
     action: 'open',

@@ -1,5 +1,6 @@
 import {
   AlarmClock,
+  Banknote,
   BriefcaseBusiness,
   Building2,
   ChartColumnBig,
@@ -11,11 +12,13 @@ import {
   Gauge,
   Handshake,
   Inbox,
+  Landmark,
   LayoutDashboard,
   ListChecks,
   Settings,
   ShieldAlert,
   ShieldCheck,
+  Stamp,
   Umbrella,
   PiggyBank,
   WalletCards,
@@ -36,6 +39,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   declarations: ClipboardList,
   overdues: AlarmClock,
   claims: FileWarning,
+  permits: Stamp,
   reinsurance: Umbrella,
   premium: WalletCards,
   reserves: PiggyBank,
@@ -58,6 +62,8 @@ export const WORKSPACE_ICONS: Record<string, LucideIcon> = {
   sales: Handshake,
   claims: FileWarning,
   data: DatabaseZap,
+  general: Landmark,
+  finance: Banknote,
   admin: Settings,
 }
 
