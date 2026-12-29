@@ -1,0 +1,256 @@
+{
+ "ofac_sdn": {
+  "files": [
+   "36,\"AEROCARIBBEAN AIRLINES\",-0- ,\"CUBA\",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- \n306,\"BANCO NACIONAL DE CUBA\",-0- ,\"CUBA\",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,\"a.k.a. 'BNC'.\"\n7351,\"PETROV, Ivan\",individual,\"RUSSIA-EO14024] [UKRAINE-EO13660\",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,\"DOB 12 Jan 1961; nationality Russia; Gender Male.\"\n9001,\"OCEAN STAR\",vessel,\"IRAN\",-0- ,-0- ,\"Crude Oil Tanker\",-0- ,-0- ,-0- ,-0- ,-0- ",
+   "36,12,\"aka\",\"AERO-CARIBBEAN\",-0- \n7351,99,\"aka\",\"PETROV, Ivan Ivanovich\",-0- "
+  ],
+  "published_at": null,
+  "entries": [
+   {
+    "ref": "36",
+    "kind": "entity",
+    "names": [
+     {
+      "n": "AEROCARIBBEAN AIRLINES",
+      "p": true
+     },
+     {
+      "n": "AERO-CARIBBEAN",
+      "p": false
+     }
+    ],
+    "programmes": [
+     "CUBA"
+    ],
+    "countries": [],
+    "birth_dates": [],
+    "listed_on": null,
+    "remarks": null
+   },
+   {
+    "ref": "306",
+    "kind": "entity",
+    "names": [
+     {
+      "n": "BANCO NACIONAL DE CUBA",
+      "p": true
+     }
+    ],
+    "programmes": [
+     "CUBA"
+    ],
+    "countries": [],
+    "birth_dates": [],
+    "listed_on": null,
+    "remarks": "a.k.a. 'BNC'."
+   },
+   {
+    "ref": "7351",
+    "kind": "person",
+    "names": [
+     {
+      "n": "PETROV, Ivan",
+      "p": true
+     },
+     {
+      "n": "PETROV, Ivan Ivanovich",
+      "p": false
+     }
+    ],
+    "programmes": [
+     "RUSSIA-EO14024",
+     "UKRAINE-EO13660"
+    ],
+    "countries": [
+     "Russia"
+    ],
+    "birth_dates": [
+     "12 Jan 1961"
+    ],
+    "listed_on": null,
+    "remarks": "DOB 12 Jan 1961; nationality Russia; Gender Male."
+   },
+   {
+    "ref": "9001",
+    "kind": "vessel",
+    "names": [
+     {
+      "n": "OCEAN STAR",
+      "p": true
+     }
+    ],
+    "programmes": [
+     "IRAN"
+    ],
+    "countries": [],
+    "birth_dates": [],
+    "listed_on": null,
+    "remarks": null
+   }
+  ]
+ },
+ "un": {
+  "files": [
+   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<CONSOLIDATED_LIST dateGenerated=\"2026-10-26T23:00:02.307Z\">\n  <INDIVIDUALS>\n    <INDIVIDUAL>\n      <DATAID>6907994</DATAID>\n      <FIRST_NAME>FRANK KAKOLELE</FIRST_NAME>\n      <SECOND_NAME>BWAMBALE</SECOND_NAME>\n      <UN_LIST_TYPE>DRC</UN_LIST_TYPE>\n      <REFERENCE_NUMBER>CDi.002</REFERENCE_NUMBER>\n      <LISTED_ON>2005-11-01</LISTED_ON>\n      <NATIONALITY><VALUE>Democratic Republic of the Congo</VALUE></NATIONALITY>\n      <INDIVIDUAL_ALIAS><QUALITY>Good</QUALITY><ALIAS_NAME>FRANK KAKORERE</ALIAS_NAME></INDIVIDUAL_ALIAS>\n      <INDIVIDUAL_ALIAS><QUALITY/><ALIAS_NAME/></INDIVIDUAL_ALIAS>\n      <INDIVIDUAL_DATE_OF_BIRTH><TYPE_OF_DATE>EXACT</TYPE_OF_DATE><YEAR>1971</YEAR></INDIVIDUAL_DATE_OF_BIRTH>\n    </INDIVIDUAL>\n  </INDIVIDUALS>\n  <ENTITIES>\n    <ENTITY>\n      <DATAID>6908402</DATAID>\n      <FIRST_NAME>ADF &amp; Co</FIRST_NAME>\n      <UN_LIST_TYPE>DRC</UN_LIST_TYPE>\n      <REFERENCE_NUMBER>CDe.001</REFERENCE_NUMBER>\n      <LISTED_ON>2014-06-30</LISTED_ON>\n      <ENTITY_ALIAS><ALIAS_NAME>Allied Democratic Forces</ALIAS_NAME></ENTITY_ALIAS>\n      <ENTITY_ADDRESS><COUNTRY>Uganda</COUNTRY></ENTITY_ADDRESS>\n    </ENTITY>\n  </ENTITIES>\n</CONSOLIDATED_LIST>"
+  ],
+  "published_at": "2026-10-26",
+  "entries": [
+   {
+    "ref": "CDi.002",
+    "kind": "person",
+    "names": [
+     {
+      "n": "FRANK KAKOLELE BWAMBALE",
+      "p": true
+     },
+     {
+      "n": "FRANK KAKORERE",
+      "p": false
+     }
+    ],
+    "programmes": [
+     "DRC"
+    ],
+    "countries": [
+     "Democratic Republic of the Congo"
+    ],
+    "birth_dates": [
+     "1971"
+    ],
+    "listed_on": "2005-11-01",
+    "remarks": null
+   },
+   {
+    "ref": "CDe.001",
+    "kind": "entity",
+    "names": [
+     {
+      "n": "ADF & Co",
+      "p": true
+     },
+     {
+      "n": "Allied Democratic Forces",
+      "p": false
+     }
+    ],
+    "programmes": [
+     "DRC"
+    ],
+    "countries": [
+     "Uganda"
+    ],
+    "birth_dates": [],
+    "listed_on": "2014-06-30",
+    "remarks": null
+   }
+  ]
+ },
+ "eu": {
+  "files": [
+   "﻿fileGenerationDate;Entity_LogicalId;Entity_EU_ReferenceNumber;Entity_SubjectType_ClassificationCode;Entity_Regulation_Programme;Entity_Regulation_PublicationDate;Entity_Remark;NameAlias_WholeName;Address_CountryDescription;BirthDate_BirthDate;BirthDate_Year;Citizenship_CountryDescription\n23/10/2026;13;EU.27.28;person;IRQ;2003-07-08;(Saddam);Saddam Hussein Al-Tikriti;;1937-04-28;;IRAQ\n23/10/2026;13;EU.27.28;person;IRQ;2003-07-08;(Saddam);Abu Ali;;;;\n23/10/2026;20;EU.1.1;enterprise;RUS;2022-03-01;;\"Bank \"\"Rossiya\"\"\";RUSSIAN FEDERATION;;;"
+  ],
+  "published_at": "2026-10-23",
+  "entries": [
+   {
+    "ref": "EU.27.28",
+    "kind": "person",
+    "names": [
+     {
+      "n": "Saddam Hussein Al-Tikriti",
+      "p": true
+     },
+     {
+      "n": "Abu Ali",
+      "p": false
+     }
+    ],
+    "programmes": [
+     "IRQ"
+    ],
+    "countries": [
+     "IRAQ"
+    ],
+    "birth_dates": [
+     "1937-04-28"
+    ],
+    "listed_on": "2003-07-08",
+    "remarks": "(Saddam)"
+   },
+   {
+    "ref": "EU.1.1",
+    "kind": "entity",
+    "names": [
+     {
+      "n": "Bank \"Rossiya\"",
+      "p": true
+     }
+    ],
+    "programmes": [
+     "RUS"
+    ],
+    "countries": [
+     "RUSSIAN FEDERATION"
+    ],
+    "birth_dates": [],
+    "listed_on": "2022-03-01",
+    "remarks": null
+   }
+  ]
+ },
+ "uk": {
+  "files": [
+   "Report Date: 27-Oct-2026\nLast Updated,Unique ID,Name 6,Name 1,Name 2,Name 3,Name 4,Name 5,Name type,Name non-latin script,Regime Name,Designation Type,D.O.B,Nationality(/ies),Address Country,Date Designated,Other Information\n04/08/2026,RUS0001,SECHIN,Igor,Ivanovich,,,,Primary Name,Игорь Иванович СЕЧИН,The Russia Regulations,Individual,07/09/1960,Russia,,24/02/2022,CEO of Rosneft\n04/08/2026,RUS0001,SETCHIN,Igor,,,,,Alias,,The Russia Regulations,Individual,07/09/1960,Russia,,24/02/2022,CEO of Rosneft\n04/08/2026,RUS0002,ROSNEFT,,,,,,Primary Name,,The Russia Regulations,Entity,,,Russia,24/02/2022,"
+  ],
+  "published_at": "2026-10-27",
+  "entries": [
+   {
+    "ref": "RUS0001",
+    "kind": "person",
+    "names": [
+     {
+      "n": "Igor Ivanovich SECHIN",
+      "p": true
+     },
+     {
+      "n": "Игорь Иванович СЕЧИН",
+      "p": false
+     },
+     {
+      "n": "Igor SETCHIN",
+      "p": false
+     }
+    ],
+    "programmes": [
+     "The Russia Regulations"
+    ],
+    "countries": [
+     "Russia"
+    ],
+    "birth_dates": [
+     "07/09/1960"
+    ],
+    "listed_on": "2022-02-24",
+    "remarks": "CEO of Rosneft"
+   },
+   {
+    "ref": "RUS0002",
+    "kind": "entity",
+    "names": [
+     {
+      "n": "ROSNEFT",
+      "p": true
+     }
+    ],
+    "programmes": [
+     "The Russia Regulations"
+    ],
+    "countries": [
+     "Russia"
+    ],
+    "birth_dates": [],
+    "listed_on": "2022-02-24",
+    "remarks": null
+   }
+  ]
+ }
+}

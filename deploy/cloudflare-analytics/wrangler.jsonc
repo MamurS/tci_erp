@@ -35,10 +35,11 @@
 	},
 	// The Central Bank's exchange rates (src/index.ts `scheduled`), in UTC:
 	// 06:17 in Tashkent, before the working day, and 16:47, after the next
-	// day's rates are set. A repeated run changes nothing. Every five minutes:
+	// day's rates are set. A repeated run changes nothing. 07:43: the
+	// official sanctions lists. Every five minutes:
 	// letters to clients, which wakes the container only when one waits.
 	"triggers": {
-		"crons": ["17 1 * * *", "47 11 * * *", "*/5 * * * *"]
+		"crons": ["17 1 * * *", "47 11 * * *", "43 2 * * *", "*/5 * * * *"]
 	},
 	// The mailbox (SMTP_*, MAIL_*) is set by the owner in the dashboard; without
 	// this a deploy would remove those plain variables.

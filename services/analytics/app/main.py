@@ -28,6 +28,7 @@ from app.fx import router as fx_router
 from app.mail import router as mail_router
 from app.rate import router as rate_router
 from app.registry import router as registry_router
+from app.sanctions import router as sanctions_router
 from app.hardening import (
     AccessLogMiddleware,
     RequestSizeLimitMiddleware,
@@ -102,6 +103,8 @@ app.include_router(mail_router)
 # The rating of a company we hold: read and stored by the database — app/rate.py.
 app.include_router(rate_router)
 app.include_router(registry_router)
+# The official sanctions lists, imported every day — app/sanctions.py.
+app.include_router(sanctions_router)
 # User provisioning. Holds the service_role key - see app/users.py.
 app.include_router(users_router)
 

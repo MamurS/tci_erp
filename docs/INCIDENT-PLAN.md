@@ -167,7 +167,6 @@
 | Секретный ключ Supabase (`sb_secret_…`) | Supabase → Settings → API Keys: создать новый, потом удалить старый | секрет сервиса `tci-analytics` в Cloudflare |
 | Старый ключ `service_role` | там же: отключить старые ключи; затем отозвать старый JWT-секрет (JWT Keys) | сначала убедиться, что сайт работает на ключе `sb_publishable_…` |
 | Пароль базы | Supabase → Database → Reset database password | секрет `SUPABASE_DB_URL` в GitHub |
-| Пароль записи санкционных списков | `create-user.sql`, фрагмент 2, затем `incident.sql`, фрагмент 6 | секрет `SANCTIONS_FEED_PASSWORD` в GitHub |
 | Пароль почты для писем, ключи реестров | у провайдера | секреты сервиса в Cloudflare |
 | Закрытый ключ резервных копий | создать новую пару ([`BACKUP-RESTORE.md`](BACKUP-RESTORE.md), 1.1) | `BACKUP_AGE_RECIPIENT`; старые копии, до которых мог дойти чужой, удалить |
 | Временный пароль человека | «Сбросить пароль» | — |

@@ -425,6 +425,7 @@ Supabase is mocked throughout — the suite never touches a real project.
 - `GET /grade-scale` — grade zone boundaries (single source of truth for the UI)
 - `GET /fx?ccy=&date=` — one Central Bank rate, stored nowhere
 - `POST /fx/refresh` — store every day still due (`tci.fx_days_due`), at most 60 per call; called by the Worker's schedule (`wrangler.jsonc` `triggers.crons`, 06:17 and 16:47 in Tashkent) with the service key, and by «Обновить сейчас» with a staff token
+- `POST /sanctions/run`, `GET /sanctions/run` — bring the official sanctions lists in the background and tell how it goes; the Worker's schedule (07:43 in Tashkent) with the service key, or a credit analyst or admin with their token
 - `POST /fx/day?date=` — store one day (a statement's date) and answer its rates
 
 ### Company registries

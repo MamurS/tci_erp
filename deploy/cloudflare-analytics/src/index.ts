@@ -16,10 +16,14 @@ import { Container, getContainer } from '@cloudflare/containers'
 import {
   CONTAINER_PORT,
   containerEnvVars,
+  followSanctionsRun,
   forwardHeaders,
   isProxyFailure,
   LETTERS_CRON,
   lettersDueRequest,
+  SANCTIONS_CRON,
+  type JobPath,
+  type SanctionsRun,
   scheduledRequest,
   type ServiceEnvName,
 } from './forward'
@@ -64,8 +68,8 @@ function unavailable(): Response {
  * The jobs of wrangler.jsonc. The container does the work with the service key
  * it already holds; the same key proves that the call is ours.
  */
-async function runJob(env: Env, path: '/fx/refresh' | '/mail/run'): Promise<void> {
-  const request = scheduledRequest(path, env.SUPABASE_SERVICE_ROLE_KEY)
+async function runJob(env: Env, path: JobPath, method: 'POST' | 'GET' = 'POST'): Promise<string | undefined> {
+  const request = scheduledRequest(path, env.SUPABASE_SERVICE_ROLE_KEY, method)
   if (!request) {
     console.warn(`${path} skipped: SUPABASE_SERVICE_ROLE_KEY is not set`)
     return
@@ -75,6 +79,15 @@ async function runJob(env: Env, path: '/fx/refresh' | '/mail/run'): Promise<void
   // A thrown error marks the scheduled run as failed in the dashboard.
   if (!response.ok) throw new Error(`${path}: ${response.status}`)
   console.log(path, answer)
+  return answer
+}
+
+async function sanctionsLists(env: Env): Promise<void> {
+  if (!env.SUPABASE_SERVICE_ROLE_KEY?.trim()) return
+  await followSanctionsRun(
+    async (method) => JSON.parse((await runJob(env, '/sanctions/run', method)) ?? '{}') as SanctionsRun,
+    () => new Promise((resolve) => setTimeout(resolve, 10_000)),
+  )
 }
 
 async function sendLetters(env: Env): Promise<void> {
@@ -103,6 +116,7 @@ export default {
   },
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     if (controller.cron === LETTERS_CRON) await sendLetters(env)
+    else if (controller.cron === SANCTIONS_CRON) await sanctionsLists(env)
     else await runJob(env, '/fx/refresh')
   },
 } satisfies ExportedHandler<Env>

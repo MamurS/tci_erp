@@ -121,17 +121,25 @@ export function isProxyFailure(status: number, contentType: string | null): bool
   return status >= 500 && !(contentType ?? '').toLowerCase().includes('application/json')
 }
 
-/** The schedule of the letters in wrangler.jsonc; the other crons are the rates. */
+/** The schedules of the letters and of the sanctions lists in wrangler.jsonc;
+ * the other crons are the rates. */
 export const LETTERS_CRON = '*/5 * * * *'
+export const SANCTIONS_CRON = '43 2 * * *'
+
+export type JobPath = '/fx/refresh' | '/mail/run' | '/sanctions/run'
 
 /** A scheduled request to the service, or null while the service key is not
  * set. The host is a placeholder: the request goes to the container binding,
  * never to the network. */
-export function scheduledRequest(path: '/fx/refresh' | '/mail/run', serviceKey: string | undefined): Request | null {
+export function scheduledRequest(
+  path: JobPath,
+  serviceKey: string | undefined,
+  method: 'POST' | 'GET' = 'POST',
+): Request | null {
   const key = (serviceKey ?? '').trim()
   if (!key) return null
   return new Request(`http://container${path}`, {
-    method: 'POST',
+    method,
     headers: { authorization: `Bearer ${key}` },
   })
 }
@@ -148,4 +156,34 @@ export function lettersDueRequest(env: Partial<Record<ServiceEnvName, string>>):
   const headers = new Headers({ apikey: key, 'content-type': 'application/json', 'content-profile': 'tci', 'accept-profile': 'tci' })
   if (!key.startsWith('sb_secret_')) headers.set('authorization', `Bearer ${key}`)
   return new Request(`${url.replace(/\/+$/, '')}/rest/v1/rpc/client_emails_due`, { method: 'POST', headers, body: '{}' })
+}
+
+/** What a run of the sanctions feed answers (services/analytics app/sanctions.py). */
+export interface SanctionsRun {
+  running: boolean
+  lists: Record<string, string>
+}
+
+/**
+ * Starts the sanctions feed and asks how it goes until it has finished: the
+ * work takes minutes, longer than one request may, and the asking keeps the
+ * container awake. `ask` performs one request; `wait` pauses between two.
+ */
+export async function followSanctionsRun(
+  ask: (method: 'POST' | 'GET') => Promise<SanctionsRun>,
+  wait: () => Promise<void>,
+  maxPolls = 80,
+): Promise<SanctionsRun> {
+  let state = await ask('POST')
+  for (let i = 0; state.running && i < maxPolls; i++) {
+    await wait()
+    state = await ask('GET')
+  }
+  if (state.running) throw new Error('sanctions feed: still running')
+  const failed = Object.entries(state.lists).filter(([, outcome]) => outcome === 'failed').map(([list]) => list)
+  // An empty answer: the container restarted and lost the run.
+  if (failed.length || Object.keys(state.lists).length === 0) {
+    throw new Error(`sanctions feed: ${failed.length ? `failed: ${failed.join(', ')}` : 'the run was lost'}`)
+  }
+  return state
 }
