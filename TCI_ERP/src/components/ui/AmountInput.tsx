@@ -6,7 +6,6 @@
  * typing, pasting and the caret.
  */
 
-import { useRef } from 'react'
 import type { InputHTMLAttributes } from 'react'
 
 import { CONTROL_HEIGHT } from './controlHeight'
@@ -38,13 +37,11 @@ export function AmountInput({
   className = '',
   ...rest
 }: AmountInputProps) {
-  const ref = useRef<HTMLInputElement>(null)
   const display = groupAmount(value)
 
   return (
     <div className="relative">
       <input
-        ref={ref}
         type="text"
         inputMode={decimals > 0 ? 'decimal' : 'numeric'}
         autoComplete="off"
@@ -55,14 +52,13 @@ export function AmountInput({
           const before = significantBefore(raw, e.target.selectionStart ?? raw.length)
           const plain = cleanAmount(raw, decimals, allowNegative)
           const at = caretAfterGrouping(groupAmount(plain), before)
+          // The grouped text and the caret are written here, before React
+          // renders the same text and so leaves both alone (also when a
+          // rejected key changed nothing). Never a frame later: by then the
+          // person may have typed on, or selected the amount to replace it.
+          e.target.value = groupAmount(plain)
+          e.target.setSelectionRange(at, at)
           onChange(plain)
-          // After React has written the grouped text back (also when a
-          // rejected key left the value unchanged), put the caret where the
-          // person was typing, not at the end.
-          const el = e.target
-          requestAnimationFrame(() => {
-            if (document.activeElement === el) el.setSelectionRange(at, at)
-          })
         }}
         className={`num w-full rounded-md border bg-white pl-3 text-right text-slate-800 tabular-nums shadow-[inset_0_1px_1px_rgb(0_0_0/0.03)] transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-accent-500 focus:ring-3 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400 ${
           large ? 'h-14 font-display text-headline font-bold' : `text-body ${CONTROL_HEIGHT}`
