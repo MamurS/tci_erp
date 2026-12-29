@@ -74,9 +74,10 @@ schedule starts once `backup.yml` is merged to `main`.
 ## 2. Restore
 
 Restore into a **local Postgres 17** (the procedure below), not into
-canonical. If canonical itself must be rolled back, Supabase's own daily
-backups / PITR (dashboard → Database → Backups) are the first resort; these
-dumps are the copy that does not depend on the Supabase account.
+canonical. If canonical itself must be rolled back and the project is on a paid
+plan, Supabase's own daily backups / PITR (dashboard → Database → Backups) are
+the first resort. **The Free plan has none**: there these dumps are the only
+copy. Who decides on a rollback: `docs/INCIDENT-PLAN.md`, case Е.
 
 ### 2.1 Get and decrypt the dump
 

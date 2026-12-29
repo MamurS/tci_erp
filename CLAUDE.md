@@ -1605,7 +1605,17 @@ itself.
   or downloaded what — Admin › «Безопасность» › «Журнал просмотров», «Кто
   открывал» on the company card, and a security alert for a day far above a
   person's usual. See **Access log rules** below. `tests/db/access_log.sql`,
-  `e2e/shell/access-log.spec.ts`
+  `e2e/shell/access-log.spec.ts`. **Canonical: 0145 applied 2026-12-29
+  AT MERGE** (ledger text md5-identical to the file; functions, policies and the
+  alerts view identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback, counts unchanged)
+- [x] Incident plan (owner, 2026-12-29; NO migration): `docs/INCIDENT-PLAN.md`
+  (ru: roles, levels, first 30 minutes, eight cases, whom to tell and on what
+  ground, ready letters, drills) with `docs/incident.sql`; guide topics
+  `start-incident` (all staff) and `admin-incident`. What closes access AT ONCE
+  is `must_change_password` (reset password): a ban and ended sessions leave an
+  issued token alive for up to an hour, so the order is sessions → password →
+  disable. Names and phones stay out of the repository
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)

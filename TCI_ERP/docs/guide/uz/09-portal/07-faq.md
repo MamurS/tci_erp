@@ -13,3 +13,6 @@ Ha — sug‘urtalovchidagi menejeringizga murojaat qiling.
 
 **Biror narsa tushunarsiz bo‘lsa, kimdan so‘rash kerak?**
 Sug‘urtalovchidagi menejeringizdan. Yordam «?» tugmasi va F1 tugmasi bilan ochiladi.
+
+**Sug‘urtalovchining yangi rekvizitlari haqida yoki parolimni so‘rab xat keldi.**
+Javob bermang va to‘lamang. Shartnomadagi raqam orqali menejeringizga qo‘ng‘iroq qiling. Biz hech qachon parol so‘ramaymiz. Uni kiritib bo‘lgan bo‘lsangiz, portalda parolni almashtiring va bizga xabar bering.
