@@ -19,9 +19,9 @@
 
 import { Gauge } from 'lucide-react'
 import { useId, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { put, useUrlParams } from '../../lib/urlParams'
 import { useAuth } from '../../auth/AuthContext'
 import { actsAs } from '../../lib/roleGrouping'
 import {
@@ -99,7 +99,7 @@ export function CountryRiskView() {
   const lang = uiLang(locale)
   const { roles } = useAuth()
   const head = useIsHeadAnalyst()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const filter = parseCountryFilter(params.get('country'))
   const focusOverride = params.get('override')
   const { query } = usePageSearch('sectors')
@@ -133,16 +133,10 @@ export function CountryRiskView() {
   useDeepLinkFocus(focusOverride ? `override-${focusOverride}` : null, { ready: !overrides.isLoading })
 
   const setFilter = (next: CountryFilter) =>
-    setParams(
-      (prev) => {
-        const p = new URLSearchParams(prev)
-        if (next === 'all') p.delete('country')
-        else p.set('country', next)
-        p.delete('override')
-        return p
-      },
-      { replace: true },
-    )
+    editParams((p) => {
+      put(p, 'country', next === 'all' ? null : next)
+      p.delete('override')
+    })
 
   const endable = (row: CountryRiskRow) => {
     const o = row.override_id ? overrideById.get(row.override_id) : undefined

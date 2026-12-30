@@ -12,7 +12,7 @@
  */
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -30,6 +30,7 @@ import {
   Spinner,
   useLeaveGuard,
 } from '../../components/ui'
+import { useUrlParams } from '../../lib/urlParams'
 import type { MenuAction } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
 import { formatMoment } from '../../lib/format'
@@ -119,7 +120,7 @@ function DraftScreen({
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const navigate = useNavigate()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const { roles, session } = useAuth()
   const writer = canWrite(roles)
   const editable = isEditable(draft.status)
@@ -300,11 +301,7 @@ function DraftScreen({
             canRestore={writer && editable && !isCurrent}
             onRefresh={() => setConfirm('refresh')}
             onRestore={() => setConfirm('restore')}
-            onDismissWarnings={() => {
-              const next = new URLSearchParams(params)
-              next.delete('warnings')
-              setParams(next, { replace: true })
-            }}
+            onDismissWarnings={() => editParams((p) => p.delete('warnings'))}
           />
 
           <div className="flex flex-wrap items-end gap-3">
@@ -493,7 +490,7 @@ function ViewCallouts({
 }
 
 function CompareScreen({ draftId, versions, current }: { draftId: string; versions: NonNullable<ReturnType<typeof useVersions>['data']>; current: number }) {
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const has = (n: number) => versions.some((v) => v.version_no === n)
   const a = Number(params.get('a'))
   const b = Number(params.get('b'))
@@ -507,13 +504,14 @@ function CompareScreen({ draftId, versions, current }: { draftId: string; versio
       older={older}
       newer={newer}
       layout={layout}
-      onChange={(next) => {
-        const p = new URLSearchParams(params)
-        p.set('a', String(next.older ?? older))
-        p.set('b', String(next.newer ?? newer))
-        p.set('layout', next.layout ?? layout)
-        setParams(p, { replace: true })
-      }}
+      onChange={(next) =>
+        editParams((p) => {
+          // What was not changed stays as the address says, or as shown.
+          p.set('a', String(next.older ?? p.get('a') ?? older))
+          p.set('b', String(next.newer ?? p.get('b') ?? newer))
+          p.set('layout', next.layout ?? p.get('layout') ?? layout)
+        })
+      }
     />
   )
 }

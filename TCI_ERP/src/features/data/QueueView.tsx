@@ -7,9 +7,9 @@
 
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { useUrlParams } from '../../lib/urlParams'
 import { usePageSearch } from '../../components/layout/usePageSearch'
 import { searchRows } from '../../lib/pageSearch'
 import {
@@ -49,7 +49,7 @@ export function QueueView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const countryName = useCountryName()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const work = useWork()
   const staff = useStaffDirectory()
   const [scope, setScope] = useState<Scope>('mine')
@@ -63,14 +63,7 @@ export function QueueView() {
   const closed = searchRows(work.closed, search, (r) => [r.request_number, r.requested_name, r.registration_number, t(`data.statuses.${r.status}`)])
 
   const open = parseItem(params.get('item'))
-  const close = () =>
-    setParams(
-      (p) => {
-        p.delete('item')
-        return p
-      },
-      { replace: true },
-    )
+  const close = () => editParams((p) => p.delete('item'))
   const stepper = open && (
     <WorkStepper
       items={work.mine.map((i) => ({ id: i.key, to: i.to, name: i.company }))}

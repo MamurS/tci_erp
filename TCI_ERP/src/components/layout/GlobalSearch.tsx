@@ -14,7 +14,7 @@
  */
 
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
@@ -27,6 +27,7 @@ import {
   Search,
 } from 'lucide-react'
 
+import { put, useUrlParams } from '../../lib/urlParams'
 import { useAuth } from '../../auth/AuthContext'
 import { commitRest, lastTerm, normalizeSearch } from '../../lib/pageSearch'
 import { RequestEntityModal } from '../../features/data/RequestEntityModal'
@@ -60,7 +61,7 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
   const { roles } = useAuth()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const scope = usePageSearchScope()
   const inputRef = useRef<HTMLInputElement>(null)
   const fieldRef = useRef<HTMLDivElement>(null)
@@ -164,17 +165,7 @@ export const GlobalSearch = forwardRef<GlobalSearchHandle>(function GlobalSearch
     setCursor(-1)
   }, [hits.length])
 
-  const setQuery = (next: string) => {
-    setParams(
-      (prev) => {
-        const p = new URLSearchParams(prev)
-        if (next) p.set('q', next)
-        else p.delete('q')
-        return p
-      },
-      { replace: true },
-    )
-  }
+  const setQuery = (next: string) => editParams((p) => put(p, 'q', next))
 
   const go = (hit: Hit | undefined) => {
     if (!hit) return

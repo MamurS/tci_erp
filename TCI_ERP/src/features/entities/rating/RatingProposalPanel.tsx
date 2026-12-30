@@ -17,7 +17,6 @@
 import { PencilLine } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
 
 import {
   Badge,
@@ -30,6 +29,7 @@ import {
   SectionTitle,
   Textarea,
 } from '../../../components/ui'
+import { useUrlParams } from '../../../lib/urlParams'
 import { useAuth } from '../../../auth/AuthContext'
 import { EM_DASH, formatMoment } from '../../../lib/format'
 import type { GradeBand } from '../../../lib/gradeScale'
@@ -86,7 +86,7 @@ export function RatingProposalPanel({
   const scorecards = useProposalScorecards(entityId, onDesk)
   const inForce = useScorecardOf(entityId, current?.id ?? null, onDesk)
   // ?action=rate («Кредитные рейтинги») opens the form at once, one time.
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const [asked, setAsked] = useState(params.get('action') === RATE_ACTION)
   const [proposing, setProposing] = useState<'manual' | 'engine' | null>(null)
 
@@ -103,14 +103,7 @@ export function RatingProposalPanel({
   const close = () => {
     setProposing(null)
     setAsked(false)
-    setParams(
-      (now) => {
-        const next = new URLSearchParams(now)
-        next.delete('action')
-        return next
-      },
-      { replace: true },
-    )
+    editParams((p) => p.delete('action'))
   }
 
   return (

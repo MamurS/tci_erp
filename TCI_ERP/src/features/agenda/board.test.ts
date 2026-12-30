@@ -203,7 +203,8 @@ describe('grouping by company and by family', () => {
 
 describe('the filter in the URL', () => {
   it('round-trips and ignores what it does not know', () => {
-    const params = writeFilter(new URLSearchParams('view=triage'), { family: 'claims', mine: true, snoozed: false })
+    const params = new URLSearchParams('view=triage')
+    writeFilter(params, { family: 'claims', mine: true, snoozed: false })
     expect(params.toString()).toBe('view=triage&family=claims&mine=1')
     expect(readFilter(params)).toEqual({ family: 'claims', mine: true, snoozed: false })
     expect(readFilter(new URLSearchParams('family=nonsense'))).toEqual({ family: null, mine: false, snoozed: false })

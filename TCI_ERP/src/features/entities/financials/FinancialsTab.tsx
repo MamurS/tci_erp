@@ -1,6 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import { Check, Download, Files, Plus } from 'lucide-react'
@@ -21,6 +20,7 @@ import {
   Table,
   Tabs,
 } from '../../../components/ui'
+import { useUrlParams } from '../../../lib/urlParams'
 import { formatAmount, formatDate } from '../../../lib/format'
 import { exportFileName, exportTableToExcel } from '../../../lib/exportTable'
 import { useAuth } from '../../../auth/AuthContext'
@@ -66,7 +66,7 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
   const mayEnter = mayEnterStatements(myRoles)
 
   // Sub-tab lives in the URL (?sub=) so dashboard bullets can deep-link.
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams, editParams] = useUrlParams()
   const subParam = searchParams.get('sub')
   const subTab: SubTab = SUB_TABS.includes(subParam as SubTab) ? (subParam as SubTab) : 'balance'
   // Where the sheet-tab row sits in the page when nothing sticks: a sheet
@@ -77,9 +77,7 @@ export function FinancialsTab({ entityId }: { entityId: string }) {
     const anchor = sheetAnchor.current
     const stuckAt = tabsRow ? parseFloat(getComputedStyle(tabsRow).top) : NaN
     const stuck = anchor !== null && Number.isFinite(stuckAt) && anchor.getBoundingClientRect().top < stuckAt
-    const next = new URLSearchParams(searchParams)
-    next.set('sub', key)
-    setSearchParams(next, { replace: true })
+    editParams((p) => p.set('sub', key))
     if (stuck && anchor) {
       requestAnimationFrame(() => {
         anchor.style.scrollMarginTop = `${stuckAt}px`

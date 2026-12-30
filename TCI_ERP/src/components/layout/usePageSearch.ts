@@ -1,8 +1,8 @@
 /** The page half of the one search (pageSearchContext.tsx). */
 
 import { useCallback, useContext, useEffect, useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
 
+import { put, useUrlParams } from '../../lib/urlParams'
 import { parseTerms } from '../../lib/pageSearch'
 import { PageSearchContext } from './pageSearchState'
 
@@ -23,21 +23,12 @@ export function usePageSearch(scope: string): {
     setScope(scope)
     return () => setScope(null)
   }, [scope, setScope])
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const query = params.get('q') ?? ''
   const terms = useMemo(() => parseTerms(query), [query])
   const setQuery = useCallback(
-    (next: string) =>
-      setParams(
-        (prev) => {
-          const p = new URLSearchParams(prev)
-          if (next) p.set('q', next)
-          else p.delete('q')
-          return p
-        },
-        { replace: true },
-      ),
-    [setParams],
+    (next: string) => editParams((p) => put(p, 'q', next)),
+    [editParams],
   )
   return { query, terms, setQuery }
 }

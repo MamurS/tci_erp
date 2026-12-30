@@ -7,9 +7,10 @@
  */
 
 import { lazy } from 'react'
-import { Navigate, useSearchParams } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { useUrlParams } from '../../lib/urlParams'
 import { SectionPage } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
 import { PolicyBookFigures } from '../portfolio/BookFigures'
@@ -26,18 +27,10 @@ const PolicyPortfolioPage = lazy(() =>
 export function PoliciesSection() {
   const { t } = useTranslation()
   const { roles } = useAuth()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const view = parsePolicyView(params.get('view'), roles)
 
-  const select = (next: PolicyView) =>
-    setParams(
-      (current) => {
-        const out = new URLSearchParams(current)
-        out.set('view', next)
-        return out
-      },
-      { replace: true },
-    )
+  const select = (next: PolicyView) => editParams((p) => p.set('view', next))
 
   // The bank statements' old address (0056); ?import= goes along.
   if (params.get('view') === 'payments') return <Navigate to={`/premium?${params.toString()}`} replace />

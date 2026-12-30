@@ -3,8 +3,8 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
 
+import { put, useUrlParams } from '../../lib/urlParams'
 import { useAuth } from '../../auth/AuthContext'
 import { usePageSearch } from '../../components/layout/usePageSearch'
 import {
@@ -46,7 +46,7 @@ export function DebtorsView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const { roles } = useAuth()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const { data: bills, isLoading } = useBills()
   const { data: followups } = useFollowups()
   const { data: toReturn } = useToReturn()
@@ -71,16 +71,7 @@ export function DebtorsView() {
   // ?open=<policyholder> (the Agenda's link) or <policyholder>/<currency>.
   const open = params.get('open')
   const shown = open ? all.find((d) => d.key === open || d.entity_id === open) : undefined
-  const show = (key: string | null) =>
-    setParams(
-      (current) => {
-        const next = new URLSearchParams(current)
-        if (key) next.set('open', key)
-        else next.delete('open')
-        return next
-      },
-      { replace: true },
-    )
+  const show = (key: string | null) => editParams((p) => put(p, 'open', key))
   const searching = query.trim() !== '' || bucket !== null
 
   return (

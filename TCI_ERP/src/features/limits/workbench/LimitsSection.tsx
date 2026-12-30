@@ -7,9 +7,10 @@
  */
 
 import { lazy } from 'react'
-import { Navigate, useSearchParams } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { useUrlParams } from '../../../lib/urlParams'
 import { SectionPage } from '../../../components/ui'
 import { useAuth } from '../../../auth/AuthContext'
 import { useCreditPortfolio } from '../../portfolio/api'
@@ -39,7 +40,7 @@ const AuthorityView = lazy(() => import('./AuthorityView').then((m) => ({ defaul
 export function LimitsSection() {
   const { t } = useTranslation()
   const { roles } = useAuth()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const view = parseLimitView(params.get('view'), params.get('tab'), roles)
   const desk = isCreditDesk(roles)
 
@@ -66,16 +67,11 @@ export function LimitsSection() {
   }
 
   const select = (next: LimitView) =>
-    setParams(
-      (current) => {
-        const out = new URLSearchParams()
-        // the queue keeps its own sub-tab; nothing else carries over
-        if (next === 'queue' && current.get('tab')) out.set('tab', current.get('tab') as string)
-        out.set('view', next)
-        return out
-      },
-      { replace: true },
-    )
+    editParams((p) => {
+      // the queue keeps its own sub-tab; nothing else carries over
+      for (const key of [...p.keys()]) if (!(next === 'queue' && key === 'tab')) p.delete(key)
+      p.set('view', next)
+    })
 
   const tabs = limitViewsFor(roles).map((key) => ({
     key,

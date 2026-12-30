@@ -12,10 +12,10 @@
  */
 
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Landmark } from 'lucide-react'
 
+import { useUrlParams } from '../../../lib/urlParams'
 import { COL, Count, EmptyState, SectionTitle, Skeleton, Table, ViewBar } from '../../../components/ui'
 import { EM_DASH, formatMoment } from '../../../lib/format'
 import { DEEP_LINK_SCROLL_MARGIN, useDeepLinkFocus } from '../../../lib/useDeepLinkFocus'
@@ -32,7 +32,7 @@ const COUNT = '8.5rem'
 export function PaymentsView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const { data: imports, isLoading } = useBankImports()
   const { data: staff } = useStaffDirectory()
   // Only an address that arrived with ?import= (the Agenda's link) scrolls.
@@ -42,15 +42,7 @@ export function PaymentsView() {
   const selected = useMemo(() => pickImport(imports ?? [], requested), [imports, requested])
   useDeepLinkFocus(linked && selected?.id === linked ? LINES_ANCHOR_ID : null, { ready: Boolean(selected) })
 
-  const select = (id: string) =>
-    setParams(
-      (current) => {
-        const out = new URLSearchParams(current)
-        out.set('import', id)
-        return out
-      },
-      { replace: true },
-    )
+  const select = (id: string) => editParams((p) => p.set('import', id))
 
   const who = (id: string | null) => {
     if (!id) return EM_DASH

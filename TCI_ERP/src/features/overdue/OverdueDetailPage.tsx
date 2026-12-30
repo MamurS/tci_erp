@@ -3,7 +3,7 @@
 
 import { CircleCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -20,6 +20,7 @@ import {
   Spinner,
   Textarea,
 } from '../../components/ui'
+import { useUrlParams } from '../../lib/urlParams'
 import { formatAmount, formatDate, formatMoment } from '../../lib/format'
 import { useAuth } from '../../auth/AuthContext'
 import { hasRole } from '../../lib/roles'
@@ -53,15 +54,13 @@ export function OverdueDetailPage() {
   // ?action=open-claim (the Agenda's «claim can be filed» link) opens the
   // dialog once it is known to be on offer, and only then; the parameter is
   // dropped so closing the dialog is final and a reload does not reopen it.
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const autoOpen = params.get('action') === 'open-claim'
   useEffect(() => {
     if (!autoOpen || !offerClaim) return
     setOpeningClaim(true)
-    const next = new URLSearchParams(params)
-    next.delete('action')
-    setParams(next, { replace: true })
-  }, [autoOpen, offerClaim, params, setParams])
+    editParams((p) => p.delete('action'))
+  }, [autoOpen, offerClaim, editParams])
 
   if (isLoading) return <Spinner label={t('common.loading')} />
   if (!noa) return <EmptyState title={t('overdues.notFound')} />

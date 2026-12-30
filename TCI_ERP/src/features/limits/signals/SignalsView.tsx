@@ -3,7 +3,6 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
 
 import {
   Badge,
@@ -17,6 +16,7 @@ import {
   Truncate,
   ViewBar,
 } from '../../../components/ui'
+import { useUrlParams } from '../../../lib/urlParams'
 import { usePageSearch } from '../../../components/layout/usePageSearch'
 import { formatDate } from '../../../lib/format'
 import { searchRows } from '../../../lib/pageSearch'
@@ -37,7 +37,7 @@ export function SignalsView() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
   const text = useSignalText()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const { data, isLoading, isError } = useBuyerWatchlist()
   const { query } = usePageSearch('limits')
   const [filter, setFilter] = useState<SignalFilter>('all')
@@ -56,15 +56,7 @@ export function SignalsView() {
     ],
   )
   const open = all.find((r) => r.entity_id === params.get('buyer'))
-  const close = () =>
-    setParams(
-      (current) => {
-        const next = new URLSearchParams(current)
-        next.delete('buyer')
-        return next
-      },
-      { replace: true },
-    )
+  const close = () => editParams((p) => p.delete('buyer'))
   const narrowed = query.trim() !== '' || filter !== 'all'
 
   return (
