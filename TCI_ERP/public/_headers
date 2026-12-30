@@ -31,9 +31,11 @@
   Cross-Origin-Resource-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
 
-# The built assets are content-hashed: cache them for a year.
+# The built assets are content-hashed, yet the browser asks each time whether
+# its copy still stands: a wrong answer given while a deploy was spreading and
+# kept for a year could not be reloaded away (2026-12-30; src/lib/pageFiles.ts).
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Which build is deployed (vite.config.ts → src/lib/appVersion.ts): an open
 # tab re-reads it to learn that it runs old code, so it must never be cached.

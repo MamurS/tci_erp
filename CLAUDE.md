@@ -2251,7 +2251,9 @@ bundle and into `/version.json` (`vite.config.ts`, never cached:
 portal tab gets the corner notice «Доступна новая версия TCI ERP» with a
 reload button (never an automatic reload — the page may hold unsaved
 input); the sign-in page reloads itself while its form is untouched; a page
-chunk that fails to load reloads once into the new build. An unknown answer
+chunk that fails to load reloads once into the new build, and one the browser
+holds in a wrong copy is fetched again past its cache (`src/lib/pageFiles.ts`;
+`public/assets/404.html` keeps a missing file from answering with index.html). An unknown answer
 (dev server, network down, an old deploy without the file) is never
 "stale". The real closure is the access-token hook, which marks a success
 on the server whatever code the tab runs.
