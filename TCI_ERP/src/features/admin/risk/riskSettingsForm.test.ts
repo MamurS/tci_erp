@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import M155 from '../../../../supabase/migrations/0155_rating_scale_1_to_10.sql?raw'
 import M85 from '../../../../supabase/migrations/0085_sector_country_risk.sql?raw'
 import M91 from '../../../../supabase/migrations/0091_sanctions_screening.sql?raw'
 import { DEFAULT_ADJUSTMENTS } from '../../risk/rules'
@@ -29,7 +30,7 @@ describe('the bounds are the 0085 checks', () => {
     expect(M85).toContain(
       `premium_loading_pct numeric(6,2) not null default 0 check (premium_loading_pct between ${b.premiumLoading.min} and ${b.premiumLoading.max}),`,
     )
-    expect(M85).toContain(`check (cap_grade is null or cap_grade in (${quoted(CAP_GRADES)})),`)
+    expect(M155).toContain(`check (cap_grade is null or cap_grade in (${quoted(CAP_GRADES)}));`)
     expect(M85).toContain(`check (cover in (${quoted(COVER_STATES)})),`)
   })
 
@@ -61,7 +62,7 @@ describe('adjustmentProblems', () => {
     expect(adjustmentProblems({ ...base, notch: 7 })).toEqual(['notch'])
     expect(adjustmentProblems({ ...base, notch: -6 })).toEqual([])
     expect(adjustmentProblems({ ...base, notch: 1.5 })).toEqual(['notch'])
-    expect(adjustmentProblems({ ...base, cap_grade: 'A3' })).toEqual(['cap_grade'])
+    expect(adjustmentProblems({ ...base, cap_grade: '10' })).toEqual(['cap_grade'])
     expect(adjustmentProblems({ ...base, cap_grade: null })).toEqual([])
     expect(adjustmentProblems({ ...base, cover: 'none' as RiskAdjustment['cover'] })).toEqual(['cover'])
     expect(adjustmentProblems({ ...base, rank_floor: 6 })).toEqual(['rank_floor'])

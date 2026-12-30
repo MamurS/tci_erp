@@ -70,6 +70,7 @@ import {
   weightSum,
 } from './scorecard'
 import type { Pillar, PillarInput } from './scorecard'
+import { AverageLine } from './Scorecard'
 
 const PILLAR_ICON: Record<Pillar, ReactNode> = {
   general: <Building2 />,
@@ -297,10 +298,7 @@ export function RatingStudio({
               <span className="flex items-center gap-2">
                 {t('rating.scorecard.weighted')}
                 {weighted ? (
-                  <>
-                    <GradeBadge grade={weighted.grade} />
-                    <span className="num text-slate-500">{formatRatio(weighted.value, locale)}</span>
-                  </>
+                  <GradeBadge grade={weighted.grade} />
                 ) : (
                   EM_DASH
                 )}
@@ -314,6 +312,7 @@ export function RatingStudio({
                 </span>
               )}
             </div>
+            {weighted && <AverageLine pillars={pillars} value={weighted.value} grade={weighted.grade} locale={locale} />}
           </section>
 
           {weighted && (

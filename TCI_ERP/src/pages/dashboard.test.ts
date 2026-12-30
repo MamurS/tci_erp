@@ -12,14 +12,17 @@ describe('dayPart', () => {
 
 describe('gradeMix', () => {
   it('counts each grade of the scale, zero included, best first', () => {
-    expect(gradeMix(['B1', 'b1', 'D', 'A1', 'X9'])).toEqual([
-      { grade: 'A1', count: 1 },
-      { grade: 'A2', count: 0 },
-      { grade: 'B1', count: 2 },
-      { grade: 'B2', count: 0 },
-      { grade: 'C1', count: 0 },
-      { grade: 'C2', count: 0 },
-      { grade: 'D', count: 1 },
+    expect(gradeMix(['4', '4', '10', '1', 'B1'])).toEqual([
+      { grade: '1', count: 1 },
+      { grade: '2', count: 0 },
+      { grade: '3', count: 0 },
+      { grade: '4', count: 2 },
+      { grade: '5', count: 0 },
+      { grade: '6', count: 0 },
+      { grade: '7', count: 0 },
+      { grade: '8', count: 0 },
+      { grade: '9', count: 0 },
+      { grade: '10', count: 1 },
     ])
   })
 })
@@ -27,9 +30,9 @@ describe('gradeMix', () => {
 describe('gradeExposure', () => {
   it('sums exposure per grade on the gradeMix axis and keeps the unrated apart', () => {
     const grades = new Map([
-      ['a', 'B1'],
-      ['b', 'B1'],
-      ['c', 'D2'],
+      ['a', '4'],
+      ['b', '4'],
+      ['c', '10'],
     ])
     const { rows, unrated } = gradeExposure(grades, [
       { entity_id: 'a', exposure_uzs: '100' },
@@ -38,9 +41,9 @@ describe('gradeExposure', () => {
       { entity_id: 'x', exposure_uzs: 7 },
       { entity_id: 'a', exposure_uzs: null },
     ])
-    expect(rows.find((r) => r.grade === 'B1')?.amount).toBe(150)
-    expect(rows.find((r) => r.grade === 'D')?.amount).toBe(10)
-    expect(rows).toHaveLength(7)
+    expect(rows.find((r) => r.grade === '4')?.amount).toBe(150)
+    expect(rows.find((r) => r.grade === '10')?.amount).toBe(10)
+    expect(rows).toHaveLength(10)
     expect(unrated).toBe(7)
   })
 })

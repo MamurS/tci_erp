@@ -72,8 +72,8 @@ export const DEFAULT_ADJUSTMENTS: readonly RiskAdjustment[] = [
   { dimension: 'country', key: '3', notch: 0, cap_grade: null, cover: 'available', rank_floor: 0, rank_add: 0, premium_loading_pct: 0 },
   { dimension: 'country', key: '4', notch: 0, cap_grade: null, cover: 'available', rank_floor: 3, rank_add: 0, premium_loading_pct: 5 },
   { dimension: 'country', key: '5', notch: 0, cap_grade: null, cover: 'available', rank_floor: 3, rank_add: 0, premium_loading_pct: 10 },
-  { dimension: 'country', key: '6', notch: 0, cap_grade: 'C1', cover: 'restricted', rank_floor: 4, rank_add: 0, premium_loading_pct: 20 },
-  { dimension: 'country', key: '7', notch: 0, cap_grade: 'C1', cover: 'restricted', rank_floor: 5, rank_add: 0, premium_loading_pct: 30 },
+  { dimension: 'country', key: '6', notch: 0, cap_grade: '6', cover: 'restricted', rank_floor: 4, rank_add: 0, premium_loading_pct: 20 },
+  { dimension: 'country', key: '7', notch: 0, cap_grade: '6', cover: 'restricted', rank_floor: 5, rank_add: 0, premium_loading_pct: 30 },
   { dimension: 'country', key: 'unclassified', notch: 0, cap_grade: null, cover: 'restricted', rank_floor: 5, rank_add: 0, premium_loading_pct: 30 },
 ]
 

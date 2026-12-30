@@ -5,7 +5,7 @@
 --
 -- One transaction, rolled back. Buyers, each with a limit in force:
 --   1 healthy, just inside every threshold     2 overdue with one of two holders
---   3 weaker year in another unit              4 downgraded B1 -> C1
+--   3 weaker year in another unit              4 downgraded 4 -> 6
 --   5 of buyer 2's group                       6 two holders ask for more
 --   7 country made worse (worth knowing only)
 
@@ -104,7 +104,7 @@ insert into tci.credit_assessments (entity_id, statement_id, rating_score, ratin
                                     engine_version, inputs_snapshot, calculation_trace, created_by, created_at)
 select pg_temp.e(b), (select f.id from tci.financial_statements f where f.entity_id = pg_temp.e(b) order by f.period_end_date desc limit 1),
        score, grade, 1000, 'USD', 't', '{}', '[]', '99999999-0000-4000-8000-0000000132a2', now() - make_interval(days => ago)
-  from (values (4, 45, 'B1', 80), (4, 62, 'C1', 3), (1, 62, 'C1', 80), (1, 45, 'B1', 3)) t (b, score, grade, ago);
+  from (values (4, 45, '4', 80), (4, 62, '6', 3), (1, 62, '6', 80), (1, 45, '4', 3)) t (b, score, grade, ago);
 
 insert into tci.overdue_notifications (id, policy_id, entity_id, first_due_date, overdue_amount, currency_code, reported_by)
 values ('99999999-0000-4000-8000-0000000132d1', '99999999-0000-4000-8000-0000000132f1', pg_temp.e(2), tci.offer_today() - 40, 100, 'UZS', '99999999-0000-4000-8000-0000000132a3');
@@ -140,7 +140,7 @@ select pg_temp.same('weaker', pg_temp.keys(3), 'equity_fell,loss,pays_later,reve
 select pg_temp.same('revenue, units apart', pg_temp.par(3, 'revenue_fell'), '{"pct": 25}'::jsonb);
 select pg_temp.same('equity', pg_temp.par(3, 'equity_fell'), '{"from": 40, "to": 25}'::jsonb);
 select pg_temp.same('payables', pg_temp.par(3, 'pays_later'), '{"days": 20}'::jsonb);
-select pg_temp.same('downgraded', pg_temp.par(4, 'downgraded'), '{"from": "B1", "to": "C1"}'::jsonb);
+select pg_temp.same('downgraded', pg_temp.par(4, 'downgraded'), '{"from": "4", "to": "6"}'::jsonb);
 select pg_temp.same('sister', pg_temp.par(5, 'group_trouble'), '{"name": "EW Overdue", "members": 1}'::jsonb);
 select pg_temp.same('demand', pg_temp.par(6, 'demand'), '{"count": 2}'::jsonb);
 select pg_temp.same('country', pg_temp.par(7, 'country_worse'), '{"from": 5, "to": 7}'::jsonb);
@@ -189,7 +189,7 @@ select tci.begin_trusted_call();
 insert into tci.workflow_events (event_type, object_type, object_id, payload)
 select 'buyer.signals_reviewed', 'legal_entity', pg_temp.e(4),
        jsonb_build_object('outcome', 'watch', 'note', 'n', 'next_on', tci.offer_today() - 1, 'marks', to_jsonb(array['rating:' || a.id]))
-  from tci.credit_assessments a where a.entity_id = pg_temp.e(4) and a.rating_grade = 'C1';
+  from tci.credit_assessments a where a.entity_id = pg_temp.e(4) and a.rating_grade = '6';
 select pg_temp.act(1);
 select pg_temp.same('back', (select w.is_new from tci.buyer_watchlist() w where w.entity_id = pg_temp.e(2)), true);
 select pg_temp.same('repeated too', pg_temp.keys(2), 'overdue_open,overdue_repeat');

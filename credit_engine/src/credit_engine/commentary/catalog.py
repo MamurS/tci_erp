@@ -13,13 +13,16 @@ SUPPORTED_LANGUAGES = ("en",)
 
 GRADE_LABELS: dict[str, dict[str, str]] = {
     "en": {
-        "grade.excellent": "Excellent",
-        "grade.very_good": "Very good",
+        "grade.exceptional": "Exceptional",
+        "grade.very_strong": "Very strong",
+        "grade.strong": "Strong",
         "grade.good": "Good",
-        "grade.acceptable": "Acceptable",
+        "grade.average": "Average",
+        "grade.watch": "Watch",
         "grade.weak": "Weak",
-        "grade.very_weak": "Very weak",
-        "grade.unacceptable": "Unacceptable",
+        "grade.distressed": "Distressed",
+        "grade.uninsurable": "Uninsurable",
+        "grade.failed": "Failed",
     },
 }
 

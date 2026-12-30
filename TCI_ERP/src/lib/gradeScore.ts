@@ -1,4 +1,4 @@
-/** The score (0–100, lower is better) shown beside a grade: «B2 · 43». */
+/** The score (0–100, lower is better) shown beside a grade: «5 (47)». */
 
 export interface ScoredGrade {
   rating_grade: string
@@ -17,5 +17,5 @@ export function scoreOf(a: ScoredGrade | null | undefined): number | null {
 }
 
 export function gradeText(grade: string, score: number | null | undefined): string {
-  return score === null || score === undefined ? grade : `${grade} · ${Math.round(score)}`
+  return score === null || score === undefined ? grade : `${grade} (${Math.round(score)})`
 }

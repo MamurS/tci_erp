@@ -4,7 +4,7 @@
 --
 -- One transaction, rolled back. API roles impersonated; the internal-call
 -- token cleared at every actor switch. Every UPDATE carries a WHERE clause.
--- Everything is in UZS; buyers are rated B1 (band B).
+-- Everything is in UZS; buyers are rated 4 (band B).
 
 \set ON_ERROR_STOP on
 begin;
@@ -73,7 +73,7 @@ begin
   perform set_config('tci.internal_call', '', true);
 end $$;
 
--- A buyer: recent (or old) statements, a B1 rating with a recommended limit.
+-- A buyer: recent (or old) statements, a rating of 4 with a recommended limit.
 create function pg_temp.buyer(p_id uuid, p_name text, p_period_end date, p_recommended numeric) returns void
 language plpgsql as $$
 begin
@@ -86,7 +86,7 @@ begin
   values (p_id, p_id, 'annual', extract(year from p_period_end)::int, p_period_end, 'UZS', '99999999-0000-4000-8000-0000000009a1');
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by)
-  values (p_id, p_id, 30, 'B1', p_recommended, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000009a1');
+  values (p_id, p_id, 30, '4', p_recommended, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000009a1');
   perform set_config('tci.internal_call', '', true);
 end $$;
 
@@ -290,7 +290,7 @@ begin
   perform pg_temp.owner();
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by, created_at)
-  values (c_buyer, c_buyer, 70, 'D1', 10000, 'UZS', '{}', '{}', 't', c_credit, now() + interval '1 minute');
+  values (c_buyer, c_buyer, 70, '8', 10000, 'UZS', '{}', '{}', 't', c_credit, now() + interval '1 minute');
   perform pg_temp.owner();
   if (select status from tci.buyer_adt where id = v_adt.id) <> 'suspended'
      or (select suspended_reason from tci.buyer_adt where id = v_adt.id) <> 'downgrade' then

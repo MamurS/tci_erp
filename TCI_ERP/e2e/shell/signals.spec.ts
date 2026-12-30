@@ -18,14 +18,14 @@ const signal = (key: string, weight: number, params: Row, fresh = true): Row => 
   key, weight, params, new: fresh, since: '2026-12-20T08:00:00Z', marks: [`${key}:1`],
 })
 const buyer = (n: number, over: Row): Row => ({
-  entity_id: `99999999-0000-4000-8000-00000000000${n}`, country_code: 'TR', grade: 'B2', limits_count: 2, policyholders_count: 2,
+  entity_id: `99999999-0000-4000-8000-00000000000${n}`, country_code: 'TR', grade: '5', limits_count: 2, policyholders_count: 2,
   exposure_uzs: 885500000, missing_rates: 0, is_new: true, since: '2026-12-20T08:00:00Z', last_review: null, ...over,
 })
 const BUYERS = [
   buyer(3, { name: 'DEMO Country Only LLC', level: 'note', signals: [signal('country_worse', 1, { from: 5, to: 6 })] }),
   buyer(2, {
-    name: 'DEMO Warsaw Home Retail Sp. z o.o.', level: 'watch', is_new: false, grade: 'C1',
-    signals: [signal('downgraded', 2, { from: 'B2', to: 'C1' }, false)],
+    name: 'DEMO Warsaw Home Retail Sp. z o.o.', level: 'watch', is_new: false, grade: '6',
+    signals: [signal('downgraded', 2, { from: '5', to: '6' }, false)],
     last_review: { outcome: 'watch', note: 'Quarterly figures next month.', next_on: '2027-01-27', at: '2026-12-21T08:00:00Z', by: 'x', by_name: 'Nodira Yusupova' },
   }),
   buyer(1, {

@@ -145,13 +145,13 @@ for (const size of WIDTHS) {
 
     // The input is the 1 px native radio: a person presses the drawn cell.
     const press = (pillar: string, grade: string) =>
-      dialog.locator(`[data-pillar="${pillar}"] [data-grade-rail] label`, { hasText: grade }).click()
-    await press('general', 'B1')
+      dialog.locator(`[data-pillar="${pillar}"] [data-grade-rail] label`).nth(Number(grade) - 1).click()
+    await press('general', '4')
     await dialog.locator('[data-pillar="general"] select').selectOption({ label: 'Опытный менеджмент' })
-    await press('payment', 'C1')
+    await press('payment', '6')
     await dialog.locator('[data-pillar="payment"] select').selectOption({ label: 'Задержки платежей' })
-    // 25 : 20 spread to 56 : 44 → 3.88 → B2.
-    await expect(dialog.getByTestId('final-grade')).toHaveText('B2')
+    // 25 : 20 spread to 56 : 44 → 4.88 → 5.
+    await expect(dialog.getByTestId('final-grade')).toHaveText('5')
     await expect(submit).toBeDisabled()
     await dialog.getByLabel('Обоснование').fill('Стабильный бизнес, но платит с задержкой.')
     await expect(submit).toBeEnabled()
@@ -160,7 +160,7 @@ for (const size of WIDTHS) {
     // Everything in view at once (owner, 2026-12-28): neither side scrolls,
     // filled in, with the final grade adjusted.
     if (size.width >= 1440) {
-      await dialog.locator('aside [data-grade-rail] label', { hasText: 'C1' }).click()
+      await dialog.locator('aside [data-grade-rail] label').nth(5).click()
       for (const view of [{ width: 1440, height: 900 }, { width: 1620, height: 1000 }, { width: 1920, height: 950 }]) {
         await page.setViewportSize(view)
         const hidden = await dialog.getByTestId('rating-scorecard').evaluate((box) =>
@@ -170,7 +170,7 @@ for (const size of WIDTHS) {
         await shot(page, `studio-full-${view.width}`)
       }
       await page.setViewportSize(size)
-      await dialog.locator('aside [data-grade-rail] label', { hasText: 'B2' }).click()
+      await dialog.locator('aside [data-grade-rail] label').nth(4).click()
     }
 
     // What was typed is not thrown away by a stray Escape.

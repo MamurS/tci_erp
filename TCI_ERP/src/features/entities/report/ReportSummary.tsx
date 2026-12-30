@@ -19,7 +19,7 @@ import { useStaffDirectory } from '../../data/api'
 import { useDecisionRisk } from '../../risk/integrationHooks'
 import { countryRiskActive } from '../../risk/integration'
 import { useEntitySanctionsStatus } from '../../sanctions/api'
-import { SCALE_POINTS, clampScore, colorForPoint } from '../../../lib/ratingScale'
+import { clampScore, scaleStretches } from '../../../lib/ratingScale'
 import { refName } from '../api'
 import { ScoreChangeNote } from '../rating/ScoreChangeNote'
 import { bandText } from './bandText'
@@ -230,8 +230,8 @@ function ScoreScale({
   return (
     <div className="rpt-scale">
       <div className="rpt-scale-bar">
-        {SCALE_POINTS.map((p) => (
-          <i key={p} style={{ background: colorForPoint(p) }} />
+        {scaleStretches().map((g) => (
+          <i key={g.code} style={{ background: g.color, flexGrow: g.width }} />
         ))}
         <span className="rpt-scale-mark" style={{ left: `${clampScore(score)}%` }}>
           <b>{formatAmount(score, locale, 0)}</b>

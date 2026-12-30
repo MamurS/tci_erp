@@ -86,7 +86,7 @@ export const RAMPS: Record<RampName, Ramp> = Object.fromEntries(
 export const CANVAS = solveStep(0.93, RAMP_SPECS.slate.chroma * 0.2, RAMP_SPECS.slate.hue)
 
 // ---------------------------------------------------------------------------
-// The grade scale A1 → D: diverging teal → green → yellow → amber → red. Each
+// The grade scale 1 → 10: diverging teal → green → yellow → amber → red. Each
 // grade has a TINT (badge background, step 100), a LINE (the badge's
 // hairline, step 200), a SOLID (bars, dots, chart marks, step 400 — ≥ 3 : 1
 // on white), an INK (text on the tint or on white, step 600 — ≥ 4.5 : 1 on
@@ -95,13 +95,16 @@ export const CANVAS = solveStep(0.93, RAMP_SPECS.slate.chroma * 0.2, RAMP_SPECS.
 // ---------------------------------------------------------------------------
 
 export const GRADE_SPECS = {
-  A1: { hue: 185, chroma: 0.1 },
-  A2: { hue: 152, chroma: 0.11 },
-  B1: { hue: 125, chroma: 0.115 },
-  B2: { hue: 95, chroma: 0.12 },
-  C1: { hue: 70, chroma: 0.125 },
-  C2: { hue: 46, chroma: 0.135 },
-  D: { hue: 22, chroma: 0.155 },
+  1: { hue: 185, chroma: 0.1 },
+  2: { hue: 168, chroma: 0.105 },
+  3: { hue: 150, chroma: 0.11 },
+  4: { hue: 125, chroma: 0.115 },
+  5: { hue: 98, chroma: 0.12 },
+  6: { hue: 76, chroma: 0.125 },
+  7: { hue: 56, chroma: 0.135 },
+  8: { hue: 38, chroma: 0.145 },
+  9: { hue: 22, chroma: 0.155 },
+  10: { hue: 2, chroma: 0.155 },
 } as const
 
 export type GradeKey = keyof typeof GRADE_SPECS
@@ -269,7 +272,7 @@ export const ALIASES: Record<string, string> = {
   // The earlier brand names, now pointing into the system.
   'brand-navy': RAMPS.accent[800],
   'brand-blue': RAMPS.sky[400],
-  'brand-orange': GRADE_COLORS.C2.solid,
+  'brand-orange': GRADE_COLORS[7].solid,
   'brand-amber': RAMPS.warning[300],
   ink: RAMPS.slate[800],
   'ink-muted': RAMPS.slate[600],
@@ -324,14 +327,14 @@ export function colorTokens(theme: ThemeName): Record<string, string> {
   out['brand-navy'] = ramps.accent[800]
   out['brand-blue'] = ramps.sky[400]
   for (const [grade, colors] of Object.entries(GRADE_COLORS)) {
-    const key = grade.toLowerCase()
+    const key = grade
     out[`grade-${key}-tint`] = colors.tint
     out[`grade-${key}-line`] = colors.line
     out[`grade-${key}`] = colors.solid
     out[`grade-${key}-ink`] = colors.ink
     out[`grade-${key}-deep`] = colors.deep
   }
-  ;(['A1', 'B1', 'B2', 'C2', 'D'] as const).forEach((g, i) => (out[`scale-${i + 1}`] = GRADE_COLORS[g].solid))
+  ;([1, 4, 5, 7, 9] as const).forEach((g, i) => (out[`scale-${i + 1}`] = GRADE_COLORS[g].solid))
   for (const [tier, colors] of Object.entries(TIER_COLORS)) {
     out[`tier-${tier}-tint`] = colors.tint
     out[`tier-${tier}-line`] = colors.line
@@ -511,9 +514,9 @@ export function renderTokensCss(): string {
   }
   lines.push('  /* Aliases of the earlier names (positive / negative / warning). */')
   for (const [alias, hex] of Object.entries(ALIASES)) lines.push(`  --color-${alias}: ${hex};`)
-  lines.push('  /* The grade scale A1 → D: tint, line, solid, ink, deep. */')
+  lines.push('  /* The grade scale 1 → 10: tint, line, solid, ink, deep. */')
   for (const [grade, colors] of Object.entries(GRADE_COLORS)) {
-    const key = grade.toLowerCase()
+    const key = grade
     lines.push(`  --color-grade-${key}-tint: ${colors.tint};`)
     lines.push(`  --color-grade-${key}-line: ${colors.line};`)
     lines.push(`  --color-grade-${key}: ${colors.solid};`)
@@ -521,7 +524,7 @@ export function renderTokensCss(): string {
     lines.push(`  --color-grade-${key}-deep: ${colors.deep};`)
   }
   lines.push('  /* The five-colour presentation gauge (ratingScale.ts) reads the grade solids. */')
-  ;(['A1', 'B1', 'B2', 'C2', 'D'] as const).forEach((g, i) => lines.push(`  --color-scale-${i + 1}: ${GRADE_COLORS[g].solid};`))
+  ;([1, 4, 5, 7, 9] as const).forEach((g, i) => lines.push(`  --color-scale-${i + 1}: ${GRADE_COLORS[g].solid};`))
   lines.push('  /* Policyholder tiers (0094): tint, line, solid, ink. */')
   for (const [tier, colors] of Object.entries(TIER_COLORS)) {
     lines.push(`  --color-tier-${tier}-tint: ${colors.tint};`)

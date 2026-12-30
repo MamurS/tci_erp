@@ -7,7 +7,7 @@ order: 4
 
 ## Vakolat
 
-{{term:authority|Vakolat}} — bu matritsa: xodim × oqim (kredit yoki tijorat) × {{term:rating-band|reyting diapazoni}} (A, B, C, D, reytingsiz) × summa × valyuta × amal qilish muddati. So‘rov summasi UZS ga qayta hisoblanadi. Vakolatingiz — shaxsiy vakolatlar va {{term:authority-level|darajangiz}} vakolatlarining kattasi. Hech kimda, jumladan administratorda ham, cheksiz vakolat yo‘q.
+{{term:authority|Vakolat}} — bu matritsa: xodim × oqim (kredit yoki tijorat) × {{term:rating-band|reyting diapazoni}} (1–3, 4–5, 6–7, 8–10, reytingsiz) × summa × valyuta × amal qilish muddati. So‘rov summasi UZS ga qayta hisoblanadi. Vakolatingiz — shaxsiy vakolatlar va {{term:authority-level|darajangiz}} vakolatlarining kattasi. Hech kimda, jumladan administratorda ham, cheksiz vakolat yo‘q.
 
 ## Tasdiqlashga yuborish
 

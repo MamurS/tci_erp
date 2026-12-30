@@ -22,14 +22,14 @@ import {
   formatSignedPercent,
   formatDate,
 } from '../../../lib/format'
-import { colorForScore, placeScore } from '../../../lib/ratingScale'
+import { colorForScore, gradeForScore } from '../../../lib/ratingScale'
 import { statementPeriodLabel } from '../types'
 import type { StatementBundle } from '../types'
 import { hasPersistentNegativeCfo } from '../financials/cashflow'
 import { RISK_ROWS, buildRiskPeriods } from '../financials/risk'
 import { buildFactorBullets } from '../rating/chips'
 import type { FactorBullet } from '../rating/chips'
-import { bandText, scaleLabel } from './bandText'
+import { bandText } from './bandText'
 import type { Commentary, CommentaryParagraph, CommentarySentence, ValueFormat } from './commentary'
 import { DynamicCharts } from './DynamicCharts'
 import type { KeyFigure } from './model'
@@ -563,22 +563,13 @@ function overallText(
   limit: number,
   limitCurrency: string,
 ): string {
-  const placement = placeScore(score)
-  const shownScore = formatAmount(score, locale, 0)
+  const grade = gradeForScore(score)
   const parts = [
-    placement.kind === 'in'
-      ? t('report.overall.rating', {
-          score: shownScore,
-          band: scaleLabel(t, placement.point),
-          point: placement.point,
-        })
-      : t('report.overall.ratingBetween', {
-          score: shownScore,
-          lower: scaleLabel(t, placement.lower),
-          lowerPoint: placement.lower,
-          upper: scaleLabel(t, placement.upper),
-          upperPoint: placement.upper,
-        }),
+    t('report.overall.rating', {
+      score: formatAmount(score, locale, 0),
+      grade,
+      band: t(`rating.grades.${grade}.name`),
+    }),
   ]
   // bullets are best-first: strengths from the front, weaknesses from the back
   const factorNames = (list: FactorBullet[]) =>

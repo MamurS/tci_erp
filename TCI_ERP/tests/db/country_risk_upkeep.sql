@@ -70,7 +70,7 @@ begin
 end $$;
 grant execute on function pg_temp.refused(text, text, text) to authenticated;
 
--- A buyer with a complete card, a recent statement and a B1 rating, in a
+-- A buyer with a complete card, a recent statement and a rating of 4, in a
 -- country the current lists rate 0–2 (no rank floor) and a B sector.
 create function pg_temp.buyer(p_id uuid, p_name text, p_country char) returns void
 language plpgsql as $$
@@ -82,7 +82,7 @@ begin
   values (p_id, p_id, 'annual', extract(year from current_date - 120)::int, current_date - 120, 'UZS', '99999999-0000-4000-8000-0000000087b0');
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by)
-  values (p_id, p_id, 30, 'B1', 50000000, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000087b0');
+  values (p_id, p_id, 30, '4', 50000000, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000087b0');
   perform set_config('tci.internal_call', '', true);
 end $$;
 

@@ -5,6 +5,7 @@
  * function of the database reads them.
  */
 
+import { GRADE_CODES } from '../../lib/gradeCatalogue'
 import { computeRatios } from '../entities/financials/ratios'
 import { annualSeries, equityRatio } from '../entities/report/model'
 import type { BuyerDebtSummary } from '../debt/model'
@@ -99,8 +100,7 @@ export interface DossierPoint {
   params?: Record<string, number>
 }
 
-const GRADE_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D']
-const gradeRank = (g: string | undefined) => (g ? GRADE_ORDER.indexOf(g.startsWith('D') ? 'D' : g) : -1)
+const gradeRank = (g: string | undefined) => (g ? (GRADE_CODES as readonly string[]).indexOf(g) : -1)
 
 function monthsBetween(from: string, to: string): number {
   const [fy, fm, fd] = from.slice(0, 10).split('-').map(Number)

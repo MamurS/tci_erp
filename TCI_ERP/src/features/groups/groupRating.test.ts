@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import M74 from '../../../supabase/migrations/0074_group_ratings.sql?raw'
+import M155 from '../../../supabase/migrations/0155_rating_scale_1_to_10.sql?raw'
 import en from '../../i18n/locales/en.json'
 import ru from '../../i18n/locales/ru.json'
 import uz from '../../i18n/locales/uz.json'
@@ -17,20 +18,20 @@ function leaf(dict: unknown, path: string): unknown {
 }
 
 describe('group rating mirrors 0074', () => {
-  it('the worse grade is the larger in byte order, as tci.grade_worse', () => {
-    expect(M74).toContain('select greatest(p_a collate "C", p_b collate "C")')
-    expect(M74).toContain("if tci.grade_worse('A1', 'B2') <> 'B2' or tci.grade_worse('C2', 'C1') <> 'C2' or tci.grade_worse('D', 'A') <> 'D'")
-    expect(gradeWorse('A1', 'B2')).toBe('B2')
-    expect(gradeWorse('C2', 'C1')).toBe('C2')
-    expect(gradeWorse('D', 'A')).toBe('D')
-    expect(gradeWorse('B1', null)).toBe('B1')
+  it('the worse grade is the one further down the scale, as tci.grade_worse (0155)', () => {
+    expect(M155).toContain("if tci.grade_worse('10', '2') <> '10' or tci.grade_worse('9', '10') <> '10'")
+    expect(gradeWorse('1', '5')).toBe('5')
+    expect(gradeWorse('7', '6')).toBe('7')
+    expect(gradeWorse('10', '2')).toBe('10')
+    expect(gradeWorse('9', '10')).toBe('10')
+    expect(gradeWorse('4', null)).toBe('4')
   })
 
   it('a grade better than the cap is above it; the cap itself and worse are not', () => {
-    expect(aboveCap('A2', 'B1')).toBe(true)
-    expect(aboveCap('B1', 'B1')).toBe(false)
-    expect(aboveCap('C1', 'B1')).toBe(false)
-    expect(aboveCap('A1', null)).toBe(false)
+    expect(aboveCap('3', '4')).toBe(true)
+    expect(aboveCap('4', '4')).toBe(false)
+    expect(aboveCap('6', '4')).toBe(false)
+    expect(aboveCap('1', null)).toBe(false)
   })
 
   it('only a senior credit analyst sets or ends it', () => {

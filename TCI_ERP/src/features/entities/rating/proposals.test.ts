@@ -4,6 +4,8 @@
 
 import { describe, expect, it } from 'vitest'
 
+import M155 from '../../../../supabase/migrations/0155_rating_scale_1_to_10.sql?raw'
+
 import M73 from '../../../../supabase/migrations/0073_rating_proposals.sql?raw'
 import M78 from '../../../../supabase/migrations/0078_rating_self_approval.sql?raw'
 import en from '../../../i18n/locales/en.json'
@@ -11,7 +13,6 @@ import ru from '../../../i18n/locales/ru.json'
 import uz from '../../../i18n/locales/uz.json'
 import { OPERATIONS_REFUSALS, refusalKey } from '../../../lib/refusals'
 import {
-  GRADE_PATTERN,
   mayForward,
   normaliseGrade,
   outcomeGrade,
@@ -48,12 +49,12 @@ describe('rating proposals mirror 0073', () => {
     expect(PROPOSAL_ACTIONS.filter(proposalActionNeedsComment)).toEqual(['approve_modified', 'return', 'reject'])
   })
 
-  it('the grade pattern is the database’s', () => {
-    expect(M73).toContain("select case when upper(btrim(coalesce(p_grade, ''))) ~ '^[A-D][0-9]{0,2}$'")
-    expect(GRADE_PATTERN.source).toBe('^[A-D][0-9]{0,2}$')
-    expect(normaliseGrade(' b1 ')).toBe('B1')
-    expect(normaliseGrade('E5')).toBeNull()
-    expect(normaliseGrade('A123')).toBeNull()
+  it('reads a grade as the database does (0155)', () => {
+    expect(M155).toContain("btrim(coalesce(p_grade, '')) = any (tci.rating_scale_codes())")
+    expect(normaliseGrade(' 4 ')).toBe('4')
+    expect(normaliseGrade('10')).toBe('10')
+    expect(normaliseGrade('11')).toBeNull()
+    expect(normaliseGrade('B1')).toBeNull()
   })
 
   it('the committee is the top: nothing forwards from it', () => {
@@ -64,9 +65,9 @@ describe('rating proposals mirror 0073', () => {
   })
 
   it('the outcome grade is the answerer’s when modified, the proposal’s when approved', () => {
-    expect(outcomeGrade({ status: 'modified', grade: 'B1', resolved_grade: 'B2' })).toBe('B2')
-    expect(outcomeGrade({ status: 'approved', grade: 'B1', resolved_grade: 'B1' })).toBe('B1')
-    expect(outcomeGrade({ status: 'returned', grade: 'B1', resolved_grade: null })).toBeNull()
+    expect(outcomeGrade({ status: 'modified', grade: '4', resolved_grade: '5' })).toBe('5')
+    expect(outcomeGrade({ status: 'approved', grade: '4', resolved_grade: '4' })).toBe('4')
+    expect(outcomeGrade({ status: 'returned', grade: '4', resolved_grade: null })).toBeNull()
   })
 
   it('every refusal 0073 raises reads as a message in three languages', () => {
@@ -88,6 +89,6 @@ describe('submit routes (mirror of tci.submit_rating, 0078)', () => {
   it('a self-approved grade is a history row of its own, shown as approved', () => {
     expect(M78).toContain("''status'', ''self_approved''")
     expect(proposalTone('self_approved')).toBe('pos')
-    expect(outcomeGrade({ status: 'self_approved', grade: 'B1', resolved_grade: 'B1' })).toBe('B1')
+    expect(outcomeGrade({ status: 'self_approved', grade: '4', resolved_grade: '4' })).toBe('4')
   })
 })

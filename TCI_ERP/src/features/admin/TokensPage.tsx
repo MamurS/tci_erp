@@ -113,7 +113,7 @@ export function TokensPage() {
 
         <Card className="flex flex-col gap-4 p-5">
           <SectionTitle hint={t('tokens.grades.hint')}>{t('tokens.grades.title')}</SectionTitle>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
             {Object.entries(GRADE_COLORS).map(([grade, c]) => (
               <div key={grade} className="flex flex-col gap-2 rounded-md border border-slate-200 p-3">
                 <span
@@ -136,7 +136,7 @@ export function TokensPage() {
             ))}
           </div>
           <div className="max-w-xl">
-            <GradeScale score={47} grade="B2" bands={undefined} />
+            <GradeScale score={47} grade="5" bands={undefined} />
           </div>
         </Card>
 

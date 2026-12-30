@@ -22,19 +22,36 @@ A buyer has no grade, new statements have arrived or the grade is stale.
 
 ## Result
 
+The scale runs from 1 to 10, as at Allianz Trade (formerly Euler Hermes):
+
+| Grade | Meaning | Score |
+|---|---|---|
+| 1 | Exceptional | 0–25 |
+| 2 | Very strong | 25–30 |
+| 3 | Strong | 30–38 |
+| 4 | Good | 38–46 |
+| 5 | Average | 46–55 |
+| 6 | Watch | 55–65 |
+| 7 | Weak | 65–75 |
+| 8 | Distressed | 75–85 |
+| 9 | Near bankruptcy | 85–100 |
+| 10 | Bankrupt | — |
+
+Grade 10 is a default, liquidation or bankruptcy that has happened: a person sets it, a calculation never does.
+
 The {{term:grade|grade}} comes into force — and with it the {{term:rating-band|rating band}} that sets the authority for limit decisions.
 
-The score stands beside the grade everywhere: “B2 · 43”. A grade a person set, or one capped by the group, has no score of its own and is shown alone.
+The score stands beside the grade everywhere: “5 (47)”. A grade a person set, or one capped by the group, has no score of its own and is shown alone.
 
 How well the grade separates sound companies from weak ones was checked on public bankruptcy data (the US and Poland, 122 thousand statements). Bankruptcies in the following year:
 
 | Grade | US | Poland |
 |---|---|---|
-| A1–A2 | under 0.1% | 1–1.5% |
-| B1–B2 | 0.1–0.2% | 2–2.5% |
-| C1 | 0.5% | 5% |
-| C2 | 1.4% | 11% |
-| D | 3% | 32% |
+| 1–3 | under 0.1% | 1–1.5% |
+| 4–5 | 0.1–0.2% | 2–2.5% |
+| 6 | 0.5% | 5% |
+| 7 | 1.4% | 11% |
+| 8–9 | 3% | 32% |
 
 Read the order of the grades, not the percentages: these are other markets. The data says nothing of late payment without bankruptcy.
 

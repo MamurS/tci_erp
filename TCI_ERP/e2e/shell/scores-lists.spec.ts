@@ -12,7 +12,7 @@ import { sealNetwork } from '../support/network'
 import { stubBackend } from '../support/stub'
 
 const COMPANY = '0f5aed23-5628-4280-6d35-5e211fa9c15c'
-const BANDS = [['A1', 0, 30], ['A2', 30, 38], ['B1', 38, 46], ['B2', 46, 55], ['C1', 55, 65], ['C2', 65, 75], ['D', 75, 100]].map(
+const BANDS = [['1', 0, 25], ['2', 25, 30], ['3', 30, 38], ['4', 38, 46], ['5', 46, 55], ['6', 55, 65], ['7', 65, 75], ['8', 75, 85], ['9', 85, 100], ['10', 100, 100]].map(
   ([code, lower, upper]) => ({ code, label_key: `grade.${code}`, lower, upper, risk_coefficient: 1 }),
 )
 const list = (list_key: string, check_outcome: string, stale: boolean) => ({
@@ -52,14 +52,14 @@ for (const width of [1440, 390]) {
     test.skip(!loadFixture('credit'), 'no recorded fixtures')
     const { context, page, seal } = await open(browser, width)
     await page.goto('/entities')
-    await expect(page.locator('[data-grade]').first()).toHaveText(/^[A-D][12]? · 43$/)
+    await expect(page.locator('[data-grade]').first()).toHaveText(/^(10|[1-9]) \(43\)$/)
 
     await page.goto(`/entities/${COMPANY}`)
     await page.getByRole('button', { name: 'Задать рейтинг', exact: true }).click()
     const dialog = page.getByRole('dialog')
     await dialog.locator('[data-pillar]').first().locator('[data-grade-rail] label').nth(2).click()
     const rail = dialog.locator('[data-grade-rail]', { hasText: '38–46' }).first()
-    await expect(rail).toContainText('75–100')
+    await expect(rail).toContainText('85–100')
     // Every interval fits its button.
     expect(await rail.locator('label > span').evaluateAll((s) => s.filter((e) => e.scrollWidth > e.clientWidth).length)).toBe(0)
     if (process.env.SHOT_DIR) await rail.screenshot({ path: `${process.env.SHOT_DIR}/rail-${width}.png` })

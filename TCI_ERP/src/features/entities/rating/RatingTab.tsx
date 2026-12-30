@@ -353,7 +353,7 @@ function ResultView({
             />
           )}
           <ScoreChangeNote score={rating.score} previousScore={previousScore} align="start" />
-          <RatingLegend score={rating.score} />
+          <RatingLegend grade={rating.grade} />
           {/* Prompt 31: how the sector and the country moved the grade. */}
           <RiskTraceLines rating={rating} />
         </div>

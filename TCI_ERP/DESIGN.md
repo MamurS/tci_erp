@@ -48,11 +48,11 @@ construction and a pair needs no case-by-case check:
 Page canvas `canvas` (between neutral 50 and 100, neutral 500 reads at
 ≥ 4.5 : 1 on it); cards white. The frame's ink is the menu's and the bands': table heads are light.
 
-**The grade scale A1 → D** is the signature colour: a diverging teal → green →
-yellow → amber → red, each grade with a **tint** (badge background), a
+**The grade scale 1 → 10** is the signature colour: a diverging teal → green →
+yellow → amber → red → crimson, each grade with a **tint** (badge background), a
 **solid** (bars, dots, chart marks; ≥ 3 : 1 on white) and an **ink** (text,
-≥ 4.5 : 1 on the tint and on white) — `grade-a1-tint`, `grade-a1`,
-`grade-a1-ink` … `grade-d-ink`. The five-colour rating gauge reads the grade
+≥ 4.5 : 1 on the tint and on white) — `grade-1-tint`, `grade-1`,
+`grade-1-ink` … `grade-10-ink`. The five-colour rating gauge reads the grade
 solids (`scale-1` … `scale-5`).
 
 **Data**: `data-1` … `data-8` categorical in a fixed order (neighbours differ
@@ -83,13 +83,16 @@ alpha blended — 4.5 : 1 for text, 3 : 1 for icons and large text.
 
 | Grade | Tint | Solid | Ink |
 |---|---|---|---|
-| A1 | #cffbf4 | #009d90 | #006b62 |
-| A2 | #d9fbde | #03a14a | #006e30 |
-| B1 | #e9f7d4 | #739700 | #4d6700 |
-| B2 | #fcf2ce | #a58900 | #705d00 |
-| C1 | #fff0df | #c37c00 | #855300 |
-| C2 | #ffefe6 | #e46600 | #9c4400 |
-| D | #ffeeec | #fe4741 | #bd0916 |
+| 1 | #dbf8f3 | #299b90 | #006b62 |
+| 2 | #ddf8ec | #389c7b | #006c50 |
+| 3 | #e2f7e5 | #529b64 | #296b3b |
+| 4 | #ebf5dd | #7a9542 | #4f6618 |
+| 5 | #f8f2d7 | #9f8b23 | #6d5d00 |
+| 6 | #fff0da | #b88120 | #7f5600 |
+| 7 | #ffefe4 | #cc7630 | #934b00 |
+| 8 | #ffeee9 | #d96c4b | #9f4022 |
+| 9 | #ffeeec | #e06465 | #a5393c |
+| 10 | #ffedf1 | #dc638a | #a1385d |
 
 Canvas: #f8f6f5 (oklch(97.4% 0.003 48.7)). Categorical: #4690d7, #c37c00, #009c97, #dc5dab, #0095c9, #00a05b, #a274e8, #fe4741.
 
@@ -447,7 +450,7 @@ a bare `type="password"` anywhere else.
   not.
 * **Badges.** One rule for every tone: the ramp's 100 tint, 700 ink, 200
   hairline. A grade is a `GradeBadge` in the grade scale's own tint and ink
-  (A1 teal … D red), the same everywhere; `lib/grade.ts gradeTone` is retired.
+  (1 teal … 10 crimson), the same everywhere; `lib/grade.ts gradeTone` is retired.
   Each person picks the text on coloured badges (0089, «Текст на цветных
   метках»): WHITE (the default) reverses the pair — the 700 shade (a grade's
   ink) is the fill behind white text — DARK keeps the tint with the 700 ink.
@@ -495,7 +498,7 @@ keeps the small text under them, for a decision). `DetailHeader` IS this band,
 compact, so every object page has one. A tile's colour `ribbon` is a status or a
 grade, never decoration. Light text on the band uses only white, accent 100 and
 sky 200. The band is the one loud element of a screen; the rest stays calm. The
-sign-in panel and the brochure share its light and the A1 → D dial (`GradeArc`).
+sign-in panel and the brochure share its light and the grade dial (`GradeArc`).
 
 ### Nothing is cut (owner, 2026-12-24)
 
@@ -810,13 +813,12 @@ SUPABASE_ANON_KEY=… DEMO_PASSWORD=… \
 
 ### The rating scale
 
-Score 1–100, lower is better. The ten-band presentation scale
-(Exceptional … Insolvent, `src/lib/ratingScale.ts`) sits on top of the
-engine's grade bands (A1 … D), which stay authoritative for authority and
-limits. A score is "in" a band when it is less than 5 above the band's
-decade, otherwise "between" that band and the next (72 → Weak; 78 →
-between Weak and Distressed). Gauge, legend and report text all use that
-one rule.
+Buyers are rated 1 (exceptional) to 10 (bankrupt), as at Allianz Trade; the
+score behind a grade runs 0–100, lower is better, and is written after it:
+«5 (47)». `src/lib/ratingScale.ts` draws the one scale everywhere — gauge,
+legend, report, factor bars: each grade as wide as its interval, 10 without
+one, since only a person records it. Bounds mirror the engine (tested).
+Sectors keep A–D, countries 0–7, agencies their own letters.
 
 ## The Agenda (`src/features/agenda`)
 
@@ -999,7 +1001,7 @@ template's, the facts the database's (`tci.offer_merge_data`).
   (`formatDocumentAmount`, `formatLongDate`) in the DOCUMENT's language.
 * **Fonts and colours are the app's.** Inter, OFL, served from
   `public/kp/tci/` and loaded through `<base href="/kp/tci/">` — same origin,
-  no CSP change. Three covers: light with the A1 → D dial, dark with a dotted
+  no CSP change. Three covers: light with the grade dial, dark with a dotted
   globe and trade routes, blue with flow lines (`templates/art.ts`, our own
   drawings; the stored keys `white` / `navy` / `blue` are unchanged). Colours of
   the grade scale and the glow are FILLS and shapes, never text (a test

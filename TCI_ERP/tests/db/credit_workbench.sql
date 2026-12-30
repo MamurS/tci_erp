@@ -53,11 +53,11 @@ values
 insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
   inputs_snapshot, calculation_trace, engine_version, created_by, created_at)
 values
-  ('99999999-0000-4000-8000-0000000001e4', '99999999-0000-4000-8000-000000000141', 40, 'B2', 1, 'UZS', '{}', '{}', 't',
+  ('99999999-0000-4000-8000-0000000001e4', '99999999-0000-4000-8000-000000000141', 40, '5', 1, 'UZS', '{}', '{}', 't',
    '99999999-0000-4000-8000-0000000001c1', now() - interval '13 months'),
-  ('99999999-0000-4000-8000-0000000001e5', '99999999-0000-4000-8000-000000000151', 30, 'A2', 1, 'UZS', '{}', '{}', 't',
+  ('99999999-0000-4000-8000-0000000001e5', '99999999-0000-4000-8000-000000000151', 30, '3', 1, 'UZS', '{}', '{}', 't',
    '99999999-0000-4000-8000-0000000001c1', now() - interval '2 months'),
-  ('99999999-0000-4000-8000-0000000001e6', '99999999-0000-4000-8000-000000000161', 30, 'A1', 1, 'UZS', '{}', '{}', 't',
+  ('99999999-0000-4000-8000-0000000001e6', '99999999-0000-4000-8000-000000000161', 30, '1', 1, 'UZS', '{}', '{}', 't',
    '99999999-0000-4000-8000-0000000001c1', now() - interval '1 month');
 
 -- open requests: e2 within A's authority, e3 beyond it
@@ -159,7 +159,7 @@ begin
   end if;
   -- the stale buyer is reported with its band and in-force count
   select * into v_r from tci.v_rating_worklist where entity_id = '99999999-0000-4000-8000-0000000001e4';
-  if v_r.band <> 'B' or v_r.limits_in_force <> 1 or v_r.grade <> 'B2' then
+  if v_r.band <> 'B' or v_r.limits_in_force <> 1 or v_r.grade <> '5' then
     raise exception 'workbench: stale row %', row_to_json(v_r);
   end if;
 

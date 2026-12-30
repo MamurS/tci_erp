@@ -47,7 +47,9 @@ describe('vocabularies (0085)', () => {
 
   it('the defaults are the seed, row for row', () => {
     for (const a of DEFAULT_ADJUSTMENTS) {
-      const cap = a.cap_grade === null ? 'null' : `'${a.cap_grade}'`
+      // 0085 wrote the cap as C1; 0155 moved it to 6 with the scale
+      const cap = a.cap_grade === null ? 'null' : "'C1'"
+      if (a.cap_grade !== null) expect(a.cap_grade).toBe('6')
       expect(M85).toContain(
         `('${a.dimension}', '${a.key}',`,
       )

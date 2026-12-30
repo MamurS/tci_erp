@@ -327,6 +327,8 @@ class GradeBandDef:
     label_key: str
     upper: float  # inclusive
     risk_coefficient: float
+    #: The authority band the grade belongs to (tci.grade_band).
+    family: str
 
 
 #: Grade bands and the limit model's risk coefficients. The legacy bounds of the
@@ -334,19 +336,33 @@ class GradeBandDef:
 #: scores about 20, so 0.1% of companies were rated A. Since 0.4.0 they sit
 #: where the observed failure rate steps; B2 and worse are unchanged. The
 #: coefficients moved with them, so that a score keeps about the same limit.
+#:
+#: Since 0.6.0 the scale is 1-10, as at Allianz Trade (Euler Hermes): 1 is
+#: exceptional, 10 has failed. The bounds of the letters stayed (A2 = 3, B1 = 4,
+#: B2 = 5, C1 = 6, C2 = 7); only the ends were split: A1 at 25 (below it no
+#: company of the calibration failed) and D at 85 (above it half of the Polish
+#: companies failed within a year, below it a quarter). 10 is a FACT - default,
+#: liquidation, bankruptcy - so no score reaches it: its band is empty and only
+#: a person sets it.
 GRADE_BANDS: tuple[GradeBandDef, ...] = (
-    GradeBandDef("A1", "grade.excellent", 30, 1.2),
-    GradeBandDef("A2", "grade.very_good", 38, 1.0),
-    GradeBandDef("B1", "grade.good", 46, 0.85),
-    GradeBandDef("B2", "grade.acceptable", 55, 0.7),
-    GradeBandDef("C1", "grade.weak", 65, 0.4),
-    GradeBandDef("C2", "grade.very_weak", 75, 0.15),
-    GradeBandDef("D", "grade.unacceptable", 100, 0.0),
+    GradeBandDef("1", "grade.exceptional", 25, 1.2, "A"),
+    GradeBandDef("2", "grade.very_strong", 30, 1.2, "A"),
+    GradeBandDef("3", "grade.strong", 38, 1.0, "A"),
+    GradeBandDef("4", "grade.good", 46, 0.85, "B"),
+    GradeBandDef("5", "grade.average", 55, 0.7, "B"),
+    GradeBandDef("6", "grade.watch", 65, 0.4, "C"),
+    GradeBandDef("7", "grade.weak", 75, 0.15, "C"),
+    GradeBandDef("8", "grade.distressed", 85, 0.0, "D"),
+    GradeBandDef("9", "grade.uninsurable", 100, 0.0, "D"),
+    GradeBandDef("10", "grade.failed", 100, 0.0, "D"),
 )
+
+#: The worst grade a calculation may give; "10" is set by a person.
+WORST_CALCULATED = "9"
 
 
 def grade_for(score: float) -> GradeBandDef:
     for band in GRADE_BANDS:
         if score <= band.upper:
             return band
-    return GRADE_BANDS[-1]
+    return GRADE_BANDS[-2]

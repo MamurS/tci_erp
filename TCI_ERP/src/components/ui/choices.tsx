@@ -188,7 +188,7 @@ export function GradeRail({
 }) {
   const name = useId()
   return (
-    <div role="radiogroup" aria-label={label} className={intervals ? 'grid min-w-0 grid-cols-4 gap-1 sm:grid-cols-7 sm:gap-0.5' : 'flex min-w-0 gap-1'} data-grade-rail>
+    <div role="radiogroup" aria-label={label} className={intervals ? 'grid min-w-0 grid-cols-5 gap-1' : 'grid min-w-0 grid-cols-5 gap-1 sm:grid-cols-10'} data-grade-rail>
       {codes.map((code) => {
         const on = value === code
         const off = allowed ? !allowed(code) : false

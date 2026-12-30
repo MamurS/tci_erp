@@ -38,8 +38,8 @@ DEFAULT_ADJUSTMENTS: dict[str, Any] = {
     },
     "country": {
         **{str(c): {"notch": 0, "cap_grade": None} for c in range(6)},
-        "6": {"notch": 0, "cap_grade": "C1"},
-        "7": {"notch": 0, "cap_grade": "C1"},
+        "6": {"notch": 0, "cap_grade": "6"},
+        "7": {"notch": 0, "cap_grade": "6"},
         "unclassified": {"notch": 0, "cap_grade": None},
     },
 }
@@ -63,7 +63,7 @@ def latest_ratios(company: CompanyFinancials) -> dict[str, float | None]:
 
 class TestScale:
     def test_the_engine_scale_is_what_the_adjustment_walks(self) -> None:
-        assert SCALE == ("A1", "A2", "B1", "B2", "C1", "C2", "D")
+        assert SCALE == ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10")
 
 
 class TestNoContextRegression:
@@ -97,123 +97,124 @@ class TestNotches:
     ) -> None:
         plain = assess(healthy_company)
         result = assess(healthy_company, risk_context=context())
-        assert plain.rating.grade == "B1"
-        assert result.rating.grade == "B1"
-        assert result.rating.base_grade == "B1"
+        assert plain.rating.grade == "4"
+        assert result.rating.grade == "4"
+        assert result.rating.base_grade == "4"
         assert result.rating.score == plain.rating.score
         assert result.rating.effective_score == plain.rating.score
         assert result.limit == plain.limit
 
     def test_sector_a_notches_up(self, healthy_company: CompanyFinancials) -> None:
         result = assess(healthy_company, risk_context=context(sector_grade="A"))
-        assert result.rating.base_grade == "B1"
-        assert result.rating.grade == "A2"
-        assert result.rating.grade_label_key == "grade.very_good"
+        assert result.rating.base_grade == "4"
+        assert result.rating.grade == "3"
+        assert result.rating.grade_label_key == "grade.strong"
         assert result.rating.score == 41.0  # the score itself never moves
 
     def test_sector_d_notches_down_two(self, healthy_company: CompanyFinancials) -> None:
         result = assess(healthy_company, risk_context=context(sector_grade="D"))
-        assert result.rating.grade == "C1"
+        assert result.rating.grade == "6"
 
     def test_sector_and_country_combine(self) -> None:
         table = {**DEFAULT_ADJUSTMENTS, "country": {"4": {"notch": -1}}}
         used = context(sector_grade="C", country_category=4, adjustments=table)
-        outcome = adjust_grade("B1", used)
-        assert outcome.grade == "C1"  # -1 sector, -1 country
+        outcome = adjust_grade("4", used)
+        assert outcome.grade == "6"  # -1 sector, -1 country
         sector, country = outcome.lines
-        assert (sector.from_grade, sector.to_grade) == ("B1", "B2")
-        assert (country.from_grade, country.to_grade) == ("B2", "C1")
+        assert (sector.from_grade, sector.to_grade) == ("4", "5")
+        assert (country.from_grade, country.to_grade) == ("5", "6")
 
     def test_opposite_notches_cancel(self) -> None:
         table = {**DEFAULT_ADJUSTMENTS, "country": {"5": {"notch": -1}}}
         used = context(sector_grade="A", country_category=5, adjustments=table)
-        outcome = adjust_grade("B2", used)
-        assert outcome.grade == "B2"
+        outcome = adjust_grade("5", used)
+        assert outcome.grade == "5"
 
     def test_missing_rows_mean_no_notch(self) -> None:
-        outcome = adjust_grade("B2", context(sector_grade="D", adjustments={}))
-        assert outcome.grade == "B2"
+        outcome = adjust_grade("5", context(sector_grade="D", adjustments={}))
+        assert outcome.grade == "5"
         assert [line.notch for line in outcome.lines] == [0, 0]
 
     def test_null_sector_grade_has_no_sector_line(self) -> None:
-        outcome = adjust_grade("B2", context(sector_grade=None))
+        outcome = adjust_grade("5", context(sector_grade=None))
         assert [line.code for line in outcome.lines] == ["country_adjustment"]
 
 
 class TestClamping:
     def test_clamped_at_the_top(self) -> None:
-        assert adjust_grade("A1", context(sector_grade="A")).grade == "A1"
+        assert adjust_grade("1", context(sector_grade="A")).grade == "1"
         table = {"sector": {"A": {"notch": 3}}, "country": {"3": {"notch": 2}}}
-        assert adjust_grade("B1", context(sector_grade="A", adjustments=table)).grade == "A1"
+        assert adjust_grade("4", context(sector_grade="A", adjustments=table)).grade == "1"
 
     def test_clamped_at_the_bottom(self) -> None:
-        assert adjust_grade("C2", context(sector_grade="D")).grade == "D"
-        assert adjust_grade("D", context(sector_grade="D")).grade == "D"
+        assert adjust_grade("7", context(sector_grade="D")).grade == "9"
+        # Never 10: a failed company is a fact, not a calculation.
+        assert adjust_grade("9", context(sector_grade="D")).grade == "9"
 
     def test_clamp_applies_to_the_total(self) -> None:
         # +1 then -1 from A1: the TOTAL is 0, so the grade stays A1.
         table = {"sector": {"A": {"notch": 1}}, "country": {"3": {"notch": -1}}}
-        assert adjust_grade("A1", context(sector_grade="A", adjustments=table)).grade == "A1"
+        assert adjust_grade("1", context(sector_grade="A", adjustments=table)).grade == "1"
 
 
 class TestCaps:
     @pytest.mark.parametrize("category", [6, 7])
     def test_country_6_and_7_cap_at_c1(self, category: int) -> None:
-        outcome = adjust_grade("B2", context(country_category=category))
-        assert outcome.grade == "C1"
+        outcome = adjust_grade("5", context(country_category=category))
+        assert outcome.grade == "6"
         cap = outcome.lines[-1]
         assert cap.code == "grade_cap"
         assert cap.model_dump() == {
             "code": "grade_cap",
-            "cap_grade": "C1",
+            "cap_grade": "6",
             "cap_sources": ["country"],
-            "from_grade": "B2",
-            "to_grade": "C1",
+            "from_grade": "5",
+            "to_grade": "6",
         }
 
     @pytest.mark.parametrize("category", range(6))
     def test_country_0_to_5_do_not_cap(self, category: int) -> None:
-        outcome = adjust_grade("A1", context(country_category=category))
-        assert outcome.grade == "A1"
+        outcome = adjust_grade("1", context(country_category=category))
+        assert outcome.grade == "1"
         assert all(line.code != "grade_cap" for line in outcome.lines)
 
     def test_cap_that_does_not_bite_leaves_no_cap_line(self) -> None:
-        outcome = adjust_grade("C2", context(country_category=7))
-        assert outcome.grade == "C2"
+        outcome = adjust_grade("7", context(country_category=7))
+        assert outcome.grade == "7"
         assert [line.code for line in outcome.lines] == ["sector_adjustment", "country_adjustment"]
-        assert outcome.lines[-1].cap_grade == "C1"  # configured, but did not bite
+        assert outcome.lines[-1].cap_grade == "6"  # configured, but did not bite
 
     def test_cap_applies_after_the_notch(self) -> None:
-        outcome = adjust_grade("B2", context(sector_grade="A", country_category=6))
+        outcome = adjust_grade("5", context(sector_grade="A", country_category=6))
         assert [line.code for line in outcome.lines][-1] == "grade_cap"
-        assert outcome.lines[-1].from_grade == "B1"
-        assert outcome.grade == "C1"
+        assert outcome.lines[-1].from_grade == "4"
+        assert outcome.grade == "6"
 
     def test_the_worst_cap_wins(self) -> None:
         table = {
-            "sector": {"B": {"notch": 0, "cap_grade": "B2"}},
-            "country": {"6": {"notch": 0, "cap_grade": "C1"}},
+            "sector": {"B": {"notch": 0, "cap_grade": "5"}},
+            "country": {"6": {"notch": 0, "cap_grade": "6"}},
         }
-        outcome = adjust_grade("A1", context(country_category=6, adjustments=table))
-        assert outcome.grade == "C1"
+        outcome = adjust_grade("1", context(country_category=6, adjustments=table))
+        assert outcome.grade == "6"
         assert outcome.lines[-1].cap_sources == ["country"]
 
     def test_equal_caps_name_both_sources(self) -> None:
         table = {
-            "sector": {"B": {"cap_grade": "B1"}},
-            "country": {"3": {"cap_grade": "B1"}},
+            "sector": {"B": {"cap_grade": "4"}},
+            "country": {"3": {"cap_grade": "4"}},
         }
-        outcome = adjust_grade("A1", context(adjustments=table))
-        assert outcome.grade == "B1"
+        outcome = adjust_grade("1", context(adjustments=table))
+        assert outcome.grade == "4"
         assert outcome.lines[-1].cap_sources == ["sector", "country"]
 
 
 class TestUnclassified:
     def test_unclassified_is_not_category_0(self) -> None:
         table = {"country": {"0": {"notch": 1}, "unclassified": {"notch": -1}}}
-        zero = adjust_grade("B2", context(sector_grade=None, country_category=0, adjustments=table))
+        zero = adjust_grade("5", context(sector_grade=None, country_category=0, adjustments=table))
         unclassified = adjust_grade(
-            "B2",
+            "5",
             context(
                 sector_grade=None,
                 country_category=None,
@@ -222,8 +223,8 @@ class TestUnclassified:
                 adjustments=table,
             ),
         )
-        assert zero.grade == "B1"
-        assert unclassified.grade == "C1"
+        assert zero.grade == "4"
+        assert unclassified.grade == "6"
         assert zero.lines[0].country_key == "0"
         assert zero.lines[0].country_category == 0
         assert unclassified.lines[0].country_key == "unclassified"
@@ -254,6 +255,7 @@ class TestUnclassified:
             {"adjustments": {"sector": {"E": {"notch": 1}}}},
             {"adjustments": {"country": {"8": {"notch": 1}}}},
             {"adjustments": {"country": {"6": {"cap_grade": "C3"}}}},
+            {"adjustments": {"country": {"6": {"cap_grade": "10"}}}},
         ],
     )
     def test_invalid_contexts_are_refused(self, bad: dict[str, Any]) -> None:
@@ -266,7 +268,7 @@ class TestLimitFollowsTheAdjustedGrade:
         plain = assess(healthy_company)
         result = assess(healthy_company, risk_context=context(sector_grade="A"))
         assert result.rating.effective_score is not None
-        assert grade_for(result.rating.effective_score).code == "A2"
+        assert grade_for(result.rating.effective_score).code == "3"
         assert result.limit == calculate_limit(
             result.rating.effective_score, latest_ratios(healthy_company), "USD", 1.0
         )
@@ -275,14 +277,14 @@ class TestLimitFollowsTheAdjustedGrade:
     def test_downgrade_lowers_the_limit(self, healthy_company: CompanyFinancials) -> None:
         plain = assess(healthy_company)
         result = assess(healthy_company, risk_context=context(sector_grade="C"))
-        assert result.rating.grade == "B2"
+        assert result.rating.grade == "5"
         assert result.limit.recommended_limit < plain.limit.recommended_limit
 
     def test_capped_grade_drives_the_limit(self, healthy_company: CompanyFinancials) -> None:
         result = assess(healthy_company, risk_context=context(country_category=7))
-        assert result.rating.grade == "C1"
+        assert result.rating.grade == "6"
         assert result.rating.effective_score is not None
-        assert grade_for(result.rating.effective_score).code == "C1"
+        assert grade_for(result.rating.effective_score).code == "6"
         assert (
             result.limit.recommended_limit < assess(healthy_company).limit.recommended_limit
         )
@@ -290,29 +292,30 @@ class TestLimitFollowsTheAdjustedGrade:
     def test_the_sector_alone_never_ends_cover(self, healthy_company: CompanyFinancials) -> None:
         table = {"sector": {"D": {"notch": -4}}}
         result = assess(healthy_company, risk_context=context(sector_grade="D", adjustments=table))
-        assert result.rating.grade == "D"
+        assert result.rating.grade == "8"
         # Good figures, unwanted sector: the last creditable score, not nothing.
         plain = assess(healthy_company).limit.recommended_limit
         assert 0 < result.limit.recommended_limit < plain / 4
 
     def test_hard_zero_rules_still_apply(self, distressed_company: CompanyFinancials) -> None:
         result = assess(distressed_company, risk_context=context(sector_grade="A"))
-        assert result.rating.base_grade == "D"
-        assert result.rating.grade == "C2"
+        assert result.rating.base_grade == "9"
+        assert result.rating.grade == "8"
         assert result.limit.recommended_limit == 0.0  # negative equity
 
     def test_effective_score_keeps_the_relative_position(self) -> None:
         # 41 in B1 (38, 46] -> 37.5% of the way -> A2 (30, 38] at 33
-        assert effective_score(41.0, "B1", "A2") == 33.0
-        assert effective_score(41.0, "B1", "B1") == 41.0
-        assert effective_score(55.0, "B2", "A1") == 30.0
+        assert effective_score(41.0, "4", "3") == 33.0
+        assert effective_score(41.0, "4", "4") == 41.0
+        assert effective_score(55.0, "5", "1") == 25.0
+        assert effective_score(55.0, "5", "2") == 30.0
 
     def test_effective_score_is_always_in_the_target_band(self) -> None:
         for band_index, band in enumerate(GRADE_BANDS):
             lower = 0.0 if band_index == 0 else GRADE_BANDS[band_index - 1].upper
             score = round(max(1.0, lower + 0.1), 1)
             while score <= band.upper:
-                for target in SCALE:
+                for target in SCALE[:-1]:
                     placed = effective_score(score, band.code, target)
                     assert grade_for(placed).code == target, (score, band.code, target)
                 score = round(score + 0.1, 1)
@@ -330,8 +333,8 @@ class TestTraceAndSnapshot:
                 "sector_grade": "A",
                 "notch": 1,
                 "cap_grade": None,
-                "from_grade": "B1",
-                "to_grade": "A2",
+                "from_grade": "4",
+                "to_grade": "3",
             },
             {
                 "code": "country_adjustment",
@@ -340,16 +343,16 @@ class TestTraceAndSnapshot:
                 "country_classified": True,
                 "country_source": "oecd",
                 "notch": 0,
-                "cap_grade": "C1",
-                "from_grade": "A2",
-                "to_grade": "A2",
+                "cap_grade": "6",
+                "from_grade": "3",
+                "to_grade": "3",
             },
             {
                 "code": "grade_cap",
-                "cap_grade": "C1",
+                "cap_grade": "6",
                 "cap_sources": ["country"],
-                "from_grade": "A2",
-                "to_grade": "C1",
+                "from_grade": "3",
+                "to_grade": "6",
             },
         ]
 
@@ -358,8 +361,8 @@ class TestTraceAndSnapshot:
         rating = assess(healthy_company, risk_context=used).model_dump(mode="json")["rating"]
         assert rating["risk_context"] == used.model_dump(mode="json")
         assert rating["risk_context"]["country_source"] == "internal"
-        assert rating["base_grade"] == "B1"
-        assert rating["grade"] == "B2"
+        assert rating["base_grade"] == "4"
+        assert rating["grade"] == "5"
 
     def test_unrated_echoes_the_context_without_lines(self) -> None:
         unrated = RatingResult(
@@ -387,8 +390,8 @@ class TestTraceAndSnapshot:
         )
         assert response.status_code == 200
         rating = response.json()["assessment"]["rating"]
-        assert rating["base_grade"] == "B1"
-        assert rating["grade"] == "A2"
+        assert rating["base_grade"] == "4"
+        assert rating["grade"] == "3"
         assert rating["risk_context"] == used
         assert [line["code"] for line in rating["risk_adjustments"]] == [
             "sector_adjustment",

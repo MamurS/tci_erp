@@ -360,7 +360,7 @@ export function exposureByMonth(
 }
 
 /** The sector's buyers by their rating grade, best first, the unrated last. */
-export const DISTRIBUTION_KEYS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D', 'unrated'] as const
+export const DISTRIBUTION_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'unrated'] as const
 export type DistributionKey = (typeof DISTRIBUTION_KEYS)[number]
 
 export function gradeDistribution(

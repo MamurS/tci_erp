@@ -11,7 +11,40 @@ import { useTranslation } from 'react-i18next'
 
 import { GradeBadge } from '../../../components/ui'
 import { EM_DASH, formatRatio } from '../../../lib/format'
-import type { StoredScorecard } from './scorecard'
+import { contributions } from './scorecard'
+import type { PillarInput, StoredScorecard } from './scorecard'
+
+/** How the average comes about: «1,00 + 1,80 + 1,25 + 0,60 = 4,65 → 5». Each
+ * part names its pillar on hover. */
+export function AverageLine({
+  pillars,
+  value,
+  grade,
+  locale,
+}: {
+  pillars: readonly Pick<PillarInput, 'pillar' | 'grade' | 'weight'>[]
+  value: number
+  grade: string
+  locale: string
+}) {
+  const { t } = useTranslation()
+  return (
+    <p className="text-small text-slate-600 tabular-nums" title={t('rating.scorecard.averageHint')} data-testid="average-line">
+      {contributions(pillars).map((c, i) => (
+        <span key={c.pillar}>
+          {i > 0 && ' + '}
+          <span title={`${t(`rating.scorecard.pillars.${c.pillar}.name`)}: ${c.grade} × ${c.weight} %`}>
+            {formatRatio(c.value, locale)}
+          </span>
+        </span>
+      ))}
+      {' = '}
+      <span className="font-semibold text-slate-800">{formatRatio(value, locale)}</span>
+      {' → '}
+      <span className="font-semibold text-slate-800">{grade}</span>
+    </p>
+  )
+}
 
 /** A scorecard already sent, read-only. */
 export function ScorecardView({ card, locale }: { card: StoredScorecard; locale: string }) {
@@ -53,8 +86,8 @@ export function ScorecardView({ card, locale }: { card: StoredScorecard; locale:
         <span className="flex items-center gap-2">
           {t('rating.scorecard.weighted')}
           <GradeBadge grade={card.weighted_grade} />
-          <span className="text-slate-500 tabular-nums">({formatRatio(card.weighted_value, locale)})</span>
         </span>
+        <AverageLine pillars={card.pillars} value={card.weighted_value} grade={card.weighted_grade} locale={locale} />
         <span className="flex items-center gap-2">
           {t('rating.scorecard.finalGrade')}
           <GradeBadge grade={card.grade} />

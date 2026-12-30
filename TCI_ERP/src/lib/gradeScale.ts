@@ -75,7 +75,8 @@ export function gradeChange(
 }
 
 /** Each grade's interval of scores («38–46»), from the served bands. A score on
- * a boundary belongs to the better grade, as in the engine. */
+ * a boundary belongs to the better grade, as in the engine. Grade 10 has none:
+ * a person records it, no score reaches it. */
 export function gradeIntervals(bands: GradeBand[] | undefined): Record<string, string> {
-  return Object.fromEntries((bands ?? []).map((b) => [b.code, `${Math.round(b.lower)}–${Math.round(b.upper)}`]))
+  return Object.fromEntries((bands ?? []).map((b) => [b.code, b.lower === b.upper ? '—' : `${Math.round(b.lower)}–${Math.round(b.upper)}`]))
 }

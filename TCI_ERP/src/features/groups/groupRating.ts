@@ -3,11 +3,12 @@
  *
  * A grade for a whole corporate group, keyed by its ultimate parent and set
  * by a senior credit analyst, that CAPS every member: no member's grade in
- * force is better than the group's. The scale sorts better first (A1 < A2 <
- * B1 < … < D), so the worse of two grades is the larger in byte order —
- * `gradeWorse` mirrors tci.grade_worse. The database decides; this only
+ * force is better than the group's. The worse of two grades is the one further
+ * down the scale 1 … 10 — `gradeWorse` mirrors tci.grade_worse (0155). The database decides; this only
  * lets the screen say what will happen before it asks.
  */
+
+import { GRADE_CODES } from '../../lib/gradeCatalogue'
 
 export interface GroupRatingRow {
   id: string
@@ -39,11 +40,13 @@ export interface GroupRatingState {
   capped_now?: number
 }
 
-/** The worse of two grades (tci.grade_worse): the larger in byte order. */
+/** The worse of two grades (tci.grade_worse): the one further down the scale
+ * (as text «10» would come before «2»). */
 export function gradeWorse(a: string | null, b: string | null): string | null {
   if (a === null) return b
   if (b === null) return a
-  return a > b ? a : b
+  const place = (g: string) => (GRADE_CODES as readonly string[]).indexOf(g)
+  return place(a) >= place(b) ? a : b
 }
 
 /** Whether a grade is better than the cap, i.e. would be lowered to it. */

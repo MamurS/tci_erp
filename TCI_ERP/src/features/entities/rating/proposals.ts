@@ -10,6 +10,7 @@
  * The database decides; this module mirrors what the screen needs to offer.
  */
 
+import { isGradeCode } from '../../../lib/gradeCatalogue'
 import type { CommitteeState } from '../../limits/validation'
 
 export type ProposalRoute = 'colleague' | 'level'
@@ -100,14 +101,11 @@ export interface ProposalState {
   can_propose: boolean
 }
 
-/** The grade pattern of the scale, as tci.rating_grade_normalised reads it:
- * a letter A–D and up to two digits. Used only when the scale itself (served
- * by the analytics service) is unavailable. */
-export const GRADE_PATTERN = /^[A-D][0-9]{0,2}$/
-
+/** A grade as typed or picked, null when it is not on the scale — as
+ * tci.rating_grade_normalised reads it (0155). */
 export function normaliseGrade(input: string): string | null {
-  const grade = input.trim().toUpperCase()
-  return GRADE_PATTERN.test(grade) ? grade : null
+  const grade = input.trim()
+  return isGradeCode(grade) ? grade : null
 }
 
 /** A return, a rejection and another grade must say why; an approval and a

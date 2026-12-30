@@ -87,7 +87,7 @@ The rule that the author of a request does not decide it, and whoever calculated
 
 ### Grade {#term-grade}
 
-The buyer's credit risk assessment in force, on the scale A1, A2, B1, B2, C1, C2, D. In force once a person confirms it.
+The buyer's credit risk assessment in force, on the scale from 1 (exceptional) to 10 (bankrupt). In force once a person confirms it.
 
 ### Group limit {#term-group-limit}
 
@@ -143,7 +143,7 @@ A company's or a person's name resembles a sanctions list entry. It waits for a 
 
 ### Rating band {#term-rating-band}
 
-The family of a grade — A, B, C, D or "unrated". Authority for limit decisions is set per band.
+A group of neighbouring grades — 1–3, 4–5, 6–7, 8–10 or "unrated". Authority for limit decisions is set per band.
 
 ### Rating proposal {#term-rating-proposal}
 

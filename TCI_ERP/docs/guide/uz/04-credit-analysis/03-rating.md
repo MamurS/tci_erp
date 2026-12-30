@@ -22,19 +22,36 @@ Bayerda reyting yo‘q, yangi hisobot keldi yoki reyting eskirgan.
 
 ## Natija
 
+Shkala 1 dan 10 gacha, Allianz Trade (sobiq Euler Hermes) kabi:
+
+| Reyting | Ma’nosi | Ball |
+|---|---|---|
+| 1 | Istisno darajada | 0–25 |
+| 2 | Juda kuchli | 25–30 |
+| 3 | Kuchli | 30–38 |
+| 4 | Yaxshi | 38–46 |
+| 5 | O‘rtacha | 46–55 |
+| 6 | Kuzatuvda | 55–65 |
+| 7 | Zaif | 65–75 |
+| 8 | Muammoli | 75–85 |
+| 9 | Bankrotlik arafasida | 85–100 |
+| 10 | Bankrot | — |
+
+10 reytingi defolt, tugatish yoki bankrotlik allaqachon yuz berganini bildiradi: uni inson qo‘yadi, hisob-kitob bilan berilmaydi.
+
 {{term:grade|Reyting}} kuchga kiradi — va u bilan limitlar bo‘yicha qarorlar vakolati hisoblanadigan {{term:rating-band|reyting diapazoni}}.
 
-Reyting yonida hamma joyda uning balli ko‘rsatiladi: «B2 · 43». Inson belgilagan yoki guruh cheklagan reytingning o‘z balli yo‘q — faqat daraja ko‘rsatiladi.
+Reyting yonida hamma joyda uning balli ko‘rsatiladi: «5 (47)». Inson belgilagan yoki guruh cheklagan reytingning o‘z balli yo‘q — faqat daraja ko‘rsatiladi.
 
 Reyting ishonchli tashkilotlarni ishonchsizlaridan qanchalik ajratishi bankrotlik bo‘yicha ochiq ma’lumotlarda tekshirilgan (AQSh va Polsha, 122 ming hisobot). Keyingi yilda bankrot bo‘lganlar ulushi:
 
 | Reyting | AQSh | Polsha |
 |---|---|---|
-| A1–A2 | 0,1% dan kam | 1–1,5% |
-| B1–B2 | 0,1–0,2% | 2–2,5% |
-| C1 | 0,5% | 5% |
-| C2 | 1,4% | 11% |
-| D | 3% | 32% |
+| 1–3 | 0,1% dan kam | 1–1,5% |
+| 4–5 | 0,1–0,2% | 2–2,5% |
+| 6 | 0,5% | 5% |
+| 7 | 1,4% | 11% |
+| 8–9 | 3% | 32% |
 
 Foizlar emas, pog‘onalar tartibi muhim: bular boshqa bozorlar. Bankrotliksiz kechikkan to‘lovlarni bu ma’lumotlar ko‘rsatmaydi.
 

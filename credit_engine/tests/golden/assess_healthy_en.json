@@ -4,7 +4,7 @@
   "currency": "USD",
   "rating": {
     "score": 41.0,
-    "grade": "B1",
+    "grade": "4",
     "grade_label_key": "grade.good",
     "factors": [
       {
@@ -512,7 +512,7 @@
     "income_statement": "Revenue for 2025 amounted to 80.0M USD and increased by 11.1% year-over-year. Gross profit amounted to 20.0M USD and grew sharply by 66.7%. Selling and administrative expenses totaled 7.0M USD (8.8% of revenue). Gross margin was 25.0%, operating margin 16.2%. Interest expenses amounted to 1.5M USD. The company closed the period with a net profit of 9.0M USD (11.2% of revenue).",
     "balance_sheet": "Total assets stood at 50.0M USD and increased by 8.7% over the year. Non-current assets make up 40.0% of total assets, current assets 60.0%. Current assets include inventories of 8.0M USD, receivables of 10.0M USD and cash of 5.0M USD. Equity amounted to 25.0M USD, financing 50.0% of the balance sheet. Total interest-bearing debt was 15.0M USD (30.0% of assets). Accounts payable stood at 6.0M USD. Net working capital is positive at 15.0M USD.",
     "financial_ratios": "Current ratio is 2.00 (adequate), interest coverage is 8.67x (very high), debt to EBIT is 1.15x (low), the cash conversion cycle is 58 days (average). Return on equity is 36.0%, return on assets 18.0%.",
-    "conclusion": "The credit rating is 41 on a 1-100 scale (lower is better), grade B1 - Good. Key strengths: interest coverage, company age, revenue trend. Recommended credit limit: 1.0M USD."
+    "conclusion": "The credit rating is 41 on a 1-100 scale (lower is better), grade 4 - Good. Key strengths: interest coverage, company age, revenue trend. Recommended credit limit: 1.0M USD."
   },
   "language": "en"
 }

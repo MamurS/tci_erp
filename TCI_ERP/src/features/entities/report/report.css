@@ -21,7 +21,7 @@
   --rpt-rule: var(--color-slate-100);
   --rpt-pos: var(--color-pos-500);
   --rpt-neg: var(--color-neg-500);
-  --rpt-amber: var(--color-grade-c1-ink);
+  --rpt-amber: var(--color-grade-6-ink);
   --font-display: var(--font-document);
   font-family: var(--font-report);
   font-size: calc(11.5 * var(--e));
@@ -313,17 +313,17 @@
 }
 .rpt-scale-bar {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  display: flex;
   gap: calc(2 * var(--e));
 }
 .rpt-scale-bar > i {
+  flex-basis: 0;
   height: calc(9 * var(--e));
 }
 .rpt-scale-bar > i:first-child {
   border-radius: calc(9 * var(--e)) 0 0 calc(9 * var(--e));
 }
-.rpt-scale-bar > i:nth-child(10) {
+.rpt-scale-bar > i:last-of-type {
   border-radius: 0 calc(9 * var(--e)) calc(9 * var(--e)) 0;
 }
 .rpt-scale-mark {
@@ -581,7 +581,7 @@
   margin-top: calc(12 * var(--e));
   padding: calc(9 * var(--e)) calc(14 * var(--e));
   border-radius: calc(10 * var(--e));
-  background: var(--color-grade-d-tint);
+  background: var(--color-grade-9-tint);
 }
 .rpt-freshness strong {
   color: var(--rpt-neg);

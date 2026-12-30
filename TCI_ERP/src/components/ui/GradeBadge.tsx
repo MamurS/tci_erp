@@ -20,7 +20,7 @@ export function GradeBadge({
   children,
 }: {
   grade: string | null | undefined
-  /** The score that belongs to this grade, written after it («B1 · 42»). */
+  /** The score that belongs to this grade, written after it («4 (42)»). */
   score?: number | null
   /** By default the size of the slot it sits in, as <Badge>. */
   size?: BadgeSize

@@ -7,7 +7,7 @@ order: 4
 
 ## Authority
 
-{{term:authority|Authority}} is a matrix: person × stream (credit or commercial) × {{term:rating-band|rating band}} (A, B, C, D, unrated) × amount × currency × validity. The request's amount is converted to UZS. Your authority is the larger of your personal grants and those of your {{term:authority-level|level}}. Nobody's authority is unlimited, the administrator's included.
+{{term:authority|Authority}} is a matrix: person × stream (credit or commercial) × {{term:rating-band|rating band}} (1–3, 4–5, 6–7, 8–10, unrated) × amount × currency × validity. The request's amount is converted to UZS. Your authority is the larger of your personal grants and those of your {{term:authority-level|level}}. Nobody's authority is unlimited, the administrator's included.
 
 ## Send for validation
 

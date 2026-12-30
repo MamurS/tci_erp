@@ -13,7 +13,7 @@ const signal = (over: Partial<Signal> = {}): Signal => ({
   key: 'loss', weight: 2, since: null, marks: ['loss:1'], params: { year: 2025 }, new: true, ...over,
 })
 const buyer = (over: Partial<WatchedBuyer> = {}): WatchedBuyer => ({
-  entity_id: 'e', name: 'A', country_code: 'UZ', grade: 'B1', limits_count: 1, policyholders_count: 1, exposure_uzs: 10,
+  entity_id: 'e', name: 'A', country_code: 'UZ', grade: '4', limits_count: 1, policyholders_count: 1, exposure_uzs: 10,
   missing_rates: 0, level: 'watch', is_new: true, since: null, signals: [signal()], last_review: null, ...over,
 })
 

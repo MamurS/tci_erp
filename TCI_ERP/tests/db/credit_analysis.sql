@@ -150,10 +150,10 @@ begin
   -- 2. The engine grade is frozen on insert, and who calculated is who is
   --    signed in, whatever the row claims.
   perform pg_temp.act(c_analyst2);
-  v_a1 := pg_temp.rate('B1');
+  v_a1 := pg_temp.rate('4');
   perform pg_temp.owner();
   select * into v_row from tci.credit_assessments where id = v_a1;
-  if v_row.engine_grade <> 'B1' or v_row.rating_grade <> 'B1' or v_row.created_by <> c_analyst2
+  if v_row.engine_grade <> '4' or v_row.rating_grade <> '4' or v_row.created_by <> c_analyst2
      or v_row.confirmed_at is not null then
     raise exception 'credit_analysis: the inserted assessment is wrong (%)', to_jsonb(v_row);
   end if;
@@ -169,12 +169,12 @@ begin
 
   -- 4. An override of the engine grade needs a reason; a bad code is refused.
   perform pg_temp.act(c_analyst);
-  perform pg_temp.refused(format('select tci.confirm_rating(%L, ''C1'')', v_a1), 'P0001', 'an override without a comment',
+  perform pg_temp.refused(format('select tci.confirm_rating(%L, ''6'')', v_a1), 'P0001', 'an override without a comment',
                           'rating_override_comment_required');
   perform pg_temp.refused(format('select tci.confirm_rating(%L, ''Z9'', ''x'')', v_a1), 'P0001', 'a grade off the scale',
                           'rating_grade_invalid');
-  v_row := tci.confirm_rating(v_a1, 'c1', 'Receivables concentration not in the model');
-  if v_row.rating_grade <> 'C1' or v_row.engine_grade <> 'B1' or v_row.confirmed_by <> c_analyst
+  v_row := tci.confirm_rating(v_a1, ' 6 ', 'Receivables concentration not in the model');
+  if v_row.rating_grade <> '6' or v_row.engine_grade <> '4' or v_row.confirmed_by <> c_analyst
      or v_row.confirmation_comment is null then
     raise exception 'credit_analysis: the confirmation did not stamp (%)', to_jsonb(v_row);
   end if;
@@ -186,7 +186,7 @@ begin
                           'rating_already_confirmed');
   perform pg_temp.owner();
   if not exists (select 1 from tci.workflow_events e where e.event_type = 'rating.confirmed' and e.object_id = v_a1
-                    and e.payload ->> 'grade' = 'C1' and (e.payload ->> 'overridden')::boolean) then
+                    and e.payload ->> 'grade' = '6' and (e.payload ->> 'overridden')::boolean) then
     raise exception 'credit_analysis: no rating.confirmed event';
   end if;
 
@@ -203,11 +203,11 @@ begin
 
   -- 6. Only the buyer's current rating is confirmed.
   perform pg_temp.act(c_analyst2);
-  v_a2 := pg_temp.rate('B2');
+  v_a2 := pg_temp.rate('5');
   perform pg_temp.owner();
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by, created_at)
-  values (c_buyer, '99999999-0000-4000-8000-0000000069d1', 40, 'B2', 1, 'UZS', '{}', '{}', 't', c_credit2,
+  values (c_buyer, '99999999-0000-4000-8000-0000000069d1', 40, '5', 1, 'UZS', '{}', '{}', 't', c_credit2,
           now() - interval '2 days')
   returning id into v_a1;
   perform pg_temp.act(c_analyst);
@@ -258,7 +258,7 @@ begin
   --    limit on that rating as an underwriter.
   perform pg_temp.act(c_dual, c_s_rate);
   perform tci.set_acting_role('credit_analyst');
-  v_a2 := pg_temp.rate('B1');
+  v_a2 := pg_temp.rate('4');
   perform pg_temp.owner();
   v_req := gen_random_uuid();
   insert into tci.credit_limit_requests (id, policy_id, entity_id, requested_amount, currency_code, status, requested_by)

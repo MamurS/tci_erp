@@ -1,66 +1,60 @@
 /**
- * The presentation scale of the credit rating score: ten bands from 10
- * (exceptional) to 100 (insolvent), lower is better — the legend of the
- * reference risk reports. It DESCRIBES the engine's 1–100 score; it does not
- * replace the engine's grade bands (A1…D), which still drive authority and
- * the limit coefficient (GET /grade-scale stays their single source).
+ * The rating scale as it is drawn: the ten grades of Allianz Trade's scale
+ * (1 exceptional … 10 bankrupt) over the 0–100 score, lower is better. The
+ * bounds mirror credit_engine's GRADE_BANDS (contract-tested in
+ * ratingScale.test.ts) so a report can be drawn while the service sleeps.
  *
  * Pure module: no React, fully unit-tested.
  */
 
-export const SCALE_POINTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const
-export type ScalePoint = (typeof SCALE_POINTS)[number]
+import { GRADE_CODES } from './gradeCatalogue'
+import type { GradeCode } from './gradeCatalogue'
 
-/** i18n keys under rating.scale10.* — one per legend point. */
-export const SCALE_LABEL_KEYS: Record<ScalePoint, string> = {
-  10: 'exceptional',
-  20: 'veryStrong',
-  30: 'strong',
-  40: 'good',
-  50: 'average',
-  60: 'watch',
-  70: 'weak',
-  80: 'distressed',
-  90: 'uninsurable',
-  100: 'insolvent',
+/** The worst score of each grade a calculation can give. 10 is a company that
+ * has failed — a fact, reached by no score. */
+export const GRADE_UPPER: readonly (readonly [GradeCode, number])[] = [
+  ['1', 25],
+  ['2', 30],
+  ['3', 38],
+  ['4', 46],
+  ['5', 55],
+  ['6', 65],
+  ['7', 75],
+  ['8', 85],
+  ['9', 100],
+]
+
+/** Soft steps of the grade hues, one per grade. */
+const SCALE_COLORS = [
+  '#5cb89f', '#70b98a', '#8cbc78', '#aebf68', '#dcbd5d',
+  '#e2aa60', '#e09566', '#df826c', '#dc7272', '#c9657c',
+] as const
+
+export function colorForGrade(code: GradeCode): string {
+  return SCALE_COLORS[GRADE_CODES.indexOf(code)]
 }
 
-/** Five colours, used in pairs (10/20, 30/40, …), soft steps of the grade hues. */
-export const SCALE_COLORS = ['#5cb89f', '#a3bf6b', '#e3bd5c', '#e09566', '#dc7272'] as const
-
-export function colorForPoint(point: ScalePoint): string {
-  return SCALE_COLORS[Math.floor((point - 10) / 20)]
+/** The grade a score falls in (upper bound inclusive, as in the engine). */
+export function gradeForScore(score: number): GradeCode {
+  return GRADE_UPPER.find(([, upper]) => score <= upper)?.[0] ?? '9'
 }
 
-/** Colour of an arbitrary score: the colour of the band it falls in. */
+/** Colour of an arbitrary 0–100 score: that of the grade it falls in. */
 export function colorForScore(score: number): string {
-  const point = Math.min(100, Math.max(10, Math.ceil(score / 10) * 10)) as ScalePoint
-  return colorForPoint(point)
+  return colorForGrade(gradeForScore(score))
+}
+
+/** The calculable grades as stretches of the 0–100 bar, widths in points. */
+export function scaleStretches(): { code: GradeCode; width: number; color: string }[] {
+  return GRADE_UPPER.map(([code, upper], i) => ({
+    code,
+    width: upper - (i === 0 ? 0 : GRADE_UPPER[i - 1][1]),
+    color: colorForGrade(code),
+  }))
 }
 
 export function clampScore(score: number): number {
   return Math.min(100, Math.max(0, score))
-}
-
-/**
- * Where a score sits on the ten-point legend, in words — the reference's
- * rule ("Rating 72 (Weak band)", "Rating 78 (between Weak and Distressed)"):
- *  - in the first half of a decade (offset < 5 from its legend point) →
- *    that band;
- *  - in the second half → between that point and the next one.
- * Anything below 10 is the first band; 100 is the last.
- */
-export type ScalePlacement =
-  | { kind: 'in'; point: ScalePoint }
-  | { kind: 'between'; lower: ScalePoint; upper: ScalePoint }
-
-export function placeScore(score: number): ScalePlacement {
-  const s = clampScore(score)
-  if (s < 10) return { kind: 'in', point: 10 }
-  if (s >= 100) return { kind: 'in', point: 100 }
-  const lower = (Math.floor(s / 10) * 10) as ScalePoint
-  if (s - lower < 5) return { kind: 'in', point: lower }
-  return { kind: 'between', lower, upper: (lower + 10) as ScalePoint }
 }
 
 /** Rating change vs the previous assessment. Up = worse on this scale. */

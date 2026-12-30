@@ -403,7 +403,7 @@ function GradeHeaderBadge({ entityId, onClick }: { entityId: string; onClick: ()
         {/* a manual grade (0073) has no score */}
         {data.rating_score === null
           ? data.rating_grade
-          : `${data.rating_grade} · ${formatAmount(Number(data.rating_score), locale, 0)}`}
+          : `${data.rating_grade} (${formatAmount(Number(data.rating_score), locale, 0)})`}
       </GradeBadge>
     </button>
   )
