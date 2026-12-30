@@ -334,19 +334,33 @@ class GradeBandDef:
 #: scores about 20, so 0.1% of companies were rated A. Since 0.4.0 they sit
 #: where the observed failure rate steps; B2 and worse are unchanged. The
 #: coefficients moved with them, so that a score keeps about the same limit.
+#:
+#: Since 0.6.0 the scale has ten grades, as at Allianz Trade (Euler Hermes): A1
+#: is their 1, exceptional, D3 their 10, failed. The bounds stayed (the old A2 is
+#: A3; B1, B2, C1, C2 are unchanged); only the ends were split: A1 at 25 (below it no
+#: company of the calibration failed) and D at 85 (above it half of the Polish
+#: companies failed within a year, below it a quarter). D3 is a FACT - default,
+#: liquidation, bankruptcy - so no score reaches it: its band is empty and only
+#: a person sets it.
 GRADE_BANDS: tuple[GradeBandDef, ...] = (
-    GradeBandDef("A1", "grade.excellent", 30, 1.2),
-    GradeBandDef("A2", "grade.very_good", 38, 1.0),
+    GradeBandDef("A1", "grade.exceptional", 25, 1.2),
+    GradeBandDef("A2", "grade.very_strong", 30, 1.2),
+    GradeBandDef("A3", "grade.strong", 38, 1.0),
     GradeBandDef("B1", "grade.good", 46, 0.85),
-    GradeBandDef("B2", "grade.acceptable", 55, 0.7),
-    GradeBandDef("C1", "grade.weak", 65, 0.4),
-    GradeBandDef("C2", "grade.very_weak", 75, 0.15),
-    GradeBandDef("D", "grade.unacceptable", 100, 0.0),
+    GradeBandDef("B2", "grade.average", 55, 0.7),
+    GradeBandDef("C1", "grade.watch", 65, 0.4),
+    GradeBandDef("C2", "grade.weak", 75, 0.15),
+    GradeBandDef("D1", "grade.distressed", 85, 0.0),
+    GradeBandDef("D2", "grade.uninsurable", 100, 0.0),
+    GradeBandDef("D3", "grade.failed", 100, 0.0),
 )
+
+#: The worst grade a calculation may give; "D3" is set by a person.
+WORST_CALCULATED = "D2"
 
 
 def grade_for(score: float) -> GradeBandDef:
     for band in GRADE_BANDS:
         if score <= band.upper:
             return band
-    return GRADE_BANDS[-1]
+    return GRADE_BANDS[-2]

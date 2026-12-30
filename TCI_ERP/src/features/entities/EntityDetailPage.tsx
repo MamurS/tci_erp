@@ -9,6 +9,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 
+import { numberText } from '../../lib/gradeScore'
 import { tci } from '../../lib/supabase'
 
 import {
@@ -290,20 +291,20 @@ export function EntityDetailPage() {
 }
 
 /** Latest assessment grade, always visible in the header (legacy "Grade: 4"). */
-/** The buyer's latest rating (grade in force and score). */
+/** The buyer's latest rating (grade in force and its number). */
 function useLatestGrade(entityId: string) {
   return useQuery({
     queryKey: ['entities', entityId, 'latest-grade'],
-    queryFn: async (): Promise<{ rating_grade: string; rating_score: number | null } | null> => {
+    queryFn: async (): Promise<{ rating_grade: string; grade_number: number | string | null } | null> => {
       const { data: rows, error } = await tci()
         .from('credit_assessments')
-        .select('rating_grade, rating_score')
+        .select('rating_grade, grade_number')
         .eq('entity_id', entityId)
         .order('created_at', { ascending: false })
         .limit(1)
       if (error) throw error
       return (
-        (rows?.[0] as { rating_grade: string; rating_score: number | null } | undefined) ?? null
+        (rows?.[0] as { rating_grade: string; grade_number: number | string | null } | undefined) ?? null
       )
     },
   })
@@ -337,11 +338,7 @@ function EntityHeroFigures({
         ribbon={g ? gradeSolid(g.rating_grade) : undefined}
         label={t('entities.hero.grade')}
         value={g?.rating_grade ?? EM_DASH}
-        unit={
-          g && g.rating_score !== null
-            ? t('entities.hero.score', { score: formatAmount(Number(g.rating_score), locale, 0) })
-            : undefined
-        }
+        unit={g?.grade_number != null ? numberText(Number(g.grade_number)) : undefined}
         meta={
           g ? (
             <button type="button" onClick={onRating} className="underline-offset-2 hover:underline">
@@ -387,8 +384,7 @@ function EntityHeroFigures({
 }
 
 function GradeHeaderBadge({ entityId, onClick }: { entityId: string; onClick: () => void }) {
-  const { t, i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage ?? 'en'
+  const { t } = useTranslation()
   const { data } = useLatestGrade(entityId)
 
   if (!data) return null
@@ -399,12 +395,7 @@ function GradeHeaderBadge({ entityId, onClick }: { entityId: string; onClick: ()
       title={t('rating.gradeTitle')}
       className="inline-flex rounded-full"
     >
-      <GradeBadge grade={data.rating_grade}>
-        {/* a manual grade (0073) has no score */}
-        {data.rating_score === null
-          ? data.rating_grade
-          : `${data.rating_grade} · ${formatAmount(Number(data.rating_score), locale, 0)}`}
-      </GradeBadge>
+      <GradeBadge grade={data.rating_grade} number={data.grade_number == null ? null : Number(data.grade_number)} />
     </button>
   )
 }

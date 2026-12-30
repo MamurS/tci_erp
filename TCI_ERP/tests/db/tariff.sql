@@ -82,7 +82,7 @@ declare
 begin
   -- ------------------------------------------------ the assumptions are admin's
   select tariff_assumptions into a from tci.workflow_settings where id;
-  a := a || '{"default_pct": {"A1": 1, "A2": 1, "B1": 1, "B2": 1, "C1": 1, "C2": 1, "D": 50, "unrated": 2, "small": 2},
+  a := a || '{"default_pct": {"A1": 1, "A2": 1, "A3": 1, "B1": 1, "B2": 1, "C1": 1, "C2": 1, "D1": 50, "D2": 50, "D3": 50, "unrated": 2, "small": 2},
               "usage_pct": 50, "recovery_pct": 0, "safety_pct": 0, "expense_pct": 30, "acquisition_pct": 10,
               "reinsurance_pct": 0, "profit_pct": 10, "minimum_rate_pct": 0, "credibility_years": 1}'::jsonb;
   perform pg_temp.act('a1');

@@ -4,6 +4,8 @@
 
 import { describe, expect, it } from 'vitest'
 
+import M155 from '../../../../supabase/migrations/0155_rating_scale_of_ten.sql?raw'
+
 import M73 from '../../../../supabase/migrations/0073_rating_proposals.sql?raw'
 import M78 from '../../../../supabase/migrations/0078_rating_self_approval.sql?raw'
 import en from '../../../i18n/locales/en.json'
@@ -11,7 +13,6 @@ import ru from '../../../i18n/locales/ru.json'
 import uz from '../../../i18n/locales/uz.json'
 import { OPERATIONS_REFUSALS, refusalKey } from '../../../lib/refusals'
 import {
-  GRADE_PATTERN,
   mayForward,
   normaliseGrade,
   outcomeGrade,
@@ -48,12 +49,12 @@ describe('rating proposals mirror 0073', () => {
     expect(PROPOSAL_ACTIONS.filter(proposalActionNeedsComment)).toEqual(['approve_modified', 'return', 'reject'])
   })
 
-  it('the grade pattern is the database’s', () => {
-    expect(M73).toContain("select case when upper(btrim(coalesce(p_grade, ''))) ~ '^[A-D][0-9]{0,2}$'")
-    expect(GRADE_PATTERN.source).toBe('^[A-D][0-9]{0,2}$')
+  it('reads a grade as the database does (0155)', () => {
+    expect(M155).toContain("upper(btrim(coalesce(p_grade, ''))) = any (tci.rating_scale_codes())")
     expect(normaliseGrade(' b1 ')).toBe('B1')
-    expect(normaliseGrade('E5')).toBeNull()
-    expect(normaliseGrade('A123')).toBeNull()
+    expect(normaliseGrade('D3')).toBe('D3')
+    expect(normaliseGrade('B3')).toBeNull()
+    expect(normaliseGrade('D')).toBeNull()
   })
 
   it('the committee is the top: nothing forwards from it', () => {

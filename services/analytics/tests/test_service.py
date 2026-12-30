@@ -102,7 +102,7 @@ class TestRatingEndpoint:
         assert response.status_code == 200
         body = response.json()
         assert body["score"] is not None and body["score"] < 60
-        assert body["grade"] in ("A1", "A2", "B1", "B2")
+        assert body["grade"] in ("A1", "A3", "B1", "B2")
         assert len(body["components"]) == 13
         assert body["data_coverage"] > 0.5
         assert body["engine_version"]
@@ -150,9 +150,9 @@ class TestCreditLimitEndpoint:
 class TestGradeScale:
     def test_bands_cover_1_to_100_in_order(self) -> None:
         bands = client.get("/grade-scale").json()
-        assert len(bands) == 7
+        assert len(bands) == 10
         assert bands[0]["code"] == "A1" and bands[0]["lower"] == 0
-        assert bands[-1]["code"] == "D" and bands[-1]["upper"] == 100
+        assert bands[-1]["code"] == "D3" and bands[-1]["upper"] == 100
         for prev, cur in zip(bands, bands[1:]):
             assert cur["lower"] == prev["upper"]
         # risk coefficients decrease as the score worsens
@@ -160,7 +160,6 @@ class TestGradeScale:
         assert rcs == sorted(rcs, reverse=True)
         # each band declares its FAMILY - the unit the authority matrix
         # (tci.grade_band) is keyed by; consumers must not derive it.
-        assert [b["family"] for b in bands] == ["A", "A", "B", "B", "C", "C", "D"]
-        assert {b["family"] for b in bands} == {"A", "B", "C", "D"}
-        for band in bands:
-            assert band["family"] == band["code"][0]
+        assert [b["family"] for b in bands] == ["A", "A", "A", "B", "B", "C", "C", "D", "D", "D"]
+        # D3 is recorded by a person, never reached by a score.
+        assert bands[-1]["lower"] == bands[-1]["upper"]

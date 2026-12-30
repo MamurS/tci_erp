@@ -65,7 +65,7 @@ end $$;
 grant execute on function pg_temp.refused(text, text, text, text) to authenticated;
 
 -- A scorecard: general B1 / balance sheet B2 / P&L B1 / payment C1 at
--- 25 / 30 / 25 / 20 — weighted 3.70, i.e. B2.
+-- 25 / 30 / 25 / 20 — weighted 4.70, i.e. B2.
 create function pg_temp.card(p_grade text, p_reason text, p_pillars jsonb default null) returns jsonb language sql as $$
   select jsonb_build_object('grade', p_grade, 'reason', p_reason, 'pillars', coalesce(p_pillars, jsonb_build_array(
     jsonb_build_object('pillar', 'general', 'grade', 'B1', 'weight', 25, 'reason', 'long_track_record',
@@ -151,12 +151,16 @@ begin
   perform tci.submit_rating_scorecard(c_buyer, pg_temp.card('B2', 'consistent_with_subgrades'),
     'Leverage and late payments keep it below B1', 'self');
   select * into v_prop from tci.rating_proposals p where p.entity_id = c_buyer order by p.created_at desc limit 1;
-  if v_prop.scorecard ->> 'weighted_grade' <> 'B2' or (v_prop.scorecard ->> 'weighted_value')::numeric <> 3.70
+  if v_prop.scorecard ->> 'weighted_grade' <> 'B2' or (v_prop.scorecard ->> 'weighted_value')::numeric <> 4.70
      or v_prop.scorecard ->> 'grade' <> 'B2' or v_prop.scorecard -> 'pillars' -> 0 ->> 'comment' <> 'Twenty years on the market'
      or v_prop.scorecard -> 'pillars' -> 3 ->> 'pillar' <> 'payment' then
     raise exception 'rating_scorecard: stored %', v_prop.scorecard;
   end if;
   select * into v_a from tci.credit_assessments a where a.entity_id = c_buyer order by a.created_at desc limit 1;
+  -- 0155: the average is the number of the grade it gives.
+  if v_a.rating_grade <> 'B2' or v_a.grade_number <> 4.7 then
+    raise exception 'rating_scorecard: % carries the number %', v_a.rating_grade, v_a.grade_number;
+  end if;
   v_card := tci.rating_scorecard_of(v_a.id);
   if v_card ->> 'proposal_id' <> v_prop.id::text or v_card ->> 'justification' <> v_prop.reason then
     raise exception 'rating_scorecard: scorecard of the self-approved grade %', v_card;
@@ -173,6 +177,12 @@ begin
   v_card := tci.rating_scorecard_of(v_step.result_assessment_id);
   if v_card ->> 'grade' <> 'B1' or v_card ->> 'weighted_grade' <> 'B2' or v_card ->> 'reason' <> 'group_support' then
     raise exception 'rating_scorecard: scorecard of the approved proposal %', v_card;
+  end if;
+
+  -- An adjusted grade stands on its own whole number.
+  select * into v_a from tci.credit_assessments a where a.id = v_step.result_assessment_id;
+  if v_a.rating_grade <> 'B1' or v_a.grade_number <> 4 then
+    raise exception 'rating_scorecard: the adjusted % carries the number %', v_a.rating_grade, v_a.grade_number;
   end if;
 
   -- 5. The default weights: everyone on staff reads them, admin sets them.

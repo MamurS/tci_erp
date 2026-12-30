@@ -12,6 +12,7 @@
  * or open-ended sets.
  */
 
+import { gradePlace } from '../../lib/gradeScore'
 import { useId } from 'react'
 import type { ReactNode } from 'react'
 
@@ -172,7 +173,6 @@ export function GradeRail({
   markedLabel,
   allowed,
   nameOf,
-  intervals,
 }: {
   value: string | null
   codes: readonly string[]
@@ -183,12 +183,10 @@ export function GradeRail({
   allowed?: (code: string) => boolean
   /** «B1 — Good», said on hover and to a screen reader. */
   nameOf: (code: string) => string
-  /** The scores each grade covers («38–46»), under its code. */
-  intervals?: Record<string, string>
 }) {
   const name = useId()
   return (
-    <div role="radiogroup" aria-label={label} className={intervals ? 'grid min-w-0 grid-cols-4 gap-1 sm:grid-cols-7 sm:gap-0.5' : 'flex min-w-0 gap-1'} data-grade-rail>
+    <div role="radiogroup" aria-label={label} className="grid min-w-0 grid-cols-5 gap-1 sm:grid-cols-10" data-grade-rail>
       {codes.map((code) => {
         const on = value === code
         const off = allowed ? !allowed(code) : false
@@ -210,19 +208,19 @@ export function GradeRail({
               onChange={() => onChange(code)}
             />
             <span
-              className={`relative flex w-full ${intervals ? 'h-12' : 'h-10'} flex-col items-center justify-center overflow-hidden rounded-lg text-body font-semibold ring-1 transition-colors ring-inset peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-500 ${
+              className={`relative flex h-10 w-full flex-col items-center justify-center overflow-hidden rounded-lg pb-0.5 text-body leading-none font-semibold ring-1 transition-colors ring-inset peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-500 ${
                 on
                   ? `${gradeBadgeTone(code)} outline-2 outline-offset-1 outline-slate-900`
                   : `bg-white text-slate-700 ring-slate-300 ${off ? '' : 'group-hover:bg-slate-50 group-hover:text-slate-800 group-hover:ring-slate-500'}`
               }`}
             >
               {code}
-              {intervals && (
-                <span className="text-caption leading-none font-normal tracking-tight whitespace-nowrap tabular-nums">{intervals[code]}</span>
+              {gradePlace(code) > 0 && (
+                <span className="text-caption leading-none font-normal tabular-nums">{gradePlace(code)}</span>
               )}
               <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1 ${gradeSolid(code)}`} />
               {suggested && (
-                <span aria-hidden className="absolute top-1 right-1 size-1.5 rounded-full bg-slate-700" />
+                <span aria-hidden className="absolute right-1 bottom-2 size-1.5 rounded-full bg-slate-700" />
               )}
             </span>
           </label>

@@ -102,10 +102,15 @@ Grade bands:
 
 | Score | Grade | RC | | Score | Grade | RC |
 |---|---|---|---|---|---|---|
-| ≤30 | A1 | 1.2 | | ≤55 | B2 | 0.7 |
-| ≤38 | A2 | 1.0 | | ≤65 | C1 | 0.4 |
-| ≤46 | B1 | 0.85 | | ≤75 | C2 | 0.15 |
-| | | | | >75 | D | 0 — no credit |
+| ≤25 | A1 exceptional | 1.2 | | ≤65 | C1 watch | 0.4 |
+| ≤30 | A2 very strong | 1.2 | | ≤75 | C2 weak | 0.15 |
+| ≤38 | A3 strong | 1.0 | | ≤85 | D1 distressed | 0 — no credit |
+| ≤46 | B1 good | 0.85 | | ≤100 | D2 uninsurable | 0 — no credit |
+| ≤55 | B2 average | 0.7 | | never | D3 failed | 0 — no credit |
+
+Since 0.6.0 ten grades, as at Allianz Trade (Euler Hermes), whose 1 … 10 they
+are in this order; before, A1 = A1–A2, A2 = A3, D = D1–D2. Grade D3 is a
+default, liquidation or bankruptcy that has happened: no score reaches it.
 
 #### Sector grade and country risk category (`risk_context.py`, since 0.2.0)
 
@@ -121,7 +126,7 @@ applies it:
    better grade; a missing row = 0). The country row is `"0"`…`"7"` when
    classified and `"unclassified"` when not — **unclassified is never
    category 0**; a category with `country_classified = false` is refused.
-2. The grade moves that many steps along `GRADE_BANDS` (A1 … D), clamped
+2. The grade moves that many steps along `GRADE_BANDS` (A1 … D2), clamped
    at both ends — once, on the total.
 3. Caps: the grade can be no better than the WORST `cap_grade` of the rows
    that apply.

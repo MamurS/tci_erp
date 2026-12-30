@@ -16,6 +16,8 @@ export interface AssessmentRow {
   rating_grade: string
   /** What the engine calculated, frozen on insert (0069). */
   engine_grade: string | null
+  /** The grade in force as a number with its tenth, 1–10 (0155). */
+  grade_number: number | string | null
   /** engine | manual (0073): a manual grade came into force through a
    * rating proposal a second person confirmed. */
   source: 'engine' | 'manual'
@@ -42,7 +44,7 @@ export function useAssessments(entityId: string) {
       const { data, error } = await tci()
         .from('credit_assessments')
         .select(
-          'id, statement_id, rating_score, rating_grade, engine_grade, source, manual_reason, group_rating_id, created_by, confirmed_by, confirmed_at, confirmation_comment, suggested_limit, limit_currency, engine_version, created_at, calculation_trace',
+          'id, statement_id, rating_score, rating_grade, engine_grade, grade_number, source, manual_reason, group_rating_id, created_by, confirmed_by, confirmed_at, confirmation_comment, suggested_limit, limit_currency, engine_version, created_at, calculation_trace',
         )
         .eq('entity_id', entityId)
         .order('created_at', { ascending: false })

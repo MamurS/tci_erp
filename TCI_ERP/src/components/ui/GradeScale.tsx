@@ -1,11 +1,8 @@
 /**
- * GradeScale primitive: the 1-100 rating score (lower is better) on the
- * ten-colour band of the risk report, with the engine grade beside it.
- *
- * The colour bar is the presentation scale (src/lib/ratingScale.ts). The
- * engine's grade bands (A1…D, from GET /grade-scale — single source of truth
- * in credit_engine) are drawn as ticks under the bar when the service is
- * reachable; without it the component still shows the score and the grade.
+ * GradeScale primitive: the 0–100 rating score (lower is better) on the bar of
+ * the ten grades (src/lib/ratingScale.ts), each as wide as its interval, with
+ * the grade in force beside it. The served bounds (GET /grade-scale) are drawn
+ * as ticks under the bar when the service answers.
  */
 
 import { useTranslation } from 'react-i18next'
@@ -13,7 +10,9 @@ import { useTranslation } from 'react-i18next'
 import { formatAmount } from '../../lib/format'
 import { scorePosition } from '../../lib/gradeScale'
 import type { GradeBand, GradeChange } from '../../lib/gradeScale'
-import { SCALE_COLORS, SCALE_LABEL_KEYS, placeScore } from '../../lib/ratingScale'
+import { isGradeCode } from '../../lib/gradeCatalogue'
+import { gradeNumber } from '../../lib/gradeScore'
+import { scaleStretches } from '../../lib/ratingScale'
 import { GradeBadge } from './GradeBadge'
 import { Badge } from './primitives'
 
@@ -30,13 +29,7 @@ export function GradeScale({ score, grade, bands, change, size = 'full' }: Grade
   const locale = i18n.resolvedLanguage ?? 'en'
   const compact = size === 'compact'
   const position = scorePosition(score)
-  const placement = placeScore(score)
-  const bandText =
-    placement.kind === 'in'
-      ? t(`rating.scale10.${SCALE_LABEL_KEYS[placement.point]}`)
-      : `${t(`rating.scale10.${SCALE_LABEL_KEYS[placement.lower]}`)} – ${t(
-          `rating.scale10.${SCALE_LABEL_KEYS[placement.upper]}`,
-        )}`
+  const bandText = isGradeCode(grade) ? t(`rating.grades.${grade}.name`) : ''
 
   return (
     <div className={compact ? 'w-60' : 'w-full'}>
@@ -46,7 +39,7 @@ export function GradeScale({ score, grade, bands, change, size = 'full' }: Grade
         >
           {formatAmount(score, locale, 0)}
         </span>
-        <GradeBadge grade={grade} size={compact ? 'sm' : 'md'} />
+        <GradeBadge grade={grade} number={gradeNumber(grade, score)} size={compact ? 'sm' : 'md'} />
         <span className={`text-slate-500 ${compact ? 'text-caption' : 'text-body'}`}>{bandText}</span>
         {change && (
           <Badge tone={change.improved ? 'pos' : 'neg'} size={compact ? 'sm' : 'md'}>
@@ -62,8 +55,8 @@ export function GradeScale({ score, grade, bands, change, size = 'full' }: Grade
 
       <div className={`relative ${compact ? 'h-2' : 'h-3'}`}>
         <div className="absolute inset-0 flex gap-px overflow-hidden rounded-full">
-          {SCALE_COLORS.map((color) => (
-            <div key={color} className="h-full flex-1" style={{ backgroundColor: color }} />
+          {scaleStretches().map((g) => (
+            <div key={g.code} className="h-full" style={{ backgroundColor: g.color, flexGrow: g.width, flexBasis: 0 }} />
           ))}
         </div>
         <div
@@ -78,7 +71,7 @@ export function GradeScale({ score, grade, bands, change, size = 'full' }: Grade
 
       {!compact && (
         <div className="relative mt-1 h-4 text-caption text-slate-400">
-          {(bands ?? []).slice(0, -1).map((band) => (
+          {(bands ?? []).filter((band) => band.upper < 100).map((band) => (
             <span
               key={band.code}
               className="absolute -translate-x-1/2 border-l border-slate-300 pl-0.5"

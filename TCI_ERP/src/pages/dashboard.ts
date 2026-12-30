@@ -1,5 +1,7 @@
 /** The dashboard's greeting and its grade axis, as pure rules. */
 
+import { GRADE_CODES } from '../lib/gradeCatalogue'
+
 export type DayPart = 'morning' | 'day' | 'evening'
 
 /** Greeting by the hour in Tashkent, where the users are. */
@@ -12,8 +14,8 @@ export function dayPart(now: Date): DayPart {
   return 'evening'
 }
 
-/** The grade scale, best first (credit_engine's A1 … D). */
-export const MIX_GRADES = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D'] as const
+/** The grade scale, best first (credit_engine's A1 … D3). */
+export const MIX_GRADES = GRADE_CODES
 
 /** How many rated companies sit in each grade of the scale — every grade
  * listed, zero included, so the bars always read against the same axis.
@@ -21,9 +23,8 @@ export const MIX_GRADES = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D'] as const
 export function gradeMix(grades: Iterable<string>): { grade: (typeof MIX_GRADES)[number]; count: number }[] {
   const counts = new Map<string, number>(MIX_GRADES.map((g) => [g, 0]))
   for (const raw of grades) {
-    const g = raw.trim().toUpperCase()
-    const key = counts.has(g) ? g : g.startsWith('D') ? 'D' : null
-    if (key) counts.set(key, (counts.get(key) ?? 0) + 1)
+    const g = raw.trim()
+    if (counts.has(g)) counts.set(g, (counts.get(g) ?? 0) + 1)
   }
   return MIX_GRADES.map((grade) => ({ grade, count: counts.get(grade) ?? 0 }))
 }
@@ -40,8 +41,8 @@ export function gradeExposure(
   for (const row of exposures) {
     const amount = Number(row.exposure_uzs ?? 0)
     if (!Number.isFinite(amount) || amount <= 0) continue
-    const raw = grades.get(row.entity_id)?.trim().toUpperCase()
-    const key = raw ? (sums.has(raw) ? raw : raw.startsWith('D') ? 'D' : null) : null
+    const raw = grades.get(row.entity_id)?.trim()
+    const key = raw && sums.has(raw) ? raw : null
     if (key) sums.set(key, (sums.get(key) ?? 0) + amount)
     else unrated += amount
   }

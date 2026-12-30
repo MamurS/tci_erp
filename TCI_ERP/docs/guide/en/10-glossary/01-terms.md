@@ -87,7 +87,7 @@ The rule that the author of a request does not decide it, and whoever calculated
 
 ### Grade {#term-grade}
 
-The buyer's credit risk assessment in force, on the scale A1, A2, B1, B2, C1, C2, D. In force once a person confirms it.
+The buyer's credit risk assessment in force, on the scale from A1 (1, exceptional) to D3 (10, bankrupt). In force once a person confirms it.
 
 ### Group limit {#term-group-limit}
 

@@ -758,7 +758,7 @@
       "unknown": "Reyting hisoblanmadi, hech narsa saqlanmadi. Qayta urinib ko‘ring."
     },
     "gradeTitle": "Kredit reytingi",
-    "scaleHint": "1–100 shkala, kam — yaxshi",
+    "scaleHint": "0 dan 100 gacha ball, kami yaxshi",
     "coverage": "Ma’lumot umumiy vaznning {{pct}}ini tashkil etuvchi omillar bo‘yicha bor, qolganlari bo‘yicha yo‘q",
     "limitTitle": "Tavsiya etilgan kredit limiti",
     "model": "Limitni belgilagan omil",
@@ -888,19 +888,7 @@
     },
     "notAssessed": "Baholash hali hisoblanmagan",
     "vsPrevious": "oldingi reytingga nisbatan",
-    "legendTitle": "Izoh: kredit reytingi shkalasi",
-    "scale10": {
-      "exceptional": "Istisno darajada",
-      "veryStrong": "Juda kuchli",
-      "strong": "Kuchli",
-      "good": "Yaxshi",
-      "average": "O‘rtacha",
-      "watch": "Kuzatuvda",
-      "weak": "Zaif",
-      "distressed": "Muammoli",
-      "uninsurable": "Sug‘urtalanmaydi",
-      "insolvent": "To‘lovga qobiliyatsiz"
-    },
+    "legendTitle": "Reyting shkalasi: A1 (1) — eng yaxshisi, D3 (10) — bankrot",
     "needStatementsTitle": "Reyting hisoblash uchun hisobot yo‘q",
     "notAssessedHint": "Yuqorida hisobotni tanlang va «Hisoblash» tugmasini bosing.",
     "noStrengths": "Kuchli tomonlar aniqlanmadi",
@@ -1068,39 +1056,54 @@
     "grades": {
       "pick": "Reytingni tanlang — bu yerda u bayer haqida nima deyishi ko‘rinadi.",
       "A1": {
-        "name": "A’lo",
-        "risk": "kredit qaltisligi minimal",
-        "description": "Moliyaviy holati va majburiyatlarni to‘lash qobiliyati nihoyatda kuchli; noqulay iqtisodiy va bozor sharoitlariga yuqori darajada bardoshli."
+        "name": "Istisno darajada",
+        "risk": "yo‘qotish qaltisligi deyarli yo‘q",
+        "description": "Moliyaviy holati istisno darajada kuchli yirik kompaniya; og‘ir iqtisodiy pasayishga ham bardosh beradi."
       },
       "A2": {
-        "name": "Juda yaxshi",
-        "risk": "kredit qaltisligi juda past",
-        "description": "Moliyaviy holati juda kuchli; to‘lash qobiliyati eng yuqori reytingdan biroz farq qiladi va ko‘pchilik noqulay sharoitlarga bardosh beradi."
+        "name": "Juda kuchli",
+        "risk": "yo‘qotish qaltisligi minimal",
+        "description": "Moliyaviy holati juda kuchli, to‘lov obro‘si ishonchli; har qanday odatiy sharoitda to‘laydi."
+      },
+      "A3": {
+        "name": "Kuchli",
+        "risk": "yo‘qotish qaltisligi past",
+        "description": "Moliyaviy holati kuchli va ishbilarmonlik sikli davomida barqaror; jiddiy salbiy ma’lumotlar yo‘q."
       },
       "B1": {
         "name": "Yaxshi",
-        "risk": "kredit qaltisligi past",
-        "description": "Moliyaviy holati barqaror va to‘lash qobiliyati yuqori, biroq iqtisodiy yoki ishbilarmonlik sharoitlarining noqulay o‘zgarishlariga biroz sezgirroq."
+        "risk": "qaltislik o‘rtachadan past",
+        "description": "Moliyaviy holati barqaror, to‘lash qobiliyati yaxshi; pasayishga kuchli kompaniyalardan biroz sezgirroq."
       },
       "B2": {
-        "name": "Maqbul",
-        "risk": "kredit qaltisligi o‘rtacha",
-        "description": "Joriy sharoitlarda to‘lash qobiliyati yetarli; noqulay iqtisodiy yoki ishbilarmonlik o‘zgarishlari uni zaiflashtirishi ehtimoli yuqoriroq."
+        "name": "O‘rtacha",
+        "risk": "yo‘qotish qaltisligi o‘rtacha",
+        "description": "Joriy sharoitlarda to‘lash qobiliyati yetarli; soha yoki iqtisodiyotdagi noqulay o‘zgarishlar uni zaiflashtiradi."
       },
       "C1": {
-        "name": "Zaif",
-        "risk": "kredit qaltisligi oshgan",
-        "description": "Moliyaviy holatida aniq zaif tomonlar bor; to‘lovlar ishbilarmonlik sharoitlarining barqarorligiga bog‘liq va jiddiy noaniqliklarga duch keladi."
+        "name": "Kuzatuvda",
+        "risk": "qaltislik o‘rtachadan yuqori",
+        "description": "Natijalari yoki moliyaviy moslashuvchanligi me’yordan past; to‘lovlar ishlarning barqarorligiga bog‘liq, bayerni kuzatib borish kerak."
       },
       "C2": {
-        "name": "Juda zaif",
-        "risk": "kredit qaltisligi yuqori",
-        "description": "Moliyaviy holati beqaror; to‘lash qobiliyati zaif va qulay ishbilarmonlik hamda iqtisodiy sharoitlarga bog‘liq."
+        "name": "Zaif",
+        "risk": "yo‘qotish qaltisligi oshgan",
+        "description": "Moliyaviy qiyinchiliklarning dastlabki belgilari, shaffoflik yetarli emasligi yoki salbiy ma’lumotlar; to‘lash qobiliyati zaif."
       },
-      "D": {
-        "name": "Qabul qilinmaydigan",
-        "risk": "qaltislik sug‘urta qoplamasi uchun qabul qilinmaydi",
-        "description": "Defolt, to‘lovga qobiliyatsizlik yoki moliyaviy holat shu qadar yomonlashganki, to‘lov ehtimoli past."
+      "D1": {
+        "name": "Muammoli",
+        "risk": "yo‘qotish qaltisligi yuqori",
+        "description": "Kompaniya og‘ir ahvolda: vaziyat yaxshilanmasa, to‘lovlar to‘xtashi yoki bankrotlik ehtimoli katta."
+      },
+      "D2": {
+        "name": "Bankrotlik arafasida",
+        "risk": "yo‘qotish qaltisligi juda yuqori, qoplama berilmaydi",
+        "description": "Og‘ir moliyaviy muammolar; yaqin vaqtda defolt yoki bankrotlik kutilmoqda."
+      },
+      "D3": {
+        "name": "Bankrot",
+        "risk": "yo‘qotish allaqachon yuz bergan",
+        "description": "Defolt, tugatish yoki bankrotlik yuz bergan. Fakt bo‘yicha qo‘yiladi, hisob-kitob bilan berilmaydi."
       }
     },
     "scorecard": {
@@ -1141,6 +1144,7 @@
       "weightSum": "Baholangan bloklar vaznlari yig‘indisi: {{sum}} %",
       "rebalance": "Standart vaznlarni taqsimlash",
       "weighted": "O‘rtacha tortilgan reyting",
+      "averageHint": "Blok reytingining raqami × uning vazni, so‘ng yig‘indi. Yarim qiymat yomonroq reytingga tegishli.",
       "finalGrade": "Yakuniy reyting",
       "finalGradeHint": "O‘rtacha tortilgan reyting yoki uning tuzatilgani",
       "overallReason": "Yakuniy reyting sababi",
@@ -1278,7 +1282,8 @@
         "claims": "Da’volar",
         "revocations": "Limit bekor qilingan holatlar"
       },
-      "chooseReason": "Sababni tanlang"
+      "chooseReason": "Sababni tanlang",
+      "scoreRange": "ball {{range}}"
     },
     "reductions": {
       "loss": "Zarar",
@@ -1593,8 +1598,7 @@
       "ratingOnly": "Reyting {{score}} ({{band}})"
     },
     "placement": {
-      "in": "«{{band}}» toifasi",
-      "between": "«{{lower}}» va «{{upper}}» toifalari oralig‘i"
+      "in": "{{grade}} reytingi, «{{band}}»"
     },
     "freshness": {
       "label": "Ma’lumotlarning dolzarbligi:",
@@ -1608,8 +1612,7 @@
       "debtToEquity": "Qarz / o‘z kapitali"
     },
     "overall": {
-      "rating": "Kredit reytingi {{score}} «{{band}}» toifasiga kiradi ({{point}}).",
-      "ratingBetween": "Kredit reytingi {{score}} «{{lower}}» ({{lowerPoint}}) va «{{upper}}» ({{upperPoint}}) toifalari oralig‘ida.",
+      "rating": "100 balldan {{score}} ball {{grade}} reytingiga mos keladi — «{{band}}».",
       "strengths": "Asosiy kuchli tomonlar: {{list}}.",
       "weaknesses": "Asosiy zaif tomonlar: {{list}}.",
       "limit": "Tavsiya etilgan kredit limiti — {{amount}}.",
@@ -3162,7 +3165,6 @@
     },
     "hero": {
       "grade": "Reyting",
-      "score": "ball {{score}}",
       "toRating": "Reytingni ochish",
       "notRated": "Hali reyting yo‘q",
       "exposure": "Amaldagi limitlar",
@@ -8028,7 +8030,7 @@
       "magenta": "Ma’lumotlar — toifalar"
     },
     "grades": {
-      "title": "Reyting shkalasi A1 → D",
+      "title": "Reyting shkalasi A1 → D3",
       "hint": "Mahsulotning asosiy rangi: belgilarda tus va to‘q matn, chiziqlar va grafiklarda to‘yingan rang.",
       "pairs": "tusdagi matn {{tint}} : 1 · oqdagi rang {{solid}} : 1"
     },

@@ -13,9 +13,10 @@ describe('grade colours', () => {
       expect(gradeSolid(code)).toBe(`bg-grade-${code.toLowerCase()}`)
     }
   })
-  it('read a family letter as its first grade, anything else as neutral', () => {
+  it('read the letter of a sector by its place, anything else as neutral', () => {
     expect(gradeKey('b')).toBe('B1')
-    expect(gradeKey('D')).toBe('D')
+    expect(gradeKey('D')).toBe('D2')
+    expect(gradeKey('d3')).toBe('D3')
     expect(gradeBadgeTone('unrated')).toBe('bg-slate-100 text-slate-700')
   })
 })

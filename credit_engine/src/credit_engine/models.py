@@ -129,9 +129,11 @@ COUNTRY_KEYS: tuple[str, ...] = (*(str(c) for c in COUNTRY_CATEGORIES), UNCLASSI
 
 def _grade_codes() -> tuple[str, ...]:
     # Imported lazily: credit_engine.scoring imports this module.
-    from credit_engine.scoring.tables import GRADE_BANDS
+    from credit_engine.scoring.tables import GRADE_BANDS, WORST_CALCULATED
 
-    return tuple(band.code for band in GRADE_BANDS)
+    codes = tuple(band.code for band in GRADE_BANDS)
+    # "D3" is a failed company, a fact a person records - never a cap.
+    return codes[: codes.index(WORST_CALCULATED) + 1]
 
 
 class RiskAdjustmentRule(BaseModel):

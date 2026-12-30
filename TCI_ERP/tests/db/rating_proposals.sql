@@ -177,7 +177,7 @@ begin
   perform pg_temp.refused(format('select tci.propose_rating(%L, ''B1'', ''  '')', c_man), 'P0001',
     'a proposal without a reason', 'rating_proposal_reason_required');
   perform pg_temp.sc('B1');
-  v_state := tci.propose_rating(c_man, 'b1', 'No statements: a state-owned distributor, rated by hand');
+  v_state := tci.propose_rating(c_man, ' b1 ', 'No statements: a state-owned distributor, rated by hand');
   if v_state -> 'pending' ->> 'grade' <> 'B1' or v_state -> 'pending' ->> 'route' <> 'colleague'
      or not (v_state -> 'pending' ->> 'manual')::boolean or (v_state -> 'pending' ->> 'can_answer')::boolean
      or (v_state ->> 'can_propose')::boolean then
@@ -239,7 +239,7 @@ begin
   insert into tci.user_roles (user_id, role) values (c_cr, 'credit_analyst');
   update tci.workflow_settings set role_grouping = 'credit' where id;
   perform pg_temp.act(c_cr);
-  v_eng := pg_temp.rate('A2');
+  v_eng := pg_temp.rate('A3');
   perform pg_temp.act(c_a1);
   perform pg_temp.sc('B1');
   v_state := tci.propose_rating(c_eng, 'B1', 'The group''s debt sits with the parent', v_eng, null, true);
@@ -293,7 +293,7 @@ begin
   end if;
   perform pg_temp.owner();
   select * into v_row from tci.credit_assessments where id = v_eng;
-  if v_row.rating_grade <> 'B1' or v_row.engine_grade <> 'A2' or v_row.confirmed_by <> c_m1
+  if v_row.rating_grade <> 'B1' or v_row.engine_grade <> 'A3' or v_row.confirmed_by <> c_m1
      or v_row.confirmation_comment is null then
     raise exception 'rating_proposals: the committee''s grade did not come into force: %', to_jsonb(v_row);
   end if;

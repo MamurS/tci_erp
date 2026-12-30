@@ -73,8 +73,8 @@ export function useEntityRoles() {
 
 export interface LatestRating {
   grade: string
-  /** Null for a grade that has no score of its own (0154). */
-  score: number | null
+  /** 1–10 with its tenth (0155). */
+  number: number | null
 }
 
 /** The rating in force of every rated company (v_current_ratings). */
@@ -82,12 +82,12 @@ export function useLatestRatings() {
   return useQuery({
     queryKey: ['entities', 'latest-grades'],
     queryFn: async (): Promise<Map<string, LatestRating>> => {
-      const { data, error } = await tci().from('v_current_ratings').select('entity_id, grade, grade_score')
+      const { data, error } = await tci().from('v_current_ratings').select('entity_id, grade, grade_number')
       if (error) throw error
       return new Map(
-        ((data ?? []) as { entity_id: string; grade: string; grade_score: number | string | null }[]).map((r) => [
+        ((data ?? []) as { entity_id: string; grade: string; grade_number: number | string | null }[]).map((r) => [
           r.entity_id,
-          { grade: r.grade, score: r.grade_score === null ? null : Number(r.grade_score) },
+          { grade: r.grade, number: r.grade_number === null ? null : Number(r.grade_number) },
         ]),
       )
     },

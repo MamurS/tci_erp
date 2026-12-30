@@ -136,6 +136,19 @@ export type ScorecardOf = StoredScorecard & {
 
 const position = (grade: string) => (GRADE_CODES as readonly string[]).indexOf(grade) + 1
 
+/** What each graded pillar adds to the average: its grade times its weight.
+ * Weights are whole per cents, so two decimals are exact and the parts add up
+ * to the weighted value as shown. */
+export function contributions(
+  pillars: readonly Pick<PillarInput, 'pillar' | 'grade' | 'weight'>[],
+): { pillar: Pillar; grade: string; weight: number; value: number }[] {
+  return pillars.flatMap((p) =>
+    p.grade !== null && position(p.grade) > 0 && p.weight > 0
+      ? [{ pillar: p.pillar, grade: p.grade, weight: p.weight, value: (p.weight * position(p.grade)) / 100 }]
+      : [],
+  )
+}
+
 /** The weighted grade of the graded pillars: the mean position, a half to
  * the worse grade. null while nothing is graded or the weights are not 100. */
 export function weightedGrade(pillars: readonly PillarInput[]): { value: number; grade: string } | null {

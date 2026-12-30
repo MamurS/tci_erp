@@ -173,7 +173,7 @@ begin
                           'rating_override_comment_required');
   perform pg_temp.refused(format('select tci.confirm_rating(%L, ''Z9'', ''x'')', v_a1), 'P0001', 'a grade off the scale',
                           'rating_grade_invalid');
-  v_row := tci.confirm_rating(v_a1, 'c1', 'Receivables concentration not in the model');
+  v_row := tci.confirm_rating(v_a1, ' c1 ', 'Receivables concentration not in the model');
   if v_row.rating_grade <> 'C1' or v_row.engine_grade <> 'B1' or v_row.confirmed_by <> c_analyst
      or v_row.confirmation_comment is null then
     raise exception 'credit_analysis: the confirmation did not stamp (%)', to_jsonb(v_row);

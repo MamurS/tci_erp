@@ -11,7 +11,7 @@ insert into tci.user_roles (user_id, role) values
   ('99999999-0000-4000-8000-0000000153a1', 'credit_analyst'), ('99999999-0000-4000-8000-0000000153a2', 'sales');
 update tci.sanctions_list_imports set status = 'superseded' where status = 'active';
 delete from tci.sanctions_list_checks where true;
-update tci.tasks set status = 'done' where task_type = 'sanctions_list_due' and status = 'open';
+update tci.tasks set status = 'done', completed_at = now() where task_type = 'sanctions_list_due' and status = 'open';
 update tci.workflow_settings set sanctions_required_lists = '{un}', sanctions_list_stale_days = 30 where id;
 
 create function pg_temp.act(p_user uuid, p_role text default 'authenticated') returns void language plpgsql as $$

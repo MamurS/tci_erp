@@ -48,7 +48,7 @@ values
   ('99999999-0000-4000-8000-000000000322', '99999999-0000-4000-8000-0000000003e2', 'annual', 2025, '2025-12-31', 'UZS', '99999999-0000-4000-8000-0000000003a1');
 insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
   inputs_snapshot, calculation_trace, engine_version, created_by, created_at)
-values ('99999999-0000-4000-8000-0000000003e2', '99999999-0000-4000-8000-000000000321', 30, 'A2', 1, 'UZS', '{}', '{}', 't',
+values ('99999999-0000-4000-8000-0000000003e2', '99999999-0000-4000-8000-000000000321', 30, 'A3', 1, 'UZS', '{}', '{}', 't',
         '99999999-0000-4000-8000-0000000003b1', now() - interval '2 months');
 insert into tci.credit_limit_requests (id, policy_id, entity_id, requested_amount, currency_code, status, requested_by)
 values ('99999999-0000-4000-8000-0000000003d2', '99999999-0000-4000-8000-0000000003f1', '99999999-0000-4000-8000-0000000003e2',
@@ -245,7 +245,7 @@ begin
   if v_task.target_role <> 'credit_analyst' or v_task.priority <> 'high'
      or v_task.params ->> 'statement_id' <> '99999999-0000-4000-8000-000000000322'
      or (v_task.params ->> 'fiscal_year')::int <> 2025
-     or v_task.params ->> 'grade' <> 'A2'
+     or v_task.params ->> 'grade' <> 'A3'
      or v_task.params ->> 'rated_period_end' <> '2024-12-31'
      or v_task.params ->> 'added_by' <> '99999999-0000-4000-8000-0000000003a1'
      or (v_task.params ->> 'limits_in_force')::int <> 1
@@ -268,7 +268,7 @@ begin
   perform set_config('role', 'postgres', true);  -- a function writes it (0152)
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version)
-  values ('99999999-0000-4000-8000-0000000003e2', '99999999-0000-4000-8000-000000000322', 28, 'A2', 1, 'UZS', '{}', '{}', 't');
+  values ('99999999-0000-4000-8000-0000000003e2', '99999999-0000-4000-8000-000000000322', 28, 'A3', 1, 'UZS', '{}', '{}', 't');
   perform set_config('role', 'postgres', true);
   select status::text into v_params from (select to_jsonb(t.status) as status from tci.tasks t
    where t.task_type = 'rating_new_statements' and t.object_id = '99999999-0000-4000-8000-0000000003e2') x;

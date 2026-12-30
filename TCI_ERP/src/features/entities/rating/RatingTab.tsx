@@ -71,7 +71,7 @@ import { useRatingProposals } from './proposalsApi'
 import { CHART_COLORS } from '../report/DynamicCharts'
 import { ReportModal } from './ReportModal'
 import { RiskTraceLines } from './RiskTraceLines'
-import { scoreOf } from '../../../lib/gradeScore'
+import { numberOf } from '../../../lib/gradeScore'
 
 /** The engine's stored result, or null for a manual rating (0073), whose
  * trace is empty. */
@@ -353,7 +353,7 @@ function ResultView({
             />
           )}
           <ScoreChangeNote score={rating.score} previousScore={previousScore} align="start" />
-          <RatingLegend score={rating.score} />
+          <RatingLegend grade={rating.grade} />
           {/* Prompt 31: how the sector and the country moved the grade. */}
           <RiskTraceLines rating={rating} />
         </div>
@@ -648,7 +648,7 @@ function HistoryCard({
               <td className="num">{a.rating_score === null ? EM_DASH : formatAmount(Number(a.rating_score), locale, 1)}</td>
               <td>
                 <span className="inline-flex items-center gap-2">
-                  <GradeBadge grade={a.rating_grade} score={scoreOf(a)} />
+                  <GradeBadge grade={a.rating_grade} number={numberOf(a)} />
                   {a.source === 'manual' && <span className="text-caption text-slate-500">{t('rating.proposals.manual')}</span>}
                 </span>
               </td>

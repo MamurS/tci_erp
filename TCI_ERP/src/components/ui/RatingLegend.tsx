@@ -1,65 +1,36 @@
 /**
- * The ten-band legend of the rating scale (src/lib/ratingScale.ts holds the
- * bands and colours). Lower score = better.
+ * The legend of the rating scale: the ten grades, their colours and names
+ * (A1 the best, D3 bankrupt), each with its number, the buyer's grade marked.
  */
 
 import { useTranslation } from 'react-i18next'
-import type { TFunction } from 'i18next'
 
-import {
-  SCALE_LABEL_KEYS,
-  SCALE_POINTS,
-  colorForPoint,
-  placeScore,
-} from '../../lib/ratingScale'
-import type { ScalePoint } from '../../lib/ratingScale'
+import { GRADE_CODES } from '../../lib/gradeCatalogue'
+import { gradePlace } from '../../lib/gradeScore'
+import { colorForGrade } from '../../lib/ratingScale'
 
-interface RatingLegendProps {
-  t?: TFunction
-  /** Highlight the cell the score falls in. */
-  score?: number | null
-  className?: string
-}
-
-/** «LEGEND: CREDIT RATING SCALE» — ten coloured cells and their names. */
-export function RatingLegend({ t: tProp, score, className = '' }: RatingLegendProps) {
-  const { t: tHook } = useTranslation()
-  const t = tProp ?? tHook
-  // The same placement the report's text uses: "in" one band, or between two.
-  const placement = score === null || score === undefined ? null : placeScore(score)
-  const isActive = (point: ScalePoint) =>
-    placement !== null &&
-    (placement.kind === 'in'
-      ? placement.point === point
-      : placement.lower === point || placement.upper === point)
+export function RatingLegend({ grade, className = '' }: { grade?: string | null; className?: string }) {
+  const { t } = useTranslation()
   return (
     <div className={className}>
-      <div className="mb-1 font-display text-caption font-bold text-accent-600">
-        {t('rating.legendTitle')}
-      </div>
-      <div className="grid grid-cols-10 gap-px">
-        {SCALE_POINTS.map((point) => (
-          <div
-            key={point}
-            className={`py-0.5 text-center font-display text-caption font-bold text-white ${
-              isActive(point) ? 'ring-2 ring-accent-600 ring-inset' : ''
-            }`}
-            style={{ backgroundColor: colorForPoint(point) }}
-          >
-            {point}
-          </div>
+      <div className="mb-1 font-display text-caption font-bold text-accent-600">{t('rating.legendTitle')}</div>
+      <ol className="grid grid-cols-5 gap-x-px gap-y-2 sm:grid-cols-10">
+        {GRADE_CODES.map((code) => (
+          <li key={code} className="flex min-w-0 flex-col gap-0.5" aria-current={grade === code || undefined}>
+            <span
+              className={`py-0.5 text-center font-display text-caption font-bold text-slate-900 ${
+                grade === code ? 'outline-2 outline-offset-1 outline-slate-900' : ''
+              }`}
+              style={{ backgroundColor: colorForGrade(code) }}
+            >
+              {code} · {gradePlace(code)}
+            </span>
+            <span className="text-center font-display text-caption leading-tight [overflow-wrap:anywhere] text-slate-500 hyphens-auto">
+              {t(`rating.grades.${code}.name`)}
+            </span>
+          </li>
         ))}
-      </div>
-      <div className="mt-0.5 grid grid-cols-10 gap-px">
-        {SCALE_POINTS.map((point) => (
-          <div
-            key={point}
-            className="text-center font-display text-caption leading-tight [overflow-wrap:anywhere] text-slate-500 hyphens-auto"
-          >
-            {t(`rating.scale10.${SCALE_LABEL_KEYS[point]}`)}
-          </div>
-        ))}
-      </div>
+      </ol>
     </div>
   )
 }

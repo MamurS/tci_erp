@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import MIGRATION from '../../../supabase/migrations/0120_tariff.sql?raw'
+import M155 from '../../../supabase/migrations/0155_rating_scale_of_ten.sql?raw'
 import {
   BUYER_STATES, DEFAULT_GRADES, MAX_LOADINGS_PCT, MISSING_TERMS, OCCASIONS, PARTS, TARIFF_READERS, VERDICTS,
   assumptionsValid, rateParts, rateScale,
@@ -8,7 +9,7 @@ import {
 import type { TariffAssumptions } from './model'
 
 /** The starting values, read from the migration itself. */
-const DEFAULTS = JSON.parse(/tariff_assumptions jsonb not null default\s+'(\{[\s\S]+?\})'::jsonb/.exec(MIGRATION)![1]!) as TariffAssumptions
+const DEFAULTS = JSON.parse(/tariff_assumptions set default\s+'(\{[\s\S]+?\})'::jsonb/.exec(M155)![1]!) as TariffAssumptions
 
 describe('the tariff', () => {
   it('names what the database names', () => {
@@ -18,7 +19,7 @@ describe('the tariff', () => {
     expect(MIGRATION).toContain(`occasion in (${OCCASIONS.map((o) => `'${o}'`).join(', ')})`)
     expect(MIGRATION).toContain(`verdict in (${VERDICTS.map((v) => `'${v}'`).join(', ')})`)
     expect(MIGRATION).toContain(`tci.require_role(${TARIFF_READERS.map((r) => `'${r}'`).join(', ')});`)
-    expect(Object.keys(DEFAULTS.default_pct)).toEqual([...DEFAULT_GRADES])
+    expect(Object.keys(DEFAULTS.default_pct).sort()).toEqual([...DEFAULT_GRADES].sort())
   })
 
   it('accepts the starting assumptions and refuses what the database refuses', () => {

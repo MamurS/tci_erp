@@ -19,7 +19,8 @@ import { useStaffDirectory } from '../../data/api'
 import { useDecisionRisk } from '../../risk/integrationHooks'
 import { countryRiskActive } from '../../risk/integration'
 import { useEntitySanctionsStatus } from '../../sanctions/api'
-import { SCALE_POINTS, clampScore, colorForPoint } from '../../../lib/ratingScale'
+import { gradePlace, numberOf, numberText } from '../../../lib/gradeScore'
+import { clampScore, scaleStretches } from '../../../lib/ratingScale'
 import { refName } from '../api'
 import { ScoreChangeNote } from '../rating/ScoreChangeNote'
 import { bandText } from './bandText'
@@ -78,7 +79,11 @@ export function ReportSummary({ report, t, locale }: Props) {
           <span className="rpt-grade-letter">{a?.rating_grade ?? EM_DASH}</span>
           <div className="min-w-0">
             <div className="rpt-kf-label">{t('report.general.creditRating')}</div>
-            {a && <div className="rpt-kf-value">{t(`rating.grades.${a.rating_grade}.name`)}</div>}
+            {a && (
+              <div className="rpt-kf-value">
+                {t(`rating.grades.${a.rating_grade}.name`)} · {numberText(numberOf(a) ?? gradePlace(a.rating_grade))}
+              </div>
+            )}
             <div className="rpt-kf-sub">
               {a ? t(`rating.grades.${a.rating_grade}.risk`) : t('report.noAssessment')}
             </div>
@@ -230,8 +235,8 @@ function ScoreScale({
   return (
     <div className="rpt-scale">
       <div className="rpt-scale-bar">
-        {SCALE_POINTS.map((p) => (
-          <i key={p} style={{ background: colorForPoint(p) }} />
+        {scaleStretches().map((g) => (
+          <i key={g.code} style={{ background: g.color, flexGrow: g.width }} />
         ))}
         <span className="rpt-scale-mark" style={{ left: `${clampScore(score)}%` }}>
           <b>{formatAmount(score, locale, 0)}</b>

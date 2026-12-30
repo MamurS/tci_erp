@@ -125,7 +125,7 @@ function withRatings(byKey: Map<string, RecordedReply>): void {
     for (const row of (Array.isArray(reply.json) ? reply.json : []) as Rating[]) {
       row.engine_grade ??= row.rating_grade
       if (row.entity_id && !latest.has(row.entity_id))
-        latest.set(row.entity_id, { entity_id: row.entity_id, grade: row.rating_grade, grade_score: 43.4 })
+        latest.set(row.entity_id, { entity_id: row.entity_id, grade: row.rating_grade, grade_number: 4.6 })
     }
   }
   if (latest.size) byKey.set('GET v_current_ratings?', { status: 200, json: [...latest.values()] })

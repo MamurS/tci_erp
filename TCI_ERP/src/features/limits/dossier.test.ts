@@ -53,7 +53,7 @@ describe('dossierPoints', () => {
   })
   it('grade moves and the recommended limit (equal is within)', () => {
     expect(keys({ grades: ['C1', 'B2'] })).toContain('against:downgraded')
-    expect(keys({ grades: ['A2', 'B2'] })).toContain('for:upgraded')
+    expect(keys({ grades: ['A3', 'B2'] })).toContain('for:upgraded')
     expect(keys({ grades: [] })).toContain('against:unrated')
     expect(keys({ requested: 100, recommended: 100 })).toContain('for:withinRecommended')
     expect(keys({ requested: 101, recommended: 100 })).toContain('against:aboveRecommended')

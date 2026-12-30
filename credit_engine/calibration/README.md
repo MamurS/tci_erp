@@ -11,7 +11,7 @@ uv run python -m calibration --us us.csv --polish folder --own corpus.csv
 
 How to read it. **AUC** — the chance that a company that failed scored worse
 than one that did not: 0.5 is a coin, 0.8 is good for financial statements
-alone. **Failure rate by grade** must rise from A1 to D; the 95% column says
+alone. **Failure rate by grade** must rise from A1 to D2; the 95% column says
 how far to trust it (three failures are not a rate).
 
 ## The corpora (downloaded by hand, never committed)
@@ -36,15 +36,20 @@ how far to trust it (three failures are not a rate).
 
 | Grade | Score | US: share | US: failed in a year | Poland: failed in a year |
 |---|---|---:|---:|---:|
-| A1 | ≤ 30 | 3% | 0.13% | 1.0% |
-| A2 | ≤ 38 | 10% | 0.05% | 1.4% |
+| A1–A2 | ≤ 30 | 3% | 0.13% | 1.0% |
+| A3 | ≤ 38 | 10% | 0.05% | 1.4% |
 | B1 | ≤ 46 | 18% | 0.10% | 2.2% |
 | B2 | ≤ 55 | 19% | 0.20% | 2.5% |
 | C1 | ≤ 65 | 20% | 0.54% | 4.8% |
 | C2 | ≤ 75 | 16% | 1.39% | 10.9% |
-| D | > 75 | 13% | 2.90% | 32.1% |
+| D1–D2 | > 75 | 13% | 2.90% | 32.1% |
 
-What changed, each step because both countries agree on it:
+Since 0.6.0 the ends are split, the middle keeps its bounds: A1 to 25, A2 to
+30; D1 to 85, D2 above. In Poland 26% of the D1s and 49% of the D2s failed within the
+year; the US file does not tell them apart (3.1% and 2.5%), nor A1 from A2.
+
+What changed in 0.4.0 (in the letters of the time: A1 = A1–A2, A2 = A3,
+D = D1–D2), each step because both countries agree on it:
 
 * **Weights.** Profitability, equity, liquidity and the asset trend up;
   debt/EBIT, interest coverage and debt/equity down.
@@ -64,7 +69,7 @@ What changed, each step because both countries agree on it:
   this table.
 * **The weights were chosen on the same samples** they are reported on, by hand
   and in round numbers, not fitted; the seven samples agreeing is the evidence.
-* **A1 and A2 are not told apart** by these data: seven failures in both.
+* **A1, A2 and A3 are not told apart** by these data: seven failures in both.
 * **Debt is incomplete** in both files (long-term only), interest is missing in
   the US one, age in both: those factors' weights rest on judgement.
 * **Protracted default** — the usual cause of loss in trade credit — is not

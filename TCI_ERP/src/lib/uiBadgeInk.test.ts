@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { GRADE_CODES } from './gradeCatalogue'
 import MIGRATION from '../../supabase/migrations/0089_ui_badge_ink.sql?raw'
 import PASTEL from '../../supabase/migrations/0093_ui_badge_pastel_default.sql?raw'
 import { BADGE_TONES } from '../components/ui/badgeStyles'
@@ -29,7 +30,7 @@ describe('text on coloured badges (0089)', () => {
       expect(BADGE_TONES[tone]).toMatch(/in-data-\[badge-ink=white\]:bg-\S+-700 in-data-\[badge-ink=white\]:text-white/)
     }
     expect(BADGE_TONES.neutral).not.toContain('badge-ink')
-    for (const grade of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D']) {
+    for (const grade of GRADE_CODES) {
       expect(gradeBadgeTone(grade)).toContain(`in-data-[badge-ink=white]:bg-grade-${grade.toLowerCase()}-ink in-data-[badge-ink=white]:text-white`)
     }
   })

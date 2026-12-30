@@ -19,7 +19,7 @@ import { mayConfirmRating } from '../access'
 import { useConfirmRating } from './assessmentsApi'
 import { GradePicker } from './GradePicker'
 import type { AssessmentRow } from './assessmentsApi'
-import { scoreOf } from '../../../lib/gradeScore'
+import { engineNumberOf, numberOf } from '../../../lib/gradeScore'
 
 export function RatingConfirmation({
   entityId,
@@ -86,12 +86,12 @@ export function RatingConfirmation({
       ) : (
         <span className="flex items-center gap-2">
           <span className="text-slate-500">{t('rating.confirmation.engineGrade')}</span>
-          <GradeBadge grade={engineGrade} score={scoreOf({ ...current, rating_grade: engineGrade })} />
+          <GradeBadge grade={engineGrade} number={engineNumberOf(current)} />
         </span>
       )}
       <span className="flex items-center gap-2">
         <span className="text-slate-500">{t('rating.confirmation.gradeInForce')}</span>
-        <GradeBadge grade={current.rating_grade} score={scoreOf(current)} />
+        <GradeBadge grade={current.rating_grade} number={numberOf(current)} />
       </span>
       {/* The group's grade caps this buyer's (0074). */}
       {current.group_rating_id && <Badge tone="warn">{t('groups.rating.cappedBadge')}</Badge>}

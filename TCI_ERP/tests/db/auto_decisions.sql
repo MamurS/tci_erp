@@ -73,7 +73,7 @@ begin
   perform set_config('tci.internal_call', '', true);
 end $$;
 
--- A buyer: recent (or old) statements, a B1 rating with a recommended limit.
+-- A buyer: recent (or old) statements, a rating of B1 with a recommended limit.
 create function pg_temp.buyer(p_id uuid, p_name text, p_period_end date, p_recommended numeric) returns void
 language plpgsql as $$
 begin

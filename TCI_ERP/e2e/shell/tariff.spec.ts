@@ -17,7 +17,7 @@ test.use({ launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH || unde
 type Row = Record<string, unknown>
 const REQUEST = '38eb2ba9-a436-4c73-334b-bc5e6be7d416'
 const ASSUMPTIONS = {
-  default_pct: { A1: 0.05, A2: 0.15, B1: 0.4, B2: 0.9, C1: 2, C2: 5, D: 12, unrated: 1.5, small: 0.5 },
+  default_pct: { A1: 0.03, A2: 0.05, A3: 0.15, B1: 0.4, B2: 0.9, C1: 2, C2: 5, D1: 12, D2: 25, D3: 100, unrated: 1.5, small: 0.5 },
   usage_pct: 60, recovery_pct: 20, experience_years: 5, credibility_years: 5, safety_pct: 10, expense_pct: 15,
   acquisition_pct: 10, reinsurance_pct: 5, profit_pct: 10, minimum_rate_pct: 0.05, minimum_share_pct: 80,
 }
@@ -32,7 +32,7 @@ const quote = (rate: number) => ({
     small_expected: 6388, small_default_pct: 0.5, small_uncovered: false, claims_expected: 1.2, net: 12000, rate: 0.2 },
   experience: { policies: 1, years: 2, covered_turnover: 900000, incurred: 0, rate: 0, weight_pct: 12, rates_missing: 0 },
   buyers: [
-    { entity_id: null, name: 'DEMO Hamburg Metallhandelsgesellschaft und Partner GmbH', grade: 'A2', status: 'approved', limit: 100000, loading_pct: 0, default_pct: 0.15, expected: 81 },
+    { entity_id: null, name: 'DEMO Hamburg Metallhandelsgesellschaft und Partner GmbH', grade: 'A3', status: 'approved', limit: 100000, loading_pct: 0, default_pct: 0.15, expected: 81 },
     { entity_id: null, name: 'DEMO Kyiv Agro Trade LLC', grade: 'unrated', status: 'declined', limit: null, loading_pct: 0, default_pct: 1.5, expected: null },
   ],
 })
@@ -84,7 +84,7 @@ for (const width of [1440, 390]) {
     const dialog = page.getByRole('dialog')
     const reading = dialog.locator('[data-tariff-reading]')
     const rate = dialog.getByRole('textbox', { name: 'Ставка премии' })
-    await rate.fill('0.1')
+    await rate.fill('0.04')
     await expect(reading).toContainText('Ниже затрат')
     await rate.fill('0.35')
     await expect(reading).toContainText('Без нужной прибыли')
@@ -125,14 +125,14 @@ for (const width of [1440, 390]) {
     const { page, sent, done } = await open(browser, width, 'admin')
     await page.goto('/admin?tab=tariff')
     const save = page.getByRole('button', { name: 'Сохранить', exact: true })
-    await expect(page.getByRole('textbox', { name: 'A1 %' })).toHaveValue('0.05')
-    await page.getByRole('textbox', { name: 'A1 %' }).fill('0.5')
+    await expect(page.getByRole('textbox', { name: 'A1 %', exact: true })).toHaveValue('0.03')
+    await page.getByRole('textbox', { name: 'A1 %', exact: true }).fill('0.5')
     await expect(page.getByText('Проверьте цифры')).toBeVisible()
     await expect(save).toBeDisabled()
-    await page.getByRole('textbox', { name: 'A1 %' }).fill('0.1')
+    await page.getByRole('textbox', { name: 'A1 %', exact: true }).fill('0.04')
     await save.click()
     await expect.poll(() => sent.length).toBe(1)
-    expect(sent[0]!.body).toMatchObject({ p_assumptions: { default_pct: { A1: 0.1, small: 0.5 }, profit_pct: 10 } })
+    expect(sent[0]!.body).toMatchObject({ p_assumptions: { default_pct: { A1: 0.04, small: 0.5 }, profit_pct: 10 } })
     await fits(page)
     await done()
   })

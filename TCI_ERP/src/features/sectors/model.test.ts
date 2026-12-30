@@ -276,9 +276,9 @@ describe('the book in the sector', () => {
   })
 
   it('distributes buyers by rating grade, best first, unrated last', () => {
-    const dist = gradeDistribution([{ rating_grade: 'B1' }, { rating_grade: 'B1' }, { rating_grade: null }, { rating_grade: 'D' }, { rating_grade: 'zz' }])
+    const dist = gradeDistribution([{ rating_grade: 'B1' }, { rating_grade: 'B1' }, { rating_grade: null }, { rating_grade: 'D3' }, { rating_grade: 'zz' }])
     expect(dist.map((d) => d.key)).toEqual([...DISTRIBUTION_KEYS])
-    expect(Object.fromEntries(dist.map((d) => [d.key, d.count]))).toMatchObject({ B1: 2, D: 1, unrated: 2, A1: 0 })
+    expect(Object.fromEntries(dist.map((d) => [d.key, d.count]))).toMatchObject({ B1: 2, D3: 1, unrated: 2, A1: 0 })
   })
 
   it('lists the buyers with limits, largest exposure first, unknown last', () => {

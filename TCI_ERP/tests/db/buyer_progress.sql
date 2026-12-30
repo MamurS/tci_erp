@@ -60,7 +60,7 @@ begin
   -- 1. A rating moves every live row of that buyer to rating_done.
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by)
-  values ('99999999-0000-4000-8000-0000000007e2', '99999999-0000-4000-8000-000000000721', 35, 'A2', 1, 'USD', '{}', '{}', 't',
+  values ('99999999-0000-4000-8000-0000000007e2', '99999999-0000-4000-8000-000000000721', 35, 'A3', 1, 'USD', '{}', '{}', 't',
           '99999999-0000-4000-8000-0000000007a2'),
          ('99999999-0000-4000-8000-0000000007e3', '99999999-0000-4000-8000-000000000722', 70, 'C1', 1, 'USD', '{}', '{}', 't',
           '99999999-0000-4000-8000-0000000007a2');

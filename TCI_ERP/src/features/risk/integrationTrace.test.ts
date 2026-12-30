@@ -124,9 +124,9 @@ describe('riskTrace', () => {
   it('a cap after a notch, or from both rules, gets a line of its own', () => {
     const trace = riskTrace(
       rating([
-        sectorLine('A', 1, 'B1', 'A2'),
-        countryLine(6, 0, 'A2', 'A2', { cap_grade: 'C1' }),
-        { code: 'grade_cap', cap_grade: 'C1', cap_sources: ['sector', 'country'], from_grade: 'A2', to_grade: 'C1' },
+        sectorLine('A', 1, 'B1', 'A3'),
+        countryLine(6, 0, 'A3', 'A3', { cap_grade: 'C1' }),
+        { code: 'grade_cap', cap_grade: 'C1', cap_sources: ['sector', 'country'], from_grade: 'A3', to_grade: 'C1' },
       ]),
     )!
     expect(trace.lines.map((l) => l.key)).toEqual(['risk.trace.sectorNotch', 'risk.trace.countryNoChange', 'risk.trace.capBoth'])

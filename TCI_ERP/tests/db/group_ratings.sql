@@ -141,9 +141,9 @@ declare
   v_state   jsonb;
   v_before  integer;
 begin
-  -- Ratings before the group is rated: s1 A2, s2 C1, alone A1.
+  -- Ratings before the group is rated: s1 A3, s2 C1, alone A1.
   perform pg_temp.act(c_credit);
-  v_s1 := pg_temp.rate(c_s1, '99999999-0000-4000-8000-0000000074d1', 'A2');
+  v_s1 := pg_temp.rate(c_s1, '99999999-0000-4000-8000-0000000074d1', 'A3');
   v_s2 := pg_temp.rate(c_s2, '99999999-0000-4000-8000-0000000074d2', 'C1');
   perform pg_temp.rate(c_alone, '99999999-0000-4000-8000-0000000074d9', 'A1');
 
@@ -173,26 +173,26 @@ begin
   perform pg_temp.refused(format('select tci.set_group_rating(%L, ''B1'', ''x'')', c_s1), '42501',
     'a credit underwriter setting a group rating');
 
-  -- 3. The senior sets B1 on the group (through any member): s1 (A2) is capped
+  -- 3. The senior sets B1 on the group (through any member): s1 (A3) is capped
   --    at once, s2 (C1, already worse) is not, the lone company is untouched.
   perform pg_temp.act(c_senior);
   perform pg_temp.refused(format('select tci.set_group_rating(%L, ''B1'', '' '')', c_s1), 'P0001',
     'a group rating without a reason', 'group_rating_reason_required');
   perform pg_temp.refused(format('select tci.set_group_rating(%L, ''Z9'', ''x'')', c_s1), 'P0001',
     'a grade off the scale', 'rating_grade_invalid');
-  v_state := tci.set_group_rating(c_s1, 'b1', 'Parent leverage 6x; cash pooled upstream');
+  v_state := tci.set_group_rating(c_s1, ' b1 ', 'Parent leverage 6x; cash pooled upstream');
   if v_state -> 'active' ->> 'grade' <> 'B1' or (v_state ->> 'capped_now')::int <> 1
      or (v_state ->> 'parent_id')::uuid <> c_parent or not (v_state ->> 'may_set')::boolean then
     raise exception 'group_ratings: the set group rating reads wrong: %', v_state;
   end if;
   perform pg_temp.owner();
   v_row := pg_temp.current(c_s1);
-  if v_row.id = v_s1 or v_row.rating_grade <> 'B1' or v_row.engine_grade <> 'A2' or v_row.group_rating_id is null
+  if v_row.id = v_s1 or v_row.rating_grade <> 'B1' or v_row.engine_grade <> 'A3' or v_row.group_rating_id is null
      or v_row.confirmed_by <> c_senior or v_row.source <> 'engine' or v_row.statement_id <> '99999999-0000-4000-8000-0000000074d1'
      or tci.grade_band_for_assessment(v_row.id) <> 'B' then
     raise exception 'group_ratings: s1 was not capped at once: %', to_jsonb(v_row);
   end if;
-  if (select rating_grade from tci.credit_assessments where id = v_s1) <> 'A2' then
+  if (select rating_grade from tci.credit_assessments where id = v_s1) <> 'A3' then
     raise exception 'group_ratings: the capped history was rewritten';
   end if;
   if (pg_temp.current(c_s2)).id <> v_s2 or (pg_temp.current(c_alone)).rating_grade <> 'A1' then
@@ -214,7 +214,7 @@ begin
 
   -- 5. Confirming it: the capped grade needs no reason; a better one is refused.
   perform pg_temp.act(c_credit2);
-  perform pg_temp.refused(format('select tci.confirm_rating(%L, ''A2'', ''looks fine'')', v_row.id), 'P0001',
+  perform pg_temp.refused(format('select tci.confirm_rating(%L, ''A3'', ''looks fine'')', v_row.id), 'P0001',
     'a confirmation above the cap', 'rating_above_group_cap');
   perform tci.confirm_rating(v_row.id);
   perform pg_temp.owner();
@@ -224,8 +224,8 @@ begin
 
   -- 6. A proposal above the cap is refused; at or below it goes.
   perform pg_temp.act(c_analyst);
-  perform pg_temp.sc('A2');
-  perform pg_temp.refused(format('select tci.propose_rating(%L, ''A2'', ''strong'')', c_s1), 'P0001',
+  perform pg_temp.sc('A3');
+  perform pg_temp.refused(format('select tci.propose_rating(%L, ''A3'', ''strong'')', c_s1), 'P0001',
     'a manual proposal above the cap', 'rating_above_group_cap');
   perform pg_temp.sc('B2');
   v_state := tci.propose_rating(c_s1, 'B2', 'Sub-scale and dependent on the parent');

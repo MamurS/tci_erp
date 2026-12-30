@@ -79,8 +79,8 @@ class TestNoContextRegression:
         assert response.content + b"\n" == golden(f"credit_limit_{name}.json")
 
     def test_engine_version_is_the_bumped_one(self) -> None:
-        assert engine_version == "0.5.0"
-        assert client.get("/health").json()["engine_version"] == "0.5.0"
+        assert engine_version == "0.6.0"
+        assert client.get("/health").json()["engine_version"] == "0.6.0"
 
 
 class TestRating:
@@ -101,9 +101,9 @@ class TestRating:
         body = client.post("/rating", json=payload(risk_context=risk_context(sector_grade="A")))
         rating = body.json()
         assert rating["base_grade"] == "B1"
-        assert rating["grade"] == "A2"
-        assert rating["grade_label_key"] == "grade.very_good"
-        assert grade_for(rating["effective_score"]).code == "A2"
+        assert rating["grade"] == "A3"
+        assert rating["grade_label_key"] == "grade.strong"
+        assert grade_for(rating["effective_score"]).code == "A3"
 
     def test_sector_d_notches_down(self) -> None:
         body = client.post("/rating", json=payload(risk_context=risk_context(sector_grade="D")))
@@ -118,7 +118,7 @@ class TestRating:
             "code": "grade_cap",
             "cap_grade": "C1",
             "cap_sources": ["country"],
-            "from_grade": "A2",
+            "from_grade": "A3",
             "to_grade": "C1",
         }
 
@@ -135,7 +135,7 @@ class TestRating:
         a = client.post("/rating", json=payload(risk_context=unclassified)).json()
         b = client.post("/rating", json=payload(risk_context=zero)).json()
         assert a["grade"] == "B2"
-        assert b["grade"] == "A2"
+        assert b["grade"] == "A3"
         assert a["risk_adjustments"][0]["country_key"] == "unclassified"
         assert a["risk_adjustments"][0]["country_category"] is None
 
@@ -176,7 +176,7 @@ class TestCreditLimit:
     def test_upgrade_raises_the_limit(self) -> None:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="A"))
-        assert body["grade"] == "A2"
+        assert body["grade"] == "A3"
         assert body["suggested_limit"] > plain["suggested_limit"]
 
     def test_downgrade_lowers_the_limit(self) -> None:

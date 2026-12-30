@@ -1,46 +1,33 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  SCALE_POINTS,
-  colorForPoint,
-  colorForScore,
-  placeScore,
-  scoreChange,
-} from './ratingScale'
+import TABLES from '../../../credit_engine/src/credit_engine/scoring/tables.py?raw'
+import { GRADE_CODES } from './gradeCatalogue'
+import { GRADE_UPPER, colorForGrade, colorForScore, gradeForScore, scaleStretches, scoreChange } from './ratingScale'
 
 describe('ratingScale', () => {
-  it('has ten legend points from 10 to 100', () => {
-    expect(SCALE_POINTS).toEqual([10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
+  it('has the engine’s bounds, D3 without a stretch of its own', () => {
+    const engine = [...TABLES.matchAll(/GradeBandDef\("([A-D][0-9])", "[^"]+", ([0-9.]+)/g)].map((m) => [m[1], Number(m[2])])
+    expect(engine).toHaveLength(10)
+    expect(engine.slice(0, 9)).toEqual(GRADE_UPPER.map(([code, upper]) => [code, upper]))
+    expect(engine[9]).toEqual(['D3', 100])
   })
 
-  it('colours the legend in pairs, green to red', () => {
-    expect(colorForPoint(10)).toBe(colorForPoint(20))
-    expect(colorForPoint(30)).toBe(colorForPoint(40))
-    expect(colorForPoint(90)).toBe(colorForPoint(100))
-    expect(colorForPoint(10)).toBe('#5cb89f')
-    expect(colorForPoint(100)).toBe('#dc7272')
+  it('places a score in its grade, the bound belonging to the better one', () => {
+    expect(gradeForScore(25)).toBe('A1')
+    expect(gradeForScore(25.1)).toBe('A2')
+    expect(gradeForScore(67)).toBe('C2')
+    expect(gradeForScore(85)).toBe('D1')
+    expect(gradeForScore(100)).toBe('D2')
   })
 
-  it('colours a score by the band it falls in', () => {
-    expect(colorForScore(5)).toBe('#5cb89f')
-    expect(colorForScore(72)).toBe(colorForPoint(80))
-    expect(colorForScore(100)).toBe('#dc7272')
+  it('gives every grade a colour of its own and a score that of its grade', () => {
+    expect(new Set(GRADE_CODES.map(colorForGrade)).size).toBe(10)
+    expect(colorForScore(5)).toBe(colorForGrade('A1'))
+    expect(colorForScore(72)).toBe(colorForGrade('C2'))
   })
 
-  it('places a score in the first half of a decade inside that band', () => {
-    // The reference: "Rating 72 (Weak band)".
-    expect(placeScore(72)).toEqual({ kind: 'in', point: 70 })
-    expect(placeScore(70)).toEqual({ kind: 'in', point: 70 })
-    expect(placeScore(54.5)).toEqual({ kind: 'in', point: 50 })
-    expect(placeScore(4)).toEqual({ kind: 'in', point: 10 })
-    expect(placeScore(100)).toEqual({ kind: 'in', point: 100 })
-  })
-
-  it('places a score in the second half between its neighbours', () => {
-    // The reference: "Rating 78 (between Weak (70) and Distressed (80))".
-    expect(placeScore(78)).toEqual({ kind: 'between', lower: 70, upper: 80 })
-    expect(placeScore(75)).toEqual({ kind: 'between', lower: 70, upper: 80 })
-    expect(placeScore(95)).toEqual({ kind: 'between', lower: 90, upper: 100 })
+  it('draws the whole 0–100 bar', () => {
+    expect(scaleStretches().reduce((s, g) => s + g.width, 0)).toBe(100)
   })
 
   it('reads a higher score as a worse rating', () => {

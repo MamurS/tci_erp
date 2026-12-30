@@ -119,7 +119,7 @@ Avtoqarorlar chegarasi (auto decision threshold): bayer bo‘yicha limit so‘ro
 
 ### Reyting {#term-grade}
 
-(grade) Bayer kredit riskining amaldagi bahosi, A1, A2, B1, B2, C1, C2, D shkalasi bo‘yicha. Inson tasdiqlagandan keyin kuchga kiradi.
+(grade) Bayer kredit riskining amaldagi bahosi, A1 (1, istisno darajada) dan D3 (10, bankrot) gacha shkala bo‘yicha. Inson tasdiqlagandan keyin kuchga kiradi.
 
 ### Reyting baholash kartasi {#term-scorecard}
 

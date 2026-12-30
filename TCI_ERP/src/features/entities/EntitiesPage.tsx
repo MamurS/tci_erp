@@ -359,7 +359,7 @@ export function EntitiesPage() {
                     </td>
                     <td>
                       {grade ? (
-                        <GradeBadge grade={grade.grade} score={grade.score} />
+                        <GradeBadge grade={grade.grade} number={grade.number} />
                       ) : (
                         <span className="text-slate-500">{EM_DASH}</span>
                       )}

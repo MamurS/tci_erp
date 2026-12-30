@@ -85,7 +85,7 @@ begin
 end $$;
 grant execute on function pg_temp.refused(text, text, text, text) to authenticated;
 
--- A buyer with a complete card, a recent statement and a B1 rating.
+-- A buyer with a complete card, a recent statement and a rating of B1.
 create function pg_temp.buyer(p_id uuid, p_name text, p_country char, p_industry text) returns void
 language plpgsql as $$
 begin

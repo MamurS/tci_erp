@@ -85,7 +85,7 @@ export function GroupMembersTable({
               </td>
               <td className="num">{m.depth}</td>
               <td>
-                {grade ? <GradeBadge grade={grade.grade} score={grade.score} /> : <span>—</span>}
+                {grade ? <GradeBadge grade={grade.grade} number={grade.number} /> : <span>—</span>}
               </td>
               <td className="num">{exp?.limits ?? 0}</td>
               <td className="num">

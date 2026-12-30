@@ -19,12 +19,12 @@ import { useUiTextFactor } from '../../lib/uiScale'
 import { POSITION_GRADE } from './model'
 import type { ExposurePoint, GradePoint } from './model'
 
-/** The grade scale's solid of a sector grade (A as A1 … D). */
+/** The grade scale's solid of a sector grade (A as A1 … D as D2). */
 const GRADE_SOLID = {
   A: 'var(--color-grade-a1)',
   B: 'var(--color-grade-b1)',
   C: 'var(--color-grade-c1)',
-  D: 'var(--color-grade-d)',
+  D: 'var(--color-grade-d2)',
 } as const
 
 const LINE = 'var(--color-accent-600)'

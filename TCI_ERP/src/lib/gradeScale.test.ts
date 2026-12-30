@@ -4,21 +4,24 @@ import { bandForScore, gradeChange, gradeIntervals, scorePosition, zoneSegments 
 import type { GradeBand } from './gradeScale'
 
 const BANDS: GradeBand[] = [
-  { code: 'A1', label_key: 'grade.excellent', lower: 0, upper: 10, risk_coefficient: 1.5 },
-  { code: 'A2', label_key: 'grade.very_good', lower: 10, upper: 25, risk_coefficient: 1.2 },
-  { code: 'B1', label_key: 'grade.good', lower: 25, upper: 40, risk_coefficient: 1.0 },
-  { code: 'B2', label_key: 'grade.acceptable', lower: 40, upper: 55, risk_coefficient: 0.7 },
-  { code: 'C1', label_key: 'grade.weak', lower: 55, upper: 65, risk_coefficient: 0.4 },
-  { code: 'C2', label_key: 'grade.very_weak', lower: 65, upper: 75, risk_coefficient: 0.15 },
-  { code: 'D', label_key: 'grade.unacceptable', lower: 75, upper: 100, risk_coefficient: 0 },
+  { code: 'A1', label_key: '', lower: 0, upper: 25, risk_coefficient: 1.2 },
+  { code: 'A2', label_key: '', lower: 25, upper: 30, risk_coefficient: 1.2 },
+  { code: 'A3', label_key: '', lower: 30, upper: 38, risk_coefficient: 1 },
+  { code: 'B1', label_key: '', lower: 38, upper: 46, risk_coefficient: 0.85 },
+  { code: 'B2', label_key: '', lower: 46, upper: 55, risk_coefficient: 0.7 },
+  { code: 'C1', label_key: '', lower: 55, upper: 65, risk_coefficient: 0.4 },
+  { code: 'C2', label_key: '', lower: 65, upper: 75, risk_coefficient: 0.15 },
+  { code: 'D1', label_key: '', lower: 75, upper: 85, risk_coefficient: 0 },
+  { code: 'D2', label_key: '', lower: 85, upper: 100, risk_coefficient: 0 },
+  { code: 'D3', label_key: '', lower: 100, upper: 100, risk_coefficient: 0 },
 ]
 
 describe('zoneSegments', () => {
   it('segments cover the full scale without gaps', () => {
     const segments = zoneSegments(BANDS)
     expect(segments.reduce((a, s) => a + s.widthPct, 0)).toBeCloseTo(100)
-    expect(segments[0]).toMatchObject({ leftPct: 0, widthPct: 10 })
-    expect(segments[6]).toMatchObject({ leftPct: 75, widthPct: 25 })
+    expect(segments[0]).toMatchObject({ leftPct: 0, widthPct: 25 })
+    expect(segments[8]).toMatchObject({ leftPct: 85, widthPct: 15 })
     for (let i = 1; i < segments.length; i++) {
       expect(segments[i].leftPct).toBeCloseTo(
         segments[i - 1].leftPct + segments[i - 1].widthPct,
@@ -29,7 +32,7 @@ describe('zoneSegments', () => {
 
 describe('gradeIntervals', () => {
   it('names the scores of every grade, from the served scale only', () => {
-    expect(gradeIntervals(BANDS)).toMatchObject({ A1: '0–10', B1: '25–40', D: '75–100' })
+    expect(gradeIntervals(BANDS)).toMatchObject({ A1: '0–25', B1: '38–46', D2: '85–100', D3: '—' })
     expect(gradeIntervals(undefined)).toEqual({})
   })
 })
@@ -44,10 +47,10 @@ describe('scorePosition', () => {
 
 describe('bandForScore', () => {
   it('upper bound is inclusive, like the engine', () => {
-    expect(bandForScore(BANDS, 10)?.code).toBe('A1')
-    expect(bandForScore(BANDS, 10.1)?.code).toBe('A2')
+    expect(bandForScore(BANDS, 25)?.code).toBe('A1')
+    expect(bandForScore(BANDS, 25.1)?.code).toBe('A2')
     expect(bandForScore(BANDS, 55)?.code).toBe('B2')
-    expect(bandForScore(BANDS, 99)?.code).toBe('D')
+    expect(bandForScore(BANDS, 100)?.code).toBe('D2')
   })
 })
 
