@@ -144,15 +144,17 @@ test('the letters have their own schedule in wrangler.jsonc', () => {
 })
 
 test('the sanctions run is followed to its end, and a failure is a failed run', async () => {
-  const follow = (answers: { running: boolean; lists: Record<string, string> }[]) => {
+  const follow = (answers: ({ running: boolean; lists: Record<string, string> } | null)[], polls = 3) => {
     const asked: string[] = []
     const run = followSanctionsRun(
       async (method) => {
         asked.push(method)
-        return answers[Math.min(asked.length, answers.length) - 1]!
+        const answer = answers[Math.min(asked.length, answers.length) - 1]
+        if (!answer) throw new Error('unreachable')
+        return answer
       },
       async () => {},
-      3,
+      polls,
     )
     return { asked, run }
   }
@@ -161,5 +163,16 @@ test('the sanctions run is followed to its end, and a failure is a failed run', 
   assert.deepEqual(good.asked, ['POST', 'GET', 'GET'])
   await assert.rejects(follow([{ running: false, lists: { un: 'failed' } }]).run, /failed: un/)
   await assert.rejects(follow([{ running: true, lists: {} }, { running: false, lists: {} }]).run, /lost/)
+  // A deploy replaced the container in mid-run (2026-12-30): started again.
+  const again = follow(
+    [{ running: true, lists: { un: 'imported' } }, { running: false, lists: {} }, { running: true, lists: {} }, { running: false, lists: { un: 'unchanged', uk: 'imported' } }],
+    9,
+  )
+  assert.deepEqual((await again.run).lists, { un: 'unchanged', uk: 'imported' })
+  assert.deepEqual(again.asked, ['POST', 'GET', 'POST', 'GET'])
+  // …or gave no answer while it was being replaced.
+  const silent = follow([{ running: true, lists: {} }, null, { running: false, lists: { uk: 'imported' } }], 9)
+  assert.deepEqual((await silent.run).lists, { uk: 'imported' })
+  assert.deepEqual(silent.asked, ['POST', 'GET', 'POST'])
   await assert.rejects(follow([{ running: true, lists: {} }]).run, /still running/)
 })

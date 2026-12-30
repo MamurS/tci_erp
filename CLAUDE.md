@@ -3368,7 +3368,8 @@ per company goes to the least-loaded active credit analyst
 **The service brings the lists** (`app/sanctions.py`), started by the Worker at
 07:43 Tashkent or by «Обновить сейчас» (credit analyst, admin). A run takes
 minutes, so `POST /sanctions/run` only starts it and `GET` tells how it goes;
-the Worker's asking keeps the container awake. It imports with the service key
+the Worker's asking keeps the container awake. A deploy replaces the container in
+mid-run and the run is forgotten: the Worker then starts it again. It imports with the service key
 (`tci.is_service_call()`), under nobody's name (`imported_by` null).
 
 **It never confirms a shrunken list** (`sanctions_shrink_needs_person`): a person
