@@ -164,24 +164,39 @@ export interface SanctionsRun {
   lists: Record<string, string>
 }
 
+/** A container replaced in mid-run (a deploy, a crash) forgets the run. */
+const RUN_RESTARTS = 5
+
 /**
  * Starts the sanctions feed and asks how it goes until it has finished: the
  * work takes minutes, longer than one request may, and the asking keeps the
- * container awake. `ask` performs one request; `wait` pauses between two.
+ * container awake. A run that was lost is started again: the lists already in
+ * answer «unchanged» at once. `ask` performs one request; `wait` pauses.
  */
 export async function followSanctionsRun(
   ask: (method: 'POST' | 'GET') => Promise<SanctionsRun>,
   wait: () => Promise<void>,
   maxPolls = 80,
 ): Promise<SanctionsRun> {
+  const lost = (s: SanctionsRun) => !s.running && Object.keys(s.lists).length === 0
   let state = await ask('POST')
-  for (let i = 0; state.running && i < maxPolls; i++) {
+  let restarts = 0
+  for (let i = 0; (state.running || lost(state)) && i < maxPolls; i++) {
     await wait()
-    state = await ask('GET')
+    try {
+      if (lost(state)) {
+        if (restarts === RUN_RESTARTS) break
+        restarts++
+        state = await ask('POST')
+      } else state = await ask('GET')
+    } catch (error) {
+      // No answer while the container is being replaced: a run to start again.
+      if (restarts === RUN_RESTARTS) throw error
+      state = { running: false, lists: {} }
+    }
   }
   if (state.running) throw new Error('sanctions feed: still running')
   const failed = Object.entries(state.lists).filter(([, outcome]) => outcome === 'failed').map(([list]) => list)
-  // An empty answer: the container restarted and lost the run.
   if (failed.length || Object.keys(state.lists).length === 0) {
     throw new Error(`sanctions feed: ${failed.length ? `failed: ${failed.join(', ')}` : 'the run was lost'}`)
   }

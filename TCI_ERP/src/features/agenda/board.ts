@@ -24,6 +24,7 @@
  * calendar), by company, or by family.
  */
 
+import { put } from '../../lib/urlParams'
 import { deadlinePassesAt, displayTaskType, isOverdue } from './catalogue'
 import { FAMILIES, TASK_FAMILY } from './families'
 import type { Family } from './families'
@@ -323,15 +324,11 @@ export function readFilter(params: URLSearchParams): BoardFilter {
   }
 }
 
-export function writeFilter(params: URLSearchParams, filter: BoardFilter): URLSearchParams {
-  const next = new URLSearchParams(params)
-  if (filter.family) next.set('family', filter.family)
-  else next.delete('family')
-  if (filter.mine) next.set('mine', '1')
-  else next.delete('mine')
-  if (filter.snoozed) next.set('snoozed', '1')
-  else next.delete('snoozed')
-  return next
+/** Into the parameters given, the others untouched. */
+export function writeFilter(params: URLSearchParams, filter: BoardFilter): void {
+  put(params, 'family', filter.family)
+  put(params, 'mine', filter.mine ? '1' : null)
+  put(params, 'snoozed', filter.snoozed ? '1' : null)
 }
 
 /** Is the task addressed to me by name (not merely to a role I hold)? */

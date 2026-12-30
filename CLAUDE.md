@@ -1649,7 +1649,11 @@ itself.
   owner 2026-12-30), as at Allianz Trade: «B2 · 4.6» everywhere, the number under
   every grade of the rating form and how the average comes about; stored ratings,
   scorecards, caps and tariff assumptions converted; the score, the recommended
-  limit and who decides do not change. See **Rating scale rules** below
+  limit and who decides do not change. See **Rating scale rules** below.
+  **Canonical: 0155 applied 2026-12-30 AT MERGE** after a dry run with a forced
+  rollback (ledger text md5-identical to the file; functions, policies, triggers,
+  grants and the view identical to a local replay; smoke with role impersonation
+  and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3364,7 +3368,8 @@ per company goes to the least-loaded active credit analyst
 **The service brings the lists** (`app/sanctions.py`), started by the Worker at
 07:43 Tashkent or by «Обновить сейчас» (credit analyst, admin). A run takes
 minutes, so `POST /sanctions/run` only starts it and `GET` tells how it goes;
-the Worker's asking keeps the container awake. It imports with the service key
+the Worker's asking keeps the container awake. A deploy replaces the container in
+mid-run and the run is forgotten: the Worker then starts it again. It imports with the service key
 (`tci.is_service_call()`), under nobody's name (`imported_by` null).
 
 **It never confirms a shrunken list** (`sanctions_shrink_needs_person`): a person

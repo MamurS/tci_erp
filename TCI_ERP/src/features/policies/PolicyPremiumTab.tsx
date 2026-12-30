@@ -32,6 +32,7 @@ import {
   actionsCol,
   labelCol,
 } from '../../components/ui'
+import { edited } from '../../lib/urlParams'
 import { EM_DASH, formatAmount, formatDate, formatRate } from '../../lib/format'
 import { hasRole } from '../../lib/roles'
 import { useAuth } from '../../auth/AuthContext'
@@ -98,8 +99,7 @@ export function PolicyPremiumTab({ policyId }: { policyId: string }) {
   const linkedIds = parseIdList(params.get('instalments'))
   const shown = narrowToIds(instalments ?? [], linkedIds)
   useDeepLinkFocus(shown.filtered ? INSTALMENTS_ANCHOR_ID : null, { highlight: false })
-  const showAll = new URLSearchParams(params)
-  showAll.delete('instalments')
+  const showAll = edited(params.toString(), (p) => p.delete('instalments'))
 
   if (isLoading) return <Spinner label={t('common.loading')} />
   if (!premium) return <EmptyState title={t('premium.none')} />

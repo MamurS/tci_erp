@@ -833,7 +833,10 @@ switching views nor picking a grouping moves the switch.
 
 * **Chips**, not dropdowns: All, Assigned to me, then one per task family
   present, with live counts; the dashed «Отложенные» chip at the far right.
-  State lives in the URL (`?family=&mine=1&snoozed=1`).
+  State lives in the URL (`?family=&mine=1&snoozed=1`). Any screen changes
+  one parameter through `useUrlParams` (`src/lib/urlParams.ts`), which starts from
+  the address bar: the router's `prev` is the last render's, and of two quick
+  presses the second would undo the first (`urlParams.test.ts` refuses it).
 * **Groups**: one white card each, rows separated by hairlines; the header
   is a dot in the group's colour (red Overdue, amber Today, grey otherwise —
   every group has one), the name (red for Overdue), item and task counts, and the UZS sum (amounts without a rate are left out and said so).

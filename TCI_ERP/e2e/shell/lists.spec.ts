@@ -84,6 +84,25 @@ async function open(browser: Browser, size: { width: number; height: number }, r
   return { page, sent, done }
 }
 
+test('two filters pressed at once both hold', async ({ browser }) => {
+  const { page, done } = await open(browser, WIDTHS[0], 'commercial')
+  /** Pressed one after another before the screen is drawn again. */
+  const press = (...names: RegExp[]) =>
+    page.evaluate((patterns) => {
+      const all = [...document.querySelectorAll<HTMLElement>('main button')]
+      for (const p of patterns) all.find((b) => new RegExp(p).test(b.textContent ?? ''))!.click()
+    }, names.map((n) => n.source))
+  await page.goto('/agenda?view=list')
+  await expect(page.getByRole('toolbar', { name: 'Фильтры' }).or(page.locator('[data-tour="agenda-chips"]')).first()).toBeVisible()
+  const family = page.locator('[data-tour="agenda-chips"] button').nth(2)
+  const label = (await family.textContent())!.replace(/\d+$/, '')
+  await press(/^Мне|^Мои|^Назначен/, new RegExp(`^${label}`))
+  await expect.poll(() => new URL(page.url()).searchParams.get('family')).toBeTruthy()
+  const now = new URL(page.url()).searchParams
+  expect([now.get('mine'), now.get('view')]).toEqual(['1', 'list'])
+  await done()
+})
+
 test('a condition is a chip that comes off by itself; the list as it stands is kept as a view', async ({ browser }) => {
   const { page, done } = await open(browser, WIDTHS[0], 'commercial')
   await page.goto('/policies?view=registry')

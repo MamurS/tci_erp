@@ -7,7 +7,7 @@
 
 import { Ban, FileText, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -27,6 +27,7 @@ import {
   Textarea,
   ActionsMenu,
 } from '../../components/ui'
+import { put, useUrlParams } from '../../lib/urlParams'
 import { refusalOr } from '../../lib/optimistic'
 import { offerToday as tashkentToday } from '../offers/machine'
 import type { MenuAction } from '../../components/ui'
@@ -146,7 +147,7 @@ function PolicyBody({
   onEndorse: () => void
 }) {
   const { t } = useTranslation()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const requested = params.get('tab')
   const active = TAB_KEYS.find((key) => key === requested) ?? 'terms'
 
@@ -165,12 +166,7 @@ function PolicyBody({
         <Tabs
           tabs={tabs}
           active={active}
-          onChange={(id) => {
-            const next = new URLSearchParams(params)
-            if (id !== 'terms') next.set('tab', id)
-            else next.delete('tab')
-            setParams(next, { replace: true })
-          }}
+          onChange={(id) => editParams((p) => put(p, 'tab', id === 'terms' ? null : id))}
         />
       </div>
 

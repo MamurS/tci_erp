@@ -16,10 +16,11 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { UserRoundPlus } from 'lucide-react'
 
+import { useUrlParams } from '../../lib/urlParams'
 import { useAuth } from '../../auth/AuthContext'
 import {
   ActionsMenu,
@@ -125,7 +126,7 @@ export function AgendaPage() {
   const navigate = useNavigate()
   const { session } = useAuth()
   const me = session?.user.id ?? null
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const filter = readFilter(params)
   const [{ view, grouping }, remember] = useRemembered(me)
 
@@ -270,7 +271,11 @@ export function AgendaPage() {
     }
   }
 
-  const setFilter = (next: BoardFilter) => setParams(writeFilter(params, next), { replace: true })
+  const setFilter = (change: (now: BoardFilter) => Partial<BoardFilter>) =>
+    editParams((p) => {
+      const now = readFilter(p)
+      writeFilter(p, { ...now, ...change(now) })
+    })
   const setView = (next: View) => remember({ view: next })
 
   // Keyboard: J/K move, Enter goes to the task screen, O opens the object,
@@ -445,13 +450,13 @@ export function AgendaPage() {
     >
       <Chip
         active={!filter.family && !filter.mine}
-        onClick={() => setFilter({ ...filter, family: null, mine: false })}
+        onClick={() => setFilter(() => ({ family: null, mine: false }))}
         label={t('common.all')}
         count={scope.length}
       />
       <Chip
         active={filter.mine}
-        onClick={() => setFilter({ ...filter, mine: !filter.mine })}
+        onClick={() => setFilter((now) => ({ mine: !now.mine }))}
         label={t('agenda.chips.mine')}
         count={filter.snoozed ? mineScope.length : mineCount}
       />
@@ -460,7 +465,7 @@ export function AgendaPage() {
         <Chip
           key={family}
           active={filter.family === family}
-          onClick={() => setFilter({ ...filter, family: filter.family === family ? null : family })}
+          onClick={() => setFilter((now) => ({ family: now.family === family ? null : family }))}
           label={t(`agenda.families.${family}`)}
           count={families.find((x) => x.family === family)?.count ?? 0}
         />
@@ -470,7 +475,7 @@ export function AgendaPage() {
         <Chip
           dashed
           active={filter.snoozed}
-          onClick={() => setFilter({ ...filter, snoozed: !filter.snoozed })}
+          onClick={() => setFilter((now) => ({ snoozed: !now.snoozed }))}
           label={t('agenda.chips.snoozed')}
           count={snoozed.length}
         />

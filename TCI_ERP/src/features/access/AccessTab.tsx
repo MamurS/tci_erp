@@ -2,7 +2,7 @@
  * downloaded what. People first — one press narrows the log to a person. */
 
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 import {
   Badge,
@@ -16,6 +16,7 @@ import {
   SkeletonRows,
   Table,
 } from '../../components/ui'
+import { put, useUrlParams } from '../../lib/urlParams'
 import { accessPath } from '../../lib/access'
 import type { AccessAction } from '../../lib/access'
 import { EM_DASH, formatAmount, formatDate, formatMoment } from '../../lib/format'
@@ -36,7 +37,7 @@ const ACTION_TONE: Record<AccessAction, 'neutral' | 'accent' | 'warn'> = {
 export function AccessTab() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const asked = Number(params.get('days'))
   const filter = {
     days: PERIODS.includes(asked) ? asked : 30,
@@ -44,14 +45,7 @@ export function AccessTab() {
     company: params.get('company'),
     filesOnly: params.get('files') === '1',
   }
-  // From the address itself: `prev` is the last render's, and a second filter
-  // pressed before the next render would undo the first.
-  const set = (key: string, value: string | null) => {
-    const next = new URLSearchParams(window.location.search)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    setParams(next, { replace: true })
-  }
+  const set = (key: string, value: string | null) => editParams((p) => put(p, key, value))
   const people = useAccessPeople(filter.days)
   const rows = useAccessRows(filter)
   const shown = rows.data?.pages.flat() ?? []

@@ -10,9 +10,10 @@
 
 import { UserCog } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
+import { put, useUrlParams } from '../../lib/urlParams'
 import { useAuth } from '../../auth/AuthContext'
 import {
   Button,
@@ -49,7 +50,7 @@ export function SectorListView() {
   const locale = i18n.resolvedLanguage ?? 'en'
   const lang = uiLang(locale)
   const { roles } = useAuth()
-  const [params, setParams] = useSearchParams()
+  const [params, editParams] = useUrlParams()
   const filter = parseSectorFilter(params.get('filter'))
   const { query } = usePageSearch('sectors')
   const { data, isLoading } = useSectorGrades()
@@ -79,16 +80,7 @@ export function SectorListView() {
   )
   const graded = all.some((r) => r.grade !== null)
 
-  const setFilter = (next: SectorFilter) =>
-    setParams(
-      (prev) => {
-        const p = new URLSearchParams(prev)
-        if (next === 'all') p.delete('filter')
-        else p.set('filter', next)
-        return p
-      },
-      { replace: true },
-    )
+  const setFilter = (next: SectorFilter) => editParams((p) => put(p, 'filter', next === 'all' ? null : next))
 
   const columns = [COL.fill, '6rem', COL.date, COL.person, COL.count, COL.count, '12rem', '12rem', ...(admin ? ['11rem'] : [])]
   const head = (
