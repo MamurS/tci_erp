@@ -91,7 +91,7 @@ begin
   values (p_id, p_id, 'annual', extract(year from current_date - 120)::int, current_date - 120, 'UZS', '99999999-0000-4000-8000-0000000091a1');
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by)
-  values (p_id, p_id, 30, '4', 50000000, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000091a1');
+  values (p_id, p_id, 30, 'B1', 50000000, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000091a1');
   perform set_config('tci.internal_call', '', true);
 end $$;
 

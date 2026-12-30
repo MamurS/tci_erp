@@ -104,7 +104,7 @@ export interface ProposalState {
 /** A grade as typed or picked, null when it is not on the scale — as
  * tci.rating_grade_normalised reads it (0155). */
 export function normaliseGrade(input: string): string | null {
-  const grade = input.trim()
+  const grade = input.trim().toUpperCase()
   return isGradeCode(grade) ? grade : null
 }
 

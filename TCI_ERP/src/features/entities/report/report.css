@@ -21,7 +21,7 @@
   --rpt-rule: var(--color-slate-100);
   --rpt-pos: var(--color-pos-500);
   --rpt-neg: var(--color-neg-500);
-  --rpt-amber: var(--color-grade-6-ink);
+  --rpt-amber: var(--color-grade-c1-ink);
   --font-display: var(--font-document);
   font-family: var(--font-report);
   font-size: calc(11.5 * var(--e));
@@ -581,7 +581,7 @@
   margin-top: calc(12 * var(--e));
   padding: calc(9 * var(--e)) calc(14 * var(--e));
   border-radius: calc(10 * var(--e));
-  background: var(--color-grade-9-tint);
+  background: var(--color-grade-d2-tint);
 }
 .rpt-freshness strong {
   color: var(--rpt-neg);

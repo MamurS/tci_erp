@@ -136,7 +136,7 @@ export function TokensPage() {
             ))}
           </div>
           <div className="max-w-xl">
-            <GradeScale score={47} grade="5" bands={undefined} />
+            <GradeScale score={47} grade="B2" bands={undefined} />
           </div>
         </Card>
 

@@ -27,8 +27,8 @@ DEFAULT_ADJUSTMENTS: dict[str, Any] = {
     },
     "country": {
         **{str(c): {"notch": 0, "cap_grade": None} for c in range(6)},
-        "6": {"notch": 0, "cap_grade": "6"},
-        "7": {"notch": 0, "cap_grade": "6"},
+        "6": {"notch": 0, "cap_grade": "C1"},
+        "7": {"notch": 0, "cap_grade": "C1"},
         "unclassified": {"notch": 0, "cap_grade": None},
     },
 }
@@ -87,8 +87,8 @@ class TestRating:
     def test_neutral_context_keeps_the_grade(self) -> None:
         plain = client.post("/rating", json=payload()).json()
         body = client.post("/rating", json=payload(risk_context=risk_context())).json()
-        assert body["grade"] == plain["grade"] == "4"
-        assert body["base_grade"] == "4"
+        assert body["grade"] == plain["grade"] == "B1"
+        assert body["base_grade"] == "B1"
         assert body["score"] == plain["score"]
         assert body["effective_score"] == plain["score"]
         assert [line["code"] for line in body["risk_adjustments"]] == [
@@ -100,26 +100,26 @@ class TestRating:
     def test_sector_a_notches_up(self) -> None:
         body = client.post("/rating", json=payload(risk_context=risk_context(sector_grade="A")))
         rating = body.json()
-        assert rating["base_grade"] == "4"
-        assert rating["grade"] == "3"
+        assert rating["base_grade"] == "B1"
+        assert rating["grade"] == "A3"
         assert rating["grade_label_key"] == "grade.strong"
-        assert grade_for(rating["effective_score"]).code == "3"
+        assert grade_for(rating["effective_score"]).code == "A3"
 
     def test_sector_d_notches_down(self) -> None:
         body = client.post("/rating", json=payload(risk_context=risk_context(sector_grade="D")))
-        assert body.json()["grade"] == "6"
+        assert body.json()["grade"] == "C1"
 
     def test_country_7_caps_at_c1(self) -> None:
         body = client.post(
             "/rating", json=payload(risk_context=risk_context(sector_grade="A", country_category=7))
         ).json()
-        assert body["grade"] == "6"
+        assert body["grade"] == "C1"
         assert body["risk_adjustments"][-1] == {
             "code": "grade_cap",
-            "cap_grade": "6",
+            "cap_grade": "C1",
             "cap_sources": ["country"],
-            "from_grade": "3",
-            "to_grade": "6",
+            "from_grade": "A3",
+            "to_grade": "C1",
         }
 
     def test_unclassified_is_its_own_row(self) -> None:
@@ -134,8 +134,8 @@ class TestRating:
         zero = risk_context(sector_grade=None, country_category=0, adjustments=table)
         a = client.post("/rating", json=payload(risk_context=unclassified)).json()
         b = client.post("/rating", json=payload(risk_context=zero)).json()
-        assert a["grade"] == "5"
-        assert b["grade"] == "3"
+        assert a["grade"] == "B2"
+        assert b["grade"] == "A3"
         assert a["risk_adjustments"][0]["country_key"] == "unclassified"
         assert a["risk_adjustments"][0]["country_category"] is None
 
@@ -171,24 +171,24 @@ class TestCreditLimit:
         plain = self.limit(None)
         body = self.limit(risk_context())
         assert body["suggested_limit"] == plain["suggested_limit"]
-        assert body["base_grade"] == body["grade"] == "4"
+        assert body["base_grade"] == body["grade"] == "B1"
 
     def test_upgrade_raises_the_limit(self) -> None:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="A"))
-        assert body["grade"] == "3"
+        assert body["grade"] == "A3"
         assert body["suggested_limit"] > plain["suggested_limit"]
 
     def test_downgrade_lowers_the_limit(self) -> None:
         plain = self.limit(None)
         body = self.limit(risk_context(sector_grade="C"))
-        assert body["grade"] == "5"
+        assert body["grade"] == "B2"
         assert body["suggested_limit"] < plain["suggested_limit"]
 
     def test_cap_drives_the_limit(self) -> None:
         body = self.limit(risk_context(country_category=6))
-        assert body["grade"] == "6"
-        assert grade_for(body["effective_score"]).code == "6"
+        assert body["grade"] == "C1"
+        assert grade_for(body["effective_score"]).code == "C1"
         assert body["suggested_limit"] < self.limit(None)["suggested_limit"]
 
     def test_limit_matches_the_rating_endpoint(self) -> None:

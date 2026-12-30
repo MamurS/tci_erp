@@ -42,7 +42,7 @@ import {
   formatSignedPercent,
 } from '../../../lib/format'
 import { gradeCodes, isGradeCode } from '../../../lib/gradeCatalogue'
-import { gradeIntervals } from '../../../lib/gradeScale'
+import { gradeNumber, gradePlace, numberRange, numberText } from '../../../lib/gradeScore'
 import type { GradeBand } from '../../../lib/gradeScale'
 import { refusalOr } from '../../../lib/optimistic'
 import { levelName } from '../../limits/levelName'
@@ -141,6 +141,8 @@ export function RatingStudio({
   const names = (people: { name: string | null }[]) => people.map((p) => p.name ?? EM_DASH).join(', ')
   const codes = gradeCodes(bands)
   const nameOf = (code: string) => (isGradeCode(code) ? `${code} — ${t(`rating.grades.${code}.name`)}` : code)
+  /** On hover, and for a screen reader: with the numbers the grade covers. */
+  const hintOf = (code: string) => `${nameOf(code)}, ${numberRange(code)}`
   const sum = weightSum(pillars)
   const gradedCount = pillars.filter((p) => p.grade !== null).length
 
@@ -277,11 +279,16 @@ export function RatingStudio({
           <section className="flex flex-col gap-3">
             <div className="flex items-center gap-4">
               <span
-                className={`flex size-16 shrink-0 items-center justify-center rounded-2xl font-display text-headline font-bold ring-1 ring-inset ${final ? gradeBadgeTone(final) : 'bg-slate-50 text-slate-500 ring-slate-200'}`}
+                className={`flex size-16 shrink-0 flex-col items-center justify-center rounded-2xl font-display text-headline leading-none font-bold ring-1 ring-inset ${final ? gradeBadgeTone(final) : 'bg-slate-50 text-slate-500 ring-slate-200'}`}
                 aria-live="polite"
                 data-testid="final-grade"
               >
                 {final || EM_DASH}
+                {final && weighted && (
+                  <span className="mt-1 text-small leading-none font-semibold tabular-nums" data-testid="final-number">
+                    {numberText(gradeNumber(final, null, weighted.value) ?? gradePlace(final))}
+                  </span>
+                )}
               </span>
               <div className="min-w-0">
                 <p className="text-small text-slate-500">{t('rating.scorecard.finalGrade')}</p>
@@ -298,7 +305,7 @@ export function RatingStudio({
               <span className="flex items-center gap-2">
                 {t('rating.scorecard.weighted')}
                 {weighted ? (
-                  <GradeBadge grade={weighted.grade} />
+                  <GradeBadge grade={weighted.grade} number={gradeNumber(weighted.grade, null, weighted.value)} />
                 ) : (
                   EM_DASH
                 )}
@@ -325,8 +332,7 @@ export function RatingStudio({
                   label={t('rating.scorecard.finalGrade')}
                   marked={weighted.grade}
                   markedLabel={t('rating.scorecard.weighted')}
-                  nameOf={nameOf}
-                  intervals={bands?.length ? gradeIntervals(bands) : undefined}
+                  nameOf={hintOf}
                 />
               </div>
             </FieldGroup>
@@ -449,7 +455,7 @@ function PillarCard({
           label={`${name} — ${t('rating.scorecard.grade')}`}
           marked={suggested}
           markedLabel={t('rating.studio.byEngine')}
-          nameOf={nameOf}
+          nameOf={(code) => `${nameOf(code)}, ${numberRange(code)}`}
         />
         {/* As tall with the weight in it as without: a press moves nothing. */}
         <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-caption text-slate-600">

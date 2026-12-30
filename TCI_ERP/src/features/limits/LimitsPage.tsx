@@ -499,5 +499,5 @@ function AuthorityCell({ row }: { row: QueueRow | undefined }) {
 
 function GradeCell({ rating }: { rating: LatestRating | undefined }) {
   if (!rating) return <span className="text-slate-500">{EM_DASH}</span>
-  return <GradeBadge grade={rating.grade} score={rating.score} />
+  return <GradeBadge grade={rating.grade} number={rating.number} />
 }

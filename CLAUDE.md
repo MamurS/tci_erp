@@ -244,7 +244,7 @@ Use these exact uz terms everywhere (UI, reports, narratives, validation). The a
 | aggregate first loss, short form (uz) | — | **agregat franshiza** (full: «Birinchi zarar bo‘yicha agregat franshiza») — owner-approved 2026-11-02 |
 | maximum liability | **Максимальный лимит ответственности** — owner-approved 2026-11-02 | — |
 | waiting period | **Период ожидания** — owner-approved 2026-11-02 | — |
-| rating scale 1–10 (0155) | Исключительный, Очень сильный, Сильный, Хороший, Средний, Наблюдение, Слабый, Проблемный, Предбанкротный, Банкрот — awaiting the owner's approval | Istisno darajada, Juda kuchli, Kuchli, Yaxshi, O‘rtacha, Kuzatuvda, Zaif, Muammoli, Bankrotlik arafasida, Bankrot — awaiting the owner's approval |
+| the ten grades A1 … D3 (0155) | Исключительный, Очень сильный, Сильный, Хороший, Средний, Наблюдение, Слабый, Проблемный, Предбанкротный, Банкрот — awaiting the owner's approval | Istisno darajada, Juda kuchli, Kuchli, Yaxshi, O‘rtacha, Kuzatuvda, Zaif, Muammoli, Bankrotlik arafasida, Bankrot — awaiting the owner's approval |
 | rating scorecard (0079) | — | **Reyting baholash kartasi** — owner-approved 2026-11-02 |
 | credit analysis mode combined / separate (0069) | — | **birgalikdagi** / **alohida** — owner-approved 2026-11-02 |
 | authority routing direct / sequential (0071) | — | **to‘g‘ridan-to‘g‘ri** / **ketma-ket** — owner-approved 2026-11-02 |
@@ -1643,13 +1643,13 @@ itself.
   impersonation and a forced rollback). The feed login is blocked for good, not
   deleted: 23 screenings and an event name it
 - [x] The score beside every buyer's grade, and each grade's interval in the rating
-  form (migration 0154, owner 2026-12-29). See **Score beside a grade** below.
+  form (migration 0154, owner 2026-12-29); replaced by the number of 0155.
   `src/lib/gradeScore.test.ts`. **Canonical: 0154 applied 2026-12-29 AT MERGE** (as 0153)
-- [x] Buyers rated 1–10 as at Allianz Trade instead of A1–D (migration 0155,
-  credit_engine 0.6.0, owner 2026-12-30): stored ratings, scorecards, caps and
-  tariff assumptions converted; the score, the recommended limit and who decides
-  do not change; the rating form shows how the average comes about. See **Rating
-  scale 1–10 rules** below
+- [x] Ten grades A1–D3 with a number 1–10 (migration 0155, credit_engine 0.6.0,
+  owner 2026-12-30), as at Allianz Trade: «B2 · 4.6» everywhere, the number under
+  every grade of the rating form and how the average comes about; stored ratings,
+  scorecards, caps and tariff assumptions converted; the score, the recommended
+  limit and who decides do not change. See **Rating scale rules** below
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -2871,7 +2871,7 @@ decisions; `/limits?view=ratings` leads there.
 **`rating_grade` is the grade IN FORCE.** The engine's grade is frozen in
 `engine_grade` by a BEFORE INSERT trigger; `tci.confirm_rating(assessment,
 grade?, comment?)` stamps the one confirmation (who, when, why) and may set
-another grade of the scale (1 … 10) only with a comment. Every
+another grade of the scale (A1 … D3) only with a comment. Every
 reader of `rating_grade` — the band of a decision, the queue, ADT, the
 report — therefore follows the confirmation without being rewritten.
 Unconfirmed, the engine's grade is in force, as before 0069. Only the
@@ -2972,7 +2972,7 @@ transaction-local `tci.rating_scorecard` once and refuses a proposal without
 one (`rating_scorecard_required`). `scorecard.ts` mirrors the lists and the
 rules (contract-tested against the 0079 text).
 
-**The weighted grade is arithmetic on the scale position** (1 … 10,
+**The weighted grade is arithmetic on the scale position** (A1 = 1 … D3 = 10,
 `tci.rating_scale_codes()`, 0155), a half rounding to the WORSE grade. The overall
 grade is the proposal's grade; its reason is `consistent_with_subgrades`
 exactly when it equals the weighted grade, an `up` reason only when better, a
@@ -3004,8 +3004,7 @@ grade stays in `engine_grade`. On UPDATE (the one confirmation) it refuses a
 grade better than the cap. `propose_rating` and `apply_rating_proposal`
 refuse the same up front; `confirm_rating` now defaults to the grade in force
 (the capped one), which needs no reason. "Worse" is one function,
-`tci.grade_worse` = the one further down the scale 1 … 10 (0155; '10' sorts
-before '2' as text, so never compare grades as strings),
+`tci.grade_worse` = the larger in byte order (A1 < A2 < A3 < B1 < … < D3),
 mirrored by `groups/groupRating.ts gradeWorse` (contract-tested).
 
 **Setting writes rows; history is not rewritten.** `set_group_rating(member,
@@ -3282,7 +3281,7 @@ credit decisions, not to commercial adjustments. An auto decision is refused
 `risk_context` (`engineRiskContext` in `src/features/risk/rules.ts`): the
 sector grade, the country category (silent as above) and the admin's notches
 and caps from `risk_adjustment_settings`. credit_engine 0.2.0 notches along
-1…9 (clamped; letters until 0.6.0), applies the worst cap (categories 6–7 cap at 6), moves the
+A1…D2 (clamped), applies the worst cap (categories 6–7 cap at C1), moves the
 score into the adjusted band so the limit follows the grade, and writes each
 step as a trace line; without a context the output is byte-identical.
 
@@ -3380,28 +3379,25 @@ rule, and a list that shrank or did not load for three days opens
 `app/sanctions_lists.py` are held to `tests/golden/sanctions_lists.json`; change
 both and run `UPDATE_GOLDEN=1 npx vitest run src/features/sanctions/lists`.
 
-### Score beside a grade (migration 0154)
+### Rating scale rules (migration 0155, credit_engine 0.6.0)
 
-**The score shown belongs to the grade in force** (`lib/gradeScore.ts scoreOf`,
-`v_current_ratings.grade_score`): the one placed in its interval after country
-and sector, else the financials'. A grade a person set or a group cap has none —
-never the engine's beside it. A row that carries only a grade uses `BuyerGrade`.
-Intervals come from the served scale, never written in the screens.
+**Ten grades, each with a number, as at Allianz Trade (Euler Hermes)**: A1 = 1
+exceptional, A2, A3, B1, B2 = 5 average, C1, C2 = 7 weak, D1 = 8 distressed, D2 = 9
+near bankruptcy, D3 = 10 bankrupt. By score to 25 / 30 / 38 / 46 / 55 / 65 / 75 / 85 /
+100. The engine gives D2 by itself; D3 is what has HAPPENED and only a person
+records it (checked on `engine_grade`), until a registry of bankruptcies is
+connected. Before 0155: A1 = A1–A2, A2 = A3, D = D1–D2; old migrations and the
+event log keep the old letters.
 
-### Rating scale 1–10 rules (migration 0155, credit_engine 0.6.0)
+**The number is the database's** (`credit_assessments.grade_number`, trigger
+`set_grade_number`, `tci.grade_number`; mirrored and tested in
+`lib/gradeScore.ts`): the average of the pillars where the grade is the one it
+gives; for a calculated grade the score's place inside its interval; otherwise the
+whole number. A half belongs to the worse grade: A1 1.0–1.4, A2 1.5–2.4 … D3
+9.5–10. It informs: no decision, authority or limit reads it.
 
-**The ten grades of Allianz Trade (Euler Hermes)**: 1 exceptional … 7 weak, 8
-distressed, 9 near bankruptcy, 10 bankrupt. By score to 25 / 30 / 38 / 46 / 55 /
-65 / 75 / 85 / 100; 10 has no score — a person records what has happened, the
-engine never answers it (checked on `engine_grade`). Old letters: A1 = 1–2, A2 = 3,
-B1 = 4, B2 = 5, C1 = 6, C2 = 7, D = 8–9; old migrations and the event log keep them.
-
-**Authority stays by band** (`tci.grade_band_of`, mirrored by `bandForGrade`): the
-enum A / B / C / D is stored, the screens say 1–3 / 4–5 / 6–7 / 8–10. Sectors
-(A–D), Allianz Trade's countries and rating agencies are other scales.
-
-**A grade is text, compared by its place** (`GRADE_CODES`, `rating_scale_codes`):
-as a string «10» comes before «2». One drawing of the scale, `lib/ratingScale.ts`.
+**The band is the letter**: authority by A / B / C / D is unchanged. Sector grades,
+Allianz Trade's countries and rating agencies are other scales.
 
 ### Task hand-over rules (migration 0092)
 

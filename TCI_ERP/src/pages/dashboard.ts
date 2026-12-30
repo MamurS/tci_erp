@@ -14,7 +14,7 @@ export function dayPart(now: Date): DayPart {
   return 'evening'
 }
 
-/** The grade scale, best first (credit_engine's 1 … 10). */
+/** The grade scale, best first (credit_engine's A1 … D3). */
 export const MIX_GRADES = GRADE_CODES
 
 /** How many rated companies sit in each grade of the scale — every grade

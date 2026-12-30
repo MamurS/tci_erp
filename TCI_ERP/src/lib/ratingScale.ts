@@ -1,6 +1,6 @@
 /**
  * The rating scale as it is drawn: the ten grades of Allianz Trade's scale
- * (1 exceptional … 10 bankrupt) over the 0–100 score, lower is better. The
+ * (A1 exceptional … D3 bankrupt) over the 0–100 score, lower is better. The
  * bounds mirror credit_engine's GRADE_BANDS (contract-tested in
  * ratingScale.test.ts) so a report can be drawn while the service sleeps.
  *
@@ -10,18 +10,18 @@
 import { GRADE_CODES } from './gradeCatalogue'
 import type { GradeCode } from './gradeCatalogue'
 
-/** The worst score of each grade a calculation can give. 10 is a company that
+/** The worst score of each grade a calculation can give. D3 is a company that
  * has failed — a fact, reached by no score. */
 export const GRADE_UPPER: readonly (readonly [GradeCode, number])[] = [
-  ['1', 25],
-  ['2', 30],
-  ['3', 38],
-  ['4', 46],
-  ['5', 55],
-  ['6', 65],
-  ['7', 75],
-  ['8', 85],
-  ['9', 100],
+  ['A1', 25],
+  ['A2', 30],
+  ['A3', 38],
+  ['B1', 46],
+  ['B2', 55],
+  ['C1', 65],
+  ['C2', 75],
+  ['D1', 85],
+  ['D2', 100],
 ]
 
 /** Soft steps of the grade hues, one per grade. */
@@ -36,7 +36,7 @@ export function colorForGrade(code: GradeCode): string {
 
 /** The grade a score falls in (upper bound inclusive, as in the engine). */
 export function gradeForScore(score: number): GradeCode {
-  return GRADE_UPPER.find(([, upper]) => score <= upper)?.[0] ?? '9'
+  return GRADE_UPPER.find(([, upper]) => score <= upper)?.[0] ?? 'D2'
 }
 
 /** Colour of an arbitrary 0–100 score: that of the grade it falls in. */

@@ -39,7 +39,7 @@ insert into tci.financial_statements (id, entity_id, statement_kind, fiscal_year
 values ('99999999-0000-4000-8000-000000012011', '99999999-0000-4000-8000-0000000120e1', 'annual', 2025, '2025-12-31', 'UZS', '99999999-0000-4000-8000-0000000120a1');
 insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
   inputs_snapshot, calculation_trace, engine_version, created_by)
-values ('99999999-0000-4000-8000-0000000120e1', '99999999-0000-4000-8000-000000012011', 10, '1', 1, 'UZS', '{}', '{}', 't',
+values ('99999999-0000-4000-8000-0000000120e1', '99999999-0000-4000-8000-000000012011', 10, 'A1', 1, 'UZS', '{}', '{}', 't',
         '99999999-0000-4000-8000-0000000120a1');
 insert into tci.insurance_requests (id, entity_id, request_number, status, product_structure, currency_code, insured_percentage,
   premium_rate_pct, minimum_premium, nql_amount, discretionary_limit, max_payment_terms_days, estimated_annual_turnover, created_by)
@@ -82,7 +82,7 @@ declare
 begin
   -- ------------------------------------------------ the assumptions are admin's
   select tariff_assumptions into a from tci.workflow_settings where id;
-  a := a || '{"default_pct": {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 50, "9": 50, "10": 50, "unrated": 2, "small": 2},
+  a := a || '{"default_pct": {"A1": 1, "A2": 1, "A3": 1, "B1": 1, "B2": 1, "C1": 1, "C2": 1, "D1": 50, "D2": 50, "D3": 50, "unrated": 2, "small": 2},
               "usage_pct": 50, "recovery_pct": 0, "safety_pct": 0, "expense_pct": 30, "acquisition_pct": 10,
               "reinsurance_pct": 0, "profit_pct": 10, "minimum_rate_pct": 0, "credibility_years": 1}'::jsonb;
   perform pg_temp.act('a1');
@@ -90,7 +90,7 @@ begin
   perform pg_temp.act('a5');
   perform pg_temp.refused(format('select tci.set_tariff_assumptions(%L)', a || '{"profit_pct": 41}'), 'P0001',
     'tariff_assumptions_invalid', 'loadings of 81 per cent');
-  perform pg_temp.refused(format('select tci.set_tariff_assumptions(%L)', jsonb_set(a, '{default_pct,6}', '0.5')), 'P0001',
+  perform pg_temp.refused(format('select tci.set_tariff_assumptions(%L)', jsonb_set(a, '{default_pct,C1}', '0.5')), 'P0001',
     'tariff_assumptions_invalid', 'a worse grade defaulting less');
   perform pg_temp.refused(format('select tci.set_tariff_assumptions(%L)', a - 'usage_pct'), 'P0001',
     'tariff_assumptions_invalid', 'a missing assumption');

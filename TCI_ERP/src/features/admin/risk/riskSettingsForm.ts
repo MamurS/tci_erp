@@ -31,9 +31,9 @@ export const RISK_BOUNDS = {
   concentrationWarnPct: { min: 1, max: 100 },
 } as const satisfies Record<string, Bounds>
 
-/** The grades a line may cap a rating at (none = no cap): never 10, which is a
+/** The grades a line may cap a rating at (none = no cap): never D3, which is a
  * company that has failed. */
-export const CAP_GRADES = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
+export const CAP_GRADES = ['A1', 'A2', 'A3', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2'] as const
 export const COVER_STATES = ['available', 'restricted'] as const
 
 /** Whole number within the bounds. */

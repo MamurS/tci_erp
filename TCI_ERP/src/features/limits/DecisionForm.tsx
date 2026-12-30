@@ -53,7 +53,7 @@ import { validationKind } from './validation'
 import type { NeedsValidation } from './validation'
 import { useSubmitLimitForValidation } from './validationApi'
 import { SendForValidationModal } from './ValidationDialogs'
-import { gradeText, scoreOf } from '../../lib/gradeScore'
+import { gradeText, numberOf } from '../../lib/gradeScore'
 
 type Outcome = 'approved' | 'partial' | 'declined'
 
@@ -295,7 +295,7 @@ export function DecisionForm({
             <span className="text-slate-600">{t('limits.fields.basedOnAssessment')}</span>
             {chosenAssessment ? (
               <>
-                <GradeBadge grade={chosenAssessment.rating_grade} score={scoreOf(chosenAssessment)} />
+                <GradeBadge grade={chosenAssessment.rating_grade} number={numberOf(chosenAssessment)} />
                 <span className="num text-slate-600">{formatDate(chosenAssessment.created_at, locale)}</span>
                 <span className="text-slate-600">
                   {t('report.calculatedLimit')}:{' '}
@@ -330,7 +330,7 @@ export function DecisionForm({
                 <option value="">{t('common.notSelected')}</option>
                 {(assessments.data ?? []).map((a) => (
                   <option key={a.id} value={a.id}>
-                    {formatDate(a.created_at, locale)} · {gradeText(a.rating_grade, scoreOf(a))} ·{' '}
+                    {formatDate(a.created_at, locale)} · {gradeText(a.rating_grade, numberOf(a))} ·{' '}
                     {a.suggested_limit === null
                       ? t('rating.proposals.manual')
                       : `${formatAmount(Number(a.suggested_limit), locale)} ${a.limit_currency ?? ''}`}

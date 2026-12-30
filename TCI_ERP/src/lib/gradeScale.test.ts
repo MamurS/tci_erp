@@ -4,16 +4,16 @@ import { bandForScore, gradeChange, gradeIntervals, scorePosition, zoneSegments 
 import type { GradeBand } from './gradeScale'
 
 const BANDS: GradeBand[] = [
-  { code: '1', label_key: '', lower: 0, upper: 25, risk_coefficient: 1.2 },
-  { code: '2', label_key: '', lower: 25, upper: 30, risk_coefficient: 1.2 },
-  { code: '3', label_key: '', lower: 30, upper: 38, risk_coefficient: 1 },
-  { code: '4', label_key: '', lower: 38, upper: 46, risk_coefficient: 0.85 },
-  { code: '5', label_key: '', lower: 46, upper: 55, risk_coefficient: 0.7 },
-  { code: '6', label_key: '', lower: 55, upper: 65, risk_coefficient: 0.4 },
-  { code: '7', label_key: '', lower: 65, upper: 75, risk_coefficient: 0.15 },
-  { code: '8', label_key: '', lower: 75, upper: 85, risk_coefficient: 0 },
-  { code: '9', label_key: '', lower: 85, upper: 100, risk_coefficient: 0 },
-  { code: '10', label_key: '', lower: 100, upper: 100, risk_coefficient: 0 },
+  { code: 'A1', label_key: '', lower: 0, upper: 25, risk_coefficient: 1.2 },
+  { code: 'A2', label_key: '', lower: 25, upper: 30, risk_coefficient: 1.2 },
+  { code: 'A3', label_key: '', lower: 30, upper: 38, risk_coefficient: 1 },
+  { code: 'B1', label_key: '', lower: 38, upper: 46, risk_coefficient: 0.85 },
+  { code: 'B2', label_key: '', lower: 46, upper: 55, risk_coefficient: 0.7 },
+  { code: 'C1', label_key: '', lower: 55, upper: 65, risk_coefficient: 0.4 },
+  { code: 'C2', label_key: '', lower: 65, upper: 75, risk_coefficient: 0.15 },
+  { code: 'D1', label_key: '', lower: 75, upper: 85, risk_coefficient: 0 },
+  { code: 'D2', label_key: '', lower: 85, upper: 100, risk_coefficient: 0 },
+  { code: 'D3', label_key: '', lower: 100, upper: 100, risk_coefficient: 0 },
 ]
 
 describe('zoneSegments', () => {
@@ -32,7 +32,7 @@ describe('zoneSegments', () => {
 
 describe('gradeIntervals', () => {
   it('names the scores of every grade, from the served scale only', () => {
-    expect(gradeIntervals(BANDS)).toMatchObject({ 1: '0–25', 4: '38–46', 9: '85–100', 10: '—' })
+    expect(gradeIntervals(BANDS)).toMatchObject({ A1: '0–25', B1: '38–46', D2: '85–100', D3: '—' })
     expect(gradeIntervals(undefined)).toEqual({})
   })
 })
@@ -47,10 +47,10 @@ describe('scorePosition', () => {
 
 describe('bandForScore', () => {
   it('upper bound is inclusive, like the engine', () => {
-    expect(bandForScore(BANDS, 25)?.code).toBe('1')
-    expect(bandForScore(BANDS, 25.1)?.code).toBe('2')
-    expect(bandForScore(BANDS, 55)?.code).toBe('5')
-    expect(bandForScore(BANDS, 100)?.code).toBe('9')
+    expect(bandForScore(BANDS, 25)?.code).toBe('A1')
+    expect(bandForScore(BANDS, 25.1)?.code).toBe('A2')
+    expect(bandForScore(BANDS, 55)?.code).toBe('B2')
+    expect(bandForScore(BANDS, 100)?.code).toBe('D2')
   })
 })
 
@@ -58,8 +58,8 @@ describe('gradeChange', () => {
   it('lower score is an improvement', () => {
     const change = gradeChange(
       BANDS,
-      { score: 42, grade: '5' },
-      { score: 52, grade: '5' },
+      { score: 42, grade: 'B2' },
+      { score: 52, grade: 'B2' },
     )
     expect(change).toMatchObject({ scoreDelta: -10, gradeSteps: 0, improved: true })
   })
@@ -67,15 +67,15 @@ describe('gradeChange', () => {
   it('grade steps count band moves', () => {
     const change = gradeChange(
       BANDS,
-      { score: 60, grade: '6' },
-      { score: 42, grade: '5' },
+      { score: 60, grade: 'C1' },
+      { score: 42, grade: 'B2' },
     )
     expect(change).toMatchObject({ gradeSteps: 1, improved: false })
   })
 
   it('null when nothing changed', () => {
     expect(
-      gradeChange(BANDS, { score: 42, grade: '5' }, { score: 42, grade: '5' }),
+      gradeChange(BANDS, { score: 42, grade: 'B2' }, { score: 42, grade: 'B2' }),
     ).toBeNull()
   })
 })

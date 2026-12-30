@@ -35,7 +35,7 @@ function limit(over: Partial<CreditPortfolioRow>): CreditPortfolioRow {
     valid_until: null,
     days_to_review: null,
     decision_band: 'B',
-    current_grade: '4',
+    current_grade: 'B1',
     current_band: 'B',
     rated_at: '2026-01-01',
     ...over,

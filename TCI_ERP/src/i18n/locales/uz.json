@@ -888,7 +888,7 @@
     },
     "notAssessed": "Baholash hali hisoblanmagan",
     "vsPrevious": "oldingi reytingga nisbatan",
-    "legendTitle": "Reyting shkalasi: 1 — eng yaxshisi, 10 — bankrot",
+    "legendTitle": "Reyting shkalasi: A1 (1) — eng yaxshisi, D3 (10) — bankrot",
     "needStatementsTitle": "Reyting hisoblash uchun hisobot yo‘q",
     "notAssessedHint": "Yuqorida hisobotni tanlang va «Hisoblash» tugmasini bosing.",
     "noStrengths": "Kuchli tomonlar aniqlanmadi",
@@ -1055,52 +1055,52 @@
     },
     "grades": {
       "pick": "Reytingni tanlang — bu yerda u bayer haqida nima deyishi ko‘rinadi.",
-      "1": {
+      "A1": {
         "name": "Istisno darajada",
         "risk": "yo‘qotish qaltisligi deyarli yo‘q",
         "description": "Moliyaviy holati istisno darajada kuchli yirik kompaniya; og‘ir iqtisodiy pasayishga ham bardosh beradi."
       },
-      "2": {
+      "A2": {
         "name": "Juda kuchli",
         "risk": "yo‘qotish qaltisligi minimal",
         "description": "Moliyaviy holati juda kuchli, to‘lov obro‘si ishonchli; har qanday odatiy sharoitda to‘laydi."
       },
-      "3": {
+      "A3": {
         "name": "Kuchli",
         "risk": "yo‘qotish qaltisligi past",
         "description": "Moliyaviy holati kuchli va ishbilarmonlik sikli davomida barqaror; jiddiy salbiy ma’lumotlar yo‘q."
       },
-      "4": {
+      "B1": {
         "name": "Yaxshi",
         "risk": "qaltislik o‘rtachadan past",
         "description": "Moliyaviy holati barqaror, to‘lash qobiliyati yaxshi; pasayishga kuchli kompaniyalardan biroz sezgirroq."
       },
-      "5": {
+      "B2": {
         "name": "O‘rtacha",
         "risk": "yo‘qotish qaltisligi o‘rtacha",
         "description": "Joriy sharoitlarda to‘lash qobiliyati yetarli; soha yoki iqtisodiyotdagi noqulay o‘zgarishlar uni zaiflashtiradi."
       },
-      "6": {
+      "C1": {
         "name": "Kuzatuvda",
         "risk": "qaltislik o‘rtachadan yuqori",
         "description": "Natijalari yoki moliyaviy moslashuvchanligi me’yordan past; to‘lovlar ishlarning barqarorligiga bog‘liq, bayerni kuzatib borish kerak."
       },
-      "7": {
+      "C2": {
         "name": "Zaif",
         "risk": "yo‘qotish qaltisligi oshgan",
         "description": "Moliyaviy qiyinchiliklarning dastlabki belgilari, shaffoflik yetarli emasligi yoki salbiy ma’lumotlar; to‘lash qobiliyati zaif."
       },
-      "8": {
+      "D1": {
         "name": "Muammoli",
         "risk": "yo‘qotish qaltisligi yuqori",
         "description": "Kompaniya og‘ir ahvolda: vaziyat yaxshilanmasa, to‘lovlar to‘xtashi yoki bankrotlik ehtimoli katta."
       },
-      "9": {
+      "D2": {
         "name": "Bankrotlik arafasida",
         "risk": "yo‘qotish qaltisligi juda yuqori, qoplama berilmaydi",
         "description": "Og‘ir moliyaviy muammolar; yaqin vaqtda defolt yoki bankrotlik kutilmoqda."
       },
-      "10": {
+      "D3": {
         "name": "Bankrot",
         "risk": "yo‘qotish allaqachon yuz bergan",
         "description": "Defolt, tugatish yoki bankrotlik yuz bergan. Fakt bo‘yicha qo‘yiladi, hisob-kitob bilan berilmaydi."
@@ -1144,7 +1144,7 @@
       "weightSum": "Baholangan bloklar vaznlari yig‘indisi: {{sum}} %",
       "rebalance": "Standart vaznlarni taqsimlash",
       "weighted": "O‘rtacha tortilgan reyting",
-      "averageHint": "Blok reytingi × uning vazni, so‘ng yig‘indi. Yarim qiymat yomonroq reyting tomonga yaxlitlanadi.",
+      "averageHint": "Blok reytingining raqami × uning vazni, so‘ng yig‘indi. Yarim qiymat yomonroq reytingga tegishli.",
       "finalGrade": "Yakuniy reyting",
       "finalGradeHint": "O‘rtacha tortilgan reyting yoki uning tuzatilgani",
       "overallReason": "Yakuniy reyting sababi",
@@ -1282,7 +1282,8 @@
         "claims": "Da’volar",
         "revocations": "Limit bekor qilingan holatlar"
       },
-      "chooseReason": "Sababni tanlang"
+      "chooseReason": "Sababni tanlang",
+      "scoreRange": "ball {{range}}"
     },
     "reductions": {
       "loss": "Zarar",
@@ -2206,10 +2207,10 @@
     "missingRates_other": "{{count}} valyuta uchun UZS kursi yo‘q",
     "pairHeader": "So‘ralgan → tasdiqlangan",
     "bands": {
-      "A": "1–3",
-      "B": "4–5",
-      "C": "6–7",
-      "D": "8–10",
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
       "unrated": "reytingsiz"
     },
     "fromSubmission": "Sug‘urta arizasi",
@@ -3029,7 +3030,7 @@
         "revenue_fell": "Tushum kamaydi",
         "pays_later": "Kechroq to‘laydi",
         "statements_old": "Eski hisobot",
-        "rated_d": "8–10 reytingi",
+        "rated_d": "D reytingi",
         "downgraded": "Reyting pasaydi",
         "sanctions_match": "Sanksiya mosligi",
         "group_trouble": "Guruhda muammo",
@@ -3164,7 +3165,6 @@
     },
     "hero": {
       "grade": "Reyting",
-      "score": "ball {{score}}",
       "toRating": "Reytingni ochish",
       "notRated": "Hali reyting yo‘q",
       "exposure": "Amaldagi limitlar",
@@ -8030,7 +8030,7 @@
       "magenta": "Ma’lumotlar — toifalar"
     },
     "grades": {
-      "title": "Reyting shkalasi 1 → 10",
+      "title": "Reyting shkalasi A1 → D3",
       "hint": "Mahsulotning asosiy rangi: belgilarda tus va to‘q matn, chiziqlar va grafiklarda to‘yingan rang.",
       "pairs": "tusdagi matn {{tint}} : 1 · oqdagi rang {{solid}} : 1"
     },

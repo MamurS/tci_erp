@@ -52,10 +52,10 @@ class TestMetrics:
         assert metrics.interval(0, 0) == (0.0, 1.0)
 
     def test_inversions_need_more_than_chance(self) -> None:
-        few = metrics.by_grade(["1"] * 10 + ["4"] * 10, [True] + [False] * 19)
+        few = metrics.by_grade(["A1"] * 10 + ["B1"] * 10, [True] + [False] * 19)
         assert metrics.inversions(few) == []
-        many = metrics.by_grade(["1"] * 500 + ["4"] * 500, [True] * 100 + [False] * 900)
-        assert metrics.inversions(many) == [("1", "4")]
+        many = metrics.by_grade(["A1"] * 500 + ["B1"] * 500, [True] * 100 + [False] * 900)
+        assert metrics.inversions(many) == [("A1", "B1")]
 
 
 class TestOwnCorpus:
@@ -95,7 +95,7 @@ class TestScale:
             )  # fmt: skip
 
         company = CompanyFinancials(age_years=25, periods=[period(2024, 1), period(2025, 1.2)])
-        assert assess(company).rating.grade == "1"
+        assert assess(company).rating.grade == "A1"
 
     def test_no_table_ends_on_its_best_score_for_explosive_growth(self) -> None:
         for table in (tables.REVENUE_DYNAMIC, tables.TOTAL_ASSETS_DYNAMIC):

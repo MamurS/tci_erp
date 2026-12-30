@@ -149,13 +149,13 @@ begin
 
   -- 1. Who may propose: whoever rates; sales and admin do not.
   perform pg_temp.act(c_sales);
-  perform pg_temp.sc('4');
-  perform pg_temp.refused(format('select tci.propose_rating(%L, ''4'', ''x'')', c_man), '42501',
+  perform pg_temp.sc('B1');
+  perform pg_temp.refused(format('select tci.propose_rating(%L, ''B1'', ''x'')', c_man), '42501',
     'sales proposing a rating', 'rating_propose_not_allowed');
   perform pg_temp.refused(format('select tci.rating_proposal_state(%L)', c_man), '42501', 'sales reading proposals');
   perform pg_temp.act(c_admin);
-  perform pg_temp.sc('4');
-  perform pg_temp.refused(format('select tci.propose_rating(%L, ''4'', ''x'')', c_man), '42501',
+  perform pg_temp.sc('B1');
+  perform pg_temp.refused(format('select tci.propose_rating(%L, ''B1'', ''x'')', c_man), '42501',
     'admin proposing a rating', 'rating_propose_not_allowed');
 
   -- A manual rating never goes in directly, not even with the right shape
@@ -163,22 +163,22 @@ begin
   perform pg_temp.owner();
   perform pg_temp.refused(format(
     'insert into tci.credit_assessments (entity_id, rating_grade, inputs_snapshot, calculation_trace, engine_version,
-       source, manual_reason, confirmed_by, confirmed_at) values (%L, ''1'', ''{}'', ''{}'', ''m'', ''manual'', ''x'', %L, now())',
+       source, manual_reason, confirmed_by, confirmed_at) values (%L, ''A1'', ''{}'', ''{}'', ''m'', ''manual'', ''x'', %L, now())',
     c_man, c_a2), '42501', 'a manual rating inserted directly', 'rating_manual_direct');
   perform pg_temp.act(c_a1);
   perform pg_temp.refused(format(
-    'insert into tci.rating_proposals (entity_id, proposed_grade, reason, proposed_by) values (%L, ''1'', ''x'', %L)',
+    'insert into tci.rating_proposals (entity_id, proposed_grade, reason, proposed_by) values (%L, ''A1'', ''x'', %L)',
     c_man, c_a1), '42501', 'a proposal inserted directly');
 
   -- 2. Manual grade to a colleague: whoever rates, so analysts only (0122).
   perform pg_temp.refused(format('select tci.propose_rating(%L, ''E5'', ''x'')', c_man), 'P0001',
     'a grade off the scale', 'rating_grade_invalid');
-  perform pg_temp.sc('4');
-  perform pg_temp.refused(format('select tci.propose_rating(%L, ''4'', ''  '')', c_man), 'P0001',
+  perform pg_temp.sc('B1');
+  perform pg_temp.refused(format('select tci.propose_rating(%L, ''B1'', ''  '')', c_man), 'P0001',
     'a proposal without a reason', 'rating_proposal_reason_required');
-  perform pg_temp.sc('4');
-  v_state := tci.propose_rating(c_man, ' 4 ', 'No statements: a state-owned distributor, rated by hand');
-  if v_state -> 'pending' ->> 'grade' <> '4' or v_state -> 'pending' ->> 'route' <> 'colleague'
+  perform pg_temp.sc('B1');
+  v_state := tci.propose_rating(c_man, ' b1 ', 'No statements: a state-owned distributor, rated by hand');
+  if v_state -> 'pending' ->> 'grade' <> 'B1' or v_state -> 'pending' ->> 'route' <> 'colleague'
      or not (v_state -> 'pending' ->> 'manual')::boolean or (v_state -> 'pending' ->> 'can_answer')::boolean
      or (v_state ->> 'can_propose')::boolean then
     raise exception 'rating_proposals: the pending manual proposal reads wrong: %', v_state;
@@ -189,8 +189,8 @@ begin
      or exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x where (x ->> 'user_id')::uuid = c_cr) then
     raise exception 'rating_proposals: the colleagues of a proposal are wrong: %', v_state -> 'pending' -> 'answerers';
   end if;
-  perform pg_temp.sc('5');
-  perform pg_temp.refused(format('select tci.propose_rating(%L, ''5'', ''again'')', c_man), 'P0001',
+  perform pg_temp.sc('B2');
+  perform pg_temp.refused(format('select tci.propose_rating(%L, ''B2'', ''again'')', c_man), 'P0001',
     'a second pending proposal', 'rating_proposal_pending');
   perform pg_temp.refused(format('select tci.resolve_rating_proposal(%L, ''approve'')', v_step), '42501',
     'the proposer answering their own proposal', 'rating_not_eligible');
@@ -202,17 +202,17 @@ begin
   end if;
 
   perform pg_temp.act(c_a2);
-  perform pg_temp.refused(format('select tci.resolve_rating_proposal(%L, ''approve_modified'', ''5'')', v_step), 'P0001',
+  perform pg_temp.refused(format('select tci.resolve_rating_proposal(%L, ''approve_modified'', ''B2'')', v_step), 'P0001',
     'approve-modified without a reason', 'validation_comment_required');
-  perform pg_temp.refused(format('select tci.resolve_rating_proposal(%L, ''approve_modified'', ''4'', ''same'')', v_step), 'P0001',
+  perform pg_temp.refused(format('select tci.resolve_rating_proposal(%L, ''approve_modified'', ''B1'', ''same'')', v_step), 'P0001',
     'approve-modified with the proposed grade', 'rating_modified_same');
-  v_state := tci.resolve_rating_proposal(v_step, 'approve_modified', '5', 'Sector risk: one notch lower');
+  v_state := tci.resolve_rating_proposal(v_step, 'approve_modified', 'B2', 'Sector risk: one notch lower');
   if v_state -> 'pending' <> 'null'::jsonb or v_state -> 'history' -> 0 ->> 'status' <> 'modified' then
     raise exception 'rating_proposals: the approved manual proposal reads wrong: %', v_state;
   end if;
   perform pg_temp.owner();
   select * into v_row from tci.credit_assessments where entity_id = c_man order by created_at desc limit 1;
-  if v_row.source <> 'manual' or v_row.rating_grade <> '5' or v_row.engine_grade is not null
+  if v_row.source <> 'manual' or v_row.rating_grade <> 'B2' or v_row.engine_grade is not null
      or v_row.created_by <> c_a1 or v_row.confirmed_by <> c_a2 or v_row.suggested_limit is not null
      or v_row.rating_score is not null or v_row.manual_reason is null
      or tci.grade_band_for_assessment(v_row.id) <> 'B' then
@@ -239,10 +239,10 @@ begin
   insert into tci.user_roles (user_id, role) values (c_cr, 'credit_analyst');
   update tci.workflow_settings set role_grouping = 'credit' where id;
   perform pg_temp.act(c_cr);
-  v_eng := pg_temp.rate('3');
+  v_eng := pg_temp.rate('A3');
   perform pg_temp.act(c_a1);
-  perform pg_temp.sc('4');
-  v_state := tci.propose_rating(c_eng, '4', 'The group''s debt sits with the parent', v_eng, null, true);
+  perform pg_temp.sc('B1');
+  v_state := tci.propose_rating(c_eng, 'B1', 'The group''s debt sits with the parent', v_eng, null, true);
   v_step := (v_state -> 'pending' ->> 'step_id')::uuid;
   if v_state -> 'pending' ->> 'route' <> 'level' or (v_state -> 'pending' ->> 'rank')::int <> 1 then
     raise exception 'rating_proposals: the escalation did not go to rank 1: %', v_state;
@@ -293,7 +293,7 @@ begin
   end if;
   perform pg_temp.owner();
   select * into v_row from tci.credit_assessments where id = v_eng;
-  if v_row.rating_grade <> '4' or v_row.engine_grade <> '3' or v_row.confirmed_by <> c_m1
+  if v_row.rating_grade <> 'B1' or v_row.engine_grade <> 'A3' or v_row.confirmed_by <> c_m1
      or v_row.confirmation_comment is null then
     raise exception 'rating_proposals: the committee''s grade did not come into force: %', to_jsonb(v_row);
   end if;
@@ -303,10 +303,10 @@ begin
 
   -- 4. Return, withdraw.
   perform pg_temp.act(c_cr);
-  v_eng := pg_temp.rate('5');
+  v_eng := pg_temp.rate('B2');
   perform pg_temp.act(c_a1);
-  perform pg_temp.sc('5');
-  v_state := tci.propose_rating(c_eng, '5', 'Recommended grade, please confirm', v_eng);
+  perform pg_temp.sc('B2');
+  v_state := tci.propose_rating(c_eng, 'B2', 'Recommended grade, please confirm', v_eng);
   v_step := (v_state -> 'pending' ->> 'step_id')::uuid;
   if exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x where (x ->> 'user_id')::uuid = c_cr) then
     raise exception 'rating_proposals: whoever calculated the rating may answer its proposal';
@@ -321,8 +321,8 @@ begin
     raise exception 'rating_proposals: the return reads wrong: %', v_state;
   end if;
   perform pg_temp.act(c_a1);
-  perform pg_temp.sc('5');
-  v_state := tci.propose_rating(c_eng, '5', 'With the auditor''s letter', v_eng);
+  perform pg_temp.sc('B2');
+  v_state := tci.propose_rating(c_eng, 'B2', 'With the auditor''s letter', v_eng);
   v_step := (v_state -> 'pending' ->> 'step_id')::uuid;
   v_state := tci.withdraw_rating_proposal(v_step);
   if v_state -> 'pending' <> 'null'::jsonb or v_state -> 'history' -> 0 ->> 'status' <> 'withdrawn' then
@@ -338,8 +338,8 @@ begin
   perform pg_temp.act(c_admin);
   perform tci.set_credit_analysis_mode('separate');
   perform pg_temp.act(c_a1);
-  perform pg_temp.sc('5');
-  v_state := tci.propose_rating(c_eng, '5', 'Recommended grade, please confirm', v_eng);
+  perform pg_temp.sc('B2');
+  v_state := tci.propose_rating(c_eng, 'B2', 'Recommended grade, please confirm', v_eng);
   v_step := (v_state -> 'pending' ->> 'step_id')::uuid;
   if exists (select 1 from jsonb_array_elements(v_state -> 'pending' -> 'answerers') x
               where (x ->> 'user_id')::uuid in (c_r1, c_m1, c_m2, c_m3)) then

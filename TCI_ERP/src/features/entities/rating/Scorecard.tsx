@@ -11,10 +11,11 @@ import { useTranslation } from 'react-i18next'
 
 import { GradeBadge } from '../../../components/ui'
 import { EM_DASH, formatRatio } from '../../../lib/format'
+import { gradeNumber, gradePlace, gradeText } from '../../../lib/gradeScore'
 import { contributions } from './scorecard'
 import type { PillarInput, StoredScorecard } from './scorecard'
 
-/** How the average comes about: «1,00 + 1,80 + 1,25 + 0,60 = 4,65 → 5». Each
+/** How the average comes about: «1,00 + 1,80 + 1,25 + 0,60 = 4,65 → B2 · 4.7». Each
  * part names its pillar on hover. */
 export function AverageLine({
   pillars,
@@ -33,7 +34,7 @@ export function AverageLine({
       {contributions(pillars).map((c, i) => (
         <span key={c.pillar}>
           {i > 0 && ' + '}
-          <span title={`${t(`rating.scorecard.pillars.${c.pillar}.name`)}: ${c.grade} × ${c.weight} %`}>
+          <span title={`${t(`rating.scorecard.pillars.${c.pillar}.name`)}: ${gradePlace(c.grade)} (${c.grade}) × ${c.weight} %`}>
             {formatRatio(c.value, locale)}
           </span>
         </span>
@@ -41,7 +42,7 @@ export function AverageLine({
       {' = '}
       <span className="font-semibold text-slate-800">{formatRatio(value, locale)}</span>
       {' → '}
-      <span className="font-semibold text-slate-800">{grade}</span>
+      <span className="font-semibold text-slate-800">{gradeText(grade, gradeNumber(grade, null, value))}</span>
     </p>
   )
 }

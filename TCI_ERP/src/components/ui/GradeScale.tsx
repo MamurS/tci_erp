@@ -11,6 +11,7 @@ import { formatAmount } from '../../lib/format'
 import { scorePosition } from '../../lib/gradeScale'
 import type { GradeBand, GradeChange } from '../../lib/gradeScale'
 import { isGradeCode } from '../../lib/gradeCatalogue'
+import { gradeNumber } from '../../lib/gradeScore'
 import { scaleStretches } from '../../lib/ratingScale'
 import { GradeBadge } from './GradeBadge'
 import { Badge } from './primitives'
@@ -38,7 +39,7 @@ export function GradeScale({ score, grade, bands, change, size = 'full' }: Grade
         >
           {formatAmount(score, locale, 0)}
         </span>
-        <GradeBadge grade={grade} size={compact ? 'sm' : 'md'} />
+        <GradeBadge grade={grade} number={gradeNumber(grade, score)} size={compact ? 'sm' : 'md'} />
         <span className={`text-slate-500 ${compact ? 'text-caption' : 'text-body'}`}>{bandText}</span>
         {change && (
           <Badge tone={change.improved ? 'pos' : 'neg'} size={compact ? 'sm' : 'md'}>

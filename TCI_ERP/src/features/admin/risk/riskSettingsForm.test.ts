@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import M155 from '../../../../supabase/migrations/0155_rating_scale_1_to_10.sql?raw'
+import M155 from '../../../../supabase/migrations/0155_rating_scale_of_ten.sql?raw'
 import M85 from '../../../../supabase/migrations/0085_sector_country_risk.sql?raw'
 import M91 from '../../../../supabase/migrations/0091_sanctions_screening.sql?raw'
 import { DEFAULT_ADJUSTMENTS } from '../../risk/rules'
@@ -62,7 +62,7 @@ describe('adjustmentProblems', () => {
     expect(adjustmentProblems({ ...base, notch: 7 })).toEqual(['notch'])
     expect(adjustmentProblems({ ...base, notch: -6 })).toEqual([])
     expect(adjustmentProblems({ ...base, notch: 1.5 })).toEqual(['notch'])
-    expect(adjustmentProblems({ ...base, cap_grade: '10' })).toEqual(['cap_grade'])
+    expect(adjustmentProblems({ ...base, cap_grade: 'D3' })).toEqual(['cap_grade'])
     expect(adjustmentProblems({ ...base, cap_grade: null })).toEqual([])
     expect(adjustmentProblems({ ...base, cover: 'none' as RiskAdjustment['cover'] })).toEqual(['cover'])
     expect(adjustmentProblems({ ...base, rank_floor: 6 })).toEqual(['rank_floor'])

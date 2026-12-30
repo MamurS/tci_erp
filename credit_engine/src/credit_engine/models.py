@@ -132,7 +132,7 @@ def _grade_codes() -> tuple[str, ...]:
     from credit_engine.scoring.tables import GRADE_BANDS, WORST_CALCULATED
 
     codes = tuple(band.code for band in GRADE_BANDS)
-    # "10" is a failed company, a fact a person records - never a cap.
+    # "D3" is a failed company, a fact a person records - never a cap.
     return codes[: codes.index(WORST_CALCULATED) + 1]
 
 

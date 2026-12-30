@@ -10,7 +10,7 @@ const year = (o: Partial<DossierYear>): DossierYear => ({
 })
 const facts = (o: Partial<DossierFacts>): DossierFacts => ({
   years: [], latestPeriodEnd: '2025-12-31', audited: true, freeZone: false, ownersKnown: false, sectorGrade: null,
-  sectorOutlook: null, limitOutdated: false, grades: ['4'], openOverdues: [], resolvedOverdues: 0, debt: { overLimits: 0, usedPct: null },
+  sectorOutlook: null, limitOutdated: false, grades: ['B1'], openOverdues: [], resolvedOverdues: 0, debt: { overLimits: 0, usedPct: null },
   openClaims: 0, closedClaims: 0, revocations: 0, requested: null, recommended: null, today: '2026-12-23', ...o,
 })
 const keys = (o: Partial<DossierFacts>) => dossierPoints(facts(o)).map((p) => `${p.side}:${p.key}`)
@@ -52,8 +52,8 @@ describe('dossierPoints', () => {
     expect(keys({ latestPeriodEnd: null })).toContain('against:noStatements')
   })
   it('grade moves and the recommended limit (equal is within)', () => {
-    expect(keys({ grades: ['6', '5'] })).toContain('against:downgraded')
-    expect(keys({ grades: ['3', '5'] })).toContain('for:upgraded')
+    expect(keys({ grades: ['C1', 'B2'] })).toContain('against:downgraded')
+    expect(keys({ grades: ['A3', 'B2'] })).toContain('for:upgraded')
     expect(keys({ grades: [] })).toContain('against:unrated')
     expect(keys({ requested: 100, recommended: 100 })).toContain('for:withinRecommended')
     expect(keys({ requested: 101, recommended: 100 })).toContain('against:aboveRecommended')

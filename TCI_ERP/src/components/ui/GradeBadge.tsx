@@ -1,6 +1,6 @@
 /**
  * A rating grade in the signature colour of the grade scale (Prompt 30):
- * the grade's tint with its ink — A1 teal … D red — the same on every screen,
+ * the grade's tint with its ink — A1 teal … D3 crimson — the same on every screen,
  * in the Agenda, on cards and in tables. An unknown grade is neutral.
  */
 
@@ -14,18 +14,18 @@ import { gradeBadgeTone } from './gradeTone'
 
 export function GradeBadge({
   grade,
-  score,
+  number,
   size,
   title,
   children,
 }: {
   grade: string | null | undefined
-  /** The score that belongs to this grade, written after it («4 (42)»). */
-  score?: number | null
+  /** The grade's number with its tenth, written after it («B2 · 4.6»). */
+  number?: number | null
   /** By default the size of the slot it sits in, as <Badge>. */
   size?: BadgeSize
   title?: string
-  /** The label, when it says more than the grade and its score. */
+  /** The label, when it says more than the grade and its number. */
   children?: ReactNode
 }) {
   const slot = useContext(BadgeSizeContext)
@@ -38,7 +38,7 @@ export function GradeBadge({
       title={title}
       className={badgeClassName(resolved, gradeBadgeTone(grade))}
     >
-      {children ?? gradeText(grade, score)}
+      {children ?? gradeText(grade, number)}
     </span>
   )
 }

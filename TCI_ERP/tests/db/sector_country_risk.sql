@@ -7,7 +7,7 @@
 --
 -- One transaction, rolled back. API roles impersonated; the internal-call
 -- token cleared at every actor switch. Every UPDATE carries a WHERE clause.
--- Amounts in UZS; every buyer is rated 4 (band B).
+-- Amounts in UZS; every buyer is rated B1 (band B).
 
 \set ON_ERROR_STOP on
 begin;
@@ -85,7 +85,7 @@ begin
 end $$;
 grant execute on function pg_temp.refused(text, text, text, text) to authenticated;
 
--- A buyer with a complete card, a recent statement and a rating of 4.
+-- A buyer with a complete card, a recent statement and a rating of B1.
 create function pg_temp.buyer(p_id uuid, p_name text, p_country char, p_industry text) returns void
 language plpgsql as $$
 begin
@@ -96,7 +96,7 @@ begin
   values (p_id, p_id, 'annual', extract(year from current_date - 120)::int, current_date - 120, 'UZS', '99999999-0000-4000-8000-0000000085a1');
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_by)
-  values (p_id, p_id, 30, '4', 50000000, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000085a1');
+  values (p_id, p_id, 30, 'B1', 50000000, 'UZS', '{}', '{}', 't', '99999999-0000-4000-8000-0000000085a1');
   perform set_config('tci.internal_call', '', true);
 end $$;
 
@@ -525,7 +525,7 @@ begin
   perform pg_temp.refused('update tci.risk_adjustment_settings set notch = 0 where dimension = ''sector'' and key = ''A''',
                           '42501', 'a setting written directly');
   -- The matrix is admin's: a change is a function call.
-  perform tci.save_risk_adjustment('country', '6', 0::smallint, '6', 'restricted', 3::smallint, 0::smallint, 20);
+  perform tci.save_risk_adjustment('country', '6', 0::smallint, 'C1', 'restricted', 3::smallint, 0::smallint, 20);
   perform pg_temp.act(c_cu1);
   perform pg_temp.refused('select tci.save_risk_adjustment(''country'', ''6'', 0::smallint, null, ''available'', 0::smallint, 0::smallint, 0)',
                           '42501', 'the matrix changed by an underwriter');

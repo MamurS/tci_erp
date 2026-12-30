@@ -124,10 +124,10 @@ begin
   end if;
 
   -- 2. A manual grade approved by its rater alone.
-  perform pg_temp.sc('4');
-  v_state := tci.submit_rating(c_man, '4', 'well known buyer', 'self');
+  perform pg_temp.sc('B1');
+  v_state := tci.submit_rating(c_man, 'B1', 'well known buyer', 'self');
   select * into v_row from tci.credit_assessments where entity_id = c_man order by created_at desc limit 1;
-  if v_row.source <> 'manual' or v_row.rating_grade <> '4'
+  if v_row.source <> 'manual' or v_row.rating_grade <> 'B1'
      or v_row.created_by <> c_a1 or v_row.confirmed_by <> c_a1 then
     raise exception 'rating_self_approval: manual self approval wrote %', row_to_json(v_row);
   end if;
@@ -141,21 +141,21 @@ begin
   perform set_config('role', 'postgres', true);  -- a function writes it (0152)
   insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency,
     inputs_snapshot, calculation_trace, engine_version, created_at)
-  values (c_eng, '99999999-0000-4000-8000-0000000078d1', 30, '5', 1000000, 'UZS', '{}', '{}', 't', clock_timestamp())
+  values (c_eng, '99999999-0000-4000-8000-0000000078d1', 30, 'B2', 1000000, 'UZS', '{}', '{}', 't', clock_timestamp())
   returning id into v_eng;
   perform set_config('role', 'authenticated', true);
   perform pg_temp.refused(format('select tci.confirm_rating(%L)', v_eng), '42501', 'confirming one''s own rating',
     'four_eyes_own_rating');
-  perform pg_temp.sc('5');
-  perform tci.submit_rating(c_eng, '5', 'checked the statements', 'self', null, v_eng);
+  perform pg_temp.sc('B2');
+  perform tci.submit_rating(c_eng, 'B2', 'checked the statements', 'self', null, v_eng);
   select * into v_row from tci.credit_assessments where id = v_eng;
-  if v_row.confirmed_by <> c_a1 or v_row.rating_grade <> '5' then
+  if v_row.confirmed_by <> c_a1 or v_row.rating_grade <> 'B2' then
     raise exception 'rating_self_approval: engine self approval %', row_to_json(v_row);
   end if;
 
   -- 4. To one named colleague: only they get the task and may answer.
-  perform pg_temp.sc('6');
-  perform tci.submit_rating(c_man, '6', 'payment delays', 'colleague', c_a2);
+  perform pg_temp.sc('C1');
+  perform tci.submit_rating(c_man, 'C1', 'payment delays', 'colleague', c_a2);
   select * into v_step from tci.rating_proposal_steps where entity_id = c_man and status = 'pending';
   perform set_config('role', 'postgres', true);  -- the answerers are internal
   if v_step.target_user is distinct from c_a2 or tci.rating_step_answerers(v_step) <> array[c_a2] then
@@ -172,8 +172,8 @@ begin
   -- 5. To any colleague: every colleague (and, in combined mode, credit
   --    underwriting) may answer.
   perform pg_temp.act(c_a1);
-  perform pg_temp.sc('5');
-  perform tci.submit_rating(c_man, '5', 'improved', 'colleague');
+  perform pg_temp.sc('B2');
+  perform tci.submit_rating(c_man, 'B2', 'improved', 'colleague');
   select * into v_step from tci.rating_proposal_steps where entity_id = c_man and status = 'pending';
   perform set_config('role', 'postgres', true);
   if v_step.target_user is not null or not (tci.rating_step_answerers(v_step) @> array[c_a2, c_a3]) then
@@ -183,25 +183,25 @@ begin
   perform tci.withdraw_rating_proposal(v_step.id);
 
   -- 6. A colleague who cannot confirm ratings is refused, and nothing is left.
-  perform pg_temp.sc('5');
-  perform pg_temp.refused(format('select tci.submit_rating(%L, ''5'', ''x'', ''colleague'', %L)', c_man, c_sales),
+  perform pg_temp.sc('B2');
+  perform pg_temp.refused(format('select tci.submit_rating(%L, ''B2'', ''x'', ''colleague'', %L)', c_man, c_sales),
     'P0001', 'sending to sales', 'rating_colleague_not_eligible');
   if exists (select 1 from tci.rating_proposal_steps where entity_id = c_man and status = 'pending') then
     raise exception 'rating_self_approval: a refused proposal left a pending step';
   end if;
 
   -- 7. Refusals: an unknown route; sales and admin approve nothing alone.
-  perform pg_temp.sc('5');
-  perform pg_temp.refused(format('select tci.submit_rating(%L, ''5'', ''x'', ''boss'')', c_man), 'P0001',
+  perform pg_temp.sc('B2');
+  perform pg_temp.refused(format('select tci.submit_rating(%L, ''B2'', ''x'', ''boss'')', c_man), 'P0001',
     'an unknown route', 'rating_route_invalid');
   perform pg_temp.act(c_sales);
-  perform pg_temp.sc('1');
-  perform pg_temp.refused(format('select tci.submit_rating(%L, ''1'', ''x'', ''self'')', c_man), '42501',
+  perform pg_temp.sc('A1');
+  perform pg_temp.refused(format('select tci.submit_rating(%L, ''A1'', ''x'', ''self'')', c_man), '42501',
     'sales approving a rating', 'rating_propose_not_allowed');
   perform pg_temp.refused(format('select tci.rating_send_options(%L)', c_man), '42501', 'sales reading the routes');
   perform pg_temp.act(c_admin);
-  perform pg_temp.sc('1');
-  perform pg_temp.refused(format('select tci.submit_rating(%L, ''1'', ''x'', ''self'')', c_man), '42501',
+  perform pg_temp.sc('A1');
+  perform pg_temp.refused(format('select tci.submit_rating(%L, ''A1'', ''x'', ''self'')', c_man), '42501',
     'admin approving a rating', 'rating_propose_not_allowed');
 
   perform set_config('role', 'postgres', true);

@@ -136,7 +136,7 @@ export function rateParts(parts: Record<Part, number> | null): { part: Part; rat
 // Assumptions
 // ---------------------------------------------------------------------------
 
-export const DEFAULT_GRADES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'unrated', 'small'] as const
+export const DEFAULT_GRADES = ['A1', 'A2', 'A3', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2', 'D3', 'unrated', 'small'] as const
 export type DefaultGrade = (typeof DEFAULT_GRADES)[number]
 export const LOSS_ASSUMPTIONS = ['usage_pct', 'recovery_pct', 'experience_years', 'credibility_years'] as const
 export const RATE_ASSUMPTIONS = [

@@ -194,6 +194,6 @@ def test_weak_free_zone_trader() -> None:
         ],
     )  # fmt: skip
     result = assess(trader, limit_facts=LimitFacts(audited=False, free_zone=True))
-    assert result.rating.grade == "7"
+    assert result.rating.grade == "C2"
     assert codes(result.limit) == ["profit_fell", "equity_melted", "unaudited", "free_zone"]
     assert 50_000 < result.limit.recommended_limit < 400_000

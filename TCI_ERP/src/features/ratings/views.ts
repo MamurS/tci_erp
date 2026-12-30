@@ -31,8 +31,8 @@ export interface CurrentRating {
   engine_grade: string | null
   source: 'engine' | 'manual'
   score: number | null
-  /** The score that goes with the grade in force (0154). */
-  grade_score: number | string | null
+  /** The grade in force as a number, 1–10 (0155). */
+  grade_number: number | string | null
   rated_at: string
   confirmed_at: string | null
   group_capped: boolean

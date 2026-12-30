@@ -48,11 +48,11 @@ construction and a pair needs no case-by-case check:
 Page canvas `canvas` (between neutral 50 and 100, neutral 500 reads at
 ≥ 4.5 : 1 on it); cards white. The frame's ink is the menu's and the bands': table heads are light.
 
-**The grade scale 1 → 10** is the signature colour: a diverging teal → green →
+**The grade scale A1 → D3** is the signature colour: a diverging teal → green →
 yellow → amber → red → crimson, each grade with a **tint** (badge background), a
 **solid** (bars, dots, chart marks; ≥ 3 : 1 on white) and an **ink** (text,
-≥ 4.5 : 1 on the tint and on white) — `grade-1-tint`, `grade-1`,
-`grade-1-ink` … `grade-10-ink`. The five-colour rating gauge reads the grade
+≥ 4.5 : 1 on the tint and on white) — `grade-a1-tint`, `grade-a1`,
+`grade-a1-ink` … `grade-d3-ink`. The five-colour rating gauge reads the grade
 solids (`scale-1` … `scale-5`).
 
 **Data**: `data-1` … `data-8` categorical in a fixed order (neighbours differ
@@ -83,16 +83,16 @@ alpha blended — 4.5 : 1 for text, 3 : 1 for icons and large text.
 
 | Grade | Tint | Solid | Ink |
 |---|---|---|---|
-| 1 | #dbf8f3 | #299b90 | #006b62 |
-| 2 | #ddf8ec | #389c7b | #006c50 |
-| 3 | #e2f7e5 | #529b64 | #296b3b |
-| 4 | #ebf5dd | #7a9542 | #4f6618 |
-| 5 | #f8f2d7 | #9f8b23 | #6d5d00 |
-| 6 | #fff0da | #b88120 | #7f5600 |
-| 7 | #ffefe4 | #cc7630 | #934b00 |
-| 8 | #ffeee9 | #d96c4b | #9f4022 |
-| 9 | #ffeeec | #e06465 | #a5393c |
-| 10 | #ffedf1 | #dc638a | #a1385d |
+| A1 | #dbf8f3 | #299b90 | #006b62 |
+| A2 | #ddf8ec | #389c7b | #006c50 |
+| A3 | #e2f7e5 | #529b64 | #296b3b |
+| B1 | #ebf5dd | #7a9542 | #4f6618 |
+| B2 | #f8f2d7 | #9f8b23 | #6d5d00 |
+| C1 | #fff0da | #b88120 | #7f5600 |
+| C2 | #ffefe4 | #cc7630 | #934b00 |
+| D1 | #ffeee9 | #d96c4b | #9f4022 |
+| D2 | #ffeeec | #e06465 | #a5393c |
+| D3 | #ffedf1 | #dc638a | #a1385d |
 
 Canvas: #f8f6f5 (oklch(97.4% 0.003 48.7)). Categorical: #4690d7, #c37c00, #009c97, #dc5dab, #0095c9, #00a05b, #a274e8, #fe4741.
 
@@ -450,7 +450,7 @@ a bare `type="password"` anywhere else.
   not.
 * **Badges.** One rule for every tone: the ramp's 100 tint, 700 ink, 200
   hairline. A grade is a `GradeBadge` in the grade scale's own tint and ink
-  (1 teal … 10 crimson), the same everywhere; `lib/grade.ts gradeTone` is retired.
+  (A1 teal … D3 crimson), the same everywhere; `lib/grade.ts gradeTone` is retired.
   Each person picks the text on coloured badges (0089, «Текст на цветных
   метках»): WHITE (the default) reverses the pair — the 700 shade (a grade's
   ink) is the fill behind white text — DARK keeps the tint with the 700 ink.
@@ -813,12 +813,13 @@ SUPABASE_ANON_KEY=… DEMO_PASSWORD=… \
 
 ### The rating scale
 
-Buyers are rated 1 (exceptional) to 10 (bankrupt), as at Allianz Trade; the
-score behind a grade runs 0–100, lower is better, and is written after it:
-«5 (47)». `src/lib/ratingScale.ts` draws the one scale everywhere — gauge,
-legend, report, factor bars: each grade as wide as its interval, 10 without
-one, since only a person records it. Bounds mirror the engine (tested).
-Sectors keep A–D, countries 0–7, agencies their own letters.
+Ten grades, A1 (1, exceptional) to D3 (10, bankrupt), as at Allianz Trade. The
+number with its tenth stands after the grade everywhere: «B2 · 4.6»
+(`lib/gradeScore.ts`); the 0–100 score behind a calculated grade is shown on the
+rating tab and in the report only. `src/lib/ratingScale.ts` draws the one scale
+— gauge, legend, report, factor bars: each grade as wide as its interval of
+scores, D3 without one, since only a person records it. Bounds mirror the engine
+(tested). Sectors keep A–D, countries 0–7, agencies their own letters.
 
 ## The Agenda (`src/features/agenda`)
 

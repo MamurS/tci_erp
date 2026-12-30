@@ -43,17 +43,17 @@ class TestScoreTables:
         assert CURRENT_RATIO.score(-1.0) == (94, "negative")
 
     def test_grade_bands(self) -> None:
-        assert grade_for(5).code == "1"
-        assert grade_for(25).code == "1"
-        assert grade_for(30).code == "2"
-        assert grade_for(38).code == "3"
-        assert grade_for(46).code == "4"
-        assert grade_for(46.5).code == "5"
-        assert grade_for(76).code == "8"
-        assert grade_for(85).code == "8"
-        assert grade_for(86).code == "9"
-        # 10 is a company that has failed: no score says so.
-        assert grade_for(100).code == "9"
+        assert grade_for(5).code == "A1"
+        assert grade_for(25).code == "A1"
+        assert grade_for(30).code == "A2"
+        assert grade_for(38).code == "A3"
+        assert grade_for(46).code == "B1"
+        assert grade_for(46.5).code == "B2"
+        assert grade_for(76).code == "D1"
+        assert grade_for(85).code == "D1"
+        assert grade_for(86).code == "D2"
+        # D3 is a company that has failed: no score says so.
+        assert grade_for(100).code == "D2"
         assert grade_for(76).risk_coefficient == 0.0
 
 
@@ -62,7 +62,7 @@ class TestHealthyCompany:
         rating = calculate_rating(healthy_company, inputs_for(healthy_company))
         assert rating.score is not None
         assert rating.score < 45  # solid company scores well
-        assert rating.grade in ("3", "4", "5")
+        assert rating.grade in ("A3", "B1", "B2")
         assert rating.data_coverage == 1.0
         assert not rating.adjustments
 
@@ -79,7 +79,7 @@ class TestDistressedCompany:
         rating = calculate_rating(distressed_company, inputs_for(distressed_company))
         assert rating.score is not None
         assert rating.score > 75
-        assert rating.grade == "9"
+        assert rating.grade == "D2"
 
     def test_negative_equity_caps_an_otherwise_good_rating(self) -> None:
         # Profitable and liquid, but equity slipped below zero: the ceiling

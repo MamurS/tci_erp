@@ -1,11 +1,12 @@
 /**
  * The legend of the rating scale: the ten grades, their colours and names
- * (1 the best, 10 bankrupt), the buyer's grade marked.
+ * (A1 the best, D3 bankrupt), each with its number, the buyer's grade marked.
  */
 
 import { useTranslation } from 'react-i18next'
 
 import { GRADE_CODES } from '../../lib/gradeCatalogue'
+import { gradePlace } from '../../lib/gradeScore'
 import { colorForGrade } from '../../lib/ratingScale'
 
 export function RatingLegend({ grade, className = '' }: { grade?: string | null; className?: string }) {
@@ -22,7 +23,7 @@ export function RatingLegend({ grade, className = '' }: { grade?: string | null;
               }`}
               style={{ backgroundColor: colorForGrade(code) }}
             >
-              {code}
+              {code} · {gradePlace(code)}
             </span>
             <span className="text-center font-display text-caption leading-tight [overflow-wrap:anywhere] text-slate-500 hyphens-auto">
               {t(`rating.grades.${code}.name`)}

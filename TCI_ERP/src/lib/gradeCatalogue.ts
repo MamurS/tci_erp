@@ -9,7 +9,7 @@
  * served scale wins whenever it answers. Zone boundaries and families stay
  * the service's (never hardcoded). */
 
-export const GRADE_CODES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] as const
+export const GRADE_CODES = ['A1', 'A2', 'A3', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2', 'D3'] as const
 export type GradeCode = (typeof GRADE_CODES)[number]
 
 export function isGradeCode(value: string): value is GradeCode {

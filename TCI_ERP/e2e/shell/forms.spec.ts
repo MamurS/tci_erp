@@ -145,13 +145,14 @@ for (const size of WIDTHS) {
 
     // The input is the 1 px native radio: a person presses the drawn cell.
     const press = (pillar: string, grade: string) =>
-      dialog.locator(`[data-pillar="${pillar}"] [data-grade-rail] label`).nth(Number(grade) - 1).click()
-    await press('general', '4')
+      dialog.locator(`[data-pillar="${pillar}"] [data-grade-rail] label`).filter({ has: page.locator(`input[value="${grade}"]`) }).click()
+    await press('general', 'B1')
     await dialog.locator('[data-pillar="general"] select').selectOption({ label: 'Опытный менеджмент' })
-    await press('payment', '6')
+    await press('payment', 'C1')
     await dialog.locator('[data-pillar="payment"] select').selectOption({ label: 'Задержки платежей' })
-    // 25 : 20 spread to 56 : 44 → 4.88 → 5.
-    await expect(dialog.getByTestId('final-grade')).toHaveText('5')
+    // 25 : 20 spread to 56 : 44 → 4.88 → B2.
+    await expect(dialog.getByTestId('final-grade')).toHaveText('B24.9')
+    await expect(dialog.getByTestId('average-line')).toHaveText('2.24 + 2.64 = 4.88 → B2 · 4.9')
     await expect(submit).toBeDisabled()
     await dialog.getByLabel('Обоснование').fill('Стабильный бизнес, но платит с задержкой.')
     await expect(submit).toBeEnabled()

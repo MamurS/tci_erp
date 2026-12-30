@@ -113,8 +113,8 @@ export const LATIN_ALLOW = [
   'ID', 'Excel', 'CSV', 'Enter', 'Esc', 'Tab', 'Ctrl', 'Shift', 'Alt', 'Cmd', 'F1', 'URL', 'e-mail', 'email', 'Google',
   'Chrome', 'Edge', 'Firefox', 'Safari', 'Windows', 'macOS', 'Mac', 'Authenticator', 'TOTP', 'Allianz', 'Trade', 'Coface',
   'Atradius', 'Moody', 'Fitch', 'S&P', 'OFAC', 'SDN', 'UN', 'EU', 'UK', 'CL', 'DR', 'IR', 'KP', 'IBAN', 'SWIFT', 'A4', 'UTC',
-  'WebP', 'Word', 'Up', 'Down', 'Home', 'End', 'J', 'K', 'O', 'C', 'E', 'S', 'T', 'B', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2',
-  'D', 'A', 'BB2', 'GLEIF', 'Companies', 'House', 'Ahbor', 'Reyting', 'SAIPRO', 'ACRA', 'Expert', 'RA', 'HGB', 'GAAP',
+  'WebP', 'Word', 'Up', 'Down', 'Home', 'End', 'J', 'K', 'O', 'C', 'E', 'S', 'T', 'B', 'A1', 'A2', 'A3', 'B1', 'B2', 'C1', 'C2',
+  'D', 'D1', 'D2', 'D3', 'A', 'BB2', 'GLEIF', 'Companies', 'House', 'Ahbor', 'Reyting', 'SAIPRO', 'ACRA', 'Expert', 'RA', 'HGB', 'GAAP',
   'Supabase', 'FastAPI', 'NAS', 'API',
 ]
 /** More stray Latin words than this in one language fails the check (fewer only warn). */

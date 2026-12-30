@@ -9,7 +9,6 @@ import MIGRATION_0017 from '../../supabase/migrations/0017_authority_matrix.sql?
 import MIGRATION_0062 from '../../supabase/migrations/0062_sign_in_notice.sql?raw'
 import MIGRATION_0068 from '../../supabase/migrations/0068_credit_analyst_role.sql?raw'
 import MIGRATION_0147 from '../../supabase/migrations/0147_payment_permit_enums.sql?raw'
-import M155 from '../../supabase/migrations/0155_rating_scale_1_to_10.sql?raw'
 import {
   GRADE_BANDS,
   clientRoleBlocked,
@@ -87,19 +86,14 @@ describe('grade bands (mirror of tci.grade_band + grade_band_for_assessment)', (
     )
   })
 
-  it('band = where the grade stands on the scale, as tci.grade_band_of (0155)', () => {
-    expect(M155).toContain("when p_grade in ('1', '2', '3') then 'A'::tci.grade_band")
-    expect(M155).toContain("when p_grade in ('4', '5') then 'B'::tci.grade_band")
-    expect(M155).toContain("when p_grade in ('6', '7') then 'C'::tci.grade_band")
-    expect(M155).toContain("when p_grade in ('8', '9', '10') then 'D'::tci.grade_band")
-    expect(bandForGrade('1')).toBe('A')
-    expect(bandForGrade('3')).toBe('A')
-    expect(bandForGrade('4')).toBe('B')
-    expect(bandForGrade('5')).toBe('B')
-    expect(bandForGrade('6')).toBe('C')
-    expect(bandForGrade('7')).toBe('C')
-    expect(bandForGrade('8')).toBe('D')
-    expect(bandForGrade('10')).toBe('D')
+  it('band = the FAMILY (first character) of the grade code', () => {
+    expect(bandForGrade('A1')).toBe('A')
+    expect(bandForGrade('A2')).toBe('A')
+    expect(bandForGrade('B1')).toBe('B')
+    expect(bandForGrade('B2')).toBe('B')
+    expect(bandForGrade('C1')).toBe('C')
+    expect(bandForGrade('C2')).toBe('C')
+    expect(bandForGrade('D')).toBe('D')
   })
 
   it('anything unknown, empty or absent is unrated', () => {
@@ -107,7 +101,8 @@ describe('grade bands (mirror of tci.grade_band + grade_band_for_assessment)', (
     expect(bandForGrade(undefined)).toBe('unrated')
     expect(bandForGrade('')).toBe('unrated')
     expect(bandForGrade('Z9')).toBe('unrated')
-    expect(bandForGrade('B2')).toBe('unrated')
+    // lower-case grades still resolve, like upper(left(...)) in SQL
+    expect(bandForGrade('b2')).toBe('B')
   })
 })
 

@@ -1,5 +1,3 @@
-import { GRADE_CODES } from './gradeCatalogue'
-
 /** Department roles (tci.user_role, migration 0016). A user may hold
  * SEVERAL roles - tci.user_roles has one row per (user, role). Database
  * enum values stay in English; labels are translated in the UI. */
@@ -52,11 +50,10 @@ export function clientRoleBlocked(selected: readonly UserRole[], role: UserRole)
 export const GRADE_BANDS = ['A', 'B', 'C', 'D', 'unrated'] as const
 export type GradeBand = (typeof GRADE_BANDS)[number]
 
-/** Mirrors tci.grade_band_of (0155): 1–3 = A, 4–5 = B, 6–7 = C, 8–10 = D. */
+/** Mirrors tci.grade_band_for_assessment: the family of a grade code. */
 export function bandForGrade(grade: string | null | undefined): GradeBand {
-  const place = (GRADE_CODES as readonly string[]).indexOf((grade ?? '').trim()) + 1
-  if (place === 0) return 'unrated'
-  return place <= 3 ? 'A' : place <= 5 ? 'B' : place <= 7 ? 'C' : 'D'
+  const family = (grade ?? '').trim().charAt(0).toUpperCase()
+  return family === 'A' || family === 'B' || family === 'C' || family === 'D' ? family : 'unrated'
 }
 
 export const AUTHORITY_SCOPES = ['credit', 'commercial'] as const

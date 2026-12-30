@@ -28,7 +28,7 @@ company = CompanyFinancials(
 result = assess(company, language="ru")   # "en" | "ru" | "uz"
 
 result.rating.score            # 42.7  (scale 1..100, LOWER IS BETTER)
-result.rating.grade            # "5"
+result.rating.grade            # "B2"
 result.rating.factors          # per-factor score, weight, band, status
 result.rating.adjustments      # named rules that changed the rating
 result.limit.recommended_limit # in statement currency
@@ -102,14 +102,14 @@ Grade bands:
 
 | Score | Grade | RC | | Score | Grade | RC |
 |---|---|---|---|---|---|---|
-| ≤25 | 1 exceptional | 1.2 | | ≤65 | 6 watch | 0.4 |
-| ≤30 | 2 very strong | 1.2 | | ≤75 | 7 weak | 0.15 |
-| ≤38 | 3 strong | 1.0 | | ≤85 | 8 distressed | 0 — no credit |
-| ≤46 | 4 good | 0.85 | | ≤100 | 9 uninsurable | 0 — no credit |
-| ≤55 | 5 average | 0.7 | | never | 10 failed | 0 — no credit |
+| ≤25 | A1 exceptional | 1.2 | | ≤65 | C1 watch | 0.4 |
+| ≤30 | A2 very strong | 1.2 | | ≤75 | C2 weak | 0.15 |
+| ≤38 | A3 strong | 1.0 | | ≤85 | D1 distressed | 0 — no credit |
+| ≤46 | B1 good | 0.85 | | ≤100 | D2 uninsurable | 0 — no credit |
+| ≤55 | B2 average | 0.7 | | never | D3 failed | 0 — no credit |
 
-The ten grades are those of Allianz Trade (Euler Hermes), since 0.6.0; before,
-A1 = 1–2, A2 = 3, B1 = 4, B2 = 5, C1 = 6, C2 = 7, D = 8–9. Grade 10 is a
+Since 0.6.0 ten grades, as at Allianz Trade (Euler Hermes), whose 1 … 10 they
+are in this order; before, A1 = A1–A2, A2 = A3, D = D1–D2. Grade D3 is a
 default, liquidation or bankruptcy that has happened: no score reaches it.
 
 #### Sector grade and country risk category (`risk_context.py`, since 0.2.0)
@@ -126,7 +126,7 @@ applies it:
    better grade; a missing row = 0). The country row is `"0"`…`"7"` when
    classified and `"unclassified"` when not — **unclassified is never
    category 0**; a category with `country_classified = false` is refused.
-2. The grade moves that many steps along `GRADE_BANDS` (1 … 9), clamped
+2. The grade moves that many steps along `GRADE_BANDS` (A1 … D2), clamped
    at both ends — once, on the total.
 3. Caps: the grade can be no better than the WORST `cap_grade` of the rows
    that apply.
@@ -172,7 +172,7 @@ DOWN to two significant digits.
 
 The shares, ceilings and factors are underwriting judgement, not a statistical
 fit. Until 0.4 the limit was a share of the buyer's own receivables - what
-others owe IT - and gave a grade 7 company 1.5 million USD.
+others owe IT - and gave a C2 company 1.5 million USD.
 
 ### 4. Findings & commentary (`commentary/`)
 

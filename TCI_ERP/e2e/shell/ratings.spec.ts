@@ -14,12 +14,12 @@ import { stubBackend } from '../support/stub'
 type Row = Record<string, unknown>
 const BUYER = '00000000-0000-4000-8000-000000000001'
 const RATED = [
-  { entity_id: BUYER, buyer_name: 'DEMO Orient Textile', buyer_country: 'UZ', assessment_id: 'a1', grade: '4', engine_grade: '5', source: 'engine', score: 40, rated_at: '2026-12-01T08:00:00Z', confirmed_at: null, group_capped: false, limits_in_force: 2 },
-  { entity_id: '00000000-0000-4000-8000-000000000002', buyer_name: 'DEMO Silk Road Foods', buyer_country: 'KZ', assessment_id: 'a2', grade: '3', engine_grade: null, source: 'manual', score: null, rated_at: '2026-11-01T08:00:00Z', confirmed_at: '2026-11-02T08:00:00Z', group_capped: false, limits_in_force: 1 },
+  { entity_id: BUYER, buyer_name: 'DEMO Orient Textile', buyer_country: 'UZ', assessment_id: 'a1', grade: 'B1', engine_grade: 'B2', source: 'engine', score: 40, rated_at: '2026-12-01T08:00:00Z', confirmed_at: null, group_capped: false, limits_in_force: 2 },
+  { entity_id: '00000000-0000-4000-8000-000000000002', buyer_name: 'DEMO Silk Road Foods', buyer_country: 'KZ', assessment_id: 'a2', grade: 'A3', engine_grade: null, source: 'manual', score: null, rated_at: '2026-11-01T08:00:00Z', confirmed_at: '2026-11-02T08:00:00Z', group_capped: false, limits_in_force: 1 },
 ]
 const ADTS = [
-  { id: 'd1', entity_id: BUYER, buyer_name: 'DEMO Orient Textile', buyer_country: 'UZ', status: 'active', max_amount: 50000, currency_code: 'USD', total_count: 3, used: 1, grade_band: 'B', suspended_reason: null, set_at: '2026-12-01T08:00:00Z', grade: '4' },
-  { id: 'd2', entity_id: BUYER, buyer_name: 'DEMO Volga Steel', buyer_country: 'KZ', status: 'suspended', max_amount: 90000, currency_code: 'EUR', total_count: 2, used: 0, grade_band: 'B', suspended_reason: 'downgrade', set_at: '2026-11-01T08:00:00Z', grade: '6' },
+  { id: 'd1', entity_id: BUYER, buyer_name: 'DEMO Orient Textile', buyer_country: 'UZ', status: 'active', max_amount: 50000, currency_code: 'USD', total_count: 3, used: 1, grade_band: 'B', suspended_reason: null, set_at: '2026-12-01T08:00:00Z', grade: 'B1' },
+  { id: 'd2', entity_id: BUYER, buyer_name: 'DEMO Volga Steel', buyer_country: 'KZ', status: 'suspended', max_amount: 90000, currency_code: 'EUR', total_count: 2, used: 0, grade_band: 'B', suspended_reason: 'downgrade', set_at: '2026-11-01T08:00:00Z', grade: 'C1' },
 ]
 const USERS = [
   { user_id: 'u1', email: 'one@demo.invalid', full_name: 'Demo One', roles: ['credit_underwriter'] },

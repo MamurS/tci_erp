@@ -119,7 +119,7 @@ Avtoqarorlar chegarasi (auto decision threshold): bayer bo‘yicha limit so‘ro
 
 ### Reyting {#term-grade}
 
-(grade) Bayer kredit riskining amaldagi bahosi, 1 (istisno darajada) dan 10 (bankrot) gacha shkala bo‘yicha. Inson tasdiqlagandan keyin kuchga kiradi.
+(grade) Bayer kredit riskining amaldagi bahosi, A1 (1, istisno darajada) dan D3 (10, bankrot) gacha shkala bo‘yicha. Inson tasdiqlagandan keyin kuchga kiradi.
 
 ### Reyting baholash kartasi {#term-scorecard}
 
@@ -127,7 +127,7 @@ Avtoqarorlar chegarasi (auto decision threshold): bayer bo‘yicha limit so‘ro
 
 ### Reyting diapazoni {#term-rating-band}
 
-(rating band) Qo‘shni reytinglar guruhi — 1–3, 4–5, 6–7, 8–10 yoki «reytingsiz». Limitlar bo‘yicha qarorlar vakolati shu bo‘yicha belgilanadi.
+(rating band) Reyting oilasi — A, B, C, D yoki «reytingsiz». Limitlar bo‘yicha qarorlar vakolati shu bo‘yicha belgilanadi.
 
 ### Reyting taklifi {#term-rating-proposal}
 

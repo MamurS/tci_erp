@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import MIGRATION from '../../../supabase/migrations/0120_tariff.sql?raw'
-import M155 from '../../../supabase/migrations/0155_rating_scale_1_to_10.sql?raw'
+import M155 from '../../../supabase/migrations/0155_rating_scale_of_ten.sql?raw'
 import {
   BUYER_STATES, DEFAULT_GRADES, MAX_LOADINGS_PCT, MISSING_TERMS, OCCASIONS, PARTS, TARIFF_READERS, VERDICTS,
   assumptionsValid, rateParts, rateScale,
@@ -28,7 +28,7 @@ describe('the tariff', () => {
     expect(assumptionsValid({ ...DEFAULTS, profit_pct: 51 })).toBe(false)
     expect(assumptionsValid({ ...DEFAULTS, usage_pct: 0 })).toBe(false)
     expect(assumptionsValid({ ...DEFAULTS, usage_pct: Number.NaN })).toBe(false)
-    expect(assumptionsValid({ ...DEFAULTS, default_pct: { ...DEFAULTS.default_pct, 6: 0.5 } })).toBe(false)
+    expect(assumptionsValid({ ...DEFAULTS, default_pct: { ...DEFAULTS.default_pct, C1: 0.5 } })).toBe(false)
   })
 
   it('places the rates on one line that always holds them', () => {

@@ -15,8 +15,8 @@ itself never changes):
    ``"unclassified"`` when it is not - which is NOT category 0. A missing row
    means notch 0 and no cap. A positive notch is a BETTER grade.
 2. The base grade moves ``total notch`` steps along the engine's own grade
-   scale (`GRADE_BANDS`, best to worst), clamped at both ends: never past 9,
-   because 10 is a company that has failed, not one that may.
+   scale (`GRADE_BANDS`, best to worst), clamped at both ends: never past D2,
+   because D3 is a company that has failed, not one that may.
 3. Caps: every applicable rule with a ``cap_grade`` caps the grade - it can
    be no better than the WORST of those caps.
 

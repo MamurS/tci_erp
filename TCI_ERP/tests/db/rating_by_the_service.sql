@@ -53,7 +53,7 @@ declare
   c_analyst constant uuid := '99999999-0000-4000-8000-0000000152a1'; c_credit constant uuid := '99999999-0000-4000-8000-0000000152a2';
   c_info constant uuid := '99999999-0000-4000-8000-0000000152a3'; c_client constant uuid := '99999999-0000-4000-8000-0000000152a4';
   c_st constant uuid := '99999999-0000-4000-8000-0000000152d4'; c_e constant uuid := '99999999-0000-4000-8000-0000000152e1';
-  c_rating constant jsonb := '{"score": 41.5, "grade": "4", "engine_version": "0.5.0"}';
+  c_rating constant jsonb := '{"score": 41.5, "grade": "B1", "engine_version": "0.5.0"}';
   c_limit constant jsonb := '{"suggested_limit": 90000, "currency": "EUR"}';
   a jsonb; i jsonb; v_id uuid; r tci.credit_assessments;
   v_call text;
@@ -95,7 +95,7 @@ begin
   perform pg_temp.same('rate missing', tci.rating_inputs('99999999-0000-4000-8000-0000000152d6') -> 'rate_missing', 'true'::jsonb);
 
   -- 3. Who may ask, and nobody writes past the function.
-  perform pg_temp.refused(format('insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency, inputs_snapshot, calculation_trace, engine_version) values (%L, %L, 1, ''1'', 9e9, ''EUR'', ''{}'', ''{}'', ''0.5.0'')', c_e, c_st), '42501', 'permission denied');
+  perform pg_temp.refused(format('insert into tci.credit_assessments (entity_id, statement_id, rating_score, rating_grade, suggested_limit, limit_currency, inputs_snapshot, calculation_trace, engine_version) values (%L, %L, 1, ''A1'', 9e9, ''EUR'', ''{}'', ''{}'', ''0.5.0'')', c_e, c_st), '42501', 'permission denied');
   v_call := format('select tci.record_engine_rating(%L, %L, %L, %L, %L)', c_st, c_analyst, a ->> 'fingerprint', c_rating, c_limit);
   perform pg_temp.refused(v_call, '42501', 'permission denied');
   perform pg_temp.act(c_credit); perform pg_temp.refused(format('select tci.rating_inputs(%L)', c_st), '42501', 'rating_not_allowed');
@@ -104,11 +104,11 @@ begin
 
   -- 4. The service: a sound answer, for someone who may rate, on these figures.
   perform pg_temp.act(null, 'service_role');
-  perform pg_temp.refused(format('insert into tci.credit_assessments (entity_id, statement_id, rating_grade, inputs_snapshot, calculation_trace, engine_version) values (%L, %L, ''1'', ''{}'', ''{}'', ''x'')', c_e, c_st), '42501', 'permission denied');
+  perform pg_temp.refused(format('insert into tci.credit_assessments (entity_id, statement_id, rating_grade, inputs_snapshot, calculation_trace, engine_version) values (%L, %L, ''A1'', ''{}'', ''{}'', ''x'')', c_e, c_st), '42501', 'permission denied');
   perform pg_temp.refused(replace(v_call, c_analyst::text, c_credit::text), '42501', 'rating_not_allowed');
   perform pg_temp.refused(replace(v_call, a ->> 'fingerprint', 'x'), 'P0001', 'rating_inputs_changed');
-  perform pg_temp.refused(replace(v_call, '"4"', '"Z9"'), 'P0001', 'rating_result_invalid');
-  perform pg_temp.refused(replace(v_call, '"4"', 'null'), 'P0001', 'rating_result_invalid');
+  perform pg_temp.refused(replace(v_call, '"B1"', '"Z9"'), 'P0001', 'rating_result_invalid');
+  perform pg_temp.refused(replace(v_call, '"B1"', 'null'), 'P0001', 'rating_result_invalid');
   perform pg_temp.refused(replace(v_call, '41.5', '"41.5"'), 'P0001', 'rating_result_invalid');
   perform pg_temp.refused(replace(v_call, '"EUR"', '"USD"'), 'P0001', 'rating_result_invalid');
   perform pg_temp.refused(replace(v_call, '90000', '-1'), 'P0001', 'rating_result_invalid');
@@ -119,7 +119,7 @@ begin
   perform pg_temp.act(c_analyst);
   select * into r from tci.credit_assessments where id = v_id;
   perform pg_temp.same('author', r.created_by, c_analyst);
-  perform pg_temp.same('grade', r.rating_grade || '/' || r.engine_grade || '/' || r.source, '4/4/engine');
+  perform pg_temp.same('grade', r.rating_grade || '/' || r.engine_grade || '/' || r.source, 'B1/B1/engine');
   perform pg_temp.same('limit', r.suggested_limit, 90000::numeric);
   perform pg_temp.same('the snapshot is the database''s own', r.inputs_snapshot, i);
   perform pg_temp.same('trace', r.calculation_trace -> 'rating', c_rating);

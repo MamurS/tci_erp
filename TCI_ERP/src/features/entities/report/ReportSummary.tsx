@@ -19,6 +19,7 @@ import { useStaffDirectory } from '../../data/api'
 import { useDecisionRisk } from '../../risk/integrationHooks'
 import { countryRiskActive } from '../../risk/integration'
 import { useEntitySanctionsStatus } from '../../sanctions/api'
+import { gradePlace, numberOf, numberText } from '../../../lib/gradeScore'
 import { clampScore, scaleStretches } from '../../../lib/ratingScale'
 import { refName } from '../api'
 import { ScoreChangeNote } from '../rating/ScoreChangeNote'
@@ -78,7 +79,11 @@ export function ReportSummary({ report, t, locale }: Props) {
           <span className="rpt-grade-letter">{a?.rating_grade ?? EM_DASH}</span>
           <div className="min-w-0">
             <div className="rpt-kf-label">{t('report.general.creditRating')}</div>
-            {a && <div className="rpt-kf-value">{t(`rating.grades.${a.rating_grade}.name`)}</div>}
+            {a && (
+              <div className="rpt-kf-value">
+                {t(`rating.grades.${a.rating_grade}.name`)} · {numberText(numberOf(a) ?? gradePlace(a.rating_grade))}
+              </div>
+            )}
             <div className="rpt-kf-sub">
               {a ? t(`rating.grades.${a.rating_grade}.risk`) : t('report.noAssessment')}
             </div>

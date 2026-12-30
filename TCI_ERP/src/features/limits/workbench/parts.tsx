@@ -30,7 +30,7 @@ export function BandBadge({
   return (
     <span title={grade ? t(`limits.bands.${band}`) : undefined}>
       <Badge tone={BAND_TONE[band as keyof typeof BAND_TONE] ?? 'neutral'}>
-        {grade ? gradeText(grade, latest?.grade === grade ? latest.score : null) : t(`limits.bands.${band}`)}
+        {grade ? gradeText(grade, latest?.grade === grade ? latest.number : null) : t(`limits.bands.${band}`)}
       </Badge>
     </span>
   )

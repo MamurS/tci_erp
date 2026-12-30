@@ -24,7 +24,7 @@ class TestEndToEnd:
     def test_distressed_company_full_flow(self, distressed_company) -> None:  # type: ignore[no-untyped-def]
         result = assess(distressed_company, language="en")
 
-        assert result.rating.grade == "9"
+        assert result.rating.grade == "D2"
         assert result.limit.recommended_limit == 0
         assert any(f.code == "limit.zero" for f in result.findings)
         assert any(f.severity == Severity.CRITICAL for f in result.findings)

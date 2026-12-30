@@ -34,6 +34,7 @@ import {
 } from '../../components/ui'
 import { useLatestRatings } from '../entities/api'
 import { useAuth } from '../../auth/AuthContext'
+import { numberText } from '../../lib/gradeScore'
 import { bandForGrade, hasRole } from '../../lib/roles'
 import { EM_DASH, formatAmount, formatDate, formatMoment } from '../../lib/format'
 import { useGradeScale } from '../../lib/gradeScale'
@@ -137,7 +138,7 @@ function RequestHeroFigures({
         ribbon={grade ? gradeSolid(grade) : undefined}
         label={t('limits.hero.grade')}
         value={grade ?? EM_DASH}
-        unit={rating && rating.score !== null ? t('entities.hero.score', { score: Math.round(rating.score) }) : undefined}
+        unit={rating?.number != null ? numberText(rating.number) : undefined}
         meta={t('limits.hero.band', { band: t(`limits.bands.${bandForGrade(grade)}`) })}
       />
       <KpiCard

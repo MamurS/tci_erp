@@ -64,15 +64,15 @@ begin
 end $$;
 grant execute on function pg_temp.refused(text, text, text, text) to authenticated;
 
--- A scorecard: general 4 / balance sheet 5 / P&L 4 / payment 6 at
--- 25 / 30 / 25 / 20 — weighted 4.70, i.e. 5.
+-- A scorecard: general B1 / balance sheet B2 / P&L B1 / payment C1 at
+-- 25 / 30 / 25 / 20 — weighted 4.70, i.e. B2.
 create function pg_temp.card(p_grade text, p_reason text, p_pillars jsonb default null) returns jsonb language sql as $$
   select jsonb_build_object('grade', p_grade, 'reason', p_reason, 'pillars', coalesce(p_pillars, jsonb_build_array(
-    jsonb_build_object('pillar', 'general', 'grade', '4', 'weight', 25, 'reason', 'long_track_record',
+    jsonb_build_object('pillar', 'general', 'grade', 'B1', 'weight', 25, 'reason', 'long_track_record',
                        'comment', 'Twenty years on the market'),
-    jsonb_build_object('pillar', 'balance_sheet', 'grade', '5', 'weight', 30, 'reason', 'high_leverage'),
-    jsonb_build_object('pillar', 'profit_loss', 'grade', '4', 'weight', 25, 'reason', 'stable_results'),
-    jsonb_build_object('pillar', 'payment', 'grade', '6', 'weight', 20, 'reason', 'payment_delays'))))
+    jsonb_build_object('pillar', 'balance_sheet', 'grade', 'B2', 'weight', 30, 'reason', 'high_leverage'),
+    jsonb_build_object('pillar', 'profit_loss', 'grade', 'B1', 'weight', 25, 'reason', 'stable_results'),
+    jsonb_build_object('pillar', 'payment', 'grade', 'C1', 'weight', 20, 'reason', 'payment_delays'))))
 $$;
 grant execute on function pg_temp.card(text, text, jsonb) to authenticated;
 
@@ -93,70 +93,74 @@ begin
   perform pg_temp.act(c_a1);
 
   -- 1. No scorecard, no proposal — whichever route.
-  perform pg_temp.refused(format('select tci.submit_rating(%L, ''4'', ''x'', ''self'')', c_buyer), 'P0001',
+  perform pg_temp.refused(format('select tci.submit_rating(%L, ''B1'', ''x'', ''self'')', c_buyer), 'P0001',
     'a self-approved grade without a scorecard', 'rating_scorecard_required');
-  perform pg_temp.refused(format('select tci.submit_rating(%L, ''4'', ''x'', ''colleague'')', c_buyer), 'P0001',
+  perform pg_temp.refused(format('select tci.submit_rating(%L, ''B1'', ''x'', ''colleague'')', c_buyer), 'P0001',
     'a proposal to a colleague without a scorecard', 'rating_scorecard_required');
 
   -- 2. The scorecard is checked before anything is written.
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('4', 'consistent_with_subgrades')), 'P0001',
-    '4 called consistent with a weighted 5', 'rating_scorecard_adjustment_reason');
+    pg_temp.card('B1', 'consistent_with_subgrades')), 'P0001',
+    'B1 called consistent with a weighted B2', 'rating_scorecard_adjustment_reason');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('4', 'group_weakness')), 'P0001',
+    pg_temp.card('B1', 'group_weakness')), 'P0001',
     'an upgrade explained by a downgrade reason', 'rating_scorecard_adjustment_reason');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'group_support')), 'P0001',
+    pg_temp.card('B2', 'group_support')), 'P0001',
     'the weighted grade explained by an adjustment', 'rating_scorecard_adjustment_reason');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'because')), 'P0001', 'an overall reason off the list', 'rating_scorecard_reason_invalid');
+    pg_temp.card('B2', 'because')), 'P0001', 'an overall reason off the list', 'rating_scorecard_reason_invalid');
   v_bad := jsonb_build_array(
-    jsonb_build_object('pillar', 'general', 'grade', '4', 'weight', 25, 'reason', 'long_track_record'),
-    jsonb_build_object('pillar', 'balance_sheet', 'grade', '5', 'weight', 30, 'reason', 'high_leverage'),
-    jsonb_build_object('pillar', 'profit_loss', 'grade', '4', 'weight', 25, 'reason', 'stable_results'),
-    jsonb_build_object('pillar', 'payment', 'grade', '6', 'weight', 10, 'reason', 'payment_delays'));
+    jsonb_build_object('pillar', 'general', 'grade', 'B1', 'weight', 25, 'reason', 'long_track_record'),
+    jsonb_build_object('pillar', 'balance_sheet', 'grade', 'B2', 'weight', 30, 'reason', 'high_leverage'),
+    jsonb_build_object('pillar', 'profit_loss', 'grade', 'B1', 'weight', 25, 'reason', 'stable_results'),
+    jsonb_build_object('pillar', 'payment', 'grade', 'C1', 'weight', 10, 'reason', 'payment_delays'));
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001', 'weights adding up to 90', 'rating_scorecard_weights');
-  v_bad := jsonb_set(pg_temp.card('5', 'x') -> 'pillars', '{0,reason}', '"prompt_payment"');
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001', 'weights adding up to 90', 'rating_scorecard_weights');
+  v_bad := jsonb_set(pg_temp.card('B2', 'x') -> 'pillars', '{0,reason}', '"prompt_payment"');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001',
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001',
     'a payment reason on the general pillar', 'rating_scorecard_reason_invalid');
-  v_bad := jsonb_set(pg_temp.card('5', 'x') -> 'pillars', '{1,reason}', 'null');
+  v_bad := jsonb_set(pg_temp.card('B2', 'x') -> 'pillars', '{1,reason}', 'null');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001',
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001',
     'a graded pillar without a reason', 'rating_scorecard_reason_invalid');
-  v_bad := jsonb_set(pg_temp.card('5', 'x') -> 'pillars', '{3,grade}', 'null');
+  v_bad := jsonb_set(pg_temp.card('B2', 'x') -> 'pillars', '{3,grade}', 'null');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001',
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001',
     'an ungraded pillar with a weight', 'rating_scorecard_weights');
-  v_bad := jsonb_set(pg_temp.card('5', 'x') -> 'pillars', '{3,grade}', '"E1"');
+  v_bad := jsonb_set(pg_temp.card('B2', 'x') -> 'pillars', '{3,grade}', '"E1"');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001', 'a sub-grade off the scale',
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001', 'a sub-grade off the scale',
     'rating_scorecard_grade_invalid');
-  v_bad := jsonb_set(pg_temp.card('5', 'x') -> 'pillars', '{3,pillar}', '"general"');
+  v_bad := jsonb_set(pg_temp.card('B2', 'x') -> 'pillars', '{3,pillar}', '"general"');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001', 'a pillar twice', 'rating_scorecard_invalid');
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001', 'a pillar twice', 'rating_scorecard_invalid');
   v_bad := '[{"pillar": "general", "weight": 0}, {"pillar": "balance_sheet", "weight": 0},
              {"pillar": "profit_loss", "weight": 0}, {"pillar": "payment", "weight": 0}]';
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades', v_bad)), 'P0001', 'no pillar graded', 'rating_scorecard_empty');
+    pg_temp.card('B2', 'consistent_with_subgrades', v_bad)), 'P0001', 'no pillar graded', 'rating_scorecard_empty');
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''  '', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades')), 'P0001', 'no justification', 'rating_proposal_reason_required');
+    pg_temp.card('B2', 'consistent_with_subgrades')), 'P0001', 'no justification', 'rating_proposal_reason_required');
   if exists (select 1 from tci.rating_proposals p where p.entity_id = c_buyer) then
     raise exception 'rating_scorecard: a refused scorecard left a proposal';
   end if;
 
   -- 3. Approved alone: the scorecard is stored with the weighted grade the
   --    database computed, and found behind the grade in force.
-  perform tci.submit_rating_scorecard(c_buyer, pg_temp.card('5', 'consistent_with_subgrades'),
-    'Leverage and late payments keep it below 4', 'self');
+  perform tci.submit_rating_scorecard(c_buyer, pg_temp.card('B2', 'consistent_with_subgrades'),
+    'Leverage and late payments keep it below B1', 'self');
   select * into v_prop from tci.rating_proposals p where p.entity_id = c_buyer order by p.created_at desc limit 1;
-  if v_prop.scorecard ->> 'weighted_grade' <> '5' or (v_prop.scorecard ->> 'weighted_value')::numeric <> 4.70
-     or v_prop.scorecard ->> 'grade' <> '5' or v_prop.scorecard -> 'pillars' -> 0 ->> 'comment' <> 'Twenty years on the market'
+  if v_prop.scorecard ->> 'weighted_grade' <> 'B2' or (v_prop.scorecard ->> 'weighted_value')::numeric <> 4.70
+     or v_prop.scorecard ->> 'grade' <> 'B2' or v_prop.scorecard -> 'pillars' -> 0 ->> 'comment' <> 'Twenty years on the market'
      or v_prop.scorecard -> 'pillars' -> 3 ->> 'pillar' <> 'payment' then
     raise exception 'rating_scorecard: stored %', v_prop.scorecard;
   end if;
   select * into v_a from tci.credit_assessments a where a.entity_id = c_buyer order by a.created_at desc limit 1;
+  -- 0155: the average is the number of the grade it gives.
+  if v_a.rating_grade <> 'B2' or v_a.grade_number <> 4.7 then
+    raise exception 'rating_scorecard: % carries the number %', v_a.rating_grade, v_a.grade_number;
+  end if;
   v_card := tci.rating_scorecard_of(v_a.id);
   if v_card ->> 'proposal_id' <> v_prop.id::text or v_card ->> 'justification' <> v_prop.reason then
     raise exception 'rating_scorecard: scorecard of the self-approved grade %', v_card;
@@ -164,15 +168,21 @@ begin
 
   -- 4. Above the weighted grade, with an upgrade reason, to a named colleague;
   --    the colleague's approval puts it in force and the scorecard follows.
-  perform tci.submit_rating_scorecard(c_buyer, pg_temp.card('4', 'group_support'),
+  perform tci.submit_rating_scorecard(c_buyer, pg_temp.card('B1', 'group_support'),
     'The parent guarantees its trade debts', 'colleague', c_a2);
   select * into v_step from tci.rating_proposal_steps s where s.entity_id = c_buyer and s.status = 'pending';
   perform pg_temp.act(c_a2);
   perform tci.resolve_rating_proposal(v_step.id, 'approve');
   select * into v_step from tci.rating_proposal_steps s where s.id = v_step.id;
   v_card := tci.rating_scorecard_of(v_step.result_assessment_id);
-  if v_card ->> 'grade' <> '4' or v_card ->> 'weighted_grade' <> '5' or v_card ->> 'reason' <> 'group_support' then
+  if v_card ->> 'grade' <> 'B1' or v_card ->> 'weighted_grade' <> 'B2' or v_card ->> 'reason' <> 'group_support' then
     raise exception 'rating_scorecard: scorecard of the approved proposal %', v_card;
+  end if;
+
+  -- An adjusted grade stands on its own whole number.
+  select * into v_a from tci.credit_assessments a where a.id = v_step.result_assessment_id;
+  if v_a.rating_grade <> 'B1' or v_a.grade_number <> 4 then
+    raise exception 'rating_scorecard: the adjusted % carries the number %', v_a.rating_grade, v_a.grade_number;
   end if;
 
   -- 5. The default weights: everyone on staff reads them, admin sets them.
@@ -193,7 +203,7 @@ begin
   -- 6. Sales neither rates nor reads a scorecard.
   perform pg_temp.act(c_sales);
   perform pg_temp.refused(format('select tci.submit_rating_scorecard(%L, %L, ''x'', ''self'')', c_buyer,
-    pg_temp.card('5', 'consistent_with_subgrades')), '42501', 'sales rating a buyer', 'rating_propose_not_allowed');
+    pg_temp.card('B2', 'consistent_with_subgrades')), '42501', 'sales rating a buyer', 'rating_propose_not_allowed');
   if tci.rating_scorecard_of(v_step.result_assessment_id) is not null then
     raise exception 'rating_scorecard: sales read a scorecard';
   end if;

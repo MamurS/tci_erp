@@ -888,7 +888,7 @@
     },
     "notAssessed": "Not assessed yet",
     "vsPrevious": "vs previous rating",
-    "legendTitle": "Rating scale: 1 is the best, 10 is bankrupt",
+    "legendTitle": "Rating scale: A1 (1) is the best, D3 (10) is bankrupt",
     "needStatementsTitle": "No statements to rate on",
     "notAssessedHint": "Choose a statement above and press “Calculate”.",
     "noStrengths": "No strengths identified",
@@ -1055,52 +1055,52 @@
     },
     "grades": {
       "pick": "Choose a grade to see what it says about the buyer.",
-      "1": {
+      "A1": {
         "name": "Exceptional",
         "risk": "virtually no risk of loss",
         "description": "A large company in an exceptional financial position; it would withstand even a severe downturn."
       },
-      "2": {
+      "A2": {
         "name": "Very strong",
         "risk": "minimal risk of loss",
         "description": "Very strong financial position and a reliable payment record; pays in any ordinary conditions."
       },
-      "3": {
+      "A3": {
         "name": "Strong",
         "risk": "low risk of loss",
         "description": "Strong financial position, stable through the business cycle; no significant adverse information."
       },
-      "4": {
+      "B1": {
         "name": "Good",
         "risk": "below average risk of loss",
         "description": "Sound financial position and a good capacity to pay, slightly more sensitive to a downturn than strong companies."
       },
-      "5": {
+      "B2": {
         "name": "Average",
         "risk": "average risk of loss",
         "description": "Adequate capacity to pay under current conditions; adverse changes in the industry or the economy would weaken it."
       },
-      "6": {
+      "C1": {
         "name": "Watch",
         "risk": "above average risk of loss",
         "description": "Performance or financial flexibility below standard; payment depends on stable business, and the buyer needs watching."
       },
-      "7": {
+      "C2": {
         "name": "Weak",
         "risk": "increased risk of loss",
         "description": "First signs of financial distress, limited transparency or adverse information; the capacity to pay is vulnerable."
       },
-      "8": {
+      "D1": {
         "name": "Distressed",
         "risk": "high risk of loss",
         "description": "The company is in distress: without improvement, non-payment or bankruptcy is likely."
       },
-      "9": {
+      "D2": {
         "name": "Near bankruptcy",
         "risk": "very high risk of loss, no cover",
         "description": "Severe financial problems; default or bankruptcy is expected in the near future."
       },
-      "10": {
+      "D3": {
         "name": "Bankrupt",
         "risk": "the loss has already happened",
         "description": "Default, liquidation or bankruptcy has occurred. Set on the fact, never by calculation."
@@ -1144,7 +1144,7 @@
       "weightSum": "Weights of the graded pillars: {{sum}} %",
       "rebalance": "Spread the default weights",
       "weighted": "Weighted grade",
-      "averageHint": "Pillar grade × its weight, then the sum. A half rounds to the worse grade.",
+      "averageHint": "The number of the pillar grade × its weight, then the sum. A half belongs to the worse grade.",
       "finalGrade": "Overall grade",
       "finalGradeHint": "The weighted grade, or an adjustment of it",
       "overallReason": "Reason for the overall grade",
@@ -1282,7 +1282,8 @@
         "claims": "Claims",
         "revocations": "Limit revocations"
       },
-      "chooseReason": "Choose a reason"
+      "chooseReason": "Choose a reason",
+      "scoreRange": "score {{range}}"
     },
     "reductions": {
       "loss": "Loss",
@@ -2206,10 +2207,10 @@
     "missingRates_other": "no UZS rate for {{count}} currencies",
     "pairHeader": "Requested → approved",
     "bands": {
-      "A": "1–3",
-      "B": "4–5",
-      "C": "6–7",
-      "D": "8–10",
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
       "unrated": "unrated"
     },
     "fromSubmission": "Submission",
@@ -3029,7 +3030,7 @@
         "revenue_fell": "Revenue fell",
         "pays_later": "Pays later",
         "statements_old": "Old statements",
-        "rated_d": "Rating 8–10",
+        "rated_d": "Grade D",
         "downgraded": "Downgraded",
         "sanctions_match": "Sanctions match",
         "group_trouble": "Trouble in the group",
@@ -3164,7 +3165,6 @@
     },
     "hero": {
       "grade": "Grade",
-      "score": "score {{score}}",
       "toRating": "Open the rating",
       "notRated": "Not rated yet",
       "exposure": "Active limits",
@@ -8030,7 +8030,7 @@
       "magenta": "Data — categorical"
     },
     "grades": {
-      "title": "Grade scale 1 → 10",
+      "title": "Grade scale A1 → D3",
       "hint": "The signature colour: badges use the tint with the ink, bars and charts the solid.",
       "pairs": "ink on tint {{tint}} : 1 · solid on white {{solid}} : 1"
     },

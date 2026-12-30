@@ -61,7 +61,7 @@ import type { AdtLive, AdtState } from './adt'
 import { useBuyerAdtState, useDisableBuyerAdt, useSetBuyerAdt, useSetBuyerAdtBlock } from './adtApi'
 import { useLatestRatesFor, useMyAuthorityUzs } from './api'
 import { toUzs } from './authority'
-import { gradeText, scoreOf } from '../../lib/gradeScore'
+import { gradeText, numberOf } from '../../lib/gradeScore'
 
 const HISTORY_COLUMNS = [COL.date, COL.money, COL.count, labelCol('limitBand'), labelCol('adtStatus'), COL.fill, COL.date]
 
@@ -330,7 +330,7 @@ export function SetAdtModal({ entityId, live, onClose }: { entityId: string; liv
           <Skeleton className="h-10 w-full" />
         ) : latest ? (
           <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-small text-slate-700">
-            <p>{t('limits.adt.latestRating', { grade: gradeText(latest.rating_grade, scoreOf(latest)), band: bandLabel })}</p>
+            <p>{t('limits.adt.latestRating', { grade: gradeText(latest.rating_grade, numberOf(latest)), band: bandLabel })}</p>
             <p className="mt-0.5 tabular-nums">
               {t('limits.adt.recommended', {
                 amount:

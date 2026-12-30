@@ -18,7 +18,7 @@ type Row = Record<string, unknown>
 const COMPANY = '0f5aed23-5628-4280-6d35-5e211fa9c15'
 
 const rating = {
-  score: 65.8, grade: '7', grade_label_key: 'grade.weak', data_coverage: 1, components: [], adjustments: [],
+  score: 65.8, grade: 'C2', grade_label_key: 'grade.weak', data_coverage: 1, components: [], adjustments: [],
   warnings: [], engine_version: '0.5.0',
 }
 const limit = {

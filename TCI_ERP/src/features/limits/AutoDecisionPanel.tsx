@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Callout, DescriptionList } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
+import { gradeNumber, gradeText } from '../../lib/gradeScore'
 import { EM_DASH, formatAmount, formatMoment } from '../../lib/format'
 import { adtNumber, canSeeAdt, isKnownReason, latestAttempt } from './adt'
 import type { AttemptSnapshot } from './adt'
@@ -50,7 +51,7 @@ function Decided({ snapshot: s, at }: { snapshot: AttemptSnapshot; at: string })
           {
             label: t('limits.auto.attempt.rating'),
             value: s.rating_grade
-              ? `${s.rating_grade}${adtNumber(s.rating_score) === null ? '' : ` (${formatAmount(adtNumber(s.rating_score), locale, 0)})`}`
+              ? gradeText(s.rating_grade, gradeNumber(s.rating_grade, adtNumber(s.rating_score)))
               : EM_DASH,
           },
           { label: t('limits.auto.attempt.recommended'), value: money(s.recommended_limit, s.recommended_currency, locale) },

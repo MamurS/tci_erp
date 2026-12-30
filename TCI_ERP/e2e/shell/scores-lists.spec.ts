@@ -1,6 +1,6 @@
 /**
- * The score beside a buyer's grade and each grade's interval in the rating form
- * (0154); the sanctions lists the service brings, with their last check (0153).
+ * The number beside a buyer's grade and under each grade of the rating form
+ * (0155); the sanctions lists the service brings, with their last check (0153).
  * SEALED.
  */
 
@@ -12,7 +12,7 @@ import { sealNetwork } from '../support/network'
 import { stubBackend } from '../support/stub'
 
 const COMPANY = '0f5aed23-5628-4280-6d35-5e211fa9c15c'
-const BANDS = [['1', 0, 25], ['2', 25, 30], ['3', 30, 38], ['4', 38, 46], ['5', 46, 55], ['6', 55, 65], ['7', 65, 75], ['8', 75, 85], ['9', 85, 100], ['10', 100, 100]].map(
+const BANDS = [['A1', 0, 25], ['A2', 25, 30], ['A3', 30, 38], ['B1', 38, 46], ['B2', 46, 55], ['C1', 55, 65], ['C2', 65, 75], ['D1', 75, 85], ['D2', 85, 100], ['D3', 100, 100]].map(
   ([code, lower, upper]) => ({ code, label_key: `grade.${code}`, lower, upper, risk_coefficient: 1 }),
 )
 const list = (list_key: string, check_outcome: string, stale: boolean) => ({
@@ -48,19 +48,21 @@ async function open(browser: Browser, width: number) {
 }
 
 for (const width of [1440, 390]) {
-  test(`score beside the grade, intervals in the rating form @${width}`, async ({ browser }) => {
+  test(`number beside the grade and under every grade of the rating form @${width}`, async ({ browser }) => {
     test.skip(!loadFixture('credit'), 'no recorded fixtures')
     const { context, page, seal } = await open(browser, width)
     await page.goto('/entities')
-    await expect(page.locator('[data-grade]').first()).toHaveText(/^(10|[1-9]) \(43\)$/)
+    await expect(page.locator('[data-grade]').first()).toHaveText(/^[A-D][123] · 4\.6$/)
 
     await page.goto(`/entities/${COMPANY}`)
     await page.getByRole('button', { name: 'Задать рейтинг', exact: true }).click()
     const dialog = page.getByRole('dialog')
     await dialog.locator('[data-pillar]').first().locator('[data-grade-rail] label').nth(2).click()
-    const rail = dialog.locator('[data-grade-rail]', { hasText: '38–46' }).first()
-    await expect(rail).toContainText('85–100')
-    // Every interval fits its button.
+    // Under every grade its number, on hover the numbers it covers.
+    await expect(dialog.locator('[data-pillar]').first()).toContainText('A3 — Сильный')
+    await expect(dialog.locator('[data-grade-rail]').first().locator('label').nth(2)).toHaveAttribute('title', /A3 — Сильный, 2\.5–3\.4/)
+    const rail = dialog.locator('[data-grade-rail]').first()
+    await expect(rail.locator('label').nth(9)).toHaveText('D310')
     expect(await rail.locator('label > span').evaluateAll((s) => s.filter((e) => e.scrollWidth > e.clientWidth).length)).toBe(0)
     if (process.env.SHOT_DIR) await rail.screenshot({ path: `${process.env.SHOT_DIR}/rail-${width}.png` })
     if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/studio-${width}.png` })

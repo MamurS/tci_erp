@@ -218,7 +218,7 @@ function RowView({ row, ctx }: { row: AgendaRow; ctx: ListContext }) {
                 {title}
               </Link>
               {/* The buyer's grade in its signature colour (Prompt 30). */}
-              <GradeBadge grade={buyerGrade} score={buyer ? ctx.grades?.get(buyer)?.score : null} size="sm" title={t('agenda.buyerGrade', { grade: buyerGrade ?? '' })} />
+              <GradeBadge grade={buyerGrade} number={buyer ? ctx.grades?.get(buyer)?.number : null} size="sm" title={t('agenda.buyerGrade', { grade: buyerGrade ?? '' })} />
             </div>
             <p data-agenda-context className="mt-0.5 truncate text-small text-slate-600 tabular-nums">
               {snoozed && (

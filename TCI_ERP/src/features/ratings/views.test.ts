@@ -17,7 +17,7 @@ const adt = (buyer_name: string, over: Partial<LiveAdtRow> = {}): LiveAdtRow => 
   grade_band: 'A',
   suspended_reason: null,
   set_at: '2026-01-01',
-  grade: '1',
+  grade: 'A1',
   ...over,
 })
 
