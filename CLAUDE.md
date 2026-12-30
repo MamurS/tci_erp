@@ -1649,7 +1649,11 @@ itself.
   owner 2026-12-30), as at Allianz Trade: «B2 · 4.6» everywhere, the number under
   every grade of the rating form and how the average comes about; stored ratings,
   scorecards, caps and tariff assumptions converted; the score, the recommended
-  limit and who decides do not change. See **Rating scale rules** below
+  limit and who decides do not change. See **Rating scale rules** below.
+  **Canonical: 0155 applied 2026-12-30 AT MERGE** after a dry run with a forced
+  rollback (ledger text md5-identical to the file; functions, policies, triggers,
+  grants and the view identical to a local replay; smoke with role impersonation
+  and a forced rollback, counts unchanged)
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
