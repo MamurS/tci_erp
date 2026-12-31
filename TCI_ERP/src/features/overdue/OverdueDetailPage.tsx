@@ -159,6 +159,7 @@ export function OverdueDetailPage() {
       {openingClaim && <OpenClaimModal noa={noa} onClose={() => setOpeningClaim(false)} />}
 
       <Modal
+        beside
         icon={<CircleCheck />}
         open={resolving}
         title={t('overdues.resolveTitle')}

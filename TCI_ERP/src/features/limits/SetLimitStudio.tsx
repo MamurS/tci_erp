@@ -31,6 +31,9 @@ import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import { refusalOr } from '../../lib/optimistic'
 import { bandForGrade } from '../../lib/roles'
 import { useBuyerDebts } from '../debt/api'
+import { DraftBar } from '../decisions/DraftBar'
+import { reasoning } from '../decisions/reasoning'
+import { limitMethodOutdated } from '../entities/rating/limitFacts'
 import { useEntity } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
 import { useGroupPreflight } from '../groups'
@@ -55,11 +58,13 @@ import { DecisionBar } from './DecisionBar'
 import { Conditions } from './DecisionForm'
 import { VALIDITY_MONTHS, validityEnd, validityPreset } from './decisionForm'
 import { AuthorityMeter, GroupMeter } from './DecisionMeters'
+import { DRAFT_VALIDITY_MONTHS, limitDraft } from './draft'
 import { statusTone } from './machine'
 import { PaymentTermsField } from './PaymentTermsField'
 import { limitChips, limitMove, standings } from './setLimit'
 import type { PolicyStanding } from './setLimit'
 import type { ConditionInput, LimitRequestWithRefs } from './types'
+import { useBuyerRecord } from './useBuyerRecord'
 import { useSuggestedInCurrency } from './useSuggestedInCurrency'
 import { validationKind } from './validation'
 import type { NeedsValidation } from './validation'
@@ -129,6 +134,7 @@ export function SetLimitStudio({ entityId, policyId, onClose, onDone }: SetLimit
       open
       size="studio"
       flush
+      beside
       icon={<ShieldCheck />}
       title={t('limits.set.title')}
       description={entity.data?.name ?? EM_DASH}
@@ -269,14 +275,36 @@ function LimitForm({
   const current = limit && limit.currency_code === currency ? Number(limit.approved_amount) : null
   const today = new Date().toISOString().slice(0, 10)
 
-  const [amount, setAmount] = useState(current === null ? '' : amountToPlain(current))
+  const band = bandForGrade(latest?.rating_grade)
+  const { ctx: risk } = useDecisionRisk(entityId)
+  const recommended = useSuggestedInCurrency(latest?.suggested_limit ?? null, latest?.limit_currency ?? null, currency)
+  const record = useBuyerRecord(entityId, { requested: null, recommended: recommended.value })
+  const known = !record.loading && !record.failed
+  const draft = limitDraft({
+    requested: null,
+    recommended: recommended.value,
+    outdated: latest?.suggested_limit != null && limitMethodOutdated(latest.engine_version),
+    blocked: Boolean(risk?.cover_block),
+    openOverdues: record.openOverdues.length,
+    openClaims: record.openClaims.length,
+  })
+  // null = untouched: the draft, which fills in as the facts arrive; without
+  // one, what is agreed today.
+  const [drafted, setDrafted] = useState(true)
+  const proposes = drafted && known && draft.amount !== null
+  const [typedAmount, setAmount] = useState<string | null>(null)
+  const amount =
+    typedAmount ?? (proposes ? amountToPlain(draft.amount as number) : current === null ? '' : amountToPlain(current))
   const [terms, setTerms] = useState(String(heldTerms ?? policy.max_payment_terms_days ?? ''))
   const [validFrom, setValidFrom] = useState(today)
-  const [validUntil, setValidUntil] = useState(limit?.valid_until ?? '')
+  const [typedUntil, setValidUntil] = useState<string | null>(null)
+  const validUntil = typedUntil ?? (proposes ? validityEnd(validFrom, DRAFT_VALIDITY_MONTHS) : (limit?.valid_until ?? ''))
   const [conditions, setConditions] = useState<ConditionInput[]>(
     held.map(({ condition_type, description }) => ({ condition_type, description })),
   )
-  const [reason, setReason] = useState('')
+  const [typedReason, setReason] = useState<string | null>(null)
+  const why = t(`limits.draft.why.${draft.why}`)
+  const reason = typedReason ?? (drafted && known ? reasoning(t, why, record.points) : '')
   const [touched, setTouched] = useState(false)
   const [revoking, setRevoking] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -290,11 +318,8 @@ function LimitForm({
 
   const parsed = parseAmount(amount)
   const valid = parsed !== null && parsed > 0
-  const band = bandForGrade(latest?.rating_grade)
   const { data: authority } = useMyAuthorityUzs(band)
   const { data: rates } = useLatestRatesFor(currency)
-  const { ctx: risk } = useDecisionRisk(entityId)
-  const recommended = useSuggestedInCurrency(latest?.suggested_limit ?? null, latest?.limit_currency ?? null, currency)
   const { data: group } = useGroupPreflight({ entityId, amount: valid ? parsed : null, currency, excludeScope: policy.id })
   const check = valid ? preflight(parsed, currency, band, authority ?? null, rates ?? [], today) : null
   const rankRequired = rankShort(risk)
@@ -359,6 +384,7 @@ function LimitForm({
       open
       size="studio"
       flush
+      beside
       unsaved={touched}
       icon={<ShieldCheck />}
       title={t('limits.set.title')}
@@ -411,6 +437,24 @@ function LimitForm({
       >
         <div className="scrollbar-thin flex min-w-0 flex-col gap-5 bg-canvas p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto">
           {picker}
+          {known && (
+            <DraftBar
+              on={drafted}
+              onToggle={() => {
+                setDrafted(!drafted)
+                setAmount(null)
+                setValidUntil(null)
+                setReason(null)
+                setTouched(false)
+              }}
+            >
+              {draft.outcome === 'declined'
+                ? t(limit ? 'limits.draft.revoke' : 'limits.draft.decline', { why })
+                : draft.amount === null
+                  ? t('limits.draft.nothing', { why })
+                  : t('limits.draft.set', { amount: money(draft.amount), why })}
+            </DraftBar>
+          )}
           <BuyerRiskNotices entityId={entityId} showRank />
 
           <div className="grid gap-5 xl:grid-cols-2">
@@ -470,7 +514,7 @@ function LimitForm({
 
           <Conditions conditions={conditions} onChange={edit(setConditions)} />
           <Field label={t('limits.set.reason')} hint={t('limits.set.reasonHint')}>
-            <Textarea rows={3} value={reason} onChange={(e) => edit(setReason)(e.target.value)} />
+            <Textarea rows={5} value={reason} onChange={(e) => edit(setReason)(e.target.value)} />
           </Field>
         </div>
 
@@ -503,7 +547,10 @@ function LimitForm({
             currency={currency}
             terms={parsedTerms}
           />
-          <BuyerDossier request={{ entity_id: entityId, currency_code: currency, requested_amount: valid ? parsed : null }} />
+          {/* Beside the page the dossier is the page itself. */}
+          <div className="max-lg:hidden">
+            <BuyerDossier request={{ entity_id: entityId, currency_code: currency, requested_amount: valid ? parsed : null }} />
+          </div>
         </aside>
       </div>
 

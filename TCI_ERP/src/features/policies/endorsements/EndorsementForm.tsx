@@ -95,6 +95,7 @@ export function EndorsementForm({ policy, today, onClose }: { policy: PolicyWith
 
   return (
     <Modal
+      beside
       icon={<FilePen />}
       open
       size="studio"

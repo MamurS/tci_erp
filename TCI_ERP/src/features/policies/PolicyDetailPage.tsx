@@ -327,6 +327,7 @@ function StatusActions({
 
       {pending && (
         <Modal
+          beside
           icon={destructive(pending) ? <Ban /> : <RefreshCw />}
           tone={destructive(pending) ? 'danger' : 'default'}
           open
@@ -387,6 +388,7 @@ function NoteModal({ policy, onClose }: { policy: PolicyWithRefs; onClose: () =>
   }
   return (
     <Modal
+      beside
       icon={<FileText />}
       open
       onClose={onClose}

@@ -282,6 +282,7 @@ function ResolveMatchModal({
 
   return (
     <Modal
+      beside
       icon={<CircleCheck />}
       open
       title={t(outcome === 'confirmed' ? 'sanctions.resolve.confirmTitle' : 'sanctions.resolve.clearTitle')}

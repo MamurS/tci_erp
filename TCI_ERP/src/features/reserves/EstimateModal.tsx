@@ -51,6 +51,7 @@ export function EstimateModal({
   }
   return (
     <Modal
+      beside
       open
       size="form"
       icon={<Scale />}

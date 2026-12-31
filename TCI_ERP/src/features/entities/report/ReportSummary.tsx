@@ -51,7 +51,8 @@ function useUsd(currencies: readonly string[]) {
   }
 }
 
-export function ReportSummary({ report, t, locale }: Props) {
+/** `onCard`: the card's own band names the grade and the limits already. */
+export function ReportSummary({ report, t, locale, onCard = false }: Props & { onCard?: boolean }) {
   const { entity, latestAssessment: a, score, latest, exposureUzs } = report
   const record = useBuyerRecord(entity.id)
   const { ctx, oecdImported } = useDecisionRisk(entity.id)
@@ -74,7 +75,7 @@ export function ReportSummary({ report, t, locale }: Props) {
   return (
     <section className="rpt-section" data-report-summary>
       <h2 className="rpt-h2">{t('report.summary.title')}</h2>
-      <div className="rpt-sum">
+      {!onCard && <div className="rpt-sum">
         <div className={`rpt-grade ${a ? gradeBadgeTone(a.rating_grade) : ''}`}>
           <span className="rpt-grade-letter">{a?.rating_grade ?? EM_DASH}</span>
           <div className="min-w-0">
@@ -126,9 +127,9 @@ export function ReportSummary({ report, t, locale }: Props) {
               .join(' · ')}
           </div>
         </div>
-      </div>
+      </div>}
 
-      {score !== null && (
+      {!onCard && score !== null && (
         <ScoreScale score={score} previousScore={report.previousAssessment?.rating_score ?? null} t={t} locale={locale} />
       )}
 

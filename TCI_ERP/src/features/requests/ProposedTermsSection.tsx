@@ -9,11 +9,14 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../auth/AuthContext'
 import { Button, Card, Modal, SectionTitle } from '../../components/ui'
 import { refusalOr } from '../../lib/optimistic'
+import { DraftBar } from '../decisions/DraftBar'
 import { TermsFields } from '../policies/terms/TermsFields'
 import { TermsReading } from '../policies/terms/TermsReading'
 import { TermsSummary } from '../policies/terms/TermsSummary'
-import { draftFromTerms, termsColumns } from '../policies/terms/model'
+import { draftFromTerms, fillTerms, termsColumns } from '../policies/terms/model'
+import type { TermsDraft } from '../policies/terms/model'
 import { validatePolicy } from '../policies/validation'
+import { useTariff } from '../tariff/api'
 import { TariffReading } from '../tariff/TariffReading'
 import { useUpdateProposedTerms } from './api'
 import { missingTerms } from './bind'
@@ -52,7 +55,14 @@ function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; 
   const { t } = useTranslation()
   const update = useUpdateProposedTerms(request.id)
   const [start] = useState(() => draftFromTerms(request))
-  const [draft, setDraft] = useState(start)
+  // What is typed lies over the draft, which fills in only what is empty.
+  const [drafted, setDrafted] = useState(true)
+  const [typed, setTyped] = useState<Partial<TermsDraft>>({})
+  const tariff = useTariff('submission', request.id, { ...(drafted ? fillTerms(start, null) : start), ...typed })
+  const filled = fillTerms(start, tariff.data ?? null)
+  const draft: TermsDraft = { ...(drafted ? filled : start), ...typed }
+  const setDraft = (patch: Partial<TermsDraft>) => setTyped((was) => ({ ...was, ...patch }))
+  const hasDraft = JSON.stringify(filled) !== JSON.stringify(start)
   const [error, setError] = useState<string | null>(null)
 
   const values: ProposedTerms = {
@@ -87,13 +97,14 @@ function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; 
 
   return (
     <Modal
+      beside
       open
       size="studio"
       flush
       icon={<ClipboardList />}
       title={t('requests.termsForm.title', { number: request.request_number })}
       description={request.legal_entities?.name}
-      unsaved={changed}
+      unsaved={Object.keys(typed).length > 0}
       onClose={onClose}
       status={
         error && (
@@ -115,9 +126,20 @@ function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; 
     >
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(24rem*var(--ui-text,1)))] lg:overflow-hidden">
         <div className="scrollbar-thin flex min-w-0 flex-col gap-4 bg-canvas p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto">
+          {hasDraft && (
+            <DraftBar
+              on={drafted}
+              onToggle={() => {
+                setDrafted(!drafted)
+                setTyped({})
+              }}
+            >
+              {t('decisions.draft.terms')}
+            </DraftBar>
+          )}
           <TermsFields
             draft={draft}
-            onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))}
+            onChange={setDraft}
             message={(field) => {
               const key = errors[field === 'max_liability' ? 'max_liability_amount' : field]
               return key && key !== 'required' ? (
@@ -135,7 +157,7 @@ function TermsStudio({ request, onClose }: { request: InsuranceRequestWithRefs; 
             warnings={Object.values(warnings).filter((w) => w !== 'minPremiumAboveExpected').map((w) => t(`policies.validation.${w}`))}
             missing={missing.map((m) => t(`requests.terms.${m}`))}
           />
-          <TariffReading scope="submission" id={request.id} draft={draft} onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))} />
+          <TariffReading scope="submission" id={request.id} draft={draft} onChange={setDraft} />
         </aside>
       </div>
     </Modal>

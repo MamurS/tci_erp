@@ -4,20 +4,22 @@
  * to typing — with the authority and the group limit measured live under it
  * and a bar at the bottom that says what the button will do.
  *
+ * It stands beside the request's page and opens with the system's draft
+ * (draft.ts), which is only a filled-in form.
+ *
  * Since 0060 a decision beyond the decider's authority is not recorded: it
  * goes up the authority levels («Отправить на валидацию»). The authority
  * preflight is authority.ts's mirror of the SQL rule; the database decides.
  */
 
 import { useMemo, useState } from 'react'
-import { BadgeCheck, CircleSlash2, PieChart, Plus, X } from 'lucide-react'
+import { BadgeCheck, CircleSlash2, PieChart, Plus, ShieldCheck, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import {
   AmountInput,
   Badge,
   Button,
-  Card,
   ChoiceCards,
   Chips,
   DateInput,
@@ -25,7 +27,7 @@ import {
   FieldGroup,
   GradeBadge,
   Input,
-  SectionTitle,
+  Modal,
   Select,
   Textarea,
 } from '../../components/ui'
@@ -34,6 +36,8 @@ import { amountToPlain, parseAmount } from '../../components/ui/amount'
 import { formatAmount, formatDate } from '../../lib/format'
 import { refusalOr } from '../../lib/optimistic'
 import { bandForGrade } from '../../lib/roles'
+import { DraftBar } from '../decisions/DraftBar'
+import { reasoning } from '../decisions/reasoning'
 import { useAssessments } from '../entities/rating/assessmentsApi'
 import { useGroupPreflight } from '../groups'
 import { outcomeBlocked, rankShort } from '../risk/integration'
@@ -41,6 +45,8 @@ import { useDecisionRisk } from '../risk/integrationHooks'
 import { useDecideLimitRequest, useLatestRatesFor, useMyAuthorityUzs } from './api'
 import { preflight } from './authority'
 import { DecisionBar } from './DecisionBar'
+import { DRAFT_VALIDITY_MONTHS } from './draft'
+import { useLimitDraft } from './useLimitDraft'
 import { CONDITION_TEMPLATES, quickAmounts, VALIDITY_MONTHS, validityEnd, validityPreset } from './decisionForm'
 import { AuthorityMeter, GroupMeter } from './DecisionMeters'
 import { RetentionNote } from '../reinsurance/RetentionNote'
@@ -60,9 +66,11 @@ type Outcome = 'approved' | 'partial' | 'declined'
 export function DecisionForm({
   request,
   onNotice,
+  onClose,
 }: {
   request: LimitRequestWithRefs
   onNotice: (message: string) => void
+  onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
@@ -75,14 +83,26 @@ export function DecisionForm({
   )
   const assessments = useAssessments(request.entity_id)
 
-  const [chosenOutcome, setOutcome] = useState<'approved' | 'partial' | 'declined' | null>(
-    null,
-  )
-  const [amount, setAmount] = useState('')
+  const bar = useBarFigures(request)
+  // null = untouched: the draft (draft.ts), which fills in as the facts
+  // arrive; the underwriter corrects it, confirms it or clears it.
+  const { draft, known, points } = useLimitDraft(request)
+  const [drafted, setDrafted] = useState(true)
+  const proposed = drafted && known ? draft.outcome : null
+  const [pickedOutcome, setOutcome] = useState<Outcome | null>(null)
+  const chosenOutcome = pickedOutcome ?? proposed
+  const [typedAmount, setAmount] = useState<string | null>(null)
+  const amount =
+    typedAmount ?? (pickedOutcome === null && proposed && draft.amount !== null ? amountToPlain(draft.amount) : '')
   const [validFrom, setValidFrom] = useState(new Date().toISOString().slice(0, 10))
-  const [validUntil, setValidUntil] = useState('')
+  const [typedUntil, setValidUntil] = useState<string | null>(null)
+  const validUntil = typedUntil ?? (proposed ? validityEnd(validFrom, DRAFT_VALIDITY_MONTHS) : '')
   const [conditions, setConditions] = useState<ConditionInput[]>([])
-  const [comment, setComment] = useState('')
+  const [typedComment, setComment] = useState<string | null>(null)
+  const why = t(`limits.draft.why.${draft.why}`)
+  // The draft's words go with the draft's outcome only.
+  const comment = typedComment ?? (proposed && chosenOutcome === proposed ? reasoning(t, why, points) : '')
+  const touched = [pickedOutcome, typedAmount, typedUntil, typedComment].some((v) => v !== null) || conditions.length > 0
   // null = untouched: the buyer's current rating.
   const [pickedAssessment, setAssessmentId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -91,14 +111,12 @@ export function DecisionForm({
   const currency = request.currency_code
   const latest = assessments.data?.[0] ?? null
   const assessmentId = pickedAssessment ?? latest?.id ?? ''
-  const bar = useBarFigures(request)
   const [pickingAssessment, setPickingAssessment] = useState(false)
   // Prompt 31: a sanctioned company or country gets no cover — only a
   // decline remains (the database refuses the rest whatever is sent) — and
   // the cover matrix may need a higher authority rank than the decider's.
   const { ctx: risk } = useDecisionRisk(request.entity_id)
   const coverBlocked = Boolean(risk?.cover_block)
-  // Nothing is chosen for the decider: an approval is theirs to state.
   const outcome =
     chosenOutcome && outcomeBlocked(chosenOutcome, risk) ? 'declined' : chosenOutcome
   const choose = (next: 'approved' | 'partial' | 'declined') => {
@@ -186,7 +204,7 @@ export function DecisionForm({
             limit: formatAmount(Number(result.group.group_limit_uzs ?? 0), locale),
           }),
         )
-      }
+      } else onClose()
     } catch (failure) {
       // A refusal the database makes on purpose is named; only an unknown
       // failure gets the generic decision message.
@@ -219,8 +237,77 @@ export function DecisionForm({
   ]
 
   return (
-    <Card className="flex flex-col gap-6 p-5 sm:p-6">
-      <SectionTitle>{t('limits.decisionTitle')}</SectionTitle>
+    <Modal
+      open
+      size="xl"
+      beside
+      icon={<ShieldCheck />}
+      title={t('limits.decisionTitle')}
+      description={`${request.legal_entities?.name ?? ''} · ${money(requested)}`}
+      unsaved={touched}
+      onClose={onClose}
+      status={
+        error ? (
+          <span className="font-medium text-danger-700" role="alert">
+            {error}
+          </span>
+        ) : !outcome ? (
+          t('limits.chooseOutcome')
+        ) : amountMissing ? (
+          t('limits.amountRequired')
+        ) : needsAmount ? (
+          validUntil ? (
+            t('limits.validUntil', { date: formatDate(validUntil, locale) })
+          ) : (
+            t('limits.untilReview')
+          )
+        ) : null
+      }
+      footer={
+        // Beyond authority the decision cannot be taken here at all: the one
+        // thing to do is send it for validation.
+        <>
+          <Button
+            variant={overAuthority ? 'primary' : 'secondary'}
+            onClick={() => setValidationOpen({ needs: null })}
+            disabled={!outcome || amountMissing}
+          >
+            {t('limits.validation.send')}
+          </Button>
+          {!overAuthority && (
+            <Button
+              onClick={() => void handleDecide()}
+              disabled={!outcome || amountMissing}
+              loading={decide.isPending}
+              variant={outcome === 'declined' ? 'danger' : 'primary'}
+            >
+              {decideLabel}
+            </Button>
+          )}
+        </>
+      }
+    >
+      {known && (
+        <DraftBar
+          on={drafted}
+          onToggle={() => {
+            setDrafted(!drafted)
+            setOutcome(null)
+            setAmount(null)
+            setValidUntil(null)
+            setComment(null)
+          }}
+        >
+          {draft.outcome
+            ? t('limits.draft.decision', {
+                outcome: [t(`limits.outcomes.${draft.outcome}`), draft.amount === null ? null : money(draft.amount)]
+                  .filter(Boolean)
+                  .join(' · '),
+                why,
+              })
+            : t('limits.draft.nothing', { why })}
+        </DraftBar>
+      )}
 
       <ChoiceCards
         value={outcome}
@@ -375,7 +462,7 @@ export function DecisionForm({
 
       {outcome && (
         <Field label={t('policies.transitionComment')}>
-          <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={3} />
+          <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={5} />
         </Field>
       )}
 
@@ -387,56 +474,6 @@ export function DecisionForm({
           {escalatedInfo}
         </div>
       )}
-      {error && (
-        <p className="text-small text-neg-500" role="alert">
-          {error}
-        </p>
-      )}
-
-      {/* The answer stays in view while the form is filled in. */}
-      <div className="sticky bottom-0 z-raised -mx-5 -mb-5 flex flex-wrap items-center gap-3 rounded-b-lg border-t border-slate-200 bg-white px-5 py-4 sm:-mx-6 sm:-mb-6 sm:px-6">
-        {!outcome ? (
-          <p className="flex min-h-9 items-center text-small text-slate-600">{t('limits.chooseOutcome')}</p>
-        ) : (
-          <>
-            {/* Beyond authority the decision cannot be taken here at all: the
-                one thing to do is send it for validation. */}
-            {overAuthority ? (
-              <Button onClick={() => setValidationOpen({ needs: null })} disabled={amountMissing}>
-                {t('limits.validation.send')}
-              </Button>
-            ) : (
-              <>
-                <Button
-                  onClick={() => void handleDecide()}
-                  disabled={amountMissing}
-                  loading={decide.isPending}
-                  variant={outcome === 'declined' ? 'danger' : 'primary'}
-                >
-                  {decideLabel}
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => setValidationOpen({ needs: null })}
-                  disabled={amountMissing}
-                >
-                  {t('limits.validation.send')}
-                </Button>
-              </>
-            )}
-            <span className="min-w-0 flex-1 basis-40 text-small text-slate-600">
-              {amountMissing
-                ? t('limits.amountRequired')
-                : needsAmount
-                  ? validUntil
-                    ? t('limits.validUntil', { date: formatDate(validUntil, locale) })
-                    : t('limits.untilReview')
-                  : null}
-            </span>
-          </>
-        )}
-      </div>
-
       {validationOpen && outcome && (
         <SendForValidationModal
           requestId={request.id}
@@ -493,10 +530,11 @@ export function DecisionForm({
             })
             setValidationOpen(null)
             onNotice(t('limits.validation.sent', { name: destination }))
+            onClose()
           }}
         />
       )}
-    </Card>
+    </Modal>
   )
 }
 

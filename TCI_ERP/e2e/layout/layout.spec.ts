@@ -205,6 +205,13 @@ for (const role of DEMO_ROLES) {
               }
               await control.click({ timeout: 2000 }).catch(() => undefined)
               await page.waitForTimeout(220)
+              // A decision stands beside the page, which moves over for it on
+              // purpose (dock.ts): closed, everything is back where it was.
+              if (await page.locator('html[data-dock]').count()) {
+                await page.keyboard.press('Escape')
+                await expect(page.locator('html[data-dock]')).toHaveCount(0)
+                await page.waitForTimeout(120)
+              }
               const opened =
                 page.url() === url &&
                 action.disclosure &&

@@ -85,7 +85,7 @@ export function BindPolicyModal({ request, open, onClose }: Props) {
   }
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       icon={<FileText />}
       open={open}
       onClose={onClose}

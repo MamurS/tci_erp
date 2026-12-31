@@ -83,6 +83,7 @@ export function ReviewFormModal({
 
   return (
     <Modal
+      beside
       icon={<Gauge />}
       open
       wide

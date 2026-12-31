@@ -48,6 +48,10 @@ import { useRequestsForEntity } from '../requests/api'
 import { EntityClientAccessSection } from '../admin'
 import { useAuth } from '../../auth/AuthContext'
 import { hasRole } from '../../lib/roles'
+import { DecisionHost } from '../decisions/DecisionHost'
+import { DecisionJournal } from '../decisions/DecisionJournal'
+import { useAssessments } from './rating/assessmentsApi'
+import { isGradeCode } from '../../lib/gradeCatalogue'
 import { CardRatingActions } from './rating/CardRatingActions'
 import { RatingTab } from './rating/RatingTab'
 import { EntitySanctionsTab } from '../sanctions/EntitySanctionsTab'
@@ -94,6 +98,7 @@ export function EntityDetailPage() {
     'rating',
     // Sanctions screening (0091): every company, every staff role.
     'sanctions',
+    'decisions',
     ...(roles?.is_buyer ? (['limits'] as const) : []),
     ...(roles?.is_policyholder || roles?.is_broker || roles?.is_beneficiary ? (['policies'] as const) : []),
     // Submissions are relevant to every company: as applicant or as a
@@ -139,6 +144,7 @@ export function EntityDetailPage() {
   }
 
   return (
+    <DecisionHost entityId={id} onLimitDone={() => setSearchParams({ tab: 'limits' }, { replace: true })}>
     <div style={{ '--card-sticky-h': `${stickyHeight}px` } as CSSProperties}>
       <HeroBand
         eyebrow={
@@ -156,10 +162,6 @@ export function EntityDetailPage() {
         // font, centred on the title (DESIGN.md «Badges»).
         status={
           <BadgeSizeContext.Provider value="md">
-            <GradeHeaderBadge
-              entityId={id}
-              onClick={() => setSearchParams({ tab: 'rating' }, { replace: true })}
-            />
             <RoleBadges roles={roles} />
             {/* 0094: a policyholder's tier */}
             <TierMark entityId={id} />
@@ -271,6 +273,7 @@ export function EntityDetailPage() {
         )}
         {activeTab === 'financials' && <FinancialsTab entityId={id} />}
         {activeTab === 'rating' && <RatingTab entityId={id} />}
+        {activeTab === 'decisions' && <DecisionJournal entityId={id} />}
         {activeTab === 'sanctions' && <EntitySanctionsTab entityId={id} entityName={entity.name} />}
         {activeTab === 'limits' && <BuyerLimitsTab entityId={id} />}
         {activeTab === 'policies' && <PoliciesTab entityId={id} holder={roles?.is_policyholder === true} />}
@@ -287,10 +290,10 @@ export function EntityDetailPage() {
 
       <EntityFormModal open={editOpen} onClose={() => setEditOpen(false)} initial={entity} />
     </div>
+    </DecisionHost>
   )
 }
 
-/** Latest assessment grade, always visible in the header (legacy "Grade: 4"). */
 /** The buyer's latest rating (grade in force and its number). */
 function useLatestGrade(entityId: string) {
   return useQuery({
@@ -326,11 +329,13 @@ function EntityHeroFigures({
   const onRating = () => onTab('rating')
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
-  const grade = useLatestGrade(entity.id)
+  // The grade in full stands HERE and nowhere else on the card (owner,
+  // 2026-12-31); the sticky bar repeats it once this has scrolled away.
+  const g = useAssessments(entity.id).data?.[0]
+  const limit = g?.suggested_limit == null ? null : Number(g.suggested_limit)
   const exposure = useBuyerExposure(isBuyer ? entity.id : '')
   const periods = entity.financial_statements.map((p) => p.period_end_date).sort()
   const latest = periods.at(-1) ?? null
-  const g = grade.data
   return (
     <>
       <KpiCard
@@ -341,14 +346,32 @@ function EntityHeroFigures({
         unit={g?.grade_number != null ? numberText(Number(g.grade_number)) : undefined}
         meta={
           g ? (
-            <button type="button" onClick={onRating} className="underline-offset-2 hover:underline">
-              {t('entities.hero.toRating')}
+            <button type="button" onClick={onRating} className="text-left underline-offset-2 hover:underline">
+              {isGradeCode(g.rating_grade) && `${t(`rating.grades.${g.rating_grade}.name`)} · `}
+              {t(g.confirmed_at ? 'report.summary.confirmed' : 'report.summary.calculated', {
+                date: formatDate(g.confirmed_at ?? g.created_at, locale),
+              })}
             </button>
           ) : (
             t('entities.hero.notRated')
           )
         }
       />
+      {(isBuyer || limit !== null) && (
+        <KpiCard
+          tone="inverse"
+          label={t('report.general.recommendedLimit')}
+          value={limit === null ? EM_DASH : <HumanAmount value={limit} decimals={1} />}
+          unit={limit === null ? undefined : (g?.limit_currency ?? undefined)}
+          meta={
+            limit === null
+              ? t('report.summary.noLimit')
+              : limit === 0
+                ? t('report.overall.noLimit')
+                : `${formatAmount(limit, locale, 0)} ${g?.limit_currency ?? ''}`
+          }
+        />
+      )}
       {isBuyer && (
         <KpiCard
           tone="inverse"
@@ -369,16 +392,19 @@ function EntityHeroFigures({
         />
       )}
       <OpenWorkFigure entityId={entity.id} isBuyer={isBuyer} submissions={submissions} onTab={onTab} />
-      <KpiCard
-        tone="inverse"
-        label={t('entities.hero.statements')}
-        value={latest ? formatDate(latest, locale) : EM_DASH}
-        meta={
-          periods.length
-            ? t('entities.hero.periods', { count: periods.length })
-            : t('entities.hero.noStatements')
-        }
-      />
+      {/* A buyer's band is full, and its summary names the statements. */}
+      {!isBuyer && (
+        <KpiCard
+          tone="inverse"
+          label={t('entities.hero.statements')}
+          value={latest ? formatDate(latest, locale) : EM_DASH}
+          meta={
+            periods.length
+              ? t('entities.hero.periods', { count: periods.length })
+              : t('entities.hero.noStatements')
+          }
+        />
+      )}
     </>
   )
 }

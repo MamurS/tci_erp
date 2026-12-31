@@ -25,6 +25,7 @@ import { useUiScaleValue } from '../../lib/uiScale'
 import { useAuth } from '../../auth/AuthContext'
 import { effectiveRoles } from '../../lib/roleGrouping'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
+import { DOCK_MENU_FROM_REM, useDock } from '../ui/dock'
 import { LayerScope, Portal } from '../ui/Overlay'
 import { TablePrefsContext } from '../ui/tablePrefs'
 import { PageHelpContext } from '../ui/pageHelp'
@@ -135,8 +136,12 @@ export function AppShell() {
   const { workspace, switchTo } = useWorkspace()
   const workspaceProps = { workspace, onSwitchWorkspace: switchTo }
 
-  const pinned = isDesktop && docked === 'open'
-  const collapsed = isDesktop && docked === 'closed'
+  // A form beside the page needs the room more than the menu does (dock.ts):
+  // it steps aside, still a peek away, and comes back with the form's end.
+  const form = useDock()
+  const aside = form.open && form.windowRem < DOCK_MENU_FROM_REM
+  const pinned = isDesktop && docked === 'open' && !aside
+  const collapsed = isDesktop && !pinned
   const showPeek = collapsed && peeking
 
   const clearTimers = () => {
@@ -231,7 +236,7 @@ export function AppShell() {
                 tone="inverse"
                 expanded={pinned || showPeek}
                 controls={SIDEBAR_ID}
-                onClick={() => dock(pinned ? 'closed' : 'open')}
+                onClick={() => (aside ? setPeeking((v) => !v) : dock(pinned ? 'closed' : 'open'))}
               />
             </LayerScope>
           </div>

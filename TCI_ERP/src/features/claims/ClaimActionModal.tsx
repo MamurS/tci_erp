@@ -97,6 +97,7 @@ export function ClaimActionModal({
 
   return (
     <Modal
+      beside
       open
       icon={ICON[step]}
       tone={step === 'approve' ? 'success' : step !== 'under_assessment' && isDestructive(step) ? 'danger' : 'default'}

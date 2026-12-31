@@ -48,7 +48,7 @@ export function PaymentModal({
   const preset = value === owed ? 'whole' : value === half ? 'half' : null
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       open
       icon={<Banknote />}
       title={t('claims.actions.recordPayment')}
@@ -178,7 +178,7 @@ export function RecoveryModal({
   const share = split.net > 0 ? (split.insurerShare / split.net) * 100 : 0
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       open
       icon={<HandCoins />}
       title={t('claims.actions.recordRecovery')}

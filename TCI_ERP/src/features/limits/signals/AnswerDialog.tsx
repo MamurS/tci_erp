@@ -75,6 +75,7 @@ export function AnswerDialog({ buyer, onClose }: { buyer: WatchedBuyer; onClose:
 
   return (
     <Modal
+      beside
       open
       size="form"
       icon={<Radar />}

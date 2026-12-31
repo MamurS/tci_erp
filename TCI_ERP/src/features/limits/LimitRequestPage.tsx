@@ -9,8 +9,8 @@
  * (?focus=validation), and the chain is listed under «Валидация».
  */
 
-import { Undo2 } from 'lucide-react'
-import { useState } from 'react'
+import { ShieldCheck, Undo2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
@@ -31,7 +31,9 @@ import {
   Modal,
   Spinner,
   SectionTitle,
+  Tabs,
 } from '../../components/ui'
+import { useDock } from '../../components/ui/dock'
 import { useLatestRatings } from '../entities/api'
 import { useAuth } from '../../auth/AuthContext'
 import { numberText } from '../../lib/gradeScore'
@@ -58,7 +60,13 @@ import { useBarFigures } from './useBarFigures'
 import { useLimitQueue } from './workbench/api'
 import { requestsToDecide } from './workbench/queueOrder'
 import { WorkStepper } from '../../components/ui'
-import { GroupChip } from '../groups'
+import { DecisionHost } from '../decisions/DecisionHost'
+import { DecisionJournal } from '../decisions/DecisionJournal'
+import { useDecisionHost } from '../decisions/host'
+import { FinancialsTab } from '../entities/financials/FinancialsTab'
+import { RatingTab } from '../entities/rating/RatingTab'
+import { GroupChip, GroupTab } from '../groups'
+import { useLimitDraft } from './useLimitDraft'
 import { useSystemDecisionMarks } from './adtApi'
 import { AutoDecisionPanel } from './AutoDecisionPanel'
 import { CommercialStageSection } from './CommercialStageSection'
@@ -198,6 +206,7 @@ export function LimitRequestPage() {
   // What a validation step became, said here: the form or panel that did it
   // goes away with the answer.
   const [notice, setNotice] = useState<string | null>(null)
+  const [view, setView] = useState<CompanyView>('request')
 
   // On validation (0060, 0071): with which level or whom (any colleague), and
   // the chain itself (admin and the people of the chain and its levels).
@@ -274,7 +283,7 @@ export function LimitRequestPage() {
   }
 
   return (
-    <div>
+    <DecisionHost entityId={request.entity_id}>
       {hasRole(roles, 'credit_underwriter') && <QueueStepper current={request.id} />}
       <HeroBand
         compact
@@ -378,7 +387,31 @@ export function LimitRequestPage() {
       {/* One decision column (Prompt 30): the work — the decision, or the
           validation step, or what is still missing — comes first and alone;
           the facts it rests on sit beside it as context. */}
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      {/* The buyer's own card, here: nobody leaves a decision to look. */}
+      <Tabs
+        tabs={COMPANY_VIEWS.map((key) => ({
+          key,
+          label: t(key === 'request' ? 'limits.requestCard' : `entities.tabs.${key}`),
+        }))}
+        active={view}
+        onChange={(key) => setView(key as CompanyView)}
+      />
+      {view !== 'request' && (
+        <div className="mt-5">
+          <ErrorBoundary resetKey={view}>
+            {view === 'financials' && <FinancialsTab entityId={request.entity_id} />}
+            {view === 'rating' && <RatingTab entityId={request.entity_id} />}
+            {view === 'decisions' && <DecisionJournal entityId={request.entity_id} />}
+            {view === 'group' && (
+              <GroupTab entityId={request.entity_id} entityName={request.legal_entities?.name ?? EM_DASH} />
+            )}
+          </ErrorBoundary>
+        </div>
+      )}
+      {/* Kept, not rebuilt: the open form belongs to it. */}
+      <div
+        className={`mt-5 grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] ${view === 'request' ? '' : 'hidden'}`}
+      >
         <div className="flex flex-col gap-5">
           {/* Waiting for the buyer's data, not for a decision (0067). */}
           {request.status === 'information_gathering' && (
@@ -438,7 +471,7 @@ export function LimitRequestPage() {
               gap while the section renders itself away. */}
           {showDecisionForm ? (
             <div id="decision" data-tour="limit-decision" className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
-              <DecisionForm request={request} onNotice={setNotice} />
+              <DecisionCard request={request} auto={focus === 'decision'} onNotice={setNotice} />
             </div>
           ) : (
             <OutcomeCard request={request} />
@@ -520,9 +553,71 @@ export function LimitRequestPage() {
           </Field>
         </Modal>
       )}
-    </div>
+    </DecisionHost>
   )
 }
+
+/** What the system proposes, and the way to the decision, which opens beside
+ * the page: the request, the buyer's accounts and earlier decisions stay. */
+function DecisionCard({
+  request,
+  auto,
+  onNotice,
+}: {
+  request: LimitRequestWithRefs
+  /** Come to decide (?focus=decision): the form is open already. */
+  auto: boolean
+  onNotice: (message: string) => void
+}) {
+  const { t, i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
+  const { active, open, close } = useDecisionHost()
+  const { draft, known } = useLimitDraft(request)
+  // Only where the request stays in view beside the form.
+  const { possible } = useDock()
+  const openNow = auto && possible
+  useEffect(() => {
+    if (openNow) open({ kind: 'page' })
+    // Another request of the queue, another form.
+    return close
+  }, [openNow, open, close, request.id])
+  const why = t(`limits.draft.why.${draft.why}`)
+  return (
+    <Card className="flex flex-col gap-4 p-5">
+      <SectionTitle
+        actions={
+          <Button disabled={active !== null} onClick={() => open({ kind: 'page' })}>
+            <ShieldCheck aria-hidden />
+            {t('limits.actions.decide')}
+          </Button>
+        }
+      >
+        {t('limits.decisionTitle')}
+      </SectionTitle>
+      <p className="text-body text-slate-700">
+        {!known
+          ? t('common.loading')
+          : draft.outcome
+            ? t('limits.draft.decision', {
+                outcome: [
+                  t(`limits.outcomes.${draft.outcome}`),
+                  draft.amount === null ? null : `${formatAmount(draft.amount, locale, 0)} ${request.currency_code}`,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+                why,
+              })
+            : t('limits.draft.nothing', { why })}
+      </p>
+      {active?.kind === 'page' && (
+        <DecisionForm key={request.id} request={request} onNotice={onNotice} onClose={close} />
+      )}
+    </Card>
+  )
+}
+
+const COMPANY_VIEWS = ['request', 'financials', 'rating', 'decisions', 'group'] as const
+type CompanyView = (typeof COMPANY_VIEWS)[number]
 
 // ---------------------------------------------------------------------------
 // Requested → decided, outside the form

@@ -570,7 +570,7 @@ function EditorScreen({
       message: t('contractDrafts.editor.leaveBody'),
       confirmLabel: t('contractDrafts.editor.leave'),
     },
-    () => setWorking(null),
+    { onLeave: () => setWorking(null) },
   )
 
   // ⌘S / Ctrl+S saves (with its change note)

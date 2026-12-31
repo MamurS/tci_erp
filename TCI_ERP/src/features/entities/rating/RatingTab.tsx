@@ -183,7 +183,6 @@ export function RatingTab({ entityId }: { entityId: string }) {
         <RatingProposalPanel
           entityId={entityId}
           current={assessments.data?.[0] ?? null}
-          statements={[]}
           bands={gradeBands}
           locale={locale}
         />
@@ -271,7 +270,6 @@ export function RatingTab({ entityId }: { entityId: string }) {
       <RatingProposalPanel
         entityId={entityId}
         current={latestStored}
-        statements={ordered}
         bands={gradeBands}
         locale={locale}
       />

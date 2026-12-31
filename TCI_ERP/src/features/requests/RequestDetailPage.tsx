@@ -236,6 +236,7 @@ export function RequestDetailPage() {
 
       {pending && (
         <Modal
+          beside
           icon={<Ban />}
           tone="danger"
           open

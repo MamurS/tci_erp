@@ -143,6 +143,7 @@ function AnswerModal({ endorsement, today, onClose }: { endorsement: StaffEndors
   }
   return (
     <Modal
+      beside
       icon={<FileCheck />}
       open
       onClose={onClose}
@@ -202,6 +203,7 @@ function WithdrawModal({ endorsement, onClose }: { endorsement: StaffEndorsement
   }
   return (
     <Modal
+      beside
       icon={<Undo2 />}
       tone="danger"
       open

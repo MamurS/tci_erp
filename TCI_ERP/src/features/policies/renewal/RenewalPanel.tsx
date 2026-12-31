@@ -138,7 +138,7 @@ function RenewModal({ policy, taken, onClose }: { policy: PolicyWithRefs; taken:
     }
   }
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       icon={<CalendarSync />}
       open
       onClose={onClose}
@@ -204,6 +204,7 @@ function DeclineModal({ policy, onClose }: { policy: PolicyWithRefs; onClose: ()
   }
   return (
     <Modal
+      beside
       icon={<Ban />}
       tone="danger"
       open

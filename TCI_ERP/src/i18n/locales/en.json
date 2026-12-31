@@ -3110,6 +3110,24 @@
         "origin": "Who raised a request cannot be changed."
       },
       "owes": "owes {{amount}}"
+    },
+    "draft": {
+      "set": "Drafted by the system: {{amount}}. {{why}}",
+      "decline": "The system proposes no limit. {{why}}",
+      "revoke": "The system proposes to revoke the limit. {{why}}",
+      "nothing": "The system proposes no amount. {{why}}",
+      "decision": "Drafted by the system: {{outcome}}. {{why}}",
+      "why": {
+        "sanctions": "The buyer or its country is under sanctions: no cover.",
+        "overdue": "The buyer has an open overdue account.",
+        "claims": "There is an open claim on the buyer.",
+        "noRecommendation": "There is no recommended limit: the rating must be calculated first.",
+        "oldMethod": "The recommended limit comes from the former method: calculate the rating again.",
+        "notCreditable": "The recommended limit is zero.",
+        "within": "The amount asked for is within the recommended limit.",
+        "above": "The amount asked for is above the recommended limit.",
+        "recommended": "The amount equals the recommended limit."
+      }
     }
   },
   "entities": {
@@ -3149,7 +3167,8 @@
       "access": "Client access",
       "claims": "Claims",
       "group": "Group",
-      "sanctions": "Sanctions"
+      "sanctions": "Sanctions",
+      "decisions": "Decisions"
     },
     "portfolioLimitsTitle": "Credit limits under this policyholder’s policies",
     "portfolioSummary": "Policyholder portfolio:",
@@ -3196,7 +3215,8 @@
       "cover": "Cover",
       "claims": "Claims",
       "group": "Group",
-      "access": "Client access"
+      "access": "Client access",
+      "decisions": "Decisions"
     },
     "facts": {
       "open": "Quick facts"
@@ -8113,6 +8133,11 @@
       "position": "{{index}} of {{total}}",
       "previous": "Previous",
       "next": "Next: {{name}}"
+    },
+    "dock": {
+      "resize": "Change the width of the form",
+      "full": "Open over the whole window",
+      "beside": "Stand beside the page"
     }
   },
   "search": {
@@ -11225,6 +11250,46 @@
       "saved": "Saved, applies to everybody",
       "long": "For a system with financial data 30 minutes or less is usually advised.",
       "choice": "Choose a time from the list."
+    }
+  },
+  "decisions": {
+    "draft": {
+      "clear": "Clear",
+      "restore": "Bring the draft back",
+      "cleared": "The form is empty: fill it in yourself.",
+      "rating": "Drafted by the system: {{sources}}. Check and correct it.",
+      "sources": {
+        "engine": "the model’s calculation",
+        "previous": "the last assessment",
+        "record": "our own payment record"
+      },
+      "gradeLead": "Grade {{grade}} — {{name}}.",
+      "gradeBefore": "Previous grade: {{grade}} of {{date}}.",
+      "terms": "Drafted by the system: empty terms take the usual figures, the rate and the minimum premium come from the tariff. Check and correct them."
+    },
+    "journal": {
+      "all": "All",
+      "kinds": {
+        "rating": "Rating",
+        "limit": "Limits",
+        "adt": "ADT"
+      },
+      "one": {
+        "rating": "Rating",
+        "limit": "Limit",
+        "adt": "ADT"
+      },
+      "how": {
+        "engine": "calculated, not confirmed",
+        "confirmed": "confirmed",
+        "manual": "manual rating"
+      },
+      "current": "Active",
+      "system": "System",
+      "commercial": "commercial adjustment",
+      "more": "Show {{count}} more",
+      "empty": "No decisions yet",
+      "emptyHint": "This company’s ratings, limits and ADTs appear here with the comments of those who decided."
     }
   }
 }

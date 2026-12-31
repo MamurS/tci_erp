@@ -215,6 +215,7 @@ export function DeclarationDetailPage() {
       </Panel>
 
       <Modal
+        beside
         icon={<Ban />}
         tone="danger"
         open={disputing}

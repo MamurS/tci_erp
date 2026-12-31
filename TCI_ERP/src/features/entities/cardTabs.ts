@@ -14,6 +14,7 @@ export type CardTab =
   | 'overview'
   | 'financials'
   | 'rating'
+  | 'decisions'
   | 'sanctions'
   | 'limits'
   | 'policies'
@@ -22,7 +23,7 @@ export type CardTab =
   | 'group'
   | 'access'
 
-export type CardSection = 'overview' | 'analysis' | 'cover' | 'claims' | 'group' | 'access'
+export type CardSection = 'overview' | 'analysis' | 'decisions' | 'cover' | 'claims' | 'group' | 'access'
 
 /** Every tab's section, in the order the sections are shown. */
 export const SECTION_OF: Readonly<Record<CardTab, CardSection>> = {
@@ -31,6 +32,8 @@ export const SECTION_OF: Readonly<Record<CardTab, CardSection>> = {
   rating: 'analysis',
   // 0091: what we know about the company — screened with its owners
   sanctions: 'analysis',
+  // 2026-12-31: what was decided and in whose words, all in one list
+  decisions: 'decisions',
   limits: 'cover',
   policies: 'cover',
   requests: 'cover',
@@ -39,7 +42,7 @@ export const SECTION_OF: Readonly<Record<CardTab, CardSection>> = {
   access: 'access',
 }
 
-const SECTION_ORDER: readonly CardSection[] = ['overview', 'analysis', 'cover', 'claims', 'group', 'access']
+const SECTION_ORDER: readonly CardSection[] = ['overview', 'analysis', 'decisions', 'cover', 'claims', 'group', 'access']
 
 /** The sections that have at least one available tab, each with its tabs in
  * the order given. */

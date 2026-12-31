@@ -84,7 +84,10 @@ for (const width of [1440, 390]) {
     await page.getByRole('button', { name: 'Задать лимит' }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('radio', { name: /Samarkand Textile/ }).click()
-    // the limit in force is there to change, and a reason is asked for
+    // no recommended limit to propose: the limit in force is there to change,
+    // the reasons are drafted, and cleared one is asked for
+    await expect(dialog.getByLabel('Почему')).not.toHaveValue('')
+    await dialog.getByRole('button', { name: 'Очистить' }).click()
     await expect(dialog.getByRole('button', { name: 'Продлить 100' })).toBeDisabled()
     await dialog.getByText(/\+25%/).click()
     await dialog.getByLabel('Почему').fill('Платит в срок третий год.')
