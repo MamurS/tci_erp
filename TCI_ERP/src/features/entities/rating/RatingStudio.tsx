@@ -16,6 +16,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Building2, Gauge, Minus, Plus, Scale, TrendingUp, WalletCards } from 'lucide-react'
+import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -37,6 +38,7 @@ import {
   EM_DASH,
   formatAmount,
   formatCompact,
+  formatDate,
   formatPercent,
   formatRatio,
   formatSignedPercent,
@@ -46,16 +48,21 @@ import { gradeNumber, gradePlace, numberRange, numberText } from '../../../lib/g
 import type { GradeBand } from '../../../lib/gradeScale'
 import { refusalOr } from '../../../lib/optimistic'
 import { levelName } from '../../limits/levelName'
+import { DraftBar } from '../../decisions/DraftBar'
+import { reasoning } from '../../decisions/reasoning'
+import { useBuyerRiskContext } from '../../risk/api'
 import { useBuyerRecord } from '../../limits/useBuyerRecord'
 import { useEntity } from '../api'
 import type { StatementBundle } from '../types'
 import { statementPeriodLabel } from '../types'
+import { useAssessments } from './assessmentsApi'
 import type { AssessmentRow } from './assessmentsApi'
-import { pillarEvidence } from './evidence'
+import { ratingDraft } from './draft'
+import { evidenceStatements, pillarEvidence } from './evidence'
 import type { Evidence } from './evidence'
 import { SUBMIT_ROUTES } from './proposals'
 import type { SubmitRoute } from './proposals'
-import { useProposalActions, useRatingSendOptions, useScorecardSettings } from './proposalsApi'
+import { useProposalActions, useRatingSendOptions, useScorecardOf, useScorecardSettings } from './proposalsApi'
 import {
   DEFAULT_WEIGHTS,
   engineSuggestions,
@@ -80,6 +87,8 @@ const PILLAR_ICON: Record<Pillar, ReactNode> = {
 }
 const REASON_GROUPS = ['pos', 'neg', 'neutral'] as const
 const WEIGHT_STEP = 5
+/** Dossier points about the rating or the limit, not reasons for a grade. */
+const RATING_ITSELF = new Set(['unrated', 'downgraded', 'upgraded', 'oldLimit', 'limitUnused', 'aboveRecommended', 'withinRecommended'])
 
 export function RatingStudio({
   entityId,
@@ -106,12 +115,50 @@ export function RatingStudio({
   const options = useRatingSendOptions(entityId, assessmentId, true)
   const settings = useScorecardSettings()
   const defaults = settings.data ?? DEFAULT_WEIGHTS
-  const suggestions =
-    kind === 'engine' ? engineSuggestions(current?.calculation_trace?.rating?.components, bands) : {}
-  // Until the person touches the form it follows the defaults (which load
-  // from the server) and the engine's suggestions.
+  const assessments = useAssessments(entityId)
+  const last = useScorecardOf(entityId, current?.id ?? null, true)
+  const risk = useBuyerRiskContext(entityId)
+  // The engine's latest reading of the figures, whoever set the grade since.
+  const engine = kind === 'engine' ? current : (assessments.data?.find((a) => a.calculation_trace) ?? null)
+  const suggestions = engineSuggestions(engine?.calculation_trace?.rating?.components, bands)
+  const [drafted, setDrafted] = useState(true)
+  // The figures read are the latest annual statement's, so it is the basis
+  // unless another, or none, is chosen.
+  const [pickedStatement, setStatementId] = useState<string | null>(null)
+  const statementId = pickedStatement ?? (drafted ? (evidenceStatements(statements, null).now?.id ?? '') : '')
+  const evidence = pillarEvidence({
+    statements,
+    statementId: (kind === 'engine' ? current?.statement_id : statementId) || null,
+    foundedDate: entity.data?.founded_date ?? null,
+    today: todayIso(),
+    openOverdues: record.openOverdues.length,
+    allOverdues: record.overdues.length,
+    claims: record.claims.length,
+    revocations: record.decisions.filter((d) => d.outcome === 'revoked').length,
+  })
+  const evidenceKnown = !record.loading && !record.failed
+  const draft = ratingDraft(
+    defaults,
+    {
+      evidence,
+      engine: suggestions,
+      previous: last.data ?? null,
+      recordKnown: evidenceKnown,
+      everCovered: record.decisions.some((d) => d.outcome === 'approved' || d.outcome === 'partial'),
+      staleStatements: record.points.some((p) => p.key === 'staleStatements'),
+      sectorGrade: risk.data?.sector_grade ?? null,
+    },
+    (pillar) =>
+      evidence[pillar]
+        .filter((e) => e.value !== null && (pillar !== 'payment' || e.value > 0))
+        .map((e) => `${t(`rating.studio.facts.${e.key}`)} ${evidenceText(e, t, locale)}`)
+        .join('; '),
+  )
+  // Until the person touches the form it follows the draft, which fills in
+  // as the record, the settings and the statements arrive.
   const [touchedPillars, setPillars] = useState<PillarInput[] | null>(null)
-  const pillars = touchedPillars ?? initialPillars(defaults, suggestions)
+  const pillars = touchedPillars ?? (drafted ? draft.pillars : initialPillars(defaults, {}))
+  const hasDraft = Object.keys(draft.sources).length > 0
   const weighted = weightedGrade(pillars)
   const [chosenFinal, setFinal] = useState<string | null>(null)
   const final = chosenFinal ?? weighted?.grade ?? ''
@@ -123,8 +170,24 @@ export function RatingStudio({
       : allowedOverall.length === 1
         ? allowedOverall[0].code
         : ''
-  const [reason, setReason] = useState('')
-  const [statementId, setStatementId] = useState('')
+  // null = untouched: the draft's words, which follow the grade.
+  const [typedReason, setReason] = useState<string | null>(null)
+  const reason =
+    typedReason ??
+    (drafted && hasDraft && evidenceKnown && isGradeCode(final)
+      ? reasoning(
+          t,
+          [
+            t('decisions.draft.gradeLead', { grade: final, name: t(`rating.grades.${final}.name`) }),
+            current
+              ? t('decisions.draft.gradeBefore', { grade: current.rating_grade, date: formatDate(current.created_at, locale) })
+              : null,
+          ]
+            .filter(Boolean)
+            .join(' '),
+          record.points.filter((p) => !RATING_ITSELF.has(p.key)),
+        )
+      : '')
   const [route, setRoute] = useState<SubmitRoute>('colleague')
   const [colleague, setColleague] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -145,18 +208,6 @@ export function RatingStudio({
   const hintOf = (code: string) => `${nameOf(code)}, ${numberRange(code)}`
   const sum = weightSum(pillars)
   const gradedCount = pillars.filter((p) => p.grade !== null).length
-
-  const evidence = pillarEvidence({
-    statements,
-    statementId: (kind === 'engine' ? current?.statement_id : statementId) || null,
-    foundedDate: entity.data?.founded_date ?? null,
-    today: todayIso(),
-    openOverdues: record.openOverdues.length,
-    allOverdues: record.overdues.length,
-    claims: record.claims.length,
-    revocations: record.decisions.filter((d) => d.outcome === 'revoked').length,
-  })
-  const evidenceKnown = !record.loading && !record.failed
 
   const set = (pillar: Pillar, patch: Partial<PillarInput>) => {
     const was = pillars.find((p) => p.pillar === pillar)
@@ -208,7 +259,8 @@ export function RatingStudio({
       open
       size="studio"
       flush
-      unsaved={touchedPillars !== null || reason.trim() !== ''}
+      beside
+      unsaved={touchedPillars !== null || Boolean(typedReason?.trim())}
       icon={<Gauge />}
       title={kind === 'manual' ? t('rating.proposals.manualTitle') : t('rating.proposals.engineTitle')}
       description={entity.data?.name ?? EM_DASH}
@@ -243,11 +295,36 @@ export function RatingStudio({
         className="scrollbar-thin min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(24rem*var(--ui-text,1)))] lg:overflow-hidden"
         data-testid="rating-scorecard"
       >
+        {/* One column (beside the page, a phone): what comes of it stays in
+            view while the pillars are read. */}
+        <div className="sticky top-0 z-raised flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 lg:hidden">
+          <GradeBadge grade={final || EM_DASH} number={final && weighted ? gradeNumber(final, null, weighted.value) : null} />
+          <span className="min-w-0 flex-1">
+            <WeightBar pillars={pillars} />
+          </span>
+        </div>
         <div className="scrollbar-thin flex min-w-0 flex-col gap-3 bg-canvas p-4 sm:px-6 sm:py-3 lg:min-h-0 lg:overflow-y-auto">
+          <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center *:lg:flex-1">
+          {hasDraft && (
+            <DraftBar
+              on={drafted}
+              onToggle={() => {
+                setDrafted(!drafted)
+                setPillars(null)
+                setFinal(null)
+                setOverall(null)
+                setReason(null)
+              }}
+            >
+              {t('decisions.draft.rating', {
+                sources: [...new Set(Object.values(draft.sources))].map((x) => t(`decisions.draft.sources.${x}`)).join(', '),
+              })}
+            </DraftBar>
+          )}
           {kind === 'manual' && statements.length > 0 && (
-            <label className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small" title={t('rating.studio.statementHint')}>
+            <label className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small lg:flex-nowrap" title={t('rating.studio.statementHint')}>
               <span className="font-medium text-slate-700">{t('rating.proposals.statement')}</span>
-              <span className="min-w-0 flex-1 basis-60">
+              <span className="min-w-0 flex-1 basis-60 lg:basis-32">
                 <Select value={statementId} onChange={(e) => setStatementId(e.target.value)}>
                   <option value="">{t('rating.proposals.noStatement')}</option>
                   {statements.map((s) => (
@@ -259,6 +336,7 @@ export function RatingStudio({
               </span>
             </label>
           )}
+          </div>
           <div className="grid min-w-0 gap-3 lg:flex-1 lg:grid-cols-2">
           {PILLARS.map((pillar) => (
             <PillarCard
@@ -300,7 +378,9 @@ export function RatingStudio({
                 </p>
               </div>
             </div>
-            <WeightBar pillars={pillars} />
+            <div className="max-lg:hidden">
+              <WeightBar pillars={pillars} />
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-small text-slate-600">
               <span className="flex items-center gap-2">
                 {t('rating.scorecard.weighted')}
@@ -354,6 +434,7 @@ export function RatingStudio({
             <Textarea
               value={reason}
               rows={3}
+              className="max-lg:min-h-36"
               placeholder={t('rating.scorecard.justificationHint')}
               onChange={(e) => setReason(e.target.value)}
             />
@@ -437,7 +518,7 @@ function PillarCard({
               <dd
                 className={`num text-left text-body font-semibold ${e.value !== null && e.value < 0 ? 'text-danger-700' : 'text-slate-800'}`}
               >
-                <EvidenceValue fact={e} locale={locale} />
+                {evidenceText(e, t, locale)}
               </dd>
             </div>
           ))}
@@ -520,6 +601,7 @@ function PillarCard({
         </Select>
         <Input
           value={row.comment}
+          title={row.comment || undefined}
           disabled={!graded}
           maxLength={500}
           placeholder={t('rating.scorecard.comment')}
@@ -531,16 +613,14 @@ function PillarCard({
   )
 }
 
-function EvidenceValue({ fact, locale }: { fact: Evidence; locale: string }) {
-  const { t } = useTranslation()
-  const { value, format } = fact
-  if (value === null) return <>{EM_DASH}</>
-  if (format === 'percent') return <>{formatPercent(value, locale)}</>
-  if (format === 'change') return <>{formatSignedPercent(value, locale)}</>
-  if (format === 'ratio') return <>{formatRatio(value, locale)}</>
-  if (format === 'amount') return <>{`${formatCompact(value, locale, 1)} ${fact.currency ?? ''}`}</>
-  if (format === 'years') return <>{t('rating.studio.years', { count: value })}</>
-  return <>{formatAmount(value, locale, 0)}</>
+function evidenceText({ value, format, currency }: Evidence, t: TFunction, locale: string): string {
+  if (value === null) return EM_DASH
+  if (format === 'percent') return formatPercent(value, locale)
+  if (format === 'change') return formatSignedPercent(value, locale)
+  if (format === 'ratio') return formatRatio(value, locale)
+  if (format === 'amount') return `${formatCompact(value, locale, 1)} ${currency ?? ''}`.trim()
+  if (format === 'years') return t('rating.studio.years', { count: value })
+  return formatAmount(value, locale, 0)
 }
 
 /** The graded pillars side by side, each as wide as its weight and in its

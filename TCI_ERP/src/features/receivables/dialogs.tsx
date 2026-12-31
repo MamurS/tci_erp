@@ -106,6 +106,7 @@ export function RefundDialog({ row, onClose }: { row: ToReturn; onClose: () => v
     return <RefundForm row={row} fixed={data?.open?.amount ?? null} onClose={onClose} />
   return (
     <Modal
+      beside
       open
       size="form"
       icon={<WalletCards />}

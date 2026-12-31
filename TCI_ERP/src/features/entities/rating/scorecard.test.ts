@@ -148,7 +148,8 @@ describe('engine suggestions', () => {
       bands,
     )
     expect(s).toEqual({ balance_sheet: 'B1', profit_loss: 'C2' })
-    expect(engineSuggestions([factor('equity_ratio', 30, 8)], undefined)).toEqual({})
+    // while the service sleeps, its contract-tested mirror
+    expect(engineSuggestions([factor('equity_ratio', 30, 8)], undefined)).toEqual({ balance_sheet: 'A2' })
   })
   it('starts the form from them', () => {
     const p = initialPillars(DEFAULT_WEIGHTS, { balance_sheet: 'B1', profit_loss: 'C2' })

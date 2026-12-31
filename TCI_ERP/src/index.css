@@ -129,6 +129,13 @@
       overflow: hidden;
     }
   }
+  /* A decision beside the page (components/ui/dock.ts): the page gives up the
+     room, and as <body> is the breakpoints' container its layout follows. */
+  @media screen {
+    html[data-dock] body {
+      padding-right: var(--dock-w, 0);
+    }
+  }
   /* The app's frame continues into the reserved scrollbar gutter. */
   html {
     background-color: var(--color-frame);
@@ -170,6 +177,11 @@
    className="cell-fill w-[30%]". */
 @utility cell-fill {
   max-width: 0;
+}
+
+/* A docked form counts the breakpoints by its own width. */
+@utility dock-box {
+  container: app / inline-size;
 }
 
 @utility scrollbar-thin {

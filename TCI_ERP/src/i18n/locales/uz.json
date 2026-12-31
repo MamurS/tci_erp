@@ -3110,6 +3110,24 @@
         "origin": "So‘rovni kim berganini o‘zgartirib bo‘lmaydi."
       },
       "owes": "qarzi {{amount}}"
+    },
+    "draft": {
+      "set": "Tizim qoralamasi: {{amount}}. {{why}}",
+      "decline": "Tizim limit taklif qilmaydi. {{why}}",
+      "revoke": "Tizim «Limitni bekor qilish»ni taklif qiladi. {{why}}",
+      "nothing": "Tizim summa taklif qilmaydi. {{why}}",
+      "decision": "Tizim qoralamasi: {{outcome}}. {{why}}",
+      "why": {
+        "sanctions": "Bayer yoki uning mamlakati sanksiyalar ostida: qoplama yo‘q.",
+        "overdue": "Bayerning ochiq muddati o‘tgan qarzi bor.",
+        "claims": "Bayer bo‘yicha ochiq da’vo bor.",
+        "noRecommendation": "Tavsiya etilgan limit yo‘q: avval reytingni hisoblash kerak.",
+        "oldMethod": "Tavsiya etilgan limit avvalgi usulda hisoblangan: reytingni qayta hisoblang.",
+        "notCreditable": "Tavsiya etilgan limit nolga teng.",
+        "within": "So‘ralgan summa tavsiya etilgan limitdan oshmaydi.",
+        "above": "So‘ralgan summa tavsiya etilgan limitdan yuqori.",
+        "recommended": "Summa tavsiya etilgan limitga teng."
+      }
     }
   },
   "entities": {
@@ -3149,7 +3167,8 @@
       "access": "Mijoz kirishi",
       "claims": "Da’volar",
       "group": "Guruh",
-      "sanctions": "Sanksiyalar"
+      "sanctions": "Sanksiyalar",
+      "decisions": "Qarorlar"
     },
     "portfolioLimitsTitle": "Sug‘urtalanuvchi polislari bo‘yicha kredit limitlari",
     "portfolioSummary": "Sug‘urtalanuvchi portfeli:",
@@ -3196,7 +3215,8 @@
       "cover": "Sug‘urta qoplamasi",
       "claims": "Da’volar",
       "group": "Guruh",
-      "access": "Mijoz kirishi"
+      "access": "Mijoz kirishi",
+      "decisions": "Qarorlar"
     },
     "facts": {
       "open": "Qisqacha ma’lumot"
@@ -8113,6 +8133,11 @@
       "position": "{{total}} tadan {{index}}",
       "previous": "Oldingisi",
       "next": "Keyingisi: {{name}}"
+    },
+    "dock": {
+      "resize": "Oyna kengligini o‘zgartirish",
+      "full": "Butun ekranga ochish",
+      "beside": "Sahifa yoniga qo‘yish"
     }
   },
   "search": {
@@ -11225,6 +11250,46 @@
       "saved": "Saqlandi, hamma uchun amal qiladi",
       "long": "Moliyaviy ma’lumotlar bor tizim uchun odatda 30 daqiqadan oshmaslik tavsiya etiladi.",
       "choice": "Vaqtni ro‘yxatdan tanlang."
+    }
+  },
+  "decisions": {
+    "draft": {
+      "clear": "Tozalash",
+      "restore": "Qoralamani qaytarish",
+      "cleared": "Shakl bo‘sh: uni o‘zingiz to‘ldiring.",
+      "rating": "Tizim qoralamasi: {{sources}}. Tekshiring va tuzating.",
+      "sources": {
+        "engine": "model hisobi",
+        "previous": "oldingi baho",
+        "record": "bizdagi to‘lovlar tarixi"
+      },
+      "gradeLead": "Reyting {{grade}} — {{name}}.",
+      "gradeBefore": "Oldingi reyting: {{grade}}, {{date}}.",
+      "terms": "Tizim qoralamasi: bo‘sh shartlar odatdagi qiymatlar bilan, stavka va minimal mukofot tarif hisobi bo‘yicha to‘ldirildi. Tekshiring va tuzating."
+    },
+    "journal": {
+      "all": "Barchasi",
+      "kinds": {
+        "rating": "Reyting",
+        "limit": "Limitlar",
+        "adt": "ADT"
+      },
+      "one": {
+        "rating": "Reyting",
+        "limit": "Limit",
+        "adt": "ADT"
+      },
+      "how": {
+        "engine": "hisoblangan, tasdiqlanmagan",
+        "confirmed": "tasdiqlangan",
+        "manual": "qo‘lda belgilangan reyting"
+      },
+      "current": "Amalda",
+      "system": "Tizim",
+      "commercial": "tijorat tuzatishi",
+      "more": "Yana {{count}} tasini ko‘rsatish",
+      "empty": "Hozircha qarorlar yo‘q",
+      "emptyHint": "Bu yerda tashkilotning reytinglari, limitlari va ADT qaror qilganlarning izohlari bilan ko‘rinadi."
     }
   }
 }

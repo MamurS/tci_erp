@@ -96,7 +96,7 @@ export function RiskReportBody({ report, t, locale, variant, onNarrative, onFact
   return (
     <>
                   {/* 0. What a decider asks first ------------------------------ */}
-                  <ReportSummary report={report} t={t} locale={locale} />
+                  <ReportSummary report={report} t={t} locale={locale} onCard={variant === 'screen'} />
 
                   {/* 2. Key figures -------------------------------------------- */}
                   {latest && (

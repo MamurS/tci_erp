@@ -9,10 +9,11 @@
  * на валидацию»), and the credit decision is held meanwhile. A reduction is
  * the emergency path: never validated, never authority-checked. */
 
+import { SlidersHorizontal } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { AmountInput, Badge, Button, Card, Chips, Field, FieldGroup, Input, SectionTitle } from '../../components/ui'
+import { AmountInput, Badge, Button, Card, Chips, Field, FieldGroup, Input, Modal, SectionTitle } from '../../components/ui'
 import { refusalOr } from '../../lib/optimistic'
 import { parseAmount } from '../../components/ui/amount'
 import { useAuth } from '../../auth/AuthContext'
@@ -43,6 +44,7 @@ import { SendForValidationModal } from './ValidationDialogs'
 import { adjustmentCanBeValidated, validationKind } from './validation'
 import type { NeedsValidation, ValidationState } from './validation'
 import { useSubmitAdjustmentForValidation } from './validationApi'
+import { useDecisionHost } from '../decisions/host'
 import { useDecisionRisk } from '../risk/integrationHooks'
 
 export function CommercialStageSection({
@@ -75,6 +77,15 @@ export function CommercialStageSection({
   const [comment, setComment] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<string | null>(null)
+  const { active } = useDecisionHost()
+  const [editing, setEditing] = useState(false)
+  const leave = () => {
+    setEditing(false)
+    setAmount('')
+    setTerms('')
+    setComment('')
+    setError(null)
+  }
 
   const mayAdjustByRole = hasRole(roles, 'commercial_underwriter')
   const creditRow = chain?.find((d) => d.stage === 'credit') ?? null
@@ -159,8 +170,7 @@ export function CommercialStageSection({
           ? t('limits.commercial.adjustedImmediate')
           : t('limits.commercial.adjusted'),
       )
-      setAmount('')
-      setComment('')
+      leave()
     } catch (e) {
       // The group control refuses an INCREASE outright here — there is no
       // escalated state for a commercial adjustment — so it gets its own
@@ -232,6 +242,66 @@ export function CommercialStageSection({
         <p className="text-small text-slate-500">{t(`limits.validation.adjustLocked.${validation.stream}`)}</p>
       ) : (
         <>
+          {result && !editing && (
+            <p className="text-small text-pos-500" role="status">
+              {result}
+            </p>
+          )}
+          <div>
+            <Button variant="secondary" disabled={active !== null} onClick={() => setEditing(true)}>
+              {t('limits.commercial.action')}
+            </Button>
+          </div>
+          <Modal
+            open={editing}
+            beside
+            icon={<SlidersHorizontal />}
+            title={t('limits.commercial.action')}
+            description={request.legal_entities?.name}
+            unsaved={amount !== '' || terms !== '' || comment !== ''}
+            onClose={leave}
+            status={
+              <>
+            {/* A disabled button says why. */}
+            {!adjust.isPending && !amountValid && (
+              <span className="text-small text-slate-500">{t('limits.commercial.enterAmount')}</span>
+            )}
+            {!adjust.isPending && overAuthority && (
+              <span className="text-small text-slate-500">{t('limits.commercial.overAuthority')}</span>
+            )}
+              </>
+            }
+            footer={
+              <>
+                <Button variant="secondary" onClick={leave}>
+                  {t('common.cancel')}
+                </Button>
+            {overAuthority ? (
+              // Beyond authority the only way on is a validator.
+              <Button onClick={() => setValidationOpen({ needs: null })}>{t('limits.validation.send')}</Button>
+            ) : (
+              <>
+                <Button
+                  onClick={() => void handleAdjust()}
+                  disabled={!amountValid}
+                  loading={adjust.isPending}
+                  variant={isReduction ? 'danger' : 'primary'}
+                >
+                  {amountValid
+                    ? t('limits.commercial.doSet', { amount: `${formatAmount(parsedAmount, locale)} ${limit.currency_code}` })
+                    : t('limits.commercial.action')}
+                </Button>
+                {/* A second opinion on an increase; a reduction works at once. */}
+                {!isReduction && (
+                  <Button variant="secondary" disabled={!validatable} onClick={() => setValidationOpen({ needs: null })}>
+                    {t('limits.validation.send')}
+                  </Button>
+                )}
+              </>
+            )}
+              </>
+            }
+          >
           <p className="text-small text-slate-500">{t('limits.commercial.scopeHint')}</p>
           <div className="grid gap-5 sm:grid-cols-2">
             {/* No placeholders: a grey «250,000» in the box read as a value
@@ -303,49 +373,13 @@ export function CommercialStageSection({
             </div>
           )}
 
-          {result && (
-            <p className="text-small text-pos-500" role="status">
-              {result}
-            </p>
-          )}
           {error && (
             <p className="text-small text-neg-500" role="alert">
               {error}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-3">
-            {overAuthority ? (
-              // Beyond authority the only way on is a validator.
-              <Button onClick={() => setValidationOpen({ needs: null })}>{t('limits.validation.send')}</Button>
-            ) : (
-              <>
-                <Button
-                  onClick={() => void handleAdjust()}
-                  disabled={!amountValid}
-                  loading={adjust.isPending}
-                  variant={isReduction ? 'danger' : 'primary'}
-                >
-                  {amountValid
-                    ? t('limits.commercial.doSet', { amount: `${formatAmount(parsedAmount, locale)} ${limit.currency_code}` })
-                    : t('limits.commercial.action')}
-                </Button>
-                {/* A second opinion on an increase; a reduction works at once. */}
-                {!isReduction && (
-                  <Button variant="secondary" disabled={!validatable} onClick={() => setValidationOpen({ needs: null })}>
-                    {t('limits.validation.send')}
-                  </Button>
-                )}
-              </>
-            )}
-            {/* A disabled button says why. */}
-            {!adjust.isPending && !amountValid && (
-              <span className="text-small text-slate-500">{t('limits.commercial.enterAmount')}</span>
-            )}
-            {!adjust.isPending && overAuthority && (
-              <span className="text-small text-slate-500">{t('limits.commercial.overAuthority')}</span>
-            )}
-          </div>
+          </Modal>
         </>
       )}
 
@@ -392,8 +426,7 @@ export function CommercialStageSection({
               comment: validationComment ?? (comment.trim() || null),
             })
             setValidationOpen(null)
-            setAmount('')
-            setComment('')
+            leave()
             onNotice(t('limits.validation.sent', { name: destination }))
           }}
         />

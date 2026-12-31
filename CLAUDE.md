@@ -1658,7 +1658,17 @@ itself.
   2026-12-31): zoom and text size are automatic for each screen and a person's own
   choice is remembered per screen; the dial on the sign-in page became a world map
   with the insured trade. See **Interface text size rules** below.
-  `tests/db/ui_screens.sql`, `e2e/shell/screens.spec.ts`
+  `tests/db/ui_screens.sql`, `e2e/shell/screens.spec.ts`. **Canonical: 0156 applied
+  2026-12-31** before merge (ledger text md5-identical to the file; functions,
+  policies and grants identical to a local replay before and after; smoke with role
+  impersonation and a forced rollback)
+- [x] Decisions beside the page, opened with a draft (owner, 2026-12-31; NO
+  migration): the grade stands once on the company card; rating, limit, ADT,
+  the decision on a request and every other decision form is docked at the
+  right while the company's tabs work beside it; «Решения» is one journal of
+  ratings, limits and ADTs with their comments. See **Decision draft rules**
+  below and DESIGN.md «A decision stands beside the page».
+  `e2e/shell/beside.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -4256,6 +4266,22 @@ for the dossier, held together by `limitFacts.test.ts`.
 
 **A site on another Supabase project needs its own service**: the canonical one does
 not know its tokens, so the demo site cannot calculate.
+
+### Decision draft rules (2026-12-31)
+
+**A draft is a filled-in form, never a decision.** The screen writes it from
+facts it already shows; no function of the database reads or stores it, and
+authority, four eyes, sanctions and the group limit are judged on what is sent.
+
+**It proposes nothing it cannot lean on**: no recommended limit, or one of the
+former method ⇒ no outcome; a sanctioned party, an open overdue account or an
+open claim ⇒ a decline, never cover (`limits/draft.ts`).
+
+**Pillar grades** come from the engine's factors, else the last scorecard; the
+payment pillar from our own record (`DRAFT_RULES`: claims D1, open overdue C2,
+past overdue C1, cover held with nothing late B1). A reason never contradicts
+its grade (tested). These grades and the usual terms (`USUAL_TERMS`: 85 %, 90 /
+60 / 180 days, 30 × the minimum premium) are judgement: the owner's to change.
 
 ### Direct write rules (migration 0151)
 

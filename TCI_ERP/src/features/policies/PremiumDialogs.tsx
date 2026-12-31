@@ -57,7 +57,7 @@ export function InvoiceDialog({
   }
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       icon={<Banknote />}
       open
       title={t('premium.invoice.title', { sequence: instalment.sequence })}
@@ -149,7 +149,7 @@ export function PaymentDialog({
   }
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       icon={<Banknote />}
       open
       title={t('premium.payment.title')}
@@ -228,6 +228,7 @@ export function ReverseDialog({
 
   return (
     <Modal
+      beside
       icon={<Ban />}
       tone="danger"
       open

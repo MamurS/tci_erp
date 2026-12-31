@@ -15,7 +15,7 @@
  */
 
 import { PencilLine } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -35,11 +35,11 @@ import { EM_DASH, formatMoment } from '../../../lib/format'
 import type { GradeBand } from '../../../lib/gradeScale'
 import { refusalOr } from '../../../lib/optimistic'
 import { DEEP_LINK_SCROLL_MARGIN } from '../../../lib/useDeepLinkFocus'
+import { useDecisionHost } from '../../decisions/host'
 import { levelName } from '../../limits/levelName'
 import { closeNeedsComment, committeeOutcome, voteNeedsComment } from '../../limits/validation'
 import type { CommitteeVote } from '../../limits/validation'
 import { RATE_ACTION } from '../../ratings/views'
-import type { StatementBundle } from '../types'
 import type { AssessmentRow } from './assessmentsApi'
 import { GradePicker } from './GradePicker'
 import {
@@ -56,7 +56,6 @@ import {
   useRatingProposals,
   useScorecardOf,
 } from './proposalsApi'
-import { RatingStudio } from './RatingStudio'
 import { ScorecardView } from './Scorecard'
 import type { StoredScorecard } from './scorecard'
 
@@ -68,14 +67,12 @@ const CREDIT_DESK = ['admin', 'credit_underwriter', 'credit_analyst'] as const
 export function RatingProposalPanel({
   entityId,
   current,
-  statements,
   bands,
   locale,
 }: {
   entityId: string
   /** The buyer's current (latest) assessment, if any. */
   current: AssessmentRow | null
-  statements: StatementBundle[]
   bands: GradeBand[] | undefined
   locale: string
 }) {
@@ -87,8 +84,15 @@ export function RatingProposalPanel({
   const inForce = useScorecardOf(entityId, current?.id ?? null, onDesk)
   // ?action=rate («Кредитные рейтинги») opens the form at once, one time.
   const [params, editParams] = useUrlParams()
-  const [asked, setAsked] = useState(params.get('action') === RATE_ACTION)
-  const [proposing, setProposing] = useState<'manual' | 'engine' | null>(null)
+  const { active, open: openDecision } = useDecisionHost()
+  const asked = params.get('action') === RATE_ACTION
+  const mayPropose = state.data?.can_propose === true
+  const unconfirmed = current !== null && current.source === 'engine' && current.confirmed_at === null
+  useEffect(() => {
+    if (!asked || !mayPropose) return
+    openDecision({ kind: 'rating', basis: unconfirmed ? 'engine' : 'manual' })
+    editParams((p) => p.delete('action'))
+  }, [asked, mayPropose, unconfirmed, openDecision, editParams])
 
   if (!onDesk || !state.data) return null
   // A reply of another shape (an older server, a stub) shows nothing rather
@@ -97,14 +101,8 @@ export function RatingProposalPanel({
   const history = state.data.history ?? []
   const can_propose = state.data.can_propose ?? false
   // A grade for the engine rating is offered while it waits for a confirmation.
-  const engineOpen = current !== null && current.source === 'engine' && current.confirmed_at === null
+  const engineOpen = unconfirmed
   if (!pending && history.length === 0 && !can_propose) return null
-  const form = proposing ?? (asked && can_propose ? (engineOpen ? 'engine' : 'manual') : null)
-  const close = () => {
-    setProposing(null)
-    setAsked(false)
-    editParams((p) => p.delete('action'))
-  }
 
   return (
     <div id={RATING_PROPOSAL_ANCHOR} className={`rounded-lg ${DEEP_LINK_SCROLL_MARGIN}`}>
@@ -115,11 +113,11 @@ export function RatingProposalPanel({
             can_propose ? (
               <span className="inline-flex flex-wrap gap-2">
                 {engineOpen && (
-                  <Button variant="secondary" onClick={() => setProposing('engine')}>
+                  <Button variant="secondary" disabled={active !== null} onClick={() => openDecision({ kind: 'rating', basis: 'engine' })}>
                     {t('rating.proposals.sendEngine')}
                   </Button>
                 )}
-                <Button variant="secondary" onClick={() => setProposing('manual')}>
+                <Button variant="secondary" disabled={active !== null} onClick={() => openDecision({ kind: 'rating', basis: 'manual' })}>
                   {t('rating.proposals.manualAction')}
                 </Button>
               </span>
@@ -155,17 +153,6 @@ export function RatingProposalPanel({
         {history.length > 0 && <HistoryList state={state.data} locale={locale} scorecards={scorecards.data ?? {}} />}
       </Card>
 
-      {form && (
-        <RatingStudio
-          entityId={entityId}
-          kind={form}
-          current={current}
-          statements={statements}
-          bands={bands}
-          locale={locale}
-          onClose={close}
-        />
-      )}
     </div>
   )
 }
@@ -415,6 +402,7 @@ function PendingView({
 
       <Modal
         icon={<PencilLine />}
+        beside
         open={dialog !== null}
         title={dialogTitle}
         onClose={() => setDialog(null)}

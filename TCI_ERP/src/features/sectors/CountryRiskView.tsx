@@ -511,6 +511,7 @@ function ProposeModal({ byCode, onClose }: { byCode: Map<string, CountryRiskRow>
 
   return (
     <Modal
+      beside
       icon={<Gauge />}
       open
       title={t('risk.countries.propose.title')}

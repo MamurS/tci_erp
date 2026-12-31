@@ -74,7 +74,7 @@ export function OverrideModal({
   }
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       open
       icon={<PenLine />}
       title={t('claims.override.title', { invoice: line.invoice_number })}
@@ -241,7 +241,7 @@ export function InvoiceModal({
   const terms = INVOICE_TERMS.find((n) => n === reading.terms)
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       open
       icon={<FileText />}
       title={t(line ? 'claims.line.edit' : 'claims.actions.addInvoice')}

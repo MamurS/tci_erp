@@ -195,6 +195,32 @@ export function shortcuts(key: TermKey | 'max_liability', draft: TermsDraft): Sh
   return fixed ? fixed.values.map((v) => ({ key: String(v), value: String(v), kind: fixed.kind, figure: v })) : []
 }
 
+/** What an empty term is drafted as: the usual figure of the shortcuts. */
+export const USUAL_TERMS = {
+  insured_percentage: '85',
+  max_payment_terms_days: '90',
+  max_extension_period_days: '60',
+  waiting_period_days: '180',
+} as const satisfies Partial<Record<TermKey, string>>
+export const USUAL_LIABILITY_MULTIPLE = '30'
+
+/** The draft of a submission's terms (owner, 2026-12-31): only what is still
+ * empty is filled in, and the rate and the minimum premium from the tariff. */
+export function fillTerms(
+  start: TermsDraft,
+  tariff: { technical_rate: number | string | null; minimum_premium: number | string | null } | null,
+): TermsDraft {
+  const out = { ...start }
+  for (const [key, usual] of Object.entries(USUAL_TERMS) as [keyof typeof USUAL_TERMS, string][]) if (!out[key]) out[key] = usual
+  if (!out.max_liability_value) {
+    out.max_liability_basis = 'multiple'
+    out.max_liability_value = USUAL_LIABILITY_MULTIPLE
+  }
+  if (!out.premium_rate_pct && Number(tariff?.technical_rate) > 0) out.premium_rate_pct = String(tariff?.technical_rate)
+  if (!out.minimum_premium && Number(tariff?.minimum_premium) > 0) out.minimum_premium = String(tariff?.minimum_premium)
+  return out
+}
+
 export function sameFigure(a: string, b: string): boolean {
   const x = parseAmount(a)
   return x !== null && x === parseAmount(b)

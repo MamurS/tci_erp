@@ -22,6 +22,7 @@ import type { RatingComponent } from '../../../lib/analytics'
 import { GRADE_CODES } from '../../../lib/gradeCatalogue'
 import type { GradeBand } from '../../../lib/gradeScale'
 import { bandForScore } from '../../../lib/gradeScale'
+import { gradeForScore } from '../../../lib/ratingScale'
 
 export const PILLARS = ['general', 'balance_sheet', 'profit_loss', 'payment'] as const
 export type Pillar = (typeof PILLARS)[number]
@@ -262,13 +263,13 @@ export const FACTOR_PILLAR: Record<string, Pillar> = {
 }
 
 /** The engine's view of each pillar: the weighted score of its scored
- * factors, read on the served scale (null without one — zone boundaries are
- * never hardcoded). The payment pillar has no engine factor. */
+ * factors, read on the served scale, or on its contract-tested mirror
+ * (ratingScale.ts) while the service sleeps. The payment pillar has no engine factor. */
 export function engineSuggestions(
   components: readonly RatingComponent[] | undefined,
   bands: GradeBand[] | undefined,
 ): Partial<Record<Pillar, string>> {
-  if (!components?.length || !bands?.length) return {}
+  if (!components?.length) return {}
   const acc: Partial<Record<Pillar, { w: number; s: number }>> = {}
   for (const c of components) {
     const pillar = FACTOR_PILLAR[c.factor]
@@ -280,8 +281,10 @@ export function engineSuggestions(
   const out: Partial<Record<Pillar, string>> = {}
   for (const pillar of PILLARS) {
     const a = acc[pillar]
-    const band = a && a.w > 0 ? bandForScore(bands, a.s / a.w) : null
-    if (band) out[pillar] = band.code
+    if (!a || !(a.w > 0)) continue
+    const score = a.s / a.w
+    const code = bands?.length ? bandForScore(bands, score)?.code : gradeForScore(score)
+    if (code) out[pillar] = code
   }
   return out
 }

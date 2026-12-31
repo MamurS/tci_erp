@@ -4,12 +4,13 @@ import { firstTabOf, SECTION_OF, sectionsFor } from './cardTabs'
 import type { CardTab } from './cardTabs'
 
 describe('company card sections', () => {
-  const all: CardTab[] = ['overview', 'financials', 'rating', 'sanctions', 'limits', 'policies', 'requests', 'claims', 'group', 'access']
+  const all: CardTab[] = ['overview', 'financials', 'rating', 'sanctions', 'decisions', 'limits', 'policies', 'requests', 'claims', 'group', 'access']
 
-  it('groups ten tabs into six sections, in order', () => {
+  it('groups eleven tabs into seven sections, in order', () => {
     expect(sectionsFor(all).map((s) => [s.section, s.tabs])).toEqual([
       ['overview', ['overview']],
       ['analysis', ['financials', 'rating', 'sanctions']],
+      ['decisions', ['decisions']],
       ['cover', ['limits', 'policies', 'requests']],
       ['claims', ['claims']],
       ['group', ['group']],

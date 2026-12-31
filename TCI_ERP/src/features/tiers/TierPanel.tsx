@@ -209,7 +209,7 @@ function SetTierModal({ row, onClose }: { row: PolicyholderTier; onClose: () => 
   }
 
   return (
-    <Modal size="form"
+    <Modal beside size="form"
       icon={<Gauge />}
       open
       title={t('tiers.set.title', { name: row.entity_name })}
@@ -262,6 +262,7 @@ function EndOverrideModal({ entityId, onClose }: { entityId: string; onClose: ()
   }
   return (
     <Modal
+      beside
       icon={<Ban />}
       tone="danger"
       open

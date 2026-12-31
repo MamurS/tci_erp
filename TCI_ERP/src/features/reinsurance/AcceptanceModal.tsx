@@ -84,6 +84,7 @@ export function AcceptanceModal({
 
   return (
     <Modal
+      beside
       open
       size="form"
       icon={<Handshake />}

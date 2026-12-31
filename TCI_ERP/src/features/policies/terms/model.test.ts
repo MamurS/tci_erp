@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import BIND from '../../../../supabase/migrations/0065_admin_technical_only.sql?raw'
 import LIABILITY from '../../../../supabase/migrations/0106_max_liability_multiple.sql?raw'
-import { TERM_NUMBER_KEYS, draftFromTerms, exampleClaim, exampleLosses, readTerms, roundLoss, shortcuts, termsColumns } from './model'
+import { TERM_NUMBER_KEYS, draftFromTerms, exampleClaim, exampleLosses, fillTerms, readTerms, roundLoss, shortcuts, termsColumns } from './model'
 import type { TermsRow } from './model'
 
 const ROW: TermsRow = {
@@ -87,5 +87,21 @@ describe('figures to press', () => {
   it('offers nothing where there is nothing to count on', () => {
     expect(shortcuts('minimum_premium', { ...draft, premium_rate_pct: '' })).toEqual([])
     expect(shortcuts('nql_amount', draft)).toEqual([])
+  })
+})
+
+describe('the drafted terms of a submission', () => {
+  const empty = Object.fromEntries(Object.keys(ROW).map((k) => [k, null])) as unknown as TermsRow
+  const tariff = { technical_rate: '0.31', minimum_premium: 25_000 }
+  it('fills in what is empty, the rate and the minimum from the tariff', () => {
+    expect(fillTerms(draftFromTerms(empty), tariff)).toMatchObject({
+      insured_percentage: '85', max_payment_terms_days: '90', waiting_period_days: '180',
+      max_liability_basis: 'multiple', max_liability_value: '30', premium_rate_pct: '0.31', minimum_premium: '25000',
+    })
+  })
+  it('never touches what was agreed, and invents no rate without a tariff', () => {
+    const agreed = draftFromTerms(ROW)
+    expect(fillTerms(agreed, tariff)).toMatchObject({ insured_percentage: agreed.insured_percentage, premium_rate_pct: agreed.premium_rate_pct, minimum_premium: agreed.minimum_premium, max_liability_value: agreed.max_liability_value })
+    expect(fillTerms(draftFromTerms(empty), null).premium_rate_pct).toBe('')
   })
 })

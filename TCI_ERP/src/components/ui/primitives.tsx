@@ -23,6 +23,9 @@ import { PageHelpContext } from './pageHelp'
 import { Pictogram } from './pictograms'
 import type { PictogramName } from './pictogramNames'
 import { DENSITY_CELL, TablePrefsContext, hiddenColumnsCss, useDensity, useHiddenColumns } from './tablePrefs'
+import { DockEdge, DockLeaveGuard, DockSwitch } from './DockParts'
+import { holdDock, mayStandBeside, noteModals, useDock } from './dock'
+import { ParentLayer } from './layerContext'
 import { Portal } from './Overlay'
 import { useFocusTrap, useLayerZ } from './overlayHooks'
 import type { ColumnWidth } from './columns'
@@ -807,6 +810,10 @@ interface ModalProps {
   /** Something typed here would be lost: Escape, × and a press outside ask
    * first. */
   unsaved?: boolean
+  /** A decision: on a wide window it stands beside the page, which stays
+   * alive (dock.ts); on a narrow one, or inside another dialog, it is the
+   * ordinary dialog. */
+  beside?: boolean
 }
 
 /** Open modals, innermost last: Escape closes only the one on top. */
@@ -814,7 +821,10 @@ const openModals: string[] = []
 
 /** While any dialog is open the page under it does not scroll (index.css):
  * it would carry the demo bar away, and a dialog is sized from that bar. */
-const holdPage = () => document.documentElement.toggleAttribute('data-modal-open', openModals.length > 0)
+const holdPage = () => {
+  document.documentElement.toggleAttribute('data-modal-open', openModals.length > 0)
+  noteModals(openModals)
+}
 
 /**
  * A dialog. It is portalled to <body> on the modal layer (layers.ts), so it
@@ -844,11 +854,16 @@ export function Modal({
   wide = false,
   flush = false,
   unsaved = false,
+  beside = false,
 }: ModalProps) {
   const { t } = useTranslation()
   const titleId = useId()
   const descriptionId = useId()
-  const zIndex = useLayerZ('modal')
+  const dock = useDock()
+  const inOverlay = useContext(ParentLayer) !== null
+  const mayDock = beside && dock.possible && !inOverlay && mayStandBeside(titleId, dock)
+  const docked = mayDock && !dock.full
+  const zIndex = useLayerZ(docked ? 'drawer' : 'modal')
   const dialogRef = useRef<HTMLDivElement>(null)
   const typed = useRef(false)
   const [asking, setAsking] = useState(false)
@@ -862,7 +877,7 @@ export function Modal({
   })
 
   useEffect(() => {
-    if (!open) return
+    if (!open || docked) return
     typed.current = false
     openModals.push(titleId)
     holdPage()
@@ -877,36 +892,66 @@ export function Modal({
       if (at >= 0) openModals.splice(at, 1)
       holdPage()
     }
-  }, [open, titleId])
+  }, [open, docked, titleId])
+
+  // Beside the page: Escape is the form's only while the person is in it.
+  useEffect(() => {
+    if (!open || !docked) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented && openModals.length === 0 && dialogRef.current?.contains(document.activeElement))
+        closeRef.current()
+    }
+    window.addEventListener('keydown', onKey)
+    dialogRef.current?.focus({ preventScroll: true })
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, docked])
+  useLayoutEffect(() => {
+    if (!open || !docked) return
+    holdDock(titleId, dock.width)
+  }, [open, docked, dock.width, titleId])
+  useLayoutEffect(() => {
+    if (!open || !docked) return
+    return () => holdDock(titleId, null)
+  }, [open, docked, titleId])
 
   // Focus moves to the dialog (or to the field it focuses itself): a picker
   // that opens its list on focus must not open by itself.
-  useFocusTrap(dialogRef, open)
+  useFocusTrap(dialogRef, open && !docked)
 
   if (!open) return null
   const width = MODAL_WIDTH[size ?? (wide ? 'lg' : 'md')]
   return (
-    <Portal layer="modal">
+    // One tree for both places: switching between them keeps what was typed.
+    <Portal layer={docked ? 'drawer' : 'modal'}>
       <div
-        data-overlay="modal"
-        data-backdrop
-        style={{ zIndex, paddingTop: 'calc(var(--demo-banner-bottom, 0px) + 1rem)' }}
-        className="fixed inset-y-0 left-0 flex w-screen items-end justify-center overflow-hidden bg-scrim/50 backdrop-blur-[3px] sm:items-center sm:px-4 sm:pb-4"
+        data-overlay={docked ? 'dock' : 'modal'}
+        data-backdrop={docked ? undefined : ''}
+        style={docked ? { zIndex, width: `${dock.width}rem` } : { zIndex, paddingTop: 'calc(var(--demo-banner-bottom, 0px) + 1rem)' }}
+        className={
+          docked
+            ? 'fixed inset-y-0 right-0 flex border-l border-slate-200 shadow-pop'
+            : 'fixed inset-y-0 left-0 flex w-screen items-end justify-center overflow-hidden bg-scrim/50 backdrop-blur-[3px] sm:items-center sm:px-4 sm:pb-4'
+        }
         onMouseDown={(e) => {
-          if (e.target === e.currentTarget && !typed.current) requestClose()
+          if (!docked && e.target === e.currentTarget && !typed.current) requestClose()
         }}
       >
         <div
           ref={dialogRef}
           role="dialog"
-          aria-modal="true"
+          aria-modal={docked ? undefined : true}
           aria-labelledby={titleId}
           aria-describedby={description ? descriptionId : undefined}
           tabIndex={-1}
           data-dialog={size ?? (wide ? 'lg' : 'md')}
           // The head and the buttons stay put; a long form scrolls between them.
-          className={`animate-dialog-in flex max-h-full w-full min-w-0 flex-col ${width} overflow-clip rounded-t-2xl bg-white shadow-pop ring-1 ring-slate-900/5 focus:outline-none sm:rounded-2xl`}
+          className={
+            docked
+              ? 'dock-box relative flex h-full w-full min-w-0 flex-col overflow-clip bg-white focus:outline-none'
+              : `animate-dialog-in flex max-h-full w-full min-w-0 flex-col ${width} overflow-clip rounded-t-2xl bg-white shadow-pop ring-1 ring-slate-900/5 focus:outline-none sm:rounded-2xl`
+          }
         >
+          {docked && <DockEdge width={dock.width} />}
           <div className="flex shrink-0 items-start gap-4 px-5 pt-5 pb-4 sm:px-6">
             {icon && (
               <span
@@ -926,6 +971,12 @@ export function Modal({
                 </p>
               )}
             </div>
+            {mayDock && (
+              <DockSwitch
+                docked={docked}
+                className="-mt-1 -mr-3 flex size-8 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-500"
+              />
+            )}
             <button
               type="button"
               onClick={requestClose}
@@ -958,6 +1009,7 @@ export function Modal({
           )}
         </div>
       </div>
+      {docked && <DockLeaveGuard dirty={unsaved} />}
       {asking && (
         <Modal
           open

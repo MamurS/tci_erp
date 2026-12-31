@@ -93,6 +93,8 @@ test('rating studio: turning the wheel changes neither its size nor the page', a
       return recorded(r)
     },
   })
+  // The whole window: beside the page the form lets the page scroll.
+  await context.addInitScript(() => localStorage.setItem('tci-erp-dock:full', '1'))
   const page = await context.newPage()
   await page.goto('/entities/1fdc50be-d2aa-b05a-3083-92fa34f1ae73')
   await expect(page.getByTestId('demo-banner')).toBeVisible()
@@ -140,6 +142,10 @@ for (const size of WIDTHS) {
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('[data-pillar]')).toHaveCount(4)
     const submit = dialog.getByRole('button', { name: 'Отправить на валидацию' })
+    // It opens filled in and could be sent as it stands; here, by hand.
+    await expect(submit).toBeEnabled()
+    if (size.width >= 1440) await dialog.getByRole('button', { name: 'Развернуть на весь экран' }).click()
+    await dialog.getByRole('button', { name: 'Очистить' }).click()
     await expect(submit).toBeDisabled()
     await shot(page, `studio-empty-${size.width}`)
 
@@ -165,7 +171,7 @@ for (const size of WIDTHS) {
       for (const view of [{ width: 1440, height: 900 }, { width: 1620, height: 1000 }, { width: 1920, height: 950 }]) {
         await page.setViewportSize(view)
         const hidden = await dialog.getByTestId('rating-scorecard').evaluate((box) =>
-          [...box.children].map((c) => c.scrollHeight - c.clientHeight),
+          [...box.children].filter((c) => c.clientHeight > 0).map((c) => c.scrollHeight - c.clientHeight),
         )
         expect(hidden, `${view.width}×${view.height}`).toEqual([0, 0])
         await shot(page, `studio-full-${view.width}`)
@@ -195,12 +201,17 @@ for (const size of WIDTHS) {
         return reply
       }
       if (r.resource === 'my_authority_uzs') return { json: 5_000_000_000_000 }
+      if (r.resource === 'entity_beneficial_owners' || r.resource === 'buyer_debts') return { json: [] }
       return recorded()
     })
     await page.goto('/limits?view=queue')
     await expect.poll(() => limit?.id).toBeTruthy()
     await page.goto(`/limits/${String(limit?.id)}`)
-    const form = page.locator('#decision')
+    await page.getByRole('button', { name: 'Зафиксировать решение' }).click()
+    const form = page.getByRole('dialog')
+    await expect(form.locator('[data-draft-bar]')).toBeVisible()
+    await shot(page, `decision-draft-${size.width}`)
+    await form.getByRole('button', { name: 'Очистить' }).click()
     await expect(form.getByText('Сначала выберите решение.')).toBeVisible()
     await form.locator('label', { hasText: 'Одобрен частично' }).click()
     await form.locator('label', { hasText: '50%' }).click()

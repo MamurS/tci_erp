@@ -12,9 +12,8 @@
  */
 
 import { Ban, Gauge } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
 
 import {
   AmountInput,
@@ -40,7 +39,11 @@ import { useAuth } from '../../auth/AuthContext'
 import { EM_DASH, formatAmount, formatDate, formatMoment } from '../../lib/format'
 import { refusalOr } from '../../lib/optimistic'
 import { bandForGrade } from '../../lib/roles'
+import { useUrlParams } from '../../lib/urlParams'
 import { DEEP_LINK_SCROLL_MARGIN } from '../../lib/useDeepLinkFocus'
+import { DraftBar } from '../decisions/DraftBar'
+import { useDecisionHost } from '../decisions/host'
+import { reasoning } from '../decisions/reasoning'
 import { useCurrencies } from '../entities/api'
 import { useAssessments } from '../entities/rating/assessmentsApi'
 import { limitMethodOutdated } from '../entities/rating/limitFacts'
@@ -61,11 +64,13 @@ import type { AdtLive, AdtState } from './adt'
 import { useBuyerAdtState, useDisableBuyerAdt, useSetBuyerAdt, useSetBuyerAdtBlock } from './adtApi'
 import { useLatestRatesFor, useMyAuthorityUzs } from './api'
 import { toUzs } from './authority'
+import { limitDraft } from './draft'
+import { useBuyerRecord } from './useBuyerRecord'
 import { gradeText, numberOf } from '../../lib/gradeScore'
 
 const HISTORY_COLUMNS = [COL.date, COL.money, COL.count, labelCol('limitBand'), labelCol('adtStatus'), COL.fill, COL.date]
 
-type Dialog = 'set' | 'disable' | 'ban' | 'unban' | null
+type Dialog = 'disable' | 'ban' | 'unban' | null
 
 /** The block, or nothing for anyone outside the credit desk. */
 export function AdtSection({ entityId }: { entityId: string }) {
@@ -83,8 +88,15 @@ function AdtCard({ entityId, canAct }: { entityId: string; canAct: boolean }) {
   const locale = i18n.resolvedLanguage ?? 'en'
   const { data: state, isLoading, isError } = useBuyerAdtState(entityId, true)
   // ?action=adt («Кредитные рейтинги») opens the form at once.
-  const [params] = useSearchParams()
-  const [dialog, setDialog] = useState<Dialog>(canAct && params.get('action') === ADT_ACTION ? 'set' : null)
+  const [params, editParams] = useUrlParams()
+  const { active, open: openDecision } = useDecisionHost()
+  const asked = canAct && params.get('action') === ADT_ACTION
+  useEffect(() => {
+    if (!asked) return
+    openDecision({ kind: 'adt' })
+    editParams((p) => p.delete('action'))
+  }, [asked, openDecision, editParams])
+  const [dialog, setDialog] = useState<Dialog>(null)
   const [error, setError] = useState<string | null>(null)
 
   const live = state?.live ?? null
@@ -97,7 +109,7 @@ function AdtCard({ entityId, canAct }: { entityId: string; canAct: boolean }) {
         actions={
           state && canAct ? (
             <>
-              <Button size="sm" onClick={() => setDialog('set')}>
+              <Button size="sm" disabled={active !== null} onClick={() => openDecision({ kind: 'adt' })}>
                 {t(live ? 'limits.adt.actions.replace' : 'limits.adt.actions.set')}
               </Button>
               {live && (
@@ -128,9 +140,6 @@ function AdtCard({ entityId, canAct }: { entityId: string; canAct: boolean }) {
         <AdtBody state={state ?? EMPTY_STATE} locale={locale} />
       )}
 
-      {dialog === 'set' && (
-        <SetAdtModal entityId={entityId} live={live} onClose={() => setDialog(null)} />
-      )}
       {dialog === 'disable' && (
         <DisableAdtModal entityId={entityId} onClose={() => setDialog(null)} onError={setError} />
       )}
@@ -274,10 +283,29 @@ export function SetAdtModal({ entityId, live, onClose }: { entityId: string; liv
   const { data: currencies } = useCurrencies()
   const { data: authority } = useMyAuthorityUzs(band)
 
-  const [amount, setAmount] = useState(live ? amountToPlain(live.max_amount) : '')
-  const [currency, setCurrency] = useState(live?.currency ?? latest?.limit_currency ?? 'UZS')
+  // The draft: the recommended limit, for a buyer that pays and whose limit
+  // is of today's method; else what is set now. null = untouched.
+  const record = useBuyerRecord(entityId)
+  const known = !record.loading && !record.failed && !assessments.isLoading
+  const proposal = limitDraft({
+    requested: null,
+    recommended: latest?.suggested_limit == null ? null : Number(latest.suggested_limit),
+    outdated: latest?.suggested_limit != null && limitMethodOutdated(latest.engine_version),
+    blocked: false,
+    openOverdues: record.openOverdues.length,
+    openClaims: record.openClaims.length,
+  })
+  const [drafted, setDrafted] = useState(true)
+  const proposes = drafted && known && proposal.amount !== null
+  const [typedCurrency, setCurrency] = useState<string | null>(null)
+  const currency = typedCurrency ?? (proposes ? latest?.limit_currency : live?.currency) ?? latest?.limit_currency ?? 'UZS'
+  const [typedAmount, setAmount] = useState<string | null>(null)
+  const amount =
+    typedAmount ?? (proposes ? amountToPlain(proposal.amount as number) : live ? amountToPlain(live.max_amount) : '')
   const [count, setCount] = useState(String(live ? Math.min(live.total, ADT_COUNT_BOUNDS.max) : ADT_COUNT_BOUNDS.max))
-  const [comment, setComment] = useState('')
+  const [typedComment, setComment] = useState<string | null>(null)
+  const why = t(`limits.draft.why.${proposal.why}`)
+  const comment = typedComment ?? (proposes ? reasoning(t, why, record.points) : '')
   const [error, setError] = useState<string | null>(null)
   const save = useSetBuyerAdt()
   const { data: rates } = useLatestRatesFor(currency)
@@ -310,6 +338,8 @@ export function SetAdtModal({ entityId, live, onClose }: { entityId: string; liv
   return (
     <Modal size="form"
       icon={<Gauge />}
+      beside
+      unsaved={typedAmount !== null || typedComment !== null}
       open
       onClose={onClose}
       title={t(live ? 'limits.adt.replaceTitle' : 'limits.adt.setTitle')}
@@ -326,6 +356,21 @@ export function SetAdtModal({ entityId, live, onClose }: { entityId: string; liv
     >
       <div className="form-row">
         <p className="text-small leading-relaxed text-slate-600">{t('limits.adt.setHint')}</p>
+        {known && latest && (
+          <DraftBar
+            on={drafted}
+            onToggle={() => {
+              setDrafted(!drafted)
+              setAmount(null)
+              setCurrency(null)
+              setComment(null)
+            }}
+          >
+            {proposal.amount === null
+              ? t('limits.draft.nothing', { why })
+              : t('limits.draft.set', { amount: `${formatAmount(proposal.amount, locale)} ${latest.limit_currency}`, why })}
+          </DraftBar>
+        )}
         {assessments.isLoading ? (
           <Skeleton className="h-10 w-full" />
         ) : latest ? (
@@ -391,7 +436,7 @@ export function SetAdtModal({ entityId, live, onClose }: { entityId: string; liv
         )}
 
         <Field label={t('limits.adt.fields.comment')} hint={t('limits.adt.commentHint')}>
-          <Textarea rows={2} value={comment} onChange={(e) => setComment(e.target.value)} />
+          <Textarea rows={4} value={comment} onChange={(e) => setComment(e.target.value)} />
         </Field>
         {error && <Callout tone="neg" title={error} />}
       </div>
@@ -425,6 +470,7 @@ function DisableAdtModal({
   return (
     <Modal
       icon={<Ban />}
+      beside
       tone="danger"
       open
       onClose={onClose}
@@ -479,6 +525,7 @@ function BanModal({
   return (
     <Modal
       icon={<Ban />}
+      beside
       open
       onClose={onClose}
       title={t(ban ? 'limits.adt.banTitle' : 'limits.adt.unbanTitle')}

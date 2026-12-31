@@ -49,6 +49,7 @@ export function WriteDialog({
     <Modal
       open
       size="form"
+      beside
       tone={danger ? 'danger' : undefined}
       icon={icon}
       title={title}

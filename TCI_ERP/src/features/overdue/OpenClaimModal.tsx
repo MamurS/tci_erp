@@ -44,6 +44,7 @@ export function OpenClaimModal({ noa, onClose }: { noa: OverdueNotification; onC
 
   return (
     <Modal
+      beside
       icon={<ShieldAlert />}
       open
       title={t('claims.actions.open')}

@@ -155,6 +155,7 @@ function GroupRatingDialog({
 
   return (
     <Modal
+      beside
       icon={<Ban />}
       open
       title={kind === 'set' ? t('groups.rating.setTitle') : t('groups.rating.endTitle')}

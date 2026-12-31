@@ -514,6 +514,7 @@ function ResolveModal({
 
   return (
     <Modal
+      beside
       icon={<PencilLine />}
       open
       onClose={onClose}
@@ -791,6 +792,7 @@ export function CommitteePanel({
 
       {dialog && (
         <Modal
+          beside
           icon={<PencilLine />}
           open
           onClose={() => setDialog(null)}

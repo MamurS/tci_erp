@@ -54,6 +54,7 @@ export function CreateOfferModal({
 
   return (
     <Modal
+      beside
       icon={<FileText />}
       open
       title={t('offers.create.title')}
@@ -121,6 +122,7 @@ export function WithdrawOfferModal({ offer, onClose }: { offer: OfferRow; onClos
 
   return (
     <Modal
+      beside
       icon={<Undo2 />}
       tone="danger"
       open

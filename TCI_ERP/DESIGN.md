@@ -222,6 +222,28 @@ the reason.
   (`layoutContract.test.ts`), long values wrap (`wrap-anywhere`), and
   `e2e/shell/forms.spec.ts` measures it at 1440 and 390 px.
 
+**A decision stands beside the page** (owner, 2026-12-31; `Modal beside`,
+`components/ui/dock.ts`). Whoever decides must see what they decide on: on a
+window of 72 rem and more the form is docked at the right edge and the page
+moves over — `<body>` gives up `--dock-w`, and as it is the breakpoints'
+container the layout answers by itself — still alive: tabs, tables, links. The
+edge is dragged (kept per browser), one button opens the form over the whole
+window and back without losing a letter, the menu steps aside below 112 rem.
+Not modal: no backdrop, no focus trap; leaving the PAGE with unsaved work asks.
+One form at a time: from inside a dialog, or while another is docked, it is the
+ordinary dialog, as on a narrow window. Every form that takes a decision is
+`beside`; data entry and confirmations are not.
+
+* On the company card the form belongs to the page, not to the tab
+  (`features/decisions/DecisionHost`): a tab asks `useDecisionHost().open(…)`.
+* **It opens filled in** (`DraftBar`): the figures the rules propose and the
+  reasons in words, marked as the system's draft, cleared by one press. A draft
+  is pure code over facts already on screen (`rating/draft.ts`,
+  `limits/draft.ts`, `terms/model.ts fillTerms`), proposes nothing where there
+  is nothing to lean on, and is never recorded unless the person sends it.
+* **A fact is shown once.** The card's band has the grade in full; the summary
+  under it does not repeat it, the sticky bar does only when the band is gone.
+
 **The case panel** (`ClaimDetailPage`, 2026-12-24). An object a person decides
 on is one page: its stages across the top (`StatusTimeline`), the work in tabs
 on the left, and on the right one sticky panel, the SAME on every tab, with the
@@ -688,7 +710,9 @@ changing, a count refreshing or the language switching **never moves or
 resizes anything else** — not by one pixel. Checked in the browser by the
 layout guard (`e2e/layout/`, every table/list screen × en/ru/uz × 1440 and
 1280 px, fails on a move over 1 px) and on the source by
-`layoutContract.test.ts` and `columns.test.ts`.
+`layoutContract.test.ts` and `columns.test.ts`. One exception, asked for by the
+owner (2026-12-31): a decision opening beside the page moves the page over; its
+closing puts everything back exactly, which the guard checks.
 
 **Tables are fixed-layout with declared widths.** Copy this:
 

@@ -10,12 +10,12 @@ import { useAuth } from '../../auth/AuthContext'
 import { Badge, Button, Card, COL, EmptyState, labelCol, LinkRow, Segmented, Spinner, Table, Truncate } from '../../components/ui'
 import { EM_DASH, formatAmount, formatDate } from '../../lib/format'
 import { useBuyerDebts } from '../debt/api'
+import { useDecisionHost } from '../decisions/host'
 import { useBuyerDecisions, useBuyerExposure, useLimitRequests } from './api'
 import { DecisionMark } from './DecisionMark'
 import { buildLimitChains } from './exposure'
 import { maySetLimit, outcomeTone, statusTone } from './machine'
 import { OPEN_REQUEST } from './setLimit'
-import { SetLimitStudio } from './SetLimitStudio'
 import type { CreditLimitDecision } from './types'
 
 export function BuyerLimitsTab({ entityId }: { entityId: string }) {
@@ -27,7 +27,7 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
   const { data: debts } = useBuyerDebts(entityId)
   const { roles } = useAuth()
   const requests = useLimitRequests()
-  const [setting, setSetting] = useState<{ policyId?: string } | null>(null)
+  const { active, open: openDecision } = useDecisionHost()
   const [mode, setMode] = useState<'effective' | 'history'>('effective')
 
   // The scope's label, from the decisions' own join: a policy number, or the
@@ -60,21 +60,21 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
 
   if (decisions.isLoading) return <Spinner label={t('common.loading')} />
   const may = maySetLimit(roles)
-  const studio = setting && (
-    <SetLimitStudio entityId={entityId} policyId={setting.policyId} onClose={() => setSetting(null)} onDone={() => setSetting(null)} />
-  )
   // Open requests are work on this buyer too: shown even with no limit yet.
   const open = (requests.data ?? []).filter((r) => r.entity_id === entityId && OPEN_REQUEST.includes(r.status))
   if (!chains.length && !open.length) {
     return (
-      <>
-        <EmptyState
-          title={t('limits.noneForBuyer')}
-          hint={t(may ? 'limits.set.emptyHint' : 'limits.noneForBuyerHint')}
-          action={may && <Button onClick={() => setSetting({})}>{t('entities.actions.setLimit')}</Button>}
-        />
-        {studio}
-      </>
+      <EmptyState
+        title={t('limits.noneForBuyer')}
+        hint={t(may ? 'limits.set.emptyHint' : 'limits.noneForBuyerHint')}
+        action={
+          may && (
+            <Button disabled={active !== null} onClick={() => openDecision({ kind: 'limit' })}>
+              {t('entities.actions.setLimit')}
+            </Button>
+          )
+        }
+      />
     )
   }
 
@@ -174,7 +174,7 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
                     ) : (
                       may &&
                       row.policy && (
-                        <Button size="sm" variant="secondary" onClick={() => setSetting({ policyId: row.key })}>
+                        <Button size="sm" variant="secondary" disabled={active !== null} onClick={() => openDecision({ kind: 'limit', policyId: row.key })}>
                           {t('limits.set.change')}
                         </Button>
                       )
@@ -231,7 +231,6 @@ export function BuyerLimitsTab({ entityId }: { entityId: string }) {
           </Card>
         )
       })}
-      {studio}
     </div>
   )
 }

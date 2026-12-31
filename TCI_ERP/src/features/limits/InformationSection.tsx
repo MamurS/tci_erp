@@ -90,6 +90,7 @@ export function InformationSection({
 
       {waiveOpen && (
         <Modal
+          beside
           icon={<ShieldCheck />}
           open
           onClose={() => setWaiveOpen(false)}
