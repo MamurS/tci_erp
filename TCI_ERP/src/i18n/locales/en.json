@@ -4077,6 +4077,10 @@
       "hint": "Everything — text, spacing and boxes — at the chosen size, as the browser’s own zoom would.",
       "notSaved": "Applied on this device; it could not be saved to your account."
     },
+    "uiScreens": {
+      "auto": "Auto · {{size}}%",
+      "hint": "Auto fits the size to the screen. What you choose is remembered for each screen separately; this one is {{screen}}."
+    },
     "uiText": {
       "title": "Text size",
       "hint": "Only the text grows; spacing and the layout stay as the zoom sets them."

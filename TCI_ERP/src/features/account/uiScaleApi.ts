@@ -1,5 +1,5 @@
-/** The person's zoom (0076, tci.user_profiles.ui_scale), text size (0081,
- * ui_text_scale), colour theme and light / dark mode (0082) on the server: read once a session exists, written by the
+/** The person's zoom and text size per screen (0156,
+ * tci.user_profiles.ui_screens), colour theme and light / dark mode (0082) on the server: read once a session exists, written by the
  * pickers. The values are APPLIED through lib/uiScale.ts, which also caches
  * them for the next first paint. */
 
@@ -7,8 +7,8 @@ import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { useAuth } from '../../auth/AuthContext'
-import { pinUiScale, setUiScale, setUiTextScale, uiScaleOrDefault, uiTextScaleOrDefault } from '../../lib/uiScale'
-import type { UiScale, UiTextScale } from '../../lib/uiScale'
+import { currentScreenKey, parseScreenSizes, pinUiScale, screenSizes, setScreenSizes, withChoice } from '../../lib/uiScale'
+import type { ScreenSizes, UiScale, UiTextScale } from '../../lib/uiScale'
 import {
   pinPaperColours,
   setUiBadgeInk,
@@ -23,43 +23,52 @@ import {
 import type { UiBadgeInk, UiEyeCare, UiMode, UiTheme } from '../../lib/uiTheme'
 import { tci } from '../../lib/supabase'
 
-const key = (userId: string) => ['ui-scale', userId] as const
+const key = (userId: string) => ['ui-screens', userId] as const
 
-/** Mounted once under the auth provider: applies the server's value. */
-export function useUiScaleSync() {
+async function readScreens(userId: string): Promise<ScreenSizes> {
+  const { data, error } = await tci().from('user_profiles').select('ui_screens').eq('user_id', userId).maybeSingle()
+  if (error) throw error
+  return parseScreenSizes((data as { ui_screens: unknown } | null)?.ui_screens)
+}
+
+/** Mounted once under the auth provider: applies the server's choices. A
+ * database without the column yet leaves the sizes automatic. */
+export function useUiScreensSync() {
   const { session } = useAuth()
   const userId = session?.user.id ?? null
   const query = useQuery({
     queryKey: key(userId ?? ''),
     enabled: Boolean(userId),
     staleTime: Infinity,
-    queryFn: async (): Promise<number | null> => {
-      const { data, error } = await tci().from('user_profiles').select('ui_scale').eq('user_id', userId!).maybeSingle()
-      if (error) throw error
-      return (data as { ui_scale: number | null } | null)?.ui_scale ?? null
-    },
+    retry: false,
+    queryFn: () => readScreens(userId!),
   })
   useEffect(() => {
-    if (query.isSuccess) setUiScale(uiScaleOrDefault(query.data))
+    if (query.isSuccess) setScreenSizes(query.data)
   }, [query.isSuccess, query.data])
 }
 
-/** Applies at once; saves for the person; a refused save keeps the size on
- * this device only (the next sign-in shows the server's value again). */
-export function useSaveUiScale() {
+/** Applies at once on this screen; saves for the person, over what their
+ * other devices have saved meanwhile. A refused save keeps the size on this
+ * device only (the next sign-in shows the server's again). null = automatic. */
+export function useSaveScreenSizes() {
   const { session } = useAuth()
   const userId = session?.user.id ?? null
   const queryClient = useQueryClient()
   return useMutation({
-    mutationKey: ['ui-scale', 'save'],
-    mutationFn: async (scale: UiScale) => {
-      setUiScale(scale)
-      if (!userId) return
-      const { error } = await tci().from('user_profiles').update({ ui_scale: scale }).eq('user_id', userId)
+    mutationKey: ['ui-screens', 'save'],
+    scope: { id: 'ui-screens' },
+    mutationFn: async (change: { scale?: UiScale | null; text?: UiTextScale | null }) => {
+      const screen = currentScreenKey()
+      setScreenSizes(withChoice(screenSizes(), screen, change))
+      if (!userId) return null
+      const next = withChoice(await readScreens(userId), screen, change)
+      const { error } = await tci().from('user_profiles').update({ ui_screens: next }).eq('user_id', userId)
       if (error) throw error
+      return next
     },
-    onSuccess: (_data, scale) => {
-      if (userId) queryClient.setQueryData(key(userId), scale)
+    onSuccess: (next) => {
+      if (userId && next) queryClient.setQueryData(key(userId), next)
     },
   })
 }
@@ -79,59 +88,8 @@ export function usePrintScale() {
 }
 
 // ---------------------------------------------------------------------------
-// The text size (0081, tci.user_profiles.ui_text_scale). Its own query, so a
-// database without the column yet (the migration is applied before merge)
-// leaves the text at its default and the zoom untouched.
-// ---------------------------------------------------------------------------
-
-const textKey = (userId: string) => ['ui-text-scale', userId] as const
-
-/** Mounted once under the auth provider: applies the server's text size. */
-export function useUiTextScaleSync() {
-  const { session } = useAuth()
-  const userId = session?.user.id ?? null
-  const query = useQuery({
-    queryKey: textKey(userId ?? ''),
-    enabled: Boolean(userId),
-    staleTime: Infinity,
-    retry: false,
-    queryFn: async (): Promise<number | null> => {
-      const { data, error } = await tci()
-        .from('user_profiles')
-        .select('ui_text_scale')
-        .eq('user_id', userId!)
-        .maybeSingle()
-      if (error) throw error
-      return (data as { ui_text_scale: number | null } | null)?.ui_text_scale ?? null
-    },
-  })
-  useEffect(() => {
-    if (query.isSuccess) setUiTextScale(uiTextScaleOrDefault(query.data))
-  }, [query.isSuccess, query.data])
-}
-
-/** Applies at once; saves for the person, as the zoom does. */
-export function useSaveUiTextScale() {
-  const { session } = useAuth()
-  const userId = session?.user.id ?? null
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationKey: ['ui-text-scale', 'save'],
-    mutationFn: async (text: UiTextScale) => {
-      setUiTextScale(text)
-      if (!userId) return
-      const { error } = await tci().from('user_profiles').update({ ui_text_scale: text }).eq('user_id', userId)
-      if (error) throw error
-    },
-    onSuccess: (_data, text) => {
-      if (userId) queryClient.setQueryData(textKey(userId), text)
-    },
-  })
-}
-
-// ---------------------------------------------------------------------------
 // The colour theme and light / dark mode (0082, ui_theme / ui_mode). Their own
-// query, as the text size: a database without the columns leaves the
+// query, as the sizes: a database without the columns leaves the
 // default (blue, light) and the sizes untouched.
 // ---------------------------------------------------------------------------
 

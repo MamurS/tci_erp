@@ -1,6 +1,9 @@
 /**
- * The interface ZOOM (migration 0076: tci.user_profiles.ui_scale) and the
- * TEXT SIZE (migration 0081: tci.user_profiles.ui_text_scale).
+ * The interface ZOOM (0076) and the TEXT SIZE (0081), each chosen by the
+ * application from the SCREEN's size until the person sets their own — and
+ * what they set holds for that screen alone (0156:
+ * tci.user_profiles.ui_screens): a desktop monitor and a laptop want
+ * different sizes, and setting one no longer undoes the other.
  *
  * Zoom —
  * The whole interface is sized in rem — text, spacing, column reservations —
@@ -19,9 +22,8 @@
  * the same factor (owner, 2026-10-27: «the text at 100 % is too small, the
  * rest is right»).
  *
- * NULL in the database means the application default. The last value used is
- * cached in the browser only so the sign-in page and the first paint after a
- * reload are already right; the server's value wins once it loads.
+ * The choices are cached in the browser only so the sign-in page and the first
+ * paint after a reload are already right; the server's win once they load.
  */
 
 import { useSyncExternalStore } from 'react'
@@ -29,22 +31,12 @@ import { useSyncExternalStore } from 'react'
 export const UI_SCALES = [100, 125, 150, 175, 200] as const
 export type UiScale = (typeof UI_SCALES)[number]
 
-/** The layout as designed (audit 2026-12): at 150 % — the default until then —
- * a registry's first row was below a 1440×900 screen. Larger LETTERS are the
- * text size's job, and its default grew instead. */
-export const DEFAULT_UI_SCALE: UiScale = 100
-
-const STORAGE_KEY = 'tci-erp-ui-scale'
-
-/** The text sizes offered (0081 accepts exactly these). */
+/** The text sizes offered (0081 and 0156 accept exactly these). */
 export const UI_TEXT_SCALES = [100, 110, 125, 140, 150] as const
 export type UiTextScale = (typeof UI_TEXT_SCALES)[number]
 
-/** Larger than the tokens as designed («the text at 100 % is too small»). */
-export const DEFAULT_UI_TEXT_SCALE: UiTextScale = 110
-
 /** What «100 %» draws on a screen, against the type tokens (owner, 2026-12-25:
- * «тексты и цифры сделать крупными»): running text 14 → 15.4 px, and 17 px at the default 110 %. One factor, so
+ * «тексты и цифры сделать крупными»): running text 14 → 15.4 px, and 17 px at 110 %. One factor, so
  * every box and column that holds text grows with it. Paper stays at the
  * tokens. */
 export const TEXT_BASE = 1.1
@@ -54,62 +46,114 @@ export function textFactor(text: UiTextScale): number {
   return Math.round(text * TEXT_BASE) / 100
 }
 
-const TEXT_STORAGE_KEY = 'tci-erp-ui-text'
+export interface Sizes {
+  scale: UiScale
+  text: UiTextScale
+}
+/** What a person set, per screen; what is missing is automatic. */
+export type ScreenSizes = Record<string, Partial<Sizes>>
+
+/** How many screens are kept (0156). */
+export const MAX_SCREENS = 20
+
+const STORAGE_KEY = 'tci-erp-ui-screens'
+
+/** A screen by its size in CSS pixels, however it is turned. */
+export function screenKey(width: number, height: number): string {
+  return `${Math.max(width, height)}x${Math.min(width, height)}`
+}
+
+/** The sizes for a screen nobody has set. A laptop is read from close by, a
+ * monitor from further away; the system's own scaling (a sharp small screen
+ * reports fewer pixels) is already in these numbers. A phone keeps larger
+ * letters. The zoom stays at 100 % up to a 1440p monitor, or a register's
+ * first rows would leave the screen. */
+export function autoSizes(width: number, height: number): Sizes {
+  const [long, short] = [Math.max(width, height), Math.min(width, height)]
+  if (short < 600) return { scale: 100, text: 110 }
+  if (long <= 1728) return { scale: 100, text: 100 }
+  if (long < 2240) return { scale: 100, text: 125 }
+  return { scale: 125, text: 110 }
+}
 
 export function isUiTextScale(value: unknown): value is UiTextScale {
   return typeof value === 'number' && (UI_TEXT_SCALES as readonly number[]).includes(value)
-}
-
-/** A stored text size, or the default for anything else (NULL included). */
-export function uiTextScaleOrDefault(value: unknown): UiTextScale {
-  return isUiTextScale(value) ? value : DEFAULT_UI_TEXT_SCALE
 }
 
 export function isUiScale(value: unknown): value is UiScale {
   return typeof value === 'number' && (UI_SCALES as readonly number[]).includes(value)
 }
 
-/** A stored value, or the default for anything else (NULL included). */
-export function uiScaleOrDefault(value: unknown): UiScale {
-  return isUiScale(value) ? value : DEFAULT_UI_SCALE
+/** Stored choices, whatever is not one left out. */
+export function parseScreenSizes(raw: unknown): ScreenSizes {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const out: ScreenSizes = {}
+  for (const [key, value] of Object.entries(raw)) {
+    if (!/^\d{3,5}x\d{3,5}$/.test(key) || !value || typeof value !== 'object') continue
+    const { scale, text } = value as Record<string, unknown>
+    const sizes = { ...(isUiScale(scale) && { scale }), ...(isUiTextScale(text) && { text }) }
+    if (Object.keys(sizes).length) out[key] = sizes
+  }
+  return out
+}
+
+/** The choices with one changed for one screen; null goes back to automatic. */
+export function withChoice(
+  all: ScreenSizes,
+  key: string,
+  change: { scale?: UiScale | null; text?: UiTextScale | null },
+): ScreenSizes {
+  const { [key]: before, ...others } = all
+  const next = parseScreenSizes({ [key]: { ...before, ...change } })
+  const kept = Object.entries(others).slice(0, MAX_SCREENS - 1)
+  return { ...Object.fromEntries(kept), ...next }
 }
 
 // ---------------------------------------------------------------------------
 // The live value: one store, read by the breakpoint hooks and the picker
 // ---------------------------------------------------------------------------
 
-let current: UiScale = readCached()
-let currentText: UiTextScale = readCachedText()
+function thisScreen(): [number, number] {
+  return typeof window === 'undefined' || !window.screen ? [1440, 900] : [window.screen.width, window.screen.height]
+}
+
+export function currentScreenKey(): string {
+  return screenKey(...thisScreen())
+}
+
+let chosen: ScreenSizes = readCached()
+let screenNow = currentScreenKey()
+let auto: Sizes = autoSizes(...thisScreen())
+let current: Sizes = { ...auto, ...chosen[screenNow] }
+
+function readCached(): ScreenSizes {
+  try {
+    return parseScreenSizes(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null'))
+  } catch {
+    return {}
+  }
+}
+
+function measure() {
+  screenNow = currentScreenKey()
+  auto = autoSizes(...thisScreen())
+  current = { ...auto, ...chosen[screenNow] }
+}
+
 /** A print page holds the interface (zoom and text) at 100 % while it is open. */
 let pinned: UiScale | null = null
 const listeners = new Set<() => void>()
 
-function readCached(): UiScale {
-  try {
-    return uiScaleOrDefault(Number(window.localStorage.getItem(STORAGE_KEY)))
-  } catch {
-    return DEFAULT_UI_SCALE
-  }
-}
-
-function readCachedText(): UiTextScale {
-  try {
-    return uiTextScaleOrDefault(Number(window.localStorage.getItem(TEXT_STORAGE_KEY)))
-  } catch {
-    return DEFAULT_UI_TEXT_SCALE
-  }
-}
-
 function paint() {
   if (typeof document === 'undefined') return
-  const scale = pinned ?? current
-  const text = pinned === null ? textFactor(currentText) : 1
+  const scale = pinned ?? current.scale
+  const text = pinned === null ? textFactor(current.text) : 1
   const root = document.documentElement
   const resized = root.style.fontSize !== `${scale}%`
   root.style.fontSize = `${scale}%`
   root.dataset.uiScale = String(scale)
   root.style.setProperty('--ui-text', String(text))
-  root.dataset.uiText = String(pinned === null ? currentText : 100)
+  root.dataset.uiText = String(pinned === null ? current.text : 100)
   if (resized) remeasure()
 }
 
@@ -130,31 +174,20 @@ function emit() {
   for (const listener of listeners) listener()
 }
 
-/** The size in force now (the print pin aside). */
-export function currentUiScale(): UiScale {
-  return current
-}
-
-/** Apply a size (the person's, or the default when they have none). */
-export function setUiScale(scale: UiScale) {
-  current = scale
+/** Apply the person's choices (every screen's). */
+export function setScreenSizes(next: ScreenSizes) {
+  chosen = next
   try {
-    window.localStorage.setItem(STORAGE_KEY, String(scale))
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
   } catch {
     // the page works without storage; only the first paint is affected
   }
+  measure()
   emit()
 }
 
-/** Apply a text size (the person's, or the default when they have none). */
-export function setUiTextScale(text: UiTextScale) {
-  currentText = text
-  try {
-    window.localStorage.setItem(TEXT_STORAGE_KEY, String(text))
-  } catch {
-    // as above
-  }
-  emit()
+export function screenSizes(): ScreenSizes {
+  return chosen
 }
 
 /** Print routes: the A4 page is laid out at 100 % whatever the screen uses. */
@@ -171,23 +204,39 @@ export function subscribeUiScale(listener: () => void) {
 }
 
 export function useUiScaleValue(): UiScale {
-  return useSyncExternalStore(subscribeUiScale, () => pinned ?? current, () => DEFAULT_UI_SCALE)
+  return useSyncExternalStore(subscribeUiScale, () => pinned ?? current.scale, () => 100)
 }
 
 export function useUiTextScaleValue(): UiTextScale {
   return useSyncExternalStore(
     subscribeUiScale,
-    () => (pinned === null ? currentText : 100),
-    () => DEFAULT_UI_TEXT_SCALE,
+    () => (pinned === null ? current.text : 100),
+    () => 100,
   )
+}
+
+/** What the picker shows: the person's own choice on this screen (null =
+ * automatic) and what automatic gives here. */
+export function useScreenChoice(): { own: Partial<Sizes>; auto: Sizes; screen: string } {
+  const own = useSyncExternalStore(subscribeUiScale, () => chosen[screenNow], () => undefined)
+  const given = useSyncExternalStore(subscribeUiScale, () => auto, () => auto)
+  const screen = useSyncExternalStore(subscribeUiScale, () => screenNow, () => screenNow)
+  return { own: own ?? {}, auto: given, screen }
 }
 
 /** `--ui-text` as a number, for the labels an SVG chart sizes itself. */
 export function useUiTextFactor(): number {
-  return useSyncExternalStore(subscribeUiScale, () => (pinned === null ? textFactor(currentText) : 1), () => 1)
+  return useSyncExternalStore(subscribeUiScale, () => (pinned === null ? textFactor(current.text) : 1), () => 1)
 }
 
-/** Paint the cached sizes before React renders (main.tsx). */
+/** Paint the cached sizes before React renders (main.tsx), and again when the
+ * window is moved to another screen. */
 export function initUiScale() {
+  measure()
   paint()
+  window.addEventListener('resize', () => {
+    if (currentScreenKey() === screenNow) return
+    measure()
+    emit()
+  })
 }

@@ -108,7 +108,7 @@ Canvas: #f8f6f5 (oklch(97.4% 0.003 48.7)). Categorical: #4690d7, #c37c00, #009c9
 **The scale** (rem; the interface text size multiplies it): `text-caption`
 12 · `text-small` 13 · `text-body` 14 · `text-lead` 16 · `text-title` 20 ·
 `text-headline` 26 · `text-display` 32 px; a screen multiplies
-them (see **Zoom and text size**: running text is 17 px by default). **Three weights**: regular,
+them (see **Zoom and text size**: running text is 15.4 px at 100 %, 17 px at 110 %). **Three weights**: regular,
 `font-medium`, `font-semibold` (bold only with the display face, which has no
 semibold). Section titles are `text-lead font-semibold`, sentence case,
 neutral 900. Money and counts: `tabular-nums` (the `num` utility). Inter and PT
@@ -498,7 +498,7 @@ keeps the small text under them, for a decision). `DetailHeader` IS this band,
 compact, so every object page has one. A tile's colour `ribbon` is a status or a
 grade, never decoration. Light text on the band uses only white, accent 100 and
 sky 200. The band is the one loud element of a screen; the rest stays calm. The
-sign-in panel and the brochure share its light and the grade dial (`GradeArc`).
+sign-in panel and the brochure share its light; the sign-in's picture is the world with the insured trade crossing it (`map/WorldTrade.tsx`, an illustration, loaded apart from the form).
 
 ### Nothing is cut (owner, 2026-12-24)
 
@@ -1138,13 +1138,17 @@ mode; `themes.test.ts` keeps the lists in step with 0082.
 
 ## Zoom and text size
 
-Two personal settings, both kept on the server (`src/lib/uiScale.ts`):
+Two personal settings, AUTOMATIC until the person sets them (`autoSizes`: a
+screen up to 1728 px wide gets 100 / 100 %, up to 2240 px 100 / 125 %, a larger
+one 125 / 110 %, a phone 100 / 110 %) and kept per SCREEN on the server
+(`ui_screens`, 0156; `src/lib/uiScale.ts`): a desktop's choice never reaches the
+laptop. A window moved to another monitor takes that monitor's sizes.
 
-* **Zoom** (0076, 100–200 %, default 100 %) — the root font size. Every size
+* **Zoom** (0076, 100–200 %) — the root font size. Every size
   is rem and follows it; the breakpoints are container queries in rem on
   `<body>`, so the layout responds as it would to browser zoom.
-* **Text size** (0081, 100 / 110 / 125 / 140 / 150 %, default 110 %) — only
-  the type. `--ui-text` is the chosen size × `TEXT_BASE` (1.1), so the default
+* **Text size** (0081, 100 / 110 / 125 / 140 / 150 %) — only
+  the type. `--ui-text` is the size × `TEXT_BASE` (1.1), so 110 %
   draws running text at 17 px; paper is pinned to 1. The seven text tokens are
   `calc(size × var(--ui-text))`; a table column grows with its text, not with
   its padding (`columnFit.ts`); a box

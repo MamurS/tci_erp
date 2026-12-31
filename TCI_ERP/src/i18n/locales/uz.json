@@ -4077,6 +4077,10 @@
       "hint": "Butun interfeys — matn, oraliqlar va bloklar — tanlangan o‘lchamda, brauzerdagi masshtab kabi.",
       "notSaved": "Ushbu qurilmada qo‘llanildi, lekin hisobingizga saqlanmadi."
     },
+    "uiScreens": {
+      "auto": "Avto · {{size}}%",
+      "hint": "«Avto» o‘lchamni ekranga moslaydi. Tanlovingiz har bir ekran uchun alohida eslab qolinadi; hozirgisi — {{screen}}."
+    },
     "uiText": {
       "title": "Matn o‘lchami",
       "hint": "Faqat matn kattalashadi; oraliqlar va joylashuv masshtab belgilaganidek qoladi."

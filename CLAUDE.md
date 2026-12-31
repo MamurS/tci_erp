@@ -1654,6 +1654,11 @@ itself.
   rollback (ledger text md5-identical to the file; functions, policies, triggers,
   grants and the view identical to a local replay; smoke with role impersonation
   and a forced rollback, counts unchanged)
+- [x] Sizes chosen by the screen, a new sign-in picture (migration 0156, owner
+  2026-12-31): zoom and text size are automatic for each screen and a person's own
+  choice is remembered per screen; the dial on the sign-in page became a world map
+  with the insured trade. See **Interface text size rules** below.
+  `tests/db/ui_screens.sql`, `e2e/shell/screens.spec.ts`
 - [ ] Phase 7: Python analytics service (scoring/rating)
 
 ## Design notes (future phases — recorded, not built)
@@ -3091,22 +3096,22 @@ open (risk report, contract print, offer print), and `@media print` forces
 (mm converted at 96/25.4 px) for the same reason: identical at 100 %,
 scaled on the Overview tab.
 
-**The server is the truth.** `useUiScaleSync` reads `ui_scale` once a
-session exists (NULL ⇒ 100 %) and applies it; the picker applies at once
-and saves through the column grant (`update (ui_scale)` on
-`user_profiles`, own row by the existing policy). The browser cache only
-seeds the sign-in page and the first paint.
+**Automatic per screen (0156, owner 2026-12-31).** Both sizes come from the
+screen (`autoSizes`) until the person sets one, and a choice holds for that
+screen alone: `user_profiles.ui_screens` = `{"1920x1080": {"scale", "text"}}`, a
+missing size = automatic, at most 20 screens. `ui_scale` and `ui_text_scale` are
+no longer read. `useUiScreensSync` applies the server's; a save re-reads first,
+so two devices never overwrite each other. The browser cache only seeds the
+sign-in page and the first paint.
 
 **The text size is a second number (0081).** `--ui-text` on `<html>`
-(`ui_text_scale` / 100 × `TEXT_BASE` 1.1, NULL ⇒ 110 % ⇒ 1.21; 1 on paper) multiplies the seven type tokens
+(the size / 100 × `TEXT_BASE` 1.1; 1 on paper) multiplies the seven type tokens
 (`textSized` in `src/design/palette.ts`), the `h-text-*` / `leading-text-*`
 utilities (badges, counters, one-line hints), every table column and min
 width (the Table primitive), the Agenda's tag and due tracks, the sidebar
 width and the hero tiles' least width — nothing else: spacing, breakpoints
 and other boxes keep the zoom's geometry. Inline SVG labels read
-`useUiTextFactor()`. It is read in its OWN query (`useUiTextScaleSync`),
-so a database without the column leaves the text at the default and the zoom
-working. Print routes pin it to 100 % with the zoom.
+`useUiTextFactor()`. Print routes pin it to 100 % with the zoom.
 
 ### Colour theme rules (migration 0082)
 
