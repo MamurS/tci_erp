@@ -38,12 +38,14 @@ export interface StubOptions {
   /** Answers a REST call before `rows` and the defaults (undefined: fall
    * through) — e.g. replaying recorded fixtures (e2e/layout/fixtures.ts). */
   respond?: (request: StubRequest) => StubReply | undefined
-  /** The person's interface text size (tci.user_profiles.ui_scale, 0076).
-   * 100 by default: the geometry the layout specs were written for; the
-   * scaled screens are checked by e2e/layout/scale.spec.ts. */
-  uiScale?: number
-  /** The person's text size (tci.user_profiles.ui_text_scale, 0081). */
-  uiTextScale?: number
+  /** The person's zoom, kept for the stub's screen (ui_screens, 0156). 100 by
+   * default: the geometry the layout specs were written for; the scaled
+   * screens are checked by e2e/layout/scale.spec.ts. null = automatic. */
+  uiScale?: number | null
+  /** The person's text size, as the zoom. */
+  uiTextScale?: number | null
+  /** The screen the browser reports, whatever the window's size. */
+  screen?: { width: number; height: number }
   /** The person's colour theme and light / dark mode (0082). */
   uiTheme?: string
   uiMode?: string
@@ -122,6 +124,7 @@ export async function stubBackend(context: BrowserContext, options: StubOptions 
     sessionId,
     uiScale = 100,
     uiTextScale = 100,
+    screen = { width: 1440, height: 900 },
     uiTheme = 'blue',
     uiMode = 'light',
     uiBadgeInk = null,
@@ -129,9 +132,19 @@ export async function stubBackend(context: BrowserContext, options: StubOptions 
     demoMode,
   } = options
   const session = fakeSession(user?.id, user?.email, sessionId)
+  const uiScreens = {
+    [`${Math.max(screen.width, screen.height)}x${Math.min(screen.width, screen.height)}`]: {
+      ...(uiScale !== null && { scale: uiScale }),
+      ...(uiTextScale !== null && { text: uiTextScale }),
+    },
+  }
+  await context.addInitScript(({ width, height }) => {
+    Object.defineProperty(window.screen, 'width', { get: () => width, configurable: true })
+    Object.defineProperty(window.screen, 'height', { get: () => height, configurable: true })
+  }, screen)
 
   await context.addInitScript(
-    ([key, value, language, side, scale, text, theme, mode]) => {
+    ([key, value, language, side, sizes, theme, mode]) => {
       // Only on the first load of the test: a test that toggles the sidebar
       // and reloads must see what it chose.
       if (sessionStorage.getItem('e2e-seeded')) return
@@ -140,8 +153,7 @@ export async function stubBackend(context: BrowserContext, options: StubOptions 
       localStorage.setItem('i18nextLng', language)
       localStorage.setItem('tci-erp-lang', language)
       localStorage.setItem('tci-erp-sidebar', side)
-      localStorage.setItem('tci-erp-ui-scale', scale)
-      localStorage.setItem('tci-erp-ui-text', text)
+      localStorage.setItem('tci-erp-ui-screens', sizes)
       localStorage.setItem('tci-erp-ui-theme', theme)
       localStorage.setItem('tci-erp-ui-mode', mode)
     },
@@ -150,8 +162,7 @@ export async function stubBackend(context: BrowserContext, options: StubOptions 
       signedIn ? JSON.stringify(session) : '',
       lang,
       sidebar,
-      String(uiScale),
-      String(uiTextScale),
+      JSON.stringify(uiScreens),
       uiTheme,
       uiMode,
     ] as const,
@@ -174,12 +185,8 @@ export async function stubBackend(context: BrowserContext, options: StubOptions 
 
     // The text size is the stub's, whatever a recorded fixture says.
     const url = new URL(request.url())
-    if (resource === 'user_profiles' && request.method() === 'GET' && url.searchParams.get('select') === 'ui_scale') {
-      const row = { ui_scale: uiScale }
-      return route.fulfill({ json: single ? row : [row] })
-    }
-    if (resource === 'user_profiles' && request.method() === 'GET' && url.searchParams.get('select') === 'ui_text_scale') {
-      const row = { ui_text_scale: uiTextScale }
+    if (resource === 'user_profiles' && request.method() === 'GET' && url.searchParams.get('select') === 'ui_screens') {
+      const row = { ui_screens: uiScreens }
       return route.fulfill({ json: single ? row : [row] })
     }
     if (resource === 'user_profiles' && request.method() === 'GET' && url.searchParams.get('select') === 'ui_theme,ui_mode') {

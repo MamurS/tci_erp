@@ -19,6 +19,8 @@ interface Props {
   children: ReactNode
   resetKey?: string
   page?: boolean
+  /** Decoration: what fails is simply not there. */
+  silent?: boolean
 }
 
 export class ErrorBoundary extends Component<Props, { failed: boolean; error: unknown }> {
@@ -38,6 +40,7 @@ export class ErrorBoundary extends Component<Props, { failed: boolean; error: un
 
   render() {
     if (!this.state.failed) return this.props.children
+    if (this.props.silent) return null
     const { error } = this.state
     const refetch = isLoadFailure(error) ? () => void refetchAndReload(error) : null
     return (

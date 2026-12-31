@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -8,13 +8,15 @@ import { formatCountdown } from '../auth/loginGate'
 import type { SignInFailure } from '../auth/signInErrors'
 import { isTurnstileEnabled, mountTurnstile, turnstileSiteKey } from '../auth/turnstile'
 import type { TurnstileHandle } from '../auth/turnstile'
-import { GradeArc } from '../components/ui/GradeArc'
-import { BrandMark, Button, Field, Input, PasswordInput } from '../components/ui'
+import { BrandMark, Button, ErrorBoundary, Field, Input, PasswordInput } from '../components/ui'
 import { LanguageSwitcher } from '../components/layout/LanguageSwitcher'
 import { landingPath } from '../features/portal/navigation'
 import { NewVersionNotice } from '../components/layout/NewVersionNotice'
 import { useNewVersion } from '../lib/useNewVersion'
 import { reloadIntoNewBuild } from '../lib/appVersion'
+
+/** Apart from the page: the form never waits for the picture. */
+const WorldTrade = lazy(() => import('../components/map/WorldTrade').then((m) => ({ default: m.WorldTrade })))
 
 export function LoginPage() {
   const { t } = useTranslation()
@@ -126,11 +128,10 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen bg-white">
-      {/* Brand panel: ink lit by the brand's light, and the grade scale —
-          what every decision here is about — rising from the bottom. */}
+      {/* Brand panel: the brand's light, and the trade insured here crossing
+          the world under the words. */}
       <div className="relative m-3 hidden w-[52%] max-w-[56rem] flex-col justify-between overflow-hidden rounded-xl p-12 text-slate-800 lg:flex">
         <span aria-hidden className="hero-light pointer-events-none absolute inset-0" />
-        <GradeArc className="pointer-events-none absolute -bottom-px left-1/2 w-[88%] -translate-x-1/2" />
         <div className="relative">
           <BrandMark size="lg" inverse />
         </div>
@@ -143,7 +144,9 @@ export function LoginPage() {
           </h2>
           <p className="mt-4 text-lead leading-relaxed text-slate-600">{t('auth.heroText')}</p>
         </div>
-        <div className="relative h-2/5" aria-hidden="true" />
+        <div className="pointer-events-none relative -mx-12 -mb-12 h-[52%]" aria-hidden="true">
+          <Picture />
+        </div>
       </div>
 
       {/* Form */}
@@ -255,5 +258,16 @@ export function LoginPage() {
       </div>
       <NewVersionNotice stale={offerReload} />
     </div>
+  )
+}
+
+/** A picture that does not load leaves the panel plain, never an error card. */
+function Picture() {
+  return (
+    <ErrorBoundary silent>
+      <Suspense fallback={null}>
+        <WorldTrade className="size-full" />
+      </Suspense>
+    </ErrorBoundary>
   )
 }

@@ -1,5 +1,6 @@
 /** The person's display settings, choices that apply at once and are
- * saved for them, so they follow them to any device:
+ * saved for them, so they follow them to any device — the two sizes for each
+ * screen apart (0156), automatic until set:
  *
  * - «Цветовая тема» (colour theme, 0082): the brand colours;
  * - «Текст на цветных метках» (0089): white or dark text on coloured badges;
@@ -13,10 +14,10 @@
 
 import { useTranslation } from 'react-i18next'
 
-import { UI_SCALES, UI_TEXT_SCALES, useUiScaleValue, useUiTextScaleValue } from '../../lib/uiScale'
+import { UI_SCALES, UI_TEXT_SCALES, useScreenChoice } from '../../lib/uiScale'
 import { UI_BADGE_INKS, UI_EYE_CARE, UI_MODES, UI_THEMES, useUiBadgeInkValue, useUiEyeCareValue, useUiModeValue, useUiThemeValue } from '../../lib/uiTheme'
 import type { UiTheme } from '../../lib/uiTheme'
-import { useSaveUiBadgeInk, useSaveUiEyeCare, useSaveUiScale, useSaveUiTextScale, useSaveUiTheme } from './uiScaleApi'
+import { useSaveScreenSizes, useSaveUiBadgeInk, useSaveUiEyeCare, useSaveUiTheme } from './uiScaleApi'
 
 /** Each theme's own colour (tokens.css `--color-swatch-*`), as literal
  * classes so Tailwind emits them. */
@@ -96,10 +97,10 @@ function ScaleChoice<T extends number | string>({
 
 export function DisplaySettings({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation()
-  const scale = useUiScaleValue()
-  const text = useUiTextScaleValue()
-  const saveScale = useSaveUiScale()
-  const saveText = useSaveUiTextScale()
+  const { own, auto, screen } = useScreenChoice()
+  const saveSizes = useSaveScreenSizes()
+  const sizeName = (given: number) => (v: number | 'auto') =>
+    v === 'auto' ? t('account.uiScreens.auto', { size: given }) : `${v}%`
   const theme = useUiThemeValue()
   const mode = useUiModeValue()
   const saveTheme = useSaveUiTheme()
@@ -156,9 +157,10 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
         {!compact && <span className="text-small text-slate-600">{t('account.uiText.hint')}</span>}
         <ScaleChoice
           label={t('account.uiText.title')}
-          values={UI_TEXT_SCALES}
-          value={text}
-          onPick={(v) => saveText.mutate(v)}
+          values={['auto', ...UI_TEXT_SCALES] as const}
+          value={own.text ?? 'auto'}
+          onPick={(v) => saveSizes.mutate({ text: v === 'auto' ? null : v })}
+          format={sizeName(auto.text)}
         />
       </div>
       <div className="flex flex-col gap-2">
@@ -166,12 +168,16 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
         {!compact && <span className="text-small text-slate-600">{t('account.uiScale.hint')}</span>}
         <ScaleChoice
           label={t('account.uiScale.title')}
-          values={UI_SCALES}
-          value={scale}
-          onPick={(v) => saveScale.mutate(v)}
+          values={['auto', ...UI_SCALES] as const}
+          value={own.scale ?? 'auto'}
+          onPick={(v) => saveSizes.mutate({ scale: v === 'auto' ? null : v })}
+          format={sizeName(auto.scale)}
         />
       </div>
-      {(saveScale.isError || saveText.isError || saveTheme.isError || saveInk.isError || saveEye.isError) && (
+      <p className="max-w-prose text-small text-slate-600" data-ui-screen={screen}>
+        {t('account.uiScreens.hint', { screen: screen.replace('x', ' × ') })}
+      </p>
+      {(saveSizes.isError || saveTheme.isError || saveInk.isError || saveEye.isError) && (
         <span className="text-small text-slate-500" role="status">
           {t('account.uiScale.notSaved')}
         </span>

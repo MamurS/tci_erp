@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { useUiBadgeInkSync, useUiEyeCareSync, useUiScaleSync, useUiTextScaleSync, useUiThemeSync } from './features/account/uiScaleApi'
+import { useUiBadgeInkSync, useUiEyeCareSync, useUiScreensSync, useUiThemeSync } from './features/account/uiScaleApi'
 import { useAccessLog } from './features/access/useAccessLog'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ProtectedRoute } from './auth/ProtectedRoute'
@@ -117,8 +117,7 @@ function LegacyRedirect() {
 export default function App() {
   const { pathname } = useLocation()
   // The person's interface text size, once signed in (0076).
-  useUiScaleSync()
-  useUiTextScaleSync()
+  useUiScreensSync()
   useUiThemeSync()
   useUiBadgeInkSync()
   useUiEyeCareSync()
