@@ -27,6 +27,10 @@ describe('the journal of decisions', () => {
     expect(rows[0]).toMatchObject({ kind: 'rating', how: 'rejected', current: false })
   })
 
+  it('shows a revoked limit without an amount and never as in force', () => {
+    expect(journal({ ...all, limits: [limit({ outcome: 'revoked', approved_amount: 0 })] })[0]).toMatchObject({ current: false, amount: null })
+  })
+
   it('sorts limits among the ratings and knows what is in force', () => {
     const rows = journal({ ...all, assessments: [assessment({})], limits: [limit({}), limit({ id: 'd0', valid_until: '2026-05-01', decided_at: '2025-01-01T00:00:00Z', decided_by: null, comment: null })] })
     expect(rows.map((r) => r.id)).toEqual(['limit-d1', 'rating-a1', 'limit-d0'])

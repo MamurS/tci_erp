@@ -122,9 +122,10 @@ export function journal(input: {
       kind: 'limit',
       id: `limit-${d.id}`,
       at: d.decided_at,
-      current: d.lifecycle === 'effective' && (d.valid_until === null || d.valid_until >= input.today),
+      // A refusal or a revocation stands too, but there is nothing in force.
+      current: (d.outcome === 'approved' || d.outcome === 'partial') && d.lifecycle === 'effective' && (d.valid_until === null || d.valid_until >= input.today),
       outcome: d.outcome,
-      amount: d.approved_amount === null ? null : Number(d.approved_amount),
+      amount: d.approved_amount === null || Number(d.approved_amount) === 0 ? null : Number(d.approved_amount),
       currency: d.currency_code,
       stage: d.stage ?? null,
       validUntil: d.valid_until,
