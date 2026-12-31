@@ -114,7 +114,6 @@ export function TreatyForm({
 
   return (
     <Modal
-      beside
       open
       size="studio"
       flush

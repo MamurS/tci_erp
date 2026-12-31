@@ -66,7 +66,7 @@ export function RelationshipModal({ open, onClose, entityId, entityName }: Relat
   }
 
   return (
-    <Modal beside size="form"
+    <Modal size="form"
       icon={<Network />}
       open={open}
       onClose={onClose}
