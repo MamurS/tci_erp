@@ -38,6 +38,8 @@ interface DockState {
   windowRem: number
   /** The form docked now: there is room for one, a second is a dialog. */
   owner: string | null
+  /** Ordinary dialogs open now: nothing docks under one of them. */
+  modals: readonly string[]
   chosen: number | null
   /** The person prefers the whole window for these forms. */
   full: boolean
@@ -66,6 +68,7 @@ const measure = () => (typeof window === 'undefined' ? 0 : window.innerWidth / r
 let state: DockState = {
   windowRem: measure(),
   owner: null,
+  modals: [],
   chosen:
     typeof window === 'undefined'
       ? null
@@ -109,6 +112,17 @@ export function setDockWidth(rem: number | null) {
 export function setDockFull(full: boolean) {
   write(FULL_KEY, full ? '1' : null)
   set({ full })
+}
+
+/** The dialogs on screen, told by Modal. */
+export function noteModals(ids: readonly string[]) {
+  set({ modals: [...ids] })
+}
+
+/** Whether the form `id` may stand beside the page: there is room for one,
+ * and never under a dialog that is open already. */
+export function mayStandBeside(id: string, now: Pick<DockState, 'owner' | 'modals'>): boolean {
+  return now.owner === id || (now.owner === null && now.modals.every((m) => m === id))
 }
 
 /** The page makes room, or takes it back. */

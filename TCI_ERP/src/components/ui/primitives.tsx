@@ -24,7 +24,7 @@ import { Pictogram } from './pictograms'
 import type { PictogramName } from './pictogramNames'
 import { DENSITY_CELL, TablePrefsContext, hiddenColumnsCss, useDensity, useHiddenColumns } from './tablePrefs'
 import { DockEdge, DockLeaveGuard, DockSwitch } from './DockParts'
-import { holdDock, useDock } from './dock'
+import { holdDock, mayStandBeside, noteModals, useDock } from './dock'
 import { ParentLayer } from './layerContext'
 import { Portal } from './Overlay'
 import { useFocusTrap, useLayerZ } from './overlayHooks'
@@ -821,7 +821,10 @@ const openModals: string[] = []
 
 /** While any dialog is open the page under it does not scroll (index.css):
  * it would carry the demo bar away, and a dialog is sized from that bar. */
-const holdPage = () => document.documentElement.toggleAttribute('data-modal-open', openModals.length > 0)
+const holdPage = () => {
+  document.documentElement.toggleAttribute('data-modal-open', openModals.length > 0)
+  noteModals(openModals)
+}
 
 /**
  * A dialog. It is portalled to <body> on the modal layer (layers.ts), so it
@@ -858,7 +861,7 @@ export function Modal({
   const descriptionId = useId()
   const dock = useDock()
   const inOverlay = useContext(ParentLayer) !== null
-  const mayDock = beside && dock.possible && !inOverlay && (dock.owner === null || dock.owner === titleId)
+  const mayDock = beside && dock.possible && !inOverlay && mayStandBeside(titleId, dock)
   const docked = mayDock && !dock.full
   const zIndex = useLayerZ(docked ? 'drawer' : 'modal')
   const dialogRef = useRef<HTMLDivElement>(null)
